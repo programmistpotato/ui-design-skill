@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Docs — Apple Design Skill</title>
-  <meta name="description" content="Every skill in the Apple Design Skill suite, readable in one place." />
+  <title>Docs — UI Design Skill</title>
+  <meta name="description" content="Every skill in the UI Design Skill, readable in one place." />
   <style>
     :root {
       --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
@@ -112,11 +112,11 @@
 <body>
   <header class="top">
     <div class="bar">
-      <strong><a href="./">apple design skill</a> <span>/ docs</span></strong>
+      <strong><a href="./">ui design skill</a> <span>/ docs</span></strong>
       <a class="nav" href="./">Home</a>
       <a class="nav" href="examples/compare.html">Before / after</a>
       <button class="chip menu-btn" type="button" id="menuBtn" aria-expanded="false">Contents</button>
-      <a class="pill" href="https://github.com/programmistpotato/Apple-Design-Skill">GitHub</a>
+      <a class="pill" href="https://github.com/programmistpotato/ui-design-skill">GitHub</a>
     </div>
   </header>
 
@@ -130,7 +130,7 @@
 
   <script>
     (function () {
-      var REPO = 'https://github.com/programmistpotato/Apple-Design-Skill/blob/main/';
+      var REPO = 'https://github.com/programmistpotato/ui-design-skill/blob/main/';
       var GROUPS = [
         ['Start here', [['overview', 'SKILL.md', 'Overview'], ['read-the-brief'], ['quiet-future'], ['design-recipes'], ['craft-patterns'], ['anti-ai-slop']]],
         ['Principles and craft', [['apple-principles'], ['craft-surfaces'], ['craft-typography'], ['craft-color'], ['craft-motion'], ['craft-layout'], ['craft-spatial-3d'], ['craft-accessibility-writing']]],
@@ -253,7 +253,7 @@
             '<nav class="pager" aria-label="Previous and next">' + (prev ? '<a href="#' + prev.slug + '"><span>Previous</span><b>' + prev.title + '</b></a>' : '<span></span>') + (next ? '<a class="next" href="#' + next.slug + '"><span>Next</span><b>' + next.title + '</b></a>' : '') + '</nav>';
           docEl.classList.remove('swap'); void docEl.offsetWidth; docEl.classList.add('swap');
           tocEl.innerHTML = r.toc.length ? '<span class="label">On this page</span>' + r.toc.map(function (t) { return '<a href="#' + d.slug + '/' + t[0] + '" data-id="' + t[0] + '">' + t[1] + '</a>'; }).join('') : '';
-          document.title = title.replace(/`/g, '') + ' — Apple Design Skill';
+          document.title = title.replace(/`/g, '') + ' — UI Design Skill';
           docEl.querySelectorAll('.copy').forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }); }; });
           document.getElementById('copyPath').onclick = function () { var b = this; navigator.clipboard.writeText(d.path).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy path'; }, 1200); }); };
           observe();

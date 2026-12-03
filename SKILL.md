@@ -1,5 +1,5 @@
 ---
-name: apple-design
+name: ui-design
 description: >-
   Designs and reviews interfaces using Apple's principles: clarity, restraint,
   precision and physical motion, with a default "Quiet Future" look (simple,
@@ -9,7 +9,9 @@ description: >-
   web, mobile or desktop UI. Skip for backend-only work.
 ---
 
-# Apple Design
+# UI Design Skill
+
+*Designed by an agent. Looks like it wasn’t.*
 
 Apply Apple's principles, never Apple's skin. Keep the product's own brand.
 

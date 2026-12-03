@@ -1,10 +1,10 @@
-# Apple Design Skill
+# UI Design Skill
 
-**Interfaces that look designed, not generated.**
+**Designed by an agent. Looks like it wasn’t.**
 
-An agent skill for Claude Code, Cursor, Codex and any agent that reads skills. It turns vague requests ("make it clean", "futuristic", "like Apple") into concrete design decisions, builds with Apple's principles of clarity and restraint, and leaves the fingerprints of a person instead of a template.
+A UI design skill for Claude Code, Cursor, Codex and any agent that reads skills. It turns vague requests ("make it clean", "futuristic", "like Apple") into concrete design decisions, builds with Apple's principles of clarity and restraint, and leaves the fingerprints of a person instead of a template.
 
-[**Live site**](https://programmistpotato.github.io/Apple-Design-Skill/) · [**Before / after slider**](https://programmistpotato.github.io/Apple-Design-Skill/examples/compare.html) · [**Docs**](https://programmistpotato.github.io/Apple-Design-Skill/docs.html)
+[**Live site**](https://programmistpotato.github.io/ui-design-skill/) · [**Before / after slider**](https://programmistpotato.github.io/ui-design-skill/examples/compare.html) · [**Docs**](https://programmistpotato.github.io/ui-design-skill/docs.html)
 
 ---
 
@@ -16,7 +16,7 @@ Its default look, **Quiet Future**, is simple, light, minimal and quietly futuri
 
 ## Same prompt, with and without
 
-Each prompt was answered twice with **identical content**: same text, names and numbers. Only the design differs. [Drag the slider →](https://programmistpotato.github.io/Apple-Design-Skill/examples/compare.html)
+Each prompt was answered twice with **identical content**: same text, names and numbers. Only the design differs. [Drag the slider →](https://programmistpotato.github.io/ui-design-skill/examples/compare.html)
 
 | Prompt | Without the skill | With the skill |
 | :--- | :--- | :--- |
@@ -31,13 +31,13 @@ What changed in each, and why: [examples/README.md](./examples/README.md).
 ## Install
 
 ```bash
-npx skills add programmistpotato/Apple-Design-Skill
+npx skills add programmistpotato/ui-design-skill
 ```
 
 Or clone it into your agent's skills folder:
 
 ```bash
-git clone https://github.com/programmistpotato/Apple-Design-Skill.git .agents/skills/apple-design
+git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skills/ui-design
 ```
 
 ## Use
@@ -53,7 +53,7 @@ Build a booking page for my yoga studio. Simple, calm, a bit futuristic.
 ```
 
 ```text
-Review src/pages/Pricing.tsx with the apple-design skill and fix the blocking issues.
+Review src/pages/Pricing.tsx with the ui-design skill and fix the blocking issues.
 ```
 
 ```text
@@ -87,7 +87,7 @@ What you get back:
 
 ## Skills
 
-Seventeen small skills, one job each. Read them all on the [docs page](https://programmistpotato.github.io/Apple-Design-Skill/docs.html).
+Seventeen small skills, one job each. Read them all on the [docs page](https://programmistpotato.github.io/ui-design-skill/docs.html).
 
 **Start here**
 
