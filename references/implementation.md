@@ -7,6 +7,14 @@
 3. **Choose one owner for each concern.** A dialog gets its behavior from one primitive. A table gets sorting and paging from one layer. Keep data fetching, presentation and client-side UI state where the existing architecture expects them.
 4. **Keep enhancement progressive.** Start with a usable layout and clear states. Add motion, animation libraries, or complex visuals for a specific interaction. Prefer CSS transitions or the Web Animations API for small changes.
 
+## Decide what the interaction needs
+
+For a comparison, a native range input can provide keyboard and touch control with one state value. Use that value to update the visible split and a meaningful accessible value. Keep the final preview usable when JavaScript or motion is disabled.
+
+For a searchable selector over remote data, reuse the existing combobox primitive and keep data fetching separate. Specify how focus, loading, no results, and errors work before replacing the control. Keep the user’s input when a request can be retried.
+
+For a form with unsaved edits, compare current values to the saved state. Keep keyboard focus stable when Save changes state and give confirmation in text. Preview changes locally when the user can still discard them.
+
 ## Options by ecosystem
 
 | Context | Starting point | Add when the interaction warrants it |

@@ -1,73 +1,148 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6fa">
-  <meta name="description" content="A UI design skill for coding agents. Explore working examples and ready-to-copy prompts for clear, minimal, contemporary interfaces.">
-  <title>UI Design Skill — Clear by design</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Design Skill — designed by an agent, looks like it wasn’t</title>
+  <meta name="description" content="A UI design skill for Claude Code, Cursor and Codex. Build clear, minimal interfaces. Browse examples, compare layouts, and copy a prompt for your next design task." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" />
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/home.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell site-bar">
-      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>UI Design Skill</a>
-      <nav class="site-nav" aria-label="Main navigation">
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+  <header class="top">
+    <div class="bar" id="bar">
+      <strong><i aria-hidden="true"></i>ui design skill</strong>
+      <nav aria-label="Sections">
+        <a href="#brief">How it reads you</a>
+        <a href="#use">How to use</a>
         <a href="#examples">Examples</a>
         <a href="#prompts">Prompts</a>
         <a href="docs.html">Docs</a>
       </nav>
-      <a class="button button-outline source" href="https://github.com/programmistpotato/ui-design-skill">GitHub</a>
+      <a class="pillbtn dark" href="https://github.com/programmistpotato/ui-design-skill">GitHub</a>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Design guidance for coding agents</p>
-          <h1 id="hero-title">Clear by<br><em>design.</em></h1>
-          <p class="hero-lead">Give your agent a way to design interfaces that feel calm, read clearly, and make the next step obvious. Build with the components your project already trusts.</p>
-          <div class="button-row">
-            <a class="button button-primary" href="#examples">Explore examples</a>
-            <a class="button button-outline" href="#use">Install the skill</a>
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <span class="label fade-up" style="--d:0ms">UI design skill for Claude Code, Cursor and Codex</span>
+      <h1 id="h1">Interfaces that look <span class="nw"><span class="u"><em class="serif">designed</em><svg class="draw" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c34-5 70-7 104-4 32 3 60 2 92-3"/></svg></span>,</span> not generated.</h1>
+      <div class="hero-row">
+        <div>
+          <p class="lead fade-up" style="--d:60ms">Tell your agent “make it clean”, “futuristic” or “keep the current look”. The skill turns that brief into decisions about hierarchy, typography, and interaction that fit your project.</p>
+          <div class="actions fade-up" style="--d:120ms">
+            <a class="pillbtn accent" href="#examples">See before and after</a>
+            <a class="pillbtn white" href="docs.html">Read the docs</a>
           </div>
-          <p class="compatibility">For Codex, Claude Code, and Cursor</p>
+          <div class="inst fade-up" style="--d:160ms"><span aria-hidden="true">$</span><code id="install-code">npx skills add programmistpotato/ui-design-skill</code><button class="copy" type="button" data-copy="install-code" aria-label="Copy install command" hidden>Copy</button></div>
         </div>
 
-        <figure class="comparison" id="comparison">
-          <div class="comparison-head">
-            <strong>Personal finance dashboard</strong>
-            <a href="examples/compare.html">Open comparison</a>
+        <figure class="mini fade-up" id="comparison" style="--d:180ms">
+          <div class="mini-top"><span class="mtag">Without skill</span><span class="label">Same prompt</span><span class="mtag acc">With skill</span></div>
+          <div class="mini-stage">
+            <img src="assets/examples/finance-dashboard.webp" width="1280" height="720" fetchpriority="high" alt="With the skill: a clear balance card, distinct safe-to-spend figure, and aligned category totals.">
+            <img class="mini-before" src="assets/examples/finance-before.webp" width="1280" height="720" fetchpriority="high" alt="Without the skill: a gradient balance card and a bright spending chart.">
+            <span class="mline" aria-hidden="true"></span>
+            <input id="comparison-range" class="comparison-range" type="range" min="0" max="100" value="44"
+              aria-label="Share of the preview showing the version without the skill" aria-describedby="comparison-description" hidden>
           </div>
-          <div class="comparison-stage">
-            <img class="comparison-after" src="assets/examples/finance-dashboard.webp" width="1280" height="720" fetchpriority="high" alt="With the skill: a blue balance card, a clear safe-to-spend figure, and aligned category totals.">
-            <img class="comparison-before" src="assets/examples/finance-before.webp" width="1280" height="720" fetchpriority="high" alt="Without the skill: a purple gradient balance card and a bright spending chart.">
-            <div class="comparison-divider" aria-hidden="true"></div>
-            <input id="comparison-range" class="comparison-range" type="range" min="0" max="100" value="44" aria-label="Share of the preview showing the version without the skill" aria-describedby="comparison-description" hidden>
-          </div>
-          <figcaption class="comparison-caption">
-            <span>Without skill</span>
-            <span id="comparison-description">Same brief and data. Two ways to organize the screen.</span>
-            <span>With skill</span>
-          </figcaption>
+          <figcaption class="mini-foot"><span id="comparison-description">Personal finance dashboard</span><a href="#examples">More comparisons</a></figcaption>
         </figure>
+      </div>
+
+      <nav class="ribbon" aria-label="Example prompts">
+        <a href="#prompt-studio-booking">Studio booking</a>
+        <a href="#prompt-workspace-settings">Workspace settings</a>
+        <a href="#prompt-coffee-order-mobile">Coffee pickup</a>
+        <a href="#prompt-checkout">Simplify checkout</a>
+        <a href="#prompt-accessibility">Accessibility review</a>
+        <a href="#prompts">All prompts</a>
+      </nav>
+
+      <div class="stats" aria-label="At a glance">
+        <div class="stat"><b>17</b><span>focused skill modules</span></div>
+        <div class="stat"><b>8</b><span>working examples</span></div>
+        <div class="stat"><b>12</b><span>ready-to-copy prompts</span></div>
+        <div class="stat"><b>0</b><span>build steps for this site</span></div>
+      </div>
+    </div>
+
+    <section id="brief">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="label">Step one</span><h2>You describe a feeling. It hears a <em class="serif">decision</em>.</h2></div>
+          <p>The skill turns each phrase into something you can see or test. Try the brief below to see how its design decisions change.</p>
+        </div>
+        <div class="ask">
+          <span class="you">You</span>
+          <p class="typed" id="typed" aria-live="polite">Make it simple and light.</p>
+          <button class="send" id="next-brief" type="button" aria-label="Show the next example brief" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="brief">
+          <article class="bcard on" data-brief="Make it simple and light.">
+            <p class="say">“Simple <span>and light”</span></p>
+            <ul><li>Put the next step first</li><li>Group related controls</li><li>Use space to separate decisions</li></ul>
+          </article>
+          <article class="bcard" data-brief="Make it feel quietly futuristic.">
+            <p class="say">“Quietly <span>futuristic”</span></p>
+            <ul><li>Give the layout a precise grid</li><li>Use one accent for emphasis</li><li>Animate one meaningful change</li></ul>
+          </article>
+          <article class="bcard" data-brief="Keep the design I already have.">
+            <p class="say">“Keep the <span>current look”</span></p>
+            <ul><li>Identify the visual details people recognize</li><li>Reuse the existing components and tokens</li><li>Improve the requested flow in place</li></ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="examples" aria-labelledby="examples-title">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Example gallery</p>
-            <h2 id="examples-title">See it in practice.</h2>
-          </div>
-          <p>Open a working demo or copy the brief that goes with it. Five examples also have a side-by-side comparison.</p>
+    <section id="use">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="label">How to use</span><h2>Install once. Then just <em class="serif">ask</em>.</h2></div>
+          <p>Use it in Claude Code, Cursor, or Codex for a new screen, a focused redesign, or a design review.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="n" aria-hidden="true">01</span><h3>Add the skill</h3><p>Run the command in your project to install the skill for your coding agent.</p>
+            <div class="bubble"><code>npx skills add programmistpotato/ui-design-skill</code></div>
+          </article>
+          <article class="step">
+            <span class="n" aria-hidden="true">02</span><h3>Describe the task</h3><p>Name the user, the job they came to do, and a constraint that matters.</p>
+            <a class="text-link" href="#prompts">Browse the prompt library</a>
+          </article>
+          <article class="step">
+            <span class="n" aria-hidden="true">03</span><h3>Review what you have</h3><p>Point the agent at a real screen and tell it what people should be able to do there.</p>
+            <a class="text-link" href="#prompt-accessibility">Try a review prompt</a>
+          </article>
+        </div>
+        <div class="gets">
+          <div class="get"><b>A clear direction</b>What should lead and what should support it.</div>
+          <div class="get"><b>A fitting stack</b>Components and libraries that serve the interaction.</div>
+          <div class="get"><b>Working states</b>Feedback, recovery, empty screens, and focus.</div>
+          <div class="get"><b>Verified behavior</b>The main flow checked on the actual screen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="label">Same prompt, twice</span><h2>Drag to see what the skill <em class="serif">changes</em>.</h2></div>
+          <p>Five comparisons use the same brief and content on each side so you can see what changed in the design.</p>
+        </div>
+        <div class="frame"><iframe id="frame" src="examples/compare.html" title="Before and after comparison" loading="lazy" hidden></iframe></div>
+        <p class="more"><a href="examples/compare.html">Open full screen</a> · <a href="docs.html#examples">What to notice</a></p>
+        <div class="head gallery-head">
+          <div><span class="label">Example gallery</span><h2>See it in <em class="serif">practice</em>.</h2></div>
+          <p>Open any of the eight working examples or jump to its copyable brief.</p>
         </div>
         <div class="example-grid">
           <article class="example-card">
@@ -159,161 +234,163 @@
             <a class="example-prompt" href="#prompt-landing-page" aria-label="View prompt for Clinic scheduling">View prompt</a>
           </article>
         </div>
-        <p class="section-link"><a href="examples/compare.html">Compare the five paired examples</a></p>
       </div>
     </section>
 
-    <section class="section prompts-section" id="prompts" aria-labelledby="prompts-title">
-      <div class="shell prompts-layout">
+    <section id="prompts">
+      <div class="wrap prompts-layout">
         <div class="prompt-intro">
-          <p class="eyebrow">Prompt library</p>
-          <h2 id="prompts-title">Start with<br>a better <em>brief.</em></h2>
-          <p>Pick a task and copy a prompt into your agent. Each brief includes the user’s goal, an interaction to build or check, and a way to verify the result.</p>
+          <div class="head">
+            <div><span class="label">Prompt library</span><h2>Start with a better <em class="serif">brief</em>.</h2></div>
+            <p>Pick a task and copy a prompt into your agent. Each brief includes the user’s goal, an interaction to build or check, and a way to verify the result.</p>
+          </div>
           <div class="prompt-filters" role="group" aria-label="Filter prompts" hidden>
             <button type="button" aria-pressed="true" data-filter="all">All</button>
             <button type="button" aria-pressed="false" data-filter="build">Build</button>
             <button type="button" aria-pressed="false" data-filter="improve">Improve</button>
             <button type="button" aria-pressed="false" data-filter="review">Review</button>
           </div>
-          <p class="prompt-count" id="prompt-count" role="status" hidden></p>
+          <p class="prompt-count label" id="prompt-count" role="status" hidden></p>
         </div>
         <div class="prompt-list">
           <details class="prompt" id="prompt-workspace-settings" data-kind="build" open>
             <summary><span lang="en">Workspace preferences</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-workspace-settings">Build workspace preferences for Fieldwork. Group notification checkboxes and appearance choices, and show a small live theme preview. Enable Save and Discard only when changes are pending. Use the existing components and verify the flow with keyboard and touch.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-workspace-settings" aria-label="Copy prompt for Workspace preferences" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-workspace-settings" aria-label="Copy prompt for Workspace preferences" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-support-inbox" data-kind="build">
             <summary><span lang="en">Support inbox</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-support-inbox">Build a support queue for a small team. Let agents filter by status or search by name and ticket ID, then open a thread without losing the queue. Make archive reversible. Include the empty queue and no-results states, and check where focus lands after archiving.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-support-inbox" aria-label="Copy prompt for Support inbox" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-support-inbox" aria-label="Copy prompt for Support inbox" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-studio-booking" data-kind="build">
             <summary><span lang="ru">Запись в студию</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="ru" id="copy-studio-booking">Сделай страницу записи в гончарную студию. Посетитель выбирает день, видит доступные часы и подтверждает время. Покажи цену и длительность до подтверждения. Для дня без мест предложи выбрать другой день. Проверь весь сценарий на мобильном экране и с клавиатуры.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-studio-booking" aria-label="Copy prompt for Запись в студию" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-studio-booking" aria-label="Copy prompt for Запись в студию" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-finance-dashboard" data-kind="build">
             <summary><span lang="en">Personal finance dashboard</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-finance-dashboard">Build a personal finance dashboard that answers how much the user can safely spend before payday. Show the total balance, monthly spending, categories, and recent transactions. Align monetary values and label forecasts. Check the first-use state without transactions.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-finance-dashboard" aria-label="Copy prompt for Personal finance dashboard" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-finance-dashboard" aria-label="Copy prompt for Personal finance dashboard" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-plant-care-mobile" data-kind="build">
             <summary><span lang="en">Plant care app</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-plant-care-mobile">Design three mobile screens for a plant care app: today’s tasks, monthly care history, and the upcoming schedule. Make the next care task easy to complete with one hand, keep completed tasks visible, and show what happens when nothing is due.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-plant-care-mobile" aria-label="Copy prompt for Plant care app" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-plant-care-mobile" aria-label="Copy prompt for Plant care app" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-interview-transcript" data-kind="build">
             <summary><span lang="en">Interview transcript player</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-interview-transcript">Build an interview transcript player with a readable transcript, timestamps, highlights, and speed control. Keep the current line identifiable without shifting the text layout. Allow keyboard navigation and play, pause, and seek. Check a narrow reading width and reduced motion.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-interview-transcript" aria-label="Copy prompt for Interview transcript player" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-interview-transcript" aria-label="Copy prompt for Interview transcript player" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-coffee-order-mobile" data-kind="build">
             <summary><span lang="en">Coffee pickup</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-coffee-order-mobile">Build a mobile coffee pickup flow with a featured drink and a customization screen. Let customers change size, milk, and sweetness while the total updates. Keep the pickup action in view and describe unavailable options in text. Verify the total and touch targets.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-coffee-order-mobile" aria-label="Copy prompt for Coffee pickup" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-coffee-order-mobile" aria-label="Copy prompt for Coffee pickup" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-landing-page" data-kind="build">
             <summary><span lang="en">Clinic scheduling landing page</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-landing-page">Design a landing page for scheduling software for small clinics. Show how a cancelled appointment is filled from the waitlist using one working product demo. Explain the three main jobs and lay out two pricing plans with clear differences. Use fictional sample data and check reduced motion.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-landing-page" aria-label="Copy prompt for Clinic scheduling landing page" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-landing-page" aria-label="Copy prompt for Clinic scheduling landing page" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-checkout" data-kind="improve">
             <summary><span lang="en">Simplify an existing checkout</span><span class="prompt-kind">Improve</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-checkout">Improve the checkout in this repository. Trace the current flow from address to payment, then simplify the layout around the next decision. Keep validation, fees, payment integration, and submitted data intact. Check a declined payment and confirm the user can recover without re-entering their address.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-checkout" aria-label="Copy prompt for Simplify an existing checkout" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-checkout" aria-label="Copy prompt for Simplify an existing checkout" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-onboarding" data-kind="improve">
             <summary><span lang="ru">Упростить онбординг</span><span class="prompt-kind">Improve</span></summary>
             <div class="prompt-body">
               <p lang="ru" id="copy-onboarding">Упрости онбординг приложения для заметок. Сохрани текущий сценарий регистрации и компоненты дизайн-системы. Сделай понятным первый шаг и покажи, что увидит пользователь после создания первой заметки. Проверь длинные русские подписи и узкий экран.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-onboarding" aria-label="Copy prompt for Упростить онбординг" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-onboarding" aria-label="Copy prompt for Упростить онбординг" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-accessibility" data-kind="review">
             <summary><span lang="en">Audit a screen for accessibility</span><span class="prompt-kind">Review</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-accessibility">Review the account settings at 320 CSS pixels and at 200% zoom. Test keyboard order, visible focus, labels, and how validation errors are announced. Report issues with steps to reproduce, user impact, and the smallest fix in the current components.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-accessibility" aria-label="Copy prompt for Audit a screen for accessibility" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-accessibility" aria-label="Copy prompt for Audit a screen for accessibility" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-dashboard-review" data-kind="review">
             <summary><span lang="en">Review a data-heavy dashboard</span><span class="prompt-kind">Review</span></summary>
             <div class="prompt-body">
               <p lang="en" id="copy-dashboard-review">Review this operations dashboard with the UI Design Skill. Identify the main decision the operator makes and check whether the layout supports it under pressure. Test empty, slow, and failed data states and narrow layouts. Prioritize issues with evidence and propose changes using the current stack.</p>
-              <button type="button" class="button button-outline copy" data-copy="copy-dashboard-review" aria-label="Copy prompt for Review a data-heavy dashboard" hidden>Copy prompt</button>
+              <button type="button" class="copy" data-copy="copy-dashboard-review" aria-label="Copy prompt for Review a data-heavy dashboard" hidden>Copy prompt</button>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="section" id="brief" aria-labelledby="brief-title">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">How the skill works</p>
-            <h2 id="brief-title">Simple is a decision.</h2>
-          </div>
-          <p>Quiet Future is one starting point. The product’s task, brand, and existing design system guide the result.</p>
+    <section id="rules">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="label">Quiet Future</span><h2>Five rules decide most of the <em class="serif">outcome</em>.</h2></div>
+          <p>Quiet Future uses a light canvas, a focused accent, and soft radii. Apply it where it fits the product and its existing visual identity.</p>
         </div>
-        <div class="principles" id="rules">
-          <article>
-            <h3>Make the next step clear</h3>
-            <p>Start with what the user came to do. Use type, spacing, and labels to make the main action easy to find.</p>
-          </article>
-          <article>
-            <h3>Build with the right tools</h3>
-            <p>Reuse the project’s components and tokens. Reach for a native control or a compatible primitive when the interaction needs one.</p>
-          </article>
-          <article>
-            <h3>Check the whole flow</h3>
-            <p>Try the keyboard path, narrow screens, and the states beyond the happy path. Use motion to explain a change.</p>
-          </article>
+        <div class="rules">
+          <div class="rule"><b>01</b><h3>One thing first</h3><p>Make the most useful action or piece of information easy to find.</p></div>
+          <div class="rule"><b>02</b><h3>Use accent with purpose</h3><p>Emphasize the main action and keep status and focus easy to distinguish.</p></div>
+          <div class="rule"><b>03</b><h3>Let type lead</h3><p>Use size, weight, and spacing to make the reading order clear.</p></div>
+          <div class="rule"><b>04</b><h3>Group with space</h3><p>Use a border or surface when it explains a boundary or state.</p></div>
+          <div class="rule"><b>05</b><h3>Show the product’s voice</h3><p>Use specific labels and details that belong to the task.</p></div>
         </div>
-        <p class="section-link" id="skills"><a href="docs.html#overview">Read the skill</a><a href="docs.html#implementation">Explore libraries by framework</a></p>
       </div>
     </section>
 
-    <section class="install" id="use" aria-labelledby="install-title">
-      <div class="shell install-panel">
-        <div>
-          <h2 id="install-title">Install UI Design Skill.</h2>
-          <p>Run this in your project, then ask your agent to build or review an interface.</p>
-        </div>
-        <div class="install-command">
-          <code id="install-code">npx skills add programmistpotato/ui-design-skill</code>
-          <button type="button" class="button button-primary copy" data-copy="install-code" aria-label="Copy install command" hidden>Copy</button>
+    <section id="skills">
+      <div class="wrap">
+        <div class="docs">
+          <div class="docs-card">
+            <div><span class="label">Docs</span><h3>Every skill, readable in one place.</h3><p>Read the design principles, implementation choices, and review guides, with patterns you can adapt to your own project.</p></div>
+            <a class="pillbtn" href="docs.html">Open the docs</a>
+          </div>
+          <nav class="skills" aria-label="Skills">
+            <a href="docs.html#read-the-brief"><b>read-the-brief</b><span>vague → concrete</span></a>
+            <a href="docs.html#quiet-future"><b>quiet-future</b><span>default look</span></a>
+            <a href="docs.html#apple-principles"><b>apple-principles</b><span>do and don’t</span></a>
+            <a href="docs.html#craft-patterns"><b>craft-patterns</b><span>12 patterns</span></a>
+            <a href="docs.html#design-recipes"><b>design-recipes</b><span>by product</span></a>
+            <a href="docs.html#anti-ai-slop"><b>anti-ai-slop</b><span>human tells</span></a>
+            <a href="docs.html#craft-typography"><b>craft-typography</b><span>fonts that fit</span></a>
+            <a href="docs.html#craft-color"><b>craft-color</b><span>palettes</span></a>
+            <a href="docs.html#craft-motion"><b>craft-motion</b><span>motion recipes</span></a>
+            <a href="docs.html#craft-layout"><b>craft-layout</b><span>spacing</span></a>
+            <a href="docs.html#implementation"><b>implementation</b><span>libraries and stack</span></a>
+            <a href="docs.html#design-review"><b>design-review</b><span>audit</span></a>
+            <a href="docs.html#stress-test"><b>stress-test</b><span>edge cases</span></a>
+          </nav>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>UI Design Skill</span>
-      <a href="docs.html">Documentation</a>
+  <footer>
+    <div class="wrap">
+      <span>ui-design-skill · Designed by an agent. Looks like it wasn’t. Example content is fictional.</span>
       <a href="https://github.com/programmistpotato/ui-design-skill">Source on GitHub</a>
     </div>
   </footer>
-  <div class="visually-hidden" id="copy-status" role="status"></div>
+
+  <div id="copy-status" class="visually-hidden" role="status"></div>
 </body>
 </html>

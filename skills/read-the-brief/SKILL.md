@@ -21,16 +21,17 @@ For an existing product, start with its components, tokens and conventions. For 
 | They say | They mean | Decide |
 | :--- | :--- | :--- |
 | simple · просто · clean | Fewer decisions for the user | Make the next step obvious; keep the context needed to complete it |
-| light · легко · airy | Nothing feels heavy | Light canvas; display weight `500`, not `700`; spacing `1.5×` your instinct; one soft shadow at most |
-| futuristic · футуристично | Precise, new, not sci-fi | Tight display tracking (`-0.045em`); mono micro-labels; one luminous accent; precise grid; **no** neon, no glitch, no dark-by-default |
-| minimal · минималистично | Calm, not empty | Two colours plus neutrals; one focal element per view; whitespace does the grouping, not borders |
-| clear · понятно | No guessing | Text labels beside icons; verbs on buttons; hierarchy survives a squint test; numbers have units |
-| like Apple · как у Apple | The principles, not the look | [apple-principles](../apple-principles/SKILL.md); never fake Dynamic Islands, SF Symbols or traffic lights on non-Apple products |
-| premium · дорого | Restraint and precision | Fewer colours, bigger type contrast, concentric radii, real content, no badges |
-| playful · весело · как Drinkit | Personality, still orderly | One hand-drawn doodle or sticker, big rounded pills, a saturated accent; the grid stays strict |
+| light · легко · airy | Easy to scan | Add room between groups, reduce competing emphasis, and retain readable labels and contrast |
+| futuristic · футуристично | A precise contemporary feel | Use a deliberate grid, crisp typography, and one transition that communicates a real change |
+| minimal · минималистично | A clear hierarchy | Keep the information needed for the task, put supporting details where they are needed, and group related items with space |
+| clear · понятно | Obvious outcomes | Use familiar words, verbs on buttons, useful units, and a visible next step |
+| like Apple · как у Apple | Clarity, familiarity, and care | Apply [Apple’s design principles](../apple-principles/SKILL.md) within the product’s own identity |
+| premium · дорого | Restraint and precision | Refine alignment, type hierarchy, and control feedback. Use consistent spacing across related screens |
+| playful · весело | Personality with structure | Give one visual detail or interaction a distinct character and keep important controls familiar |
 | modern · современно · как на Dribbble | Current patterns | Use current components in the project, clear states, and responsive layout; add only [patterns](../craft-patterns/SKILL.md) that solve a problem |
-| not AI · чтобы не было видно, что это ИИ | Looks authored | Apply every rule in [anti-ai-slop](../anti-ai-slop/SKILL.md) §3, "Human tells" |
-| make it pop · ярче | More contrast, not more colour | Increase size and weight contrast of the one key element; leave the rest alone |
+| keep the old look · как раньше | Preserve familiar visual identity | Open the preferred screen or revision, identify the details that define it, and verify those details after the requested changes |
+| authored · живо | Specific to this product | Use the product’s vocabulary and show the job it helps people do. See [common template pitfalls](../anti-ai-slop/SKILL.md) |
+| make it pop · ярче | More emphasis | Increase the contrast, scale, or spacing of the element that should lead |
 
 ## 3. Infer the rest from the product
 

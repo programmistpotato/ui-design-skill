@@ -1,4 +1,5 @@
 const comparison = document.querySelector('#comparison');
+const stage = comparison.querySelector('.mini-stage');
 const range = document.querySelector('#comparison-range');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let comparisonFrame;
@@ -7,7 +8,7 @@ let introCanceled = false;
 function displaySplit(value) {
   range.value = Math.round(value);
   range.setAttribute('aria-valuetext', range.value + '% without skill');
-  comparison.style.setProperty('--split', range.value + '%');
+  stage.style.setProperty('--split', range.value + '%');
 }
 
 function stopIntro() {
@@ -89,7 +90,7 @@ function openLinkedPrompt() {
   prompt.scrollIntoView();
 }
 addEventListener('hashchange', openLinkedPrompt);
-for (const link of document.querySelectorAll('.example-prompt')) {
+for (const link of document.querySelectorAll('a[href^="#prompt-"]')) {
   link.addEventListener('click', event => {
     if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -132,3 +133,46 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     }, 1800);
   });
 }
+
+const briefButton = document.querySelector('#next-brief');
+const briefText = document.querySelector('#typed');
+const briefs = [...document.querySelectorAll('[data-brief]')];
+let briefIndex = 0;
+
+briefButton.hidden = false;
+briefButton.addEventListener('click', () => {
+  briefs[briefIndex].classList.remove('on');
+  briefIndex = (briefIndex + 1) % briefs.length;
+  const active = briefs[briefIndex];
+  active.classList.add('on');
+  briefText.textContent = active.dataset.brief;
+});
+
+const frame = document.querySelector('#frame');
+addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  const height = event.data?.compareHeight;
+  if (Number.isFinite(height) && height > 0) frame.style.height = height + 'px';
+});
+frame.hidden = false;
+
+const header = document.querySelector('#bar');
+const progress = document.querySelector('#prog');
+let scrollFrame;
+
+function updateScroll() {
+  const maxScroll = document.documentElement.scrollHeight - innerHeight;
+  const scrollProgress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+  progress.style.transform = 'scaleX(' + scrollProgress + ')';
+  header.classList.toggle('scrolled', scrollY > 24);
+  scrollFrame = undefined;
+}
+
+function scheduleScroll() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScroll);
+}
+
+addEventListener('scroll', scheduleScroll, { passive: true });
+addEventListener('resize', scheduleScroll);
+new ResizeObserver(scheduleScroll).observe(document.querySelector('main'));
+updateScroll();

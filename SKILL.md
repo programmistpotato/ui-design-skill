@@ -14,10 +14,16 @@ Make the next useful action easy to find, understand, and complete. Keep the pro
 ## Workflow
 
 1. **Read the brief and the project.** Identify the user, the job they came to do, and the hardest decision on the screen. For an existing UI, inspect the real route, components, tokens, dependencies, and interaction patterns. For an ambiguous brief, use [read-the-brief](./skills/read-the-brief/SKILL.md) and state consequential assumptions.
-2. **Choose the right deliverable.** For a build or redesign, follow the normal entry point and preserve flows, data, and behavior outside the request. For a review, give prioritized issues with evidence, impact, and concrete fixes. For a concept or prompt, describe the flow, hierarchy, relevant states, and constraints in the requested format.
+2. **Choose the right deliverable.** For a build or redesign, follow the normal entry point. For improvements to an existing interface, start from its visual baseline and keep the user’s preferred direction. For a review, give prioritized issues with evidence, impact, and concrete fixes. For a concept or prompt, describe the flow, hierarchy, relevant states, and constraints in the requested format.
 3. **Set the hierarchy.** Pick the main action or piece of information. Group related content, give functions concrete labels, and make secondary actions easy to find when needed. Keep the design lock proportional to the change. Use [design recipes](./skills/design-recipes/SKILL.md) or [patterns](./skills/craft-patterns/SKILL.md) only where they solve the task.
 4. **Build with the project’s stack.** Reuse components and tokens, then reach for native controls. For interactions that need keyboard navigation, focus management, or complex state, choose a compatible primitive using the [implementation reference](./references/implementation.md). Add a dependency for a specific capability and follow the installed version’s documentation.
 5. **Verify the main flow.** Check the states the user can actually reach, including loading, empty, error, and recovery where relevant. Check focus, keyboard and touch, narrow widths, zoom, long content, and motion preferences. Use the [review](./skills/design-review/SKILL.md) and [stress test](./skills/stress-test/SKILL.md) as needed. Report what you verified.
+
+## Improve an existing design
+
+1. **Find the baseline.** Inspect the current screen or the version the user prefers. Record its recognizable details, such as the headline treatment, navigation, spacing, surfaces, and accent. Capture wide and narrow views if available.
+2. **Tie each change to a task.** Pick the issue to solve and the expected behavior. Preserve familiar routes, terminology, and visual details while improving the requested flow. Reuse its components, tokens, and responsive patterns.
+3. **Compare like for like.** Use the same content and viewport for before-and-after checks. Test the changed states and confirm that the screen is still recognizable. Ask about direction only when the intended baseline is genuinely ambiguous and the choice would change the work.
 
 ## Design lock
 
@@ -35,7 +41,7 @@ Example for workspace preferences ([demo](./examples/workspace-settings.html)):
 - **Task and hierarchy.** Members change their notification and display preferences. The current values are visible in labeled rows. Saving leads only when changes are pending.
 - **Direction and tokens.** Warm paper, quiet dividers, readable system type, and violet for emphasis. The theme preview reflects the selected appearance.
 - **Composition.** A compact preview sits beside the settings on desktop and follows the form on narrow screens. Labels stay beside the controls they describe.
-- **Behavior and stack.** Native checkboxes and radios, a pending state, and a save confirmation. Layout uses CSS Grid. Changes to values appear immediately in the preview.
+- **Behavior and stack.** Native checkboxes and radios, a pending state, and a save confirmation. CSS Grid handles layout. Check that saving keeps keyboard focus and that discarding restores the saved values.
 
 ## Minimal, clear, modern
 
