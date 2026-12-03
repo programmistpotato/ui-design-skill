@@ -7,6 +7,8 @@
 | Personal finance dashboard | [without-skill/finance-dashboard.html](./without-skill/finance-dashboard.html) · audit 0/100 | [finance-dashboard.html](./finance-dashboard.html) · 100/100 |
 | Plant care app, three screens | [without-skill/plant-care-mobile.html](./without-skill/plant-care-mobile.html) · 36/100 | [plant-care-mobile.html](./plant-care-mobile.html) · 100/100 |
 | Interview transcript player | [without-skill/interview-transcript.html](./without-skill/interview-transcript.html) · 0/100 | [interview-transcript.html](./interview-transcript.html) · 100/100 |
+| Coffee ordering app | [without-skill/coffee-order-mobile.html](./without-skill/coffee-order-mobile.html) · 28/100 | [coffee-order-mobile.html](./coffee-order-mobile.html) · 100/100 |
+| Landing page for a clinic product | [without-skill/landing-page.html](./without-skill/landing-page.html) · 8/100 | [landing-page.html](./landing-page.html) · 100/100 |
 
 The comparison iframes need a web server (GitHub Pages, or `python3 -m http.server` in the repo root); browsers block them on `file://`.
 
@@ -17,7 +19,7 @@ Built with the skill in its default direction, [Quiet Future](../skills/quiet-fu
 ```bash
 open examples/finance-dashboard.html
 python3 scripts/audit_design_craft.py examples/*.html --strict             # 100/100
-python3 scripts/audit_design_craft.py examples/without-skill              # 12/100 average
+python3 scripts/audit_design_craft.py examples/without-skill              # 14/100 average
 ```
 
 | Example | Patterns | Try |
@@ -25,6 +27,8 @@ python3 scripts/audit_design_craft.py examples/without-skill              # 12/1
 | [finance-dashboard.html](./finance-dashboard.html) | P3 P4 P5 P6 P9 P11 | Switch 6/12 months; hover or tab onto a bar |
 | [plant-care-mobile.html](./plant-care-mobile.html) | P2 P5 P6 P8 P10 P11 | Mark tasks done; change dock tabs; pick a day; select a bar |
 | [interview-transcript.html](./interview-transcript.html) | P1 P11 P12 | Press Play or Space; click a line, a highlight or the track; change speed |
+| [coffee-order-mobile.html](./coffee-order-mobile.html) | P3 P5 P8 P10 P11 | Change size and watch the price; adjust sweetness; switch milk |
+| [landing-page.html](./landing-page.html) | P1 P4 P8 P11 | Wait a second: the cancelled 09:40 slot fills from the waitlist |
 
 ## What to notice
 
@@ -33,6 +37,10 @@ python3 scripts/audit_design_craft.py examples/without-skill              # 12/1
 **Plant care.** One tint family per card, one accent button per screen ("Water now"). Headlines are medium weight with a single coloured word. The dock labels only the active tab.
 
 **Interview transcript.** Weight never changes between lines; only colour does, so nothing reflows as playback moves. Highlights are tinted inside the current line only, and their marks sit on the track. The title's underline is drawn by hand.
+
+**Coffee app.** The featured drink is the only blue surface on the menu; everything else is quiet list rows with dimmed cents. The customise screen asks one thing per row, and the order button carries the live price. The steam curl is drawn by hand.
+
+**Landing page.** A `7/5` hero with a working product card instead of a centred headline over a gradient. Features sit in an unequal bento, not three identical cards. Two pricing tiers, not three with a glowing "Most popular". The product card shows the product doing its job once.
 
 ## Using them
 

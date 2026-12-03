@@ -33,3 +33,18 @@ Group meaning by **proximity and whitespace**, vary structural rhythm across sec
 | Repeating 3 identical `rounded-xl` cards | Open-stage hero + asymmetric `7/5` or hairline spec grid |
 | Wrapping every form field in heavy borders | `24px` section gaps + `12px` field gaps on clean canvas |
 | Fixed `height: 28px` buttons clipping on zoom | `min-height: 44px` (touch) / `32px` (desktop) + flex wrap |
+
+## 3. Spacing Scale and Grid
+
+| Token | px | Use |
+| :--- | :--- | :--- |
+| `--s-1` | 4 | Icon to label, tight pairs |
+| `--s-2` | 8 | Inside chips, between related lines |
+| `--s-3` | 12 | Between fields, list rows |
+| `--s-4` | 16 | Card gaps, card padding (mobile) |
+| `--s-5` | 24 | Card padding (desktop) |
+| `--s-6` | 40 | Between groups inside a section |
+| `--s-7` | 80 | Between sections |
+
+* **Grid:** 12 columns, `16px` gaps, `1120–1240px` max width, `24px` side padding. Typical splits: `7/5`, `8/4`, `4/4/4` only for truly equal items.
+* **Rule of thumb:** if two things belong together, the gap between them is smaller than the gap around them. If you cannot tell, the spacing is wrong.

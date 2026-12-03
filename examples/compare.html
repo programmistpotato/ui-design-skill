@@ -25,7 +25,7 @@
     .prompt { background: var(--surface); border-radius: 28px; padding: 22px 26px; }
     .prompt p { font-size: clamp(18px, 2vw, 22px); line-height: 1.35; letter-spacing: -0.025em; margin-top: 8px; transition: opacity 280ms var(--ease), transform 280ms var(--ease); }
     .prompt p.out { opacity: 0; transform: translateY(6px); }
-    .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); }
     .tab { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
     .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
 
@@ -82,6 +82,8 @@
         <button class="tab" role="tab" aria-selected="true" data-i="0">Finance</button>
         <button class="tab" role="tab" aria-selected="false" data-i="1">Plant care</button>
         <button class="tab" role="tab" aria-selected="false" data-i="2">Transcript</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3">Coffee app</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="4">Landing page</button>
       </div>
     </div>
 
@@ -125,7 +127,13 @@
           lock: ['Direction: Quiet Future with tonal cards', 'Type: display 500 at −0.045em, one coloured word per headline + mono labels', 'Palette: #F3F5F9 / #0E1014 / #2B50FF + tints #DDF3EA #E9EEFF #EEE9FF', 'Rhythm: headline + chips → tonal cards → floating dock; each screen a different density', 'Signature: dock expands its active tab; one hand-drawn sprout'] },
         { prompt: '“Build an interview transcript player: readable transcript synced to the audio, highlights, and playback controls.”',
           before: 'without-skill/interview-transcript.html', after: 'interview-transcript.html', sb: 0, sa: 100, w: 1280, h: 740,
-          lock: ['Direction: Quiet Future, reading mode', 'Type: 28px reading size, 500, −0.03em × mono timestamps', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: wide reading column + narrow highlights rail, player docked in the sheet', 'Signature: current sentence sharpens to full ink; hand-drawn underline in the title'] }
+          lock: ['Direction: Quiet Future, reading mode', 'Type: 28px reading size, 500, −0.03em × mono timestamps', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: wide reading column + narrow highlights rail, player docked in the sheet', 'Signature: current sentence sharpens to full ink; hand-drawn underline in the title'] },
+        { prompt: '“Design a coffee ordering app: a menu with a featured drink, and a screen to customise a drink and order it for pickup.”',
+          before: 'without-skill/coffee-order-mobile.html', after: 'coffee-order-mobile.html', sb: 28, sa: 100, w: 1280, h: 880,
+          lock: ['Direction: Quiet Future, playful retail', 'Type: display 500 at −0.05em, leading 0.95 × mono labels × tabular prices', 'Palette: #F3F5F9 / #FFFFFF / #0E1014 / #2B50FF / #E9EEFF', 'Rhythm: greeting → one big accent card → quiet list; one decision per row when customising', 'Signature: price updates as you choose; one hand-drawn steam curl'] },
+        { prompt: '“Make a landing page for Northbeam, scheduling software for small clinics: hero, product preview, three features, pricing.”',
+          before: 'without-skill/landing-page.html', after: 'landing-page.html', sb: 8, sa: 100, w: 1280, h: 2240,
+          lock: ['Direction: Quiet Future', 'Type: display 500 at −0.055em, leading 0.94 × body 18px × mono labels', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: 7/5 hero with a live product card → 7/5 feature bento → two-tier pricing', 'Signature: a cancelled slot fills from the waitlist once; one hand-drawn underline'] }
       ];
       var stage = document.getElementById('stage'), handle = document.getElementById('handle');
       var lA = document.getElementById('lAfter'), lB = document.getElementById('lBefore');

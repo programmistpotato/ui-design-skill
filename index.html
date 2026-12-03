@@ -24,23 +24,36 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
     .label { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 
-    /* Header: the one blurred surface */
+    /* ---------- motion system ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+    .reveal.in { opacity: 1; transform: none; }
+    .word { display: inline-block; opacity: 0; transform: translateY(.45em); animation: rise 800ms var(--ease) forwards; animation-delay: calc(120ms + var(--i) * 70ms); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1000ms 900ms var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .fade-up { opacity: 0; transform: translateY(14px); animation: rise 800ms var(--ease) forwards; animation-delay: var(--d, 600ms); }
+
+    /* ---------- header: the one blurred surface ---------- */
     header.top { position: sticky; top: 12px; z-index: 10; margin: 12px auto 0; max-width: 1120px; padding: 0 24px; }
-    .bar { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 22px; border-radius: 999px; background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 0 0 1px rgba(14,16,20,.05), 0 8px 24px rgba(14,16,20,.05); }
+    .bar { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 22px; border-radius: 999px; background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 0 0 1px rgba(14,16,20,.05), 0 8px 24px rgba(14,16,20,.05); transition: box-shadow 300ms var(--ease); }
+    .bar.scrolled { box-shadow: 0 0 0 1px rgba(14,16,20,.06), 0 12px 32px rgba(14,16,20,.10); }
     .bar strong { font-weight: 600; letter-spacing: -0.04em; font-size: 17px; margin-right: auto; }
     .bar nav { display: flex; gap: 2px; }
     .bar nav a { text-decoration: none; font-size: 14px; color: var(--ink-2); padding: 10px 14px; border-radius: 999px; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
-    .bar nav a:hover { background: var(--canvas); color: var(--ink); }
-    .pillbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; border: 0; transition: transform 240ms var(--ease), background-color 240ms var(--ease); }
+    .bar nav a:hover, .bar nav a.on { background: var(--canvas); color: var(--ink); }
+    .pillbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; border: 0; transition: transform 240ms var(--ease), background-color 240ms var(--ease), box-shadow 240ms var(--ease); }
     .pillbtn:active { transform: scale(0.97); }
     .pillbtn.dark { background: var(--ink); color: #fff; }
-    .pillbtn.accent { background: var(--accent); color: #fff; min-height: 52px; padding: 0 26px; }
-    .pillbtn.white { background: var(--surface); color: var(--ink); min-height: 52px; padding: 0 26px; box-shadow: 0 0 0 1px var(--rim); }
+    .pillbtn.accent { background: var(--accent); color: #fff; min-height: 54px; padding: 0 28px; }
+    .pillbtn.accent:hover { box-shadow: 0 10px 24px rgba(43,80,255,.28); }
+    .pillbtn.white { background: var(--surface); color: var(--ink); min-height: 54px; padding: 0 28px; box-shadow: 0 0 0 1px var(--rim); }
+    .pillbtn .arr { transition: transform 240ms var(--ease); }
+    .pillbtn:hover .arr { transform: translateX(3px); }
     @media (prefers-reduced-transparency: reduce) { .bar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
-    /* Hero */
-    .hero { padding: 96px 24px 72px; }
-    .hero h1 { font-size: clamp(48px, 8.4vw, 104px); line-height: .94; letter-spacing: -0.055em; margin: 18px 0 28px; max-width: 11ch; }
+    /* ---------- hero ---------- */
+    .hero { padding: 96px 24px 56px; }
+    .hero h1 { font-size: clamp(48px, 8.4vw, 108px); line-height: .94; letter-spacing: -0.055em; margin: 18px 0 30px; max-width: 11ch; }
     .hero h1 .u { position: relative; white-space: nowrap; }
     .hero h1 .u svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .2em; overflow: visible; }
     .hero h1 .u path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -49,75 +62,108 @@
     .hero .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
     .install { background: var(--surface); border-radius: 28px; padding: 8px; box-shadow: 0 1px 2px rgba(14,16,20,.04), 0 12px 32px rgba(14,16,20,.06); }
     .install-in { background: var(--canvas); border-radius: 20px; padding: 18px; }
-    .cmd { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 13px var(--mono); word-break: break-all; margin-top: 12px; }
-    .copy { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font: 500 12.5px -apple-system, sans-serif; box-shadow: 0 0 0 1px var(--rim); }
+    .cmd { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 12.5px var(--mono); margin-top: 12px; }
+    .cmd code { overflow-wrap: anywhere; }
+    .copy { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font: 500 12.5px -apple-system, sans-serif; box-shadow: 0 0 0 1px var(--rim); transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+    .copy.done { background: var(--ink); color: #fff; box-shadow: none; }
 
-    section { padding: 80px 0; }
+    /* stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+    .stat { border-top: 1px solid var(--rim); padding-top: 16px; }
+    .stat b { display: block; font-size: 44px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 14px; color: var(--ink-2); }
+
+    section { padding: 88px 0; }
     .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-    .head h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1; letter-spacing: -0.045em; margin-top: 12px; max-width: 16ch; }
+    .head h2 { font-size: clamp(34px, 4.8vw, 56px); line-height: 1; letter-spacing: -0.05em; margin-top: 12px; max-width: 15ch; }
     .head p { color: var(--ink-2); max-width: 44ch; font-size: 17px; }
 
-    /* Brief translation */
+    /* ---------- brief: live typing demo ---------- */
+    .ask { display: flex; align-items: center; gap: 14px; background: var(--surface); border-radius: 999px; padding: 8px 8px 8px 24px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(14,16,20,.04); }
+    .ask .you { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); flex: none; }
+    .ask .typed { flex: 1; font-size: clamp(18px, 2.2vw, 24px); letter-spacing: -0.03em; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .ask .send { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+    .ask .send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .bcard { background: var(--surface); border-radius: 28px; padding: 26px; }
+    .bcard { background: var(--surface); border-radius: 28px; padding: 26px; transition: background-color 500ms var(--ease), color 500ms var(--ease), transform 500ms var(--ease), box-shadow 500ms var(--ease); }
     .bcard .say { font-size: 26px; letter-spacing: -0.04em; line-height: 1.05; }
-    .bcard .say span { color: var(--ink-3); }
+    .bcard .say span { color: var(--ink-3); transition: color 500ms var(--ease); }
     .bcard ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
-    .bcard li { font-size: 14.5px; color: var(--ink-2); padding-left: 18px; position: relative; }
-    .bcard li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 2px; border-radius: 1px; background: var(--accent); }
-    .bcard.on { background: var(--accent); color: #fff; }
-    .bcard.on .say span, .bcard.on li { color: rgba(255,255,255,.75); }
+    .bcard li { font-size: 14.5px; color: var(--ink-2); padding-left: 18px; position: relative; transition: color 500ms var(--ease); }
+    .bcard li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 2px; border-radius: 1px; background: var(--accent); transition: background-color 500ms var(--ease); }
+    .bcard.on { background: var(--accent); color: #fff; transform: translateY(-6px); box-shadow: 0 18px 40px rgba(43,80,255,.22); }
+    .bcard.on .say span, .bcard.on li { color: rgba(255,255,255,.78); }
     .bcard.on li::before { background: #fff; }
 
-    /* Examples */
-    .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); }
-    .tab { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
-    .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+    /* ---------- how to use ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step { background: var(--surface); border-radius: 28px; padding: 26px; display: flex; flex-direction: column; }
+    .step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--canvas); display: grid; place-items: center; font: 500 15px var(--mono); margin-bottom: 22px; }
+    .step h3 { font-size: 22px; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 8px; }
+    .step p { color: var(--ink-2); font-size: 15px; }
+    .bubble { margin-top: 18px; background: var(--canvas); border-radius: 20px 20px 20px 6px; padding: 14px 16px; font-size: 14.5px; position: relative; }
+    .bubble .copy { position: absolute; right: 8px; bottom: 8px; min-height: 30px; font-size: 12px; opacity: 0; transition: opacity 200ms var(--ease); }
+    .bubble:hover .copy, .bubble .copy:focus-visible { opacity: 1; }
+    .bubble + .bubble { margin-top: 8px; }
+    .gets { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .get { border-top: 1px solid var(--rim); padding-top: 14px; font-size: 14.5px; color: var(--ink-2); }
+    .get b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+
+    /* ---------- examples ---------- */
     .frame iframe { width: 100%; height: 1100px; border: 0; display: block; background: var(--canvas); transition: height 420ms var(--ease); }
-    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; font-size: 15px; color: var(--ink-2); }
-    .notes strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
     .more { margin-top: 18px; font-size: 15px; } .more a { color: var(--accent); text-decoration: none; } .more a:hover { text-decoration: underline; }
 
-    /* Rules */
+    /* ---------- rules ---------- */
     .rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .rule { background: var(--surface); border-radius: 28px; padding: 24px 22px 26px; }
-    .rule b { display: block; font: 500 44px/1 -apple-system, sans-serif; letter-spacing: -0.05em; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-bottom: 26px; }
+    .rule { background: var(--surface); border-radius: 28px; padding: 24px 22px 26px; transition: transform 400ms var(--ease), box-shadow 400ms var(--ease); }
+    .rule:hover { box-shadow: 0 14px 32px rgba(14,16,20,.07); }
+    .rule b { display: block; font: 500 44px/1 -apple-system, sans-serif; letter-spacing: -0.05em; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-bottom: 26px; transition: color 400ms var(--ease); }
+    .rule:hover b { color: var(--accent); }
     .rule h3 { font-size: 19px; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 8px; }
     .rule p { font-size: 14.5px; color: var(--ink-2); }
 
-    /* Skill list */
-    .list { background: var(--surface); border-radius: 28px; padding: 8px 28px; }
-    .item { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--rim); }
-    .item:first-child { border-top: 0; }
-    .item a { font: 500 14px var(--mono); text-decoration: none; }
-    .item a:hover { color: var(--accent); }
-    .item span { color: var(--ink-2); font-size: 15px; }
-    .group-title { font-size: 15px; color: var(--ink-2); margin: 28px 0 12px 4px; }
-    .group-title.first { margin-top: 0; }
+    /* ---------- docs teaser ---------- */
+    .docs { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
+    .docs-card { background: var(--ink); color: #fff; border-radius: 32px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 360px; }
+    .docs-card .label { color: rgba(255,255,255,.6); }
+    .docs-card h3 { font-size: 36px; letter-spacing: -0.05em; line-height: 1; margin: 14px 0 12px; }
+    .docs-card p { color: rgba(255,255,255,.7); max-width: 34ch; }
+    .docs-card .pillbtn { background: #fff; color: var(--ink); align-self: flex-start; margin-top: 28px; }
+    .skills { background: var(--surface); border-radius: 32px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
+    .skills a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none; transition: background-color 240ms var(--ease); }
+    .skills a:hover { background: var(--canvas); }
+    .skills a b { font: 500 13.5px var(--mono); }
+    .skills a span { font-size: 12.5px; color: var(--ink-3); text-align: right; }
 
     footer { padding: 40px 0 56px; font-size: 14px; color: var(--ink-2); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--rim); padding-top: 28px; }
 
     @media (max-width: 960px) {
-      .hero-row, .brief, .notes { grid-template-columns: 1fr; }
-      .rules { grid-template-columns: 1fr 1fr; }
+      .hero-row, .brief, .steps, .docs { grid-template-columns: 1fr; }
+      .rules, .stats, .gets { grid-template-columns: 1fr 1fr; }
       .bar nav { display: none; }
-      .item { grid-template-columns: 1fr; gap: 4px; }
       .frame iframe { height: 900px; }
     }
-    @media (max-width: 560px) { .rules { grid-template-columns: 1fr; } .hero { padding-top: 56px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    @media (max-width: 560px) { .rules, .skills { grid-template-columns: 1fr; } .hero { padding-top: 56px; } .ask .you { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal, .word, .fade-up { opacity: 1; transform: none; }
+      .draw path { stroke-dashoffset: 0; }
+    }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="bar">
+    <div class="bar" id="bar">
       <strong>apple design skill</strong>
       <nav aria-label="Sections">
         <a href="#brief">How it reads you</a>
-        <a href="#examples">Examples</a>
-        <a href="#rules">Rules</a>
-        <a href="#skills">Skills</a>
+        <a href="#use">How to use</a>
+        <a href="#examples">Before / after</a>
+        <a href="docs.html">Docs</a>
       </nav>
       <a class="pillbtn dark" href="https://github.com/programmistpotato/Apple-Design-Skill">GitHub</a>
     </div>
@@ -125,17 +171,17 @@
 
   <main>
     <div class="wrap hero">
-      <span class="label">Agent skill · open source · MIT</span>
-      <h1>Interfaces that look <span class="u">designed<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c34-5 70-7 104-4 32 3 60 2 92-3"/></svg></span>, not generated.</h1>
+      <span class="label fade-up" style="--d:0ms">Agent skill · open source · MIT</span>
+      <h1 id="h1">Interfaces that look <span class="nw" style="white-space:nowrap"><span class="u">designed<svg class="draw" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c34-5 70-7 104-4 32 3 60 2 92-3"/></svg></span>,</span> not generated.</h1>
       <div class="hero-row">
         <div>
-          <p class="lead">Tell your coding agent “make it clean”, “futuristic” or “like Apple”. This skill turns those words into concrete decisions, builds with Apple’s principles of clarity and restraint, and leaves the fingerprints of a person, not a template.</p>
-          <div class="actions">
-            <a class="pillbtn accent" href="#examples">See before and after</a>
-            <a class="pillbtn white" href="#brief">How it reads a brief</a>
+          <p class="lead fade-up" style="--d:700ms">Tell your coding agent “make it clean”, “futuristic” or “like Apple”. This skill turns those words into concrete decisions, builds with Apple’s principles of clarity and restraint, and leaves the fingerprints of a person, not a template.</p>
+          <div class="actions fade-up" style="--d:820ms">
+            <a class="pillbtn accent" href="#examples">See before and after <span class="arr" aria-hidden="true">→</span></a>
+            <a class="pillbtn white" href="docs.html">Read the docs</a>
           </div>
         </div>
-        <div class="install" aria-label="Install">
+        <div class="install fade-up" style="--d:940ms" aria-label="Install">
           <div class="install-in">
             <span class="label">Install</span>
             <div class="cmd"><code>npx skills add programmistpotato/Apple-Design-Skill</code><button class="copy" type="button" data-copy="npx skills add programmistpotato/Apple-Design-Skill">Copy</button></div>
@@ -143,24 +189,35 @@
           </div>
         </div>
       </div>
+      <div class="stats" aria-label="At a glance">
+        <div class="stat reveal" style="--i:0"><b data-count="17">17</b><span>focused skills, under 90 lines each</span></div>
+        <div class="stat reveal" style="--i:1"><b data-count="5">5</b><span>prompts answered with and without</span></div>
+        <div class="stat reveal" style="--i:2"><b data-count="12">12</b><span>UI patterns with copy-paste code</span></div>
+        <div class="stat reveal" style="--i:3"><b data-count="0">0</b><span>dependencies or build steps</span></div>
+      </div>
     </div>
 
     <section id="brief">
       <div class="wrap">
-        <div class="head">
+        <div class="head reveal">
           <div><span class="label">Step one</span><h2>You describe a feeling. It hears a decision.</h2></div>
           <p>Vague words become rules the agent can check. When something is missing, it picks a sensible default and tells you what it assumed, instead of asking.</p>
         </div>
+        <div class="ask reveal" aria-hidden="true">
+          <span class="you">You</span>
+          <span class="typed"><span id="typed"></span><span class="caret"></span></span>
+          <span class="send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
         <div class="brief">
-          <article class="bcard">
+          <article class="bcard reveal" style="--i:0">
             <p class="say">“Simple <span>and light”</span></p>
             <ul><li>One primary action per screen</li><li>Three text sizes at most</li><li>Display weight 500, not 700</li><li>More space than feels necessary</li></ul>
           </article>
-          <article class="bcard on">
+          <article class="bcard reveal on" style="--i:1">
             <p class="say">“Futuristic, <span>but not sci-fi”</span></p>
             <ul><li>Tight display tracking, −0.045em</li><li>Mono micro-labels for precision</li><li>One luminous accent, used once</li><li>No neon, no glow, not dark by default</li></ul>
           </article>
-          <article class="bcard">
+          <article class="bcard reveal" style="--i:2">
             <p class="say">“Don’t let it <span>look like AI”</span></p>
             <ul><li>Specific names, times, odd numbers</li><li>Deliberate asymmetry</li><li>One hand-drawn detail</li><li>Verbs on buttons, not “Get started”</li></ul>
           </article>
@@ -168,64 +225,85 @@
       </div>
     </section>
 
+    <section id="use">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><span class="label">How to use</span><h2>Install once. Then just ask.</h2></div>
+          <p>Works in Claude Code, Cursor, Codex and any agent that reads skills. You don’t need to name it; it loads when the task is about UI.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal" style="--i:0">
+            <span class="n">1</span><h3>Add the skill</h3><p>One command in your project. It lives in your agent’s skills folder.</p>
+            <div class="bubble"><code style="font:12.5px var(--mono)">npx skills add programmistpotato/Apple-Design-Skill</code></div>
+          </article>
+          <article class="step reveal" style="--i:1">
+            <span class="n">2</span><h3>Ask like you’d ask a designer</h3><p>Short and vague is fine. The skill fills the gaps and says what it assumed.</p>
+            <div class="bubble">Build a booking page for my yoga studio. Simple, calm, a bit futuristic.<button class="copy" type="button" data-copy="Build a booking page for my yoga studio. Simple, calm, a bit futuristic.">Copy</button></div>
+            <div class="bubble">Сделай дашборд для кофейни, чтобы было понятно и не выглядело как ИИ.<button class="copy" type="button" data-copy="Сделай дашборд для кофейни, чтобы было понятно и не выглядело как ИИ.">Copy</button></div>
+          </article>
+          <article class="step reveal" style="--i:2">
+            <span class="n">3</span><h3>Review what you already have</h3><p>Point it at a screen, a component or a screenshot.</p>
+            <div class="bubble">Review src/pages/Pricing.tsx with the apple-design skill and fix the blocking issues.<button class="copy" type="button" data-copy="Review src/pages/Pricing.tsx with the apple-design skill and fix the blocking issues.">Copy</button></div>
+            <div class="bubble">Stress-test this dashboard at 320px and 200% zoom.<button class="copy" type="button" data-copy="Stress-test this dashboard at 320px and 200% zoom.">Copy</button></div>
+          </article>
+        </div>
+        <div class="gets">
+          <div class="get reveal" style="--i:0"><b>A stated direction</b>One line saying what it chose and why.</div>
+          <div class="get reveal" style="--i:1"><b>A design lock</b>Five lines fixing type, palette, rhythm and signature.</div>
+          <div class="get reveal" style="--i:2"><b>Working code</b>Accessible, responsive, with reduced-motion support.</div>
+          <div class="get reveal" style="--i:3"><b>A passing audit</b>The static checker runs before you look.</div>
+        </div>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="wrap">
-        <div class="head">
+        <div class="head reveal">
           <div><span class="label">Same prompt, twice</span><h2>Drag to see what the skill changes.</h2></div>
-          <p>Each pair answers one identical prompt with identical content. Left: what an agent writes on its own. Right: the same agent with this skill. Only the design differs.</p>
+          <p>Five prompts, each answered twice with identical content. Left: what an agent writes on its own. Right: the same agent with this skill.</p>
         </div>
-        <div class="frame"><iframe id="frame" src="examples/compare.html" title="Before and after comparison" loading="lazy"></iframe></div>
-        <p class="more"><a href="examples/compare.html">Open full screen</a> · <a href="examples/README.md">What to notice</a></p>
+        <div class="frame reveal"><iframe id="frame" src="examples/compare.html" title="Before and after comparison" loading="lazy"></iframe></div>
+        <p class="more"><a href="examples/compare.html">Open full screen</a> · <a href="docs.html#examples">What to notice</a></p>
       </div>
     </section>
 
     <section id="rules">
       <div class="wrap">
-        <div class="head">
+        <div class="head reveal">
           <div><span class="label">Quiet Future</span><h2>Five rules decide most of the outcome.</h2></div>
           <p>The default direction: Apple’s clarity with the friendly confidence of digital-first retail brands. Cool light canvas, one electric accent, soft large radii.</p>
         </div>
         <div class="rules">
-          <div class="rule"><b>01</b><h3>One thing first</h3><p>One focal element per screen: a number, a product or a headline.</p></div>
-          <div class="rule"><b>02</b><h3>One accent, once</h3><p>A single filled accent object per view. The rest is canvas, ink and tints.</p></div>
-          <div class="rule"><b>03</b><h3>Medium weight, tight tracking</h3><p>500 at −0.045em reads confident and light. 700 shouts.</p></div>
-          <div class="rule"><b>04</b><h3>Nest, don’t box</h3><p>Shell, canvas, card. Each radius smaller by the padding.</p></div>
-          <div class="rule"><b>05</b><h3>Leave a fingerprint</h3><p>Real content, odd numbers, one hand-drawn mark.</p></div>
+          <div class="rule reveal" style="--i:0"><b>01</b><h3>One thing first</h3><p>One focal element per screen: a number, a product or a headline.</p></div>
+          <div class="rule reveal" style="--i:1"><b>02</b><h3>One accent, once</h3><p>A single filled accent object per view. The rest is canvas, ink and tints.</p></div>
+          <div class="rule reveal" style="--i:2"><b>03</b><h3>Medium weight, tight tracking</h3><p>500 at −0.045em reads confident and light. 700 shouts.</p></div>
+          <div class="rule reveal" style="--i:3"><b>04</b><h3>Nest, don’t box</h3><p>Shell, canvas, card. Each radius smaller by the padding.</p></div>
+          <div class="rule reveal" style="--i:4"><b>05</b><h3>Leave a fingerprint</h3><p>Real content, odd numbers, one hand-drawn mark.</p></div>
         </div>
       </div>
     </section>
 
     <section id="skills">
       <div class="wrap">
-        <div class="head">
-          <div><span class="label">Reference</span><h2>Seventeen small skills, one job each.</h2></div>
-          <p>The root <a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/SKILL.md">SKILL.md</a> routes to these. Nothing loads until it is needed.</p>
-        </div>
-        <p class="group-title first">Start here</p>
-        <div class="list">
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/read-the-brief/SKILL.md">read-the-brief</a><span>Turns vague words into concrete decisions and states assumptions</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/quiet-future/SKILL.md">quiet-future</a><span>The default direction: tokens, type, surfaces, motion, a checklist</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/design-recipes/SKILL.md">design-recipes</a><span>Starting points by product type</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-patterns/SKILL.md">craft-patterns</a><span>Twelve UI patterns with code</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/anti-ai-slop/SKILL.md">anti-ai-slop</a><span>The tells of generated UI and what authored UI does instead</span></div>
-        </div>
-        <p class="group-title">Craft</p>
-        <div class="list">
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/apple-principles/SKILL.md">apple-principles</a><span>Apple’s eight principles, translated per platform</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-surfaces/SKILL.md">craft-surfaces</a><span>Concentric radii, hairlines, shadows, blur only on floating chrome</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-typography/SKILL.md">craft-typography</a><span>Pairing, tracking, measure, tabular figures</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-color/SKILL.md">craft-color</a><span>Neutral canvas, one accent, contrast, dark mode</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-motion/SKILL.md">craft-motion</a><span>Springs, one signature beat, reduced motion</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-layout/SKILL.md">craft-layout</a><span>Rhythm, spacing, hit targets, layout shift</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-spatial-3d/SKILL.md">craft-spatial-3d</a><span>Glass, shape morphing, 3D stages</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-accessibility-writing/SKILL.md">craft-accessibility-writing</a><span>Blocking WCAG 2.2 checks and plain UI copy</span></div>
-        </div>
-        <p class="group-title">Procedures</p>
-        <div class="list">
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/design-review/SKILL.md">design-review</a><span>Summary, blocking issues, improvements, exact fixes</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/stress-test/SKILL.md">stress-test</a><span>Narrow widths, zoom, long copy, RTL, empty and huge lists</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/design-variants/SKILL.md">design-variants</a><span>Two or three structurally different directions</span></div>
-          <div class="item"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/explain-craft/SKILL.md">explain-craft</a><span>Why something reads as considered or generated</span></div>
+        <div class="docs">
+          <div class="docs-card reveal">
+            <div><span class="label">Docs</span><h3>Every skill, readable in one place.</h3><p>Principles with do and don’t, tokens, patterns with code, and the checklists the agent runs before it hands work back.</p></div>
+            <a class="pillbtn" href="docs.html">Open the docs <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+          <nav class="skills reveal" style="--i:1" aria-label="Skills">
+            <a href="docs.html#read-the-brief"><b>read-the-brief</b><span>vague → concrete</span></a>
+            <a href="docs.html#quiet-future"><b>quiet-future</b><span>default look</span></a>
+            <a href="docs.html#apple-principles"><b>apple-principles</b><span>do and don’t</span></a>
+            <a href="docs.html#craft-patterns"><b>craft-patterns</b><span>12 patterns</span></a>
+            <a href="docs.html#design-recipes"><b>design-recipes</b><span>by product</span></a>
+            <a href="docs.html#anti-ai-slop"><b>anti-ai-slop</b><span>human tells</span></a>
+            <a href="docs.html#craft-typography"><b>craft-typography</b><span>type</span></a>
+            <a href="docs.html#craft-color"><b>craft-color</b><span>palettes</span></a>
+            <a href="docs.html#craft-motion"><b>craft-motion</b><span>motion recipes</span></a>
+            <a href="docs.html#craft-layout"><b>craft-layout</b><span>spacing</span></a>
+            <a href="docs.html#design-review"><b>design-review</b><span>audit</span></a>
+            <a href="docs.html#stress-test"><b>stress-test</b><span>edge cases</span></a>
+          </nav>
         </div>
       </div>
     </section>
@@ -239,17 +317,73 @@
   </footer>
 
   <script>
-    addEventListener('message', function (e) {
-      if (e.data && e.data.compareHeight) document.getElementById('frame').style.height = e.data.compareHeight + 'px';
-    });
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll('.copy').forEach(function (b) {
-      b.addEventListener('click', function () {
-        navigator.clipboard.writeText(b.dataset.copy).then(function () {
-          b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      // Headline: split words so they rise in sequence (keeps the underlined span intact).
+      var h1 = document.getElementById('h1'), k = 0;
+      Array.prototype.slice.call(h1.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            var s = document.createElement('span'); s.className = 'word'; s.style.setProperty('--i', k++); s.textContent = w; frag.appendChild(s);
+          });
+          h1.replaceChild(frag, n);
+        } else { n.classList.add('word'); n.style.setProperty('--i', k++); }
+      });
+
+      // Scroll reveals, once.
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.querySelector && e.target.querySelector('[data-count]')) count(e.target.querySelector('[data-count]')); } });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(function (el) { if (reduce) el.classList.add('in'); else io.observe(el); });
+
+      // Count-up for the stats strip.
+      function count(el) {
+        var end = +el.dataset.count; if (reduce || !end) return;
+        var t0 = performance.now();
+        (function tick(now) { var t = Math.min(1, (now - t0) / 1000); el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(tick); })(t0);
+      }
+
+      // Header gets a deeper shadow after scrolling; nav marks the section in view.
+      var bar = document.getElementById('bar');
+      addEventListener('scroll', function () { bar.classList.toggle('scrolled', scrollY > 24); }, { passive: true });
+      var links = document.querySelectorAll('.bar nav a[href^="#"]');
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['brief', 'use', 'examples'].forEach(function (id) { so.observe(document.getElementById(id)); });
+
+      // Typing demo: each phrase lights up the card it maps to.
+      var PHRASES = ['make it simple and light', 'futuristic, but please not sci-fi', 'and don’t let it look like AI made it'];
+      var cards = document.querySelectorAll('.bcard'), typed = document.getElementById('typed'), p = 0, visible = false;
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(document.getElementById('brief'));
+      function type(text, i, done) { if (i > text.length) return done(); typed.textContent = text.slice(0, i); setTimeout(function () { type(text, i + 1, done); }, 38 + Math.random() * 40); }
+      function erase(done) { var t = typed.textContent; if (!t) return done(); typed.textContent = t.slice(0, -1); setTimeout(function () { erase(done); }, 14); }
+      function cycle() {
+        if (!visible) return setTimeout(cycle, 600);
+        type(PHRASES[p], 0, function () {
+          cards.forEach(function (c, i) { c.classList.toggle('on', i === p); });
+          setTimeout(function () { erase(function () { p = (p + 1) % PHRASES.length; setTimeout(cycle, 300); }); }, 2600);
+        });
+      }
+      if (reduce) typed.textContent = PHRASES[1]; else cycle();
+
+      // Comparison iframe reports its height.
+      addEventListener('message', function (e) { if (e.data && e.data.compareHeight) document.getElementById('frame').style.height = e.data.compareHeight + 'px'; });
+
+      // Copy buttons.
+      document.querySelectorAll('.copy').forEach(function (b) {
+        b.addEventListener('click', function () {
+          navigator.clipboard.writeText(b.dataset.copy).then(function () {
+            b.textContent = 'Copied'; b.classList.add('done');
+            setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
+          });
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>

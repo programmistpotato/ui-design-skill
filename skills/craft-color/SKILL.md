@@ -40,3 +40,18 @@ Base Canvas (#09090B - #0C0E12) -> Card (#14171F - #18181B) -> Elevated Popover 
 | Multi-color rainbow or purple SaaS gradients | Neutral/parchment/obsidian canvas + 1 sharp accent |
 | Pure `#000000` body text on `#FFFFFF` | Deep neutral ink (`#18181B` / `#101828`) on tinted canvas |
 | Pure `#FFFFFF` text on `#000000` or muddy gray shadows | `#F4F4F6` ink + `#0C0E12 -> #14171F -> #1F232D` luminance steps |
+
+## 4. Build a Palette in Five Steps
+
+1. **Pick one accent** from the product's meaning (money → ultramarine or green, food → warm, health → calm green). Check it on white at `>= 4.5:1` for text, `>= 3:1` for fills with white text.
+2. **Tint the canvas toward it.** A blue accent gets a cool canvas (`#F3F5F9`), an orange accent a warm one (`#F7F4EF`). This is what makes a palette feel designed.
+3. **Tint the ink the same way.** `#0E1014` (cool) or `#17120F` (warm), never `#000`.
+4. **Derive three tints** of the accent for chips, selected rows and meters (`8%`, `14%`, `22%` over the canvas).
+5. **Add status colours last**, muted, and only where they mean something.
+
+```css
+/* Quiet Future, cool */
+--canvas:#F3F5F9; --surface:#FFFFFF; --rim:#E3E7EE; --ink:#0E1014; --ink-2:#5D6472; --accent:#2B50FF; --tint:#E9EEFF;
+/* Same structure, warm */
+--canvas:#F7F4EF; --surface:#FFFFFF; --rim:#ECE6DD; --ink:#17120F; --ink-2:#6F675E; --accent:#E8582F; --tint:#FBE4DA;
+```

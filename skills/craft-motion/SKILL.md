@@ -47,3 +47,36 @@ Great motion clarifies spatial relationships with **one** deliberate focal chore
 | :--- | :--- |
 | `scale(0)` enter animations or `linear` UI easing | `scale(0.95)`–`scale(0.97)` + `--ease-snappy` / spring |
 | Animating `width`/`height`/`top`/`left` or `animate-pulse` badges | GPU-only `transform`/`opacity` + static crisp status pill |
+
+## 3. Motion Recipes (copy-paste, Quiet Future)
+
+```css
+:root { --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* Reveal on scroll: once, small distance, staggered by 60ms */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-sheet), transform 600ms var(--ease-sheet); transition-delay: calc(var(--i, 0) * 60ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Hand-drawn underline that draws itself */
+.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms 400ms var(--ease-sheet) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }      /* add pathLength="1" on the <path> */
+
+/* Headline words rising in sequence */
+.word { display: inline-block; opacity: 0; transform: translateY(0.4em); animation: rise 700ms var(--ease-sheet) forwards; animation-delay: calc(var(--i) * 70ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+```
+
+```js
+// One observer for every .reveal; reveal once, then stop watching.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+```
+
+| Use | Duration | Distance |
+| :--- | :--- | :--- |
+| Scroll reveal | `500–700ms` | `12–20px` |
+| Stagger between siblings | `50–80ms` | — |
+| Count-up of a key number | `900–1200ms`, ease-out | once only |
+| Hover on cards | colour or shadow only, `200ms` | `0` |
+
+Rules: animate only `opacity`, `transform`, `clip-path`, `stroke-dashoffset`. Reveal once, never on every scroll back. Under `prefers-reduced-motion`, show everything immediately.

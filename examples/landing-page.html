@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northbeam — scheduling for small clinics (Apple Design Skill example)</title>
+  <!--
+    Prompt: "Make a landing page for Northbeam, scheduling software for small clinics: hero, product preview, three features, pricing."
+    <design-lock>
+    1. Direction: Quiet Future (skills/quiet-future)
+    2. Type: display 500 at -0.055em, leading 0.94 x body 18px x mono labels
+    3. Palette: Canvas #F3F5F9 / Surface #FFFFFF / Rim #E3E7EE / Ink #0E1014 / Accent #2B50FF
+    4. Rhythm: hero split 7/5 with a live product card -> 7/5 bento of features -> two-tier pricing (not three)
+    5. Signature: one hand-drawn underline; the cancelled slot fills from the waitlist once on load
+    </design-lock>
+    Northbeam, its numbers and the clinic data are fictional.
+  -->
+  <style>
+    :root {
+      --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
+      --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --accent: #2B50FF; --good: #0F8A5F; --good-tint: #DDF3EA;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1); --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; line-height: 1.5; }
+    h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+    .label { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    nav.top { display: flex; align-items: center; gap: 28px; height: 76px; }
+    nav.top strong { font-size: 19px; font-weight: 600; letter-spacing: -0.045em; margin-right: auto; display: flex; align-items: center; gap: 8px; }
+    nav.top strong i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 5px var(--accent), inset 0 0 0 9px #fff; }
+    nav.top a { text-decoration: none; font-size: 14.5px; color: var(--ink-2); }
+    nav.top a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 240ms var(--ease); }
+    .btn:active { transform: scale(0.97); }
+    .btn.dark { background: var(--ink); color: #fff; min-height: 44px; }
+    .btn.accent { background: var(--accent); color: #fff; min-height: 54px; padding: 0 28px; }
+    .btn.white { background: var(--surface); box-shadow: 0 0 0 1px var(--rim); min-height: 54px; padding: 0 28px; }
+
+    .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
+    h1 { font-size: clamp(48px, 6.6vw, 84px); line-height: .94; letter-spacing: -0.055em; margin: 16px 0 24px; }
+    h1 .u { position: relative; white-space: nowrap; }
+    h1 .u svg { position: absolute; left: -2%; bottom: -.1em; width: 104%; height: .2em; overflow: visible; }
+    h1 .u path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .lead { font-size: 19px; color: var(--ink-2); max-width: 44ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+    .proof { display: flex; gap: 36px; margin-top: 40px; }
+    .proof b { display: block; font-size: 30px; font-weight: 500; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+    .proof span { font-size: 13.5px; color: var(--ink-2); }
+
+    /* Product card: outer 32 - pad 8 = 24 */
+    .day { background: var(--surface); border-radius: 32px; padding: 8px; box-shadow: 0 1px 2px rgba(14,16,20,.04), 0 24px 48px rgba(14,16,20,.08); }
+    .day-in { background: var(--canvas); border-radius: 24px; padding: 18px; }
+    .day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .day-head h2 { font-size: 20px; letter-spacing: -0.035em; }
+    .slot { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-top: 8px; transition: background-color 500ms var(--ease), box-shadow 500ms var(--ease); }
+    .slot time { font: 12.5px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .slot h3 { font-size: 15px; letter-spacing: -0.02em; } .slot p { font-size: 12.5px; color: var(--ink-3); }
+    .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .chip.ok { background: var(--good-tint); color: var(--good); }
+    .chip.wait { background: var(--tint); color: var(--accent); }
+    .chip.gone { background: #F1F2F5; color: var(--ink-3); text-decoration: line-through; }
+    .slot.filled { box-shadow: 0 0 0 2px var(--accent); }
+
+    section { padding: 72px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -0.05em; max-width: 14ch; margin-top: 10px; }
+    .sec-head p { color: var(--ink-2); max-width: 42ch; font-size: 17px; }
+    .bento { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: 16px; }
+    .f { background: var(--surface); border-radius: 28px; padding: 28px; }
+    .f h3 { font-size: 24px; letter-spacing: -0.04em; line-height: 1.05; margin: 10px 0 10px; }
+    .f p { color: var(--ink-2); max-width: 40ch; }
+    .f.big { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; }
+    .wl { display: grid; gap: 6px; margin-top: 28px; }
+    .wl div { display: flex; justify-content: space-between; align-items: center; background: var(--canvas); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; }
+    .wl div span:last-child { font: 12px var(--mono); color: var(--ink-3); }
+    .wl div.first { background: var(--tint); } .wl div.first span:last-child { color: var(--accent); }
+    .sms { margin-top: 20px; background: var(--canvas); border-radius: 20px 20px 20px 6px; padding: 12px 14px; font-size: 14px; max-width: 34ch; }
+
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .plan { background: var(--surface); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; }
+    .plan h3 { font-size: 22px; letter-spacing: -0.035em; margin-top: 10px; }
+    .plan .amt { font-size: 56px; font-weight: 500; letter-spacing: -0.055em; line-height: 1; margin: 22px 0 6px; font-variant-numeric: tabular-nums; }
+    .plan .amt small { font-size: 15px; letter-spacing: 0; color: var(--ink-2); font-weight: 400; }
+    .plan ul { list-style: none; margin: 22px 0 28px; display: grid; gap: 10px; color: var(--ink-2); font-size: 15px; }
+    .plan li { padding-left: 20px; position: relative; } .plan li::before { content: ""; position: absolute; left: 0; top: .6em; width: 9px; height: 2px; border-radius: 1px; background: var(--accent); }
+    .plan .btn { margin-top: auto; align-self: flex-start; }
+    footer { padding: 32px 0 48px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--rim); display: flex; justify-content: space-between; }
+    @media (max-width: 900px) { .hero, .bento, .plans { grid-template-columns: 1fr; } .f.big { grid-row: auto; } nav.top a:not(.btn) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top" aria-label="Primary">
+      <strong><i aria-hidden="true"></i>northbeam</strong>
+      <a href="#">Product</a><a href="#">Pricing</a><a href="#">For clinics</a><a href="#">Sign in</a>
+      <a class="btn dark" href="#">Book a demo</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="label">For clinics with 2–20 practitioners</span>
+        <h1>The waiting room, <span class="u">emptier<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c34-5 70-7 104-4 32 3 60 2 92-3"/></svg></span>.</h1>
+        <p class="lead">Northbeam fills cancelled appointments from your waitlist, sends reminders patients actually read, and keeps every practitioner’s day on one screen.</p>
+        <div class="cta"><a class="btn accent" href="#">Start a 30-day trial</a><a class="btn white" href="#">See a clinic’s day</a></div>
+        <div class="proof">
+          <div><b>−31%</b><span>no-shows in pilot clinics</span></div>
+          <div><b>4.1 h</b><span>front-desk time back a week</span></div>
+        </div>
+      </div>
+
+      <div class="day" aria-label="Product preview: a clinic's Thursday">
+        <div class="day-in">
+          <div class="day-head"><h2>Thursday</h2><span class="label">3 Dec · Dr. Okafor</span></div>
+          <div class="slot"><time>09:00</time><div><h3>Maya Ortiz</h3><p>Physio follow-up</p></div><span class="chip ok">Confirmed</span></div>
+          <div class="slot" id="s2"><time>09:40</time><div><h3 id="s2n">Leo Brandt</h3><p id="s2p">Knee assessment</p></div><span class="chip gone" id="s2c">Cancelled</span></div>
+          <div class="slot"><time>10:30</time><div><h3>Hana Sato</h3><p>Sports massage</p></div><span class="chip ok">Confirmed</span></div>
+          <div class="slot"><time>11:15</time><div><h3>Owen Price</h3><p>New patient</p></div><span class="chip wait">Reminder sent</span></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">What it does</span><h2>Three jobs, done quietly.</h2></div><p>No new habits for your staff. Northbeam works inside the calendar they already open every morning.</p></div>
+      <div class="bento">
+        <article class="f big">
+          <div><span class="label">Waitlist</span><h3>A cancelled slot fills itself in minutes.</h3><p>When someone cancels, the next suitable patient on the waitlist gets a text. First to reply gets the slot.</p></div>
+          <div class="wl" aria-label="Waitlist">
+            <div class="first"><span>Priya Raman · knee, mornings</span><span>offered 09:40</span></div>
+            <div><span>Tom Ellis · any time</span><span>next</span></div>
+            <div><span>Joana Lima · after 16:00</span><span>skipped</span></div>
+          </div>
+        </article>
+        <article class="f"><span class="label">Reminders</span><h3>Texts that sound like your front desk.</h3><div class="sms">Hi Owen, it’s Riverside Physio. See you Thursday at 11:15 with Dr. Okafor. Reply C to cancel.</div></article>
+        <article class="f"><span class="label">Front desk</span><h3>Every practitioner, one screen.</h3><p>Colour by room, not by person, so double-bookings stand out at a glance.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="label">Pricing</span><h2>Two plans. No setup fee.</h2></div><p>Pay per practitioner. Cancel any month; your data exports in one click.</p></div>
+      <div class="plans">
+        <article class="plan"><span class="label">Clinic</span><h3>For one location</h3><div class="amt">€49<small> per practitioner / month</small></div>
+          <ul><li>Waitlist auto-fill</li><li>SMS and email reminders</li><li>Front-desk view</li></ul><a class="btn accent" href="#">Start a 30-day trial</a></article>
+        <article class="plan"><span class="label">Group</span><h3>For several locations</h3><div class="amt">Let’s talk</div>
+          <ul><li>Everything in Clinic</li><li>Shared waitlists across sites</li><li>Single sign-on and audit log</li></ul><a class="btn white" href="#">Book a demo</a></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><footer><span>© 2026 Northbeam</span><span>Made for small clinics</span></footer></div>
+
+  <script>
+    // Signature beat: once, the cancelled 09:40 slot is filled from the waitlist.
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () {
+        document.getElementById('s2n').textContent = 'Priya Raman';
+        document.getElementById('s2p').textContent = 'From waitlist · knee';
+        var c = document.getElementById('s2c'); c.className = 'chip wait'; c.textContent = 'Filled';
+        document.getElementById('s2').classList.add('filled');
+      }, reduce ? 0 : 1600);
+    })();
+  </script>
+</body>
+</html>
