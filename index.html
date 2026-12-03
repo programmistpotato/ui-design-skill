@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Design Principles Suite — Live Animated Cat Craft Studio</title>
+  <meta name="description" content="Token-efficient, anti-AI-slop design engineering skill suite with constantly changing interactive designer cats, custom 3D optics, and live 2026 HTML demos." />
+  <style>
+    :root {
+      --bg-canvas: #090C12;
+      --bg-surface: rgba(16, 21, 31, 0.72);
+      --bg-card: #101520;
+      --bg-solid: #141A26;
+      --ink-primary: #F2F5FA;
+      --ink-secondary: #95A3B9;
+      --rim: rgba(255, 255, 255, 0.13);
+      --rim-top: rgba(255, 255, 255, 0.34);
+      --accent: #20C98E;
+      --accent-alt: #FF5436;
+      --accent-cobalt: #4E72FF;
+      --dot-color: rgba(148, 163, 184, 0.14);
+      --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body[data-theme="light"] {
+      --bg-canvas: #EEF1F6;
+      --bg-surface: rgba(255, 255, 255, 0.74);
+      --bg-card: #FFFFFF;
+      --bg-solid: #FFFFFF;
+      --ink-primary: #12161F;
+      --ink-secondary: #536075;
+      --rim: rgba(18, 22, 31, 0.10);
+      --rim-top: #FFFFFF;
+      --accent: #149E72;
+      --accent-alt: #2945F5;
+      --accent-cobalt: #2945F5;
+      --dot-color: rgba(71, 85, 105, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 14% 38%, rgba(32, 201, 142, 0.09), transparent 34%),
+        radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 300ms var(--ease-spring), color 300ms var(--ease-spring);
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    button, a { font: inherit; color: inherit; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 20px clamp(16px, 3vw, 32px) 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Floating Optical Glass Header */
+    .glass-nav {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 8px 14px 8px 18px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--rim);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 180ms var(--ease-spring), color 180ms var(--ease-spring);
+    }
+
+    .nav-link:hover {
+      background: rgba(128, 148, 180, 0.14);
+      color: var(--ink-primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--rim);
+      background: rgba(128, 148, 180, 0.10);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background-color 180ms var(--ease-spring), transform 140ms var(--ease-spring);
+    }
+
+    .pill-btn:hover { background: rgba(128, 148, 180, 0.20); }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .pill-btn.primary {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: transparent;
+    }
+
+    /* ============================================================
+       HERO: LIVE CONSTANTLY-CHANGING ANIMATED DESIGNER CAT STUDIO
+       ============================================================ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--rim);
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .eyebrow-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-alt);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(36px, 4.8vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .hero-copy p {
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 18px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--rim);
+      box-shadow: inset 0 1px 0 var(--rim-top);
+      max-width: 540px;
+    }
+
+    .install-code {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: nowrap;
+      color: var(--ink-primary);
+    }
+
+    .copy-btn {
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: #09130E;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 140ms var(--ease-spring), border-radius 240ms var(--ease-spring);
+    }
+
+    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn.copied { border-radius: 9999px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-item span {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive Animated Cat Stage Card */
+    .cat-stage {
+      border-radius: 30px;
+      padding: 22px 24px 20px;
+      background: var(--bg-surface);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--rim);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 24px 56px rgba(0, 0, 0, 0.24);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 320ms var(--ease-spring);
+    }
+
+    .cat-stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-badge {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(32, 201, 142, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(32, 201, 142, 0.28);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pet-counter {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-speech {
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--rim);
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 240ms var(--ease-bounce);
+    }
+
+    .cat-viewport {
+      position: relative;
+      height: 292px;
+      border-radius: 22px;
+      background: #0D121B;
+      border: 1px solid var(--rim);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 360ms var(--ease-spring);
+    }
+
+    .cat-svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 280ms var(--ease-bounce);
+    }
+
+    .cat-viewport:active .cat-svg {
+      transform: scale(0.96);
+    }
+
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes wagTail {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes earTwitch {
+      0%, 84%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-11deg); }
+      93% { transform: rotate(3deg); }
+    }
+
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.95); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.04); }
+    }
+
+    .anim-float { animation: floatCat 3.4s ease-in-out infinite; }
+    .anim-tail { transform-origin: 294px 206px; animation: wagTail 2.4s ease-in-out infinite; }
+    .anim-ear-l { transform-origin: 170px 104px; animation: earTwitch 4.2s ease-in-out infinite; }
+    .anim-ear-r { transform-origin: 270px 104px; animation: earTwitch 5.0s ease-in-out infinite; }
+
+    .float-particle {
+      position: absolute;
+      pointer-events: none;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #111622;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      animation: popFloat 950ms var(--ease-spring) forwards;
+      z-index: 6;
+    }
+
+    .cat-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cat-dot {
+      min-height: 36px;
+      min-width: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--rim);
+      background: transparent;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: border-radius 260ms var(--ease-spring), background-color 200ms var(--ease-spring), color 200ms var(--ease-spring);
+    }
+
+    .cat-dot[aria-pressed="true"] {
+      border-radius: 9999px;
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: transparent;
+    }
+
+    .cat-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       SECTION 2: INTERACTIVE BEFORE / AFTER SHOWCASE VIEWER
+       ============================================================ */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .morph-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .morph-tab {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 13px;
+      border: 1px solid var(--rim);
+      background: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: border-radius 260ms var(--ease-spring), background-color 200ms var(--ease-spring), color 200ms var(--ease-spring), transform 140ms var(--ease-spring);
+    }
+
+    .morph-tab:active { transform: scale(0.96); }
+    .morph-tab[aria-pressed="true"] {
+      border-radius: 9999px;
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: transparent;
+    }
+
+    .showcase-frame {
+      border-radius: 28px;
+      padding: 16px;
+      background: var(--bg-surface);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--rim);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 22px 54px rgba(0, 0, 0, 0.18);
+    }
+
+    .showcase-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 1600 / 960;
+      background: #0D111A;
+      border: 1px solid var(--rim);
+    }
+
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 240ms var(--ease-spring);
+    }
+
+    .showcase-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 6px 2px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* ============================================================
+       SECTION 3: LIVE INTERACTIVE 3D & OPTICAL DEMOS
+       ============================================================ */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .demo-tile {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--rim);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: transform 240ms var(--ease-spring), border-color 220ms var(--ease-spring), box-shadow 240ms var(--ease-spring);
+    }
+
+    .demo-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    .demo-thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0B0E14;
+    }
+
+    .demo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 340ms var(--ease-spring);
+    }
+
+    .demo-tile:hover .demo-thumb img { transform: scale(1.04); }
+
+    .demo-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .demo-kicker {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .demo-body h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-body p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .demo-launch {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       SECTION 4: FILTERABLE 13-SKILL ARCHITECTURE GRID
+       ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-tile {
+      border-radius: 20px;
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--rim);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 200ms var(--ease-spring), border-color 200ms var(--ease-spring);
+    }
+
+    .skill-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cobalt);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-name {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .skill-kind {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(128, 148, 180, 0.14);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skill-tile p {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 420ms var(--ease-spring), transform 420ms var(--ease-spring);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer.page-foot {
+      border-top: 1px solid var(--rim);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Reduce Transparency & Reduced Motion Safeguards */
+    body.reduce-transparency .glass-nav,
+    body.reduce-transparency .install-bar,
+    body.reduce-transparency .cat-stage,
+    body.reduce-transparency .showcase-frame {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--bg-solid);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-nav, .install-bar, .cat-stage, .showcase-frame {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--bg-solid);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-color-scheme: light) {
+      body:not([data-theme="dark"]) {
+        --bg-canvas: #EEF1F6;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .demos-grid, .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <header class="glass-nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Apple Design Principles</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="nav-link" href="#showcases">Before &amp; After</a>
+        <a class="nav-link" href="#demos">Live 3D Demos</a>
+        <a class="nav-link" href="#skills">13 Skills</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="pill-btn" id="themeToggle" aria-pressed="false">Daylight</button>
+        <button type="button" class="pill-btn" id="rtToggle" aria-pressed="false">Solid Glass</button>
+        <a class="pill-btn primary" href="https://github.com/programmistpotato/Apple-Design-Skill" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </header>
+
+    <!-- HERO WITH LIVE CONSTANTLY-CHANGING CURSOR-TRACKING CAT STUDIO -->
+    <section class="hero-grid" id="top">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-pip" aria-hidden="true"></span>
+          <span>CAT-APPROVED · 2026 ANTI-AI-SLOP SUITE</span>
+        </span>
+        <h1>Design craft so sharp even cats approve.</h1>
+        <p>Token-efficient design engineering synthesizing Apple Liquid Glass, Google Material 3 Expressive, and original 3D optics. Zero purple AI slop — our live studio cats literally knock it off the desk.</p>
+
+        <div class="install-bar">
+          <code class="install-code">npx skills add programmistpotato/Apple-Design-Skill</code>
+          <button type="button" class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item"><strong>13</strong><span>Modular Skills (&lt;= 50 lines)</span></div>
+          <div class="stat-item"><strong>100/100</strong><span>Strict Automated Audit</span></div>
+          <div class="stat-item"><strong>6</strong><span>Live Changing Studio Cats</span></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE CAT STAGE -->
+      <aside class="cat-stage" id="catStage" aria-label="Interactive constantly changing designer cat studio">
+        <div class="cat-stage-top">
+          <span class="cat-badge" id="catRole">CAT #01 · TUXEDO CRITIC</span>
+          <span class="pet-counter" id="petCounter">Pets given: 0 · Auto: ON</span>
+        </div>
+
+        <div class="cat-speech" id="catSpeech">
+          <span id="catQuote">"Pushing purple AI slop right off the optical glass table."</span>
+        </div>
+
+        <div class="cat-viewport" id="catViewport" role="button" tabindex="0" aria-label="Click to pet the cat or press Space for next cat">
+          <svg class="cat-svg" id="catSvg" viewBox="0 0 440 290" aria-hidden="true"></svg>
+        </div>
+
+        <div class="cat-controls">
+          <div class="cat-dots" id="catDots" role="group" aria-label="Choose designer cat"></div>
+          <div class="cat-btn-group">
+            <button type="button" class="pill-btn" id="autoToggle" aria-pressed="true">Auto Cycle</button>
+            <button type="button" class="pill-btn primary" id="nextCatBtn">Next Cat</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 2: ORIGINAL BEFORE & AFTER SHOWCASE -->
+    <section class="reveal" id="showcases">
+      <div class="section-head">
+        <div>
+          <h2>Original 2026 Before &amp; After Showcases</h2>
+          <p>Zero 1:1 clones — five original concepts cross-pollinating Apple, Google M3E, tactile customizers, and spatial 3D.</p>
+        </div>
+        <div class="morph-tabs" id="baTabs" role="group" aria-label="Select showcase comparison"></div>
+      </div>
+
+      <div class="showcase-frame">
+        <div class="showcase-img-wrap">
+          <img id="baImg" src="./assets/before-after/01-spatial-studio-3d-before-after.png" alt="AeroSynth spatial 3D audio studio before and after comparison" />
+        </div>
+        <div class="showcase-caption">
+          <span id="baDesc">AeroSynth Lab — Dark dot-matrix 3D blueprint stage, 4-layer optical glass, analog rotary dials, and precision caliper timeline.</span>
+          <strong id="baMeta" style="font-variant-numeric:tabular-nums;">01 / 05</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE INTERACTIVE DEMOS -->
+    <section class="reveal" id="demos">
+      <div class="section-head">
+        <div>
+          <h2>Play With 3 Live Interactive HTML Demos</h2>
+          <p>Every demo is zero-dependency, offline-ready, and passes our strict craft auditor at 100/100.</p>
+        </div>
+      </div>
+
+      <div class="demos-grid">
+        <a class="demo-tile" href="./examples/spatial-audio-studio.html">
+          <div class="demo-thumb">
+            <img src="./assets/3d/acoustic-resonator-3d.png" alt="AeroSynth 3D anodized acoustic resonator" />
+          </div>
+          <div class="demo-body">
+            <span class="demo-kicker">SPATIAL 3D STUDIO · CALIPER HUD</span>
+            <h3>AeroSynth Lab</h3>
+            <p>Click analog Cutoff and Resonance dials to reshape 45-deg hatched harmonic bars, drag the hardware-caliper scrubber, and tilt the 3D optics.</p>
+            <span class="demo-launch">Launch Interactive Demo -&gt;</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="./examples/tactile-scent-customizer.html">
+          <div class="demo-thumb">
+            <img src="./assets/3d/botanical-flacon-3d.png" alt="BotaLab 3D crystal flacon and mirror chrome orb cap" />
+          </div>
+          <div class="demo-body">
+            <span class="demo-kicker">ELECTRIC COBALT · M3E SHAPE MORPH</span>
+            <h3>BotaLab Customizer</h3>
+            <p>Morph concentration pills from squircle to capsule, step botanical note drops live, and watch the dashed batch formula ticket recalculate.</p>
+            <span class="demo-launch">Launch Interactive Demo -&gt;</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="./examples/energy-bento-editorial-ai.html">
+          <div class="demo-thumb">
+            <img src="./assets/3d/ceramic-energy-core-3d.png" alt="HeliosGrid 3D matte ceramic solid state battery core" />
+          </div>
+          <div class="demo-body">
+            <span class="demo-kicker">POLARIZED BENTO + EDITORIAL AI</span>
+            <h3>HeliosGrid &amp; Cadence</h3>
+            <p>Flip binary Sell/Store squircles over a polarized microgrid bay, then switch to Cadence for bubble-free editorial AI transcripts and inline pills.</p>
+            <span class="demo-launch">Launch Interactive Demo -&gt;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 13 MODULAR SKILLS EXPLORER -->
+    <section class="reveal" id="skills">
+      <div class="section-head">
+        <div>
+          <h2>13 Token-Budgeted Modular Skills</h2>
+          <p>Progressive disclosure: every sub-skill fits under 50 lines so AI agents spend tokens on design decisions, not prose.</p>
+        </div>
+        <div class="morph-tabs" role="group" aria-label="Filter skills by type">
+          <button type="button" class="morph-tab" data-filter="all" aria-pressed="true">All (13)</button>
+          <button type="button" class="morph-tab" data-filter="domain" aria-pressed="false">Domain (9)</button>
+          <button type="button" class="morph-tab" data-filter="verb" aria-pressed="false">Verb (4)</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <footer class="page-foot">
+      <span>Apple Design Principles &amp; Anti-Slop Suite — 100% original IP, zero third-party clones.</span>
+      <a class="pill-btn" href="https://github.com/programmistpotato/Apple-Design-Skill" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SIX CONSTANTLY-CHANGING ANIMATED DESIGNER CATS WITH CURSOR-TRACKING EYES
+    // =========================================================================
+    const CATS = [
+      {
+        id: "01",
+        role: "CAT #01 · TUXEDO CRITIC",
+        bg: "#0B101A",
+        fur: "#262E3F",
+        belly: "#F4F7FC",
+        earIn: "#F4A3B4",
+        eye: "#20C98E",
+        glasses: "#E2E8F0",
+        prop: "slop",
+        quotes: [
+          "\"Pushing purple AI slop right off the optical glass desk.\"",
+          "\"Saw a rocket emoji in a hero headline. Knocked it onto the floor.\"",
+          "\"One surgical accent color. Any more and I hiss.\""
+        ]
+      },
+      {
+        id: "02",
+        role: "CAT #02 · BENTO CALICO LOAF",
+        bg: "#F3EDE2",
+        fur: "#FAF6F0",
+        belly: "#FFFFFF",
+        earIn: "#F6B0BE",
+        eye: "#D97706",
+        calico: true,
+        prop: "bento",
+        quotes: [
+          "\"If I fits inside R_in = R_out - pad, I sits.\"",
+          "\"Three identical SaaS cards? Uncomfy. Make it an asymmetric bento.\"",
+          "\"Concentric corners achieved. Initiating loud purr motor.\""
+        ]
+      },
+      {
+        id: "03",
+        role: "CAT #03 · GINGER KERNING NERD",
+        bg: "#2440E8",
+        fur: "#F0943E",
+        belly: "#FFF7EB",
+        earIn: "#F8B4C4",
+        eye: "#161B26",
+        tabby: true,
+        glasses: "#FFFFFF",
+        prop: "type",
+        quotes: [
+          "\"Staring at -0.025em display tracking for four straight hours.\"",
+          "\"Turned on tabular-nums so my treat counter never jiggles.\"",
+          "\"Your line length is 108ch. My paws refuse to scroll horizontally.\""
+        ]
+      },
+      {
+        id: "04",
+        role: "CAT #04 · 3 AM VOID GLASS CAT",
+        bg: "#0C1411",
+        fur: "#171B20",
+        belly: "#20272E",
+        earIn: "#2D5245",
+        eye: "#38F5AE",
+        prop: "glass",
+        quotes: [
+          "\"Testing backdrop-filter: blur(26px) at 3:14 AM.\"",
+          "\"Smart Diffusion scrim keeps text >= 4.5:1 even when I stare in the dark.\"",
+          "\"You forgot -webkit-backdrop-filter. Safari users are crying.\""
+        ]
+      },
+      {
+        id: "05",
+        role: "CAT #05 · RAGDOLL NAP BARISTA",
+        bg: "#E9EEF5",
+        fur: "#FFFDF9",
+        belly: "#FFFFFF",
+        earIn: "#F4AEBE",
+        eye: "#2945F5",
+        sleepy: true,
+        prop: "nap",
+        quotes: [
+          "\"100/100 strict audit passed. Entering prefers-reduced-motion nap mode.\"",
+          "\"No linear() transitions before my morning espresso.\"",
+          "\"Zero FAILs, zero WARNs, maximum cozy.\""
+        ]
+      },
+      {
+        id: "06",
+        role: "CAT #06 · ASTRO 3D CHROME CAT",
+        bg: "#101322",
+        fur: "#CBD5E1",
+        belly: "#F8FAFC",
+        earIn: "#7DD3FC",
+        eye: "#38BDF8",
+        helmet: true,
+        prop: "orbit",
+        quotes: [
+          "\"Orbiting a single studio 3D object at a calm +/-6deg tilt.\"",
+          "\"Five spinning low-poly widgets? Too much catnip. Keep one hero.\"",
+          "\"Material 3 Expressive spring physics feel like landing on all four paws.\""
+        ]
+      }
+    ];
+
+    const PET_REACTIONS = [
+      "purr +10 craft",
+      "meow =^.^=",
+      "1px specular!",
+      "zero AI slop",
+      "concentric!",
+      "100/10 pass"
+    ];
+
+    let catIdx = 0;
+    let petCount = 0;
+    let autoPlay = true;
+    let happyTimer = null;
+    let isHappy = false;
+    let pupilDX = 0;
+    let pupilDY = 0;
+
+    const catSvg = document.getElementById("catSvg");
+    const catViewport = document.getElementById("catViewport");
+    const catRole = document.getElementById("catRole");
+    const catQuote = document.getElementById("catQuote");
+    const petCounterEl = document.getElementById("petCounter");
+    const catDotsEl = document.getElementById("catDots");
+
+    function renderCatSVG() {
+      const c = CATS[catIdx];
+      catViewport.style.backgroundColor = c.bg;
+
+      const propSvg = {
+        slop: `
+          <rect x="64" y="226" width="312" height="40" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+          <g transform="translate(82, 182) rotate(-14 34 24)">
+            <rect width="68" height="44" rx="10" fill="#9333EA" stroke="#F472B6" stroke-width="1.5"/>
+            <text x="34" y="26" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="10" font-weight="700">AI SLOP</text>
+          </g>
+        `,
+        bento: `
+          <rect x="114" y="54" width="212" height="206" rx="30" fill="#FFFFFF" stroke="rgba(28,25,23,0.12)" stroke-width="2"/>
+          <rect x="128" y="68" width="184" height="178" rx="18" fill="#EBE0CE" stroke="rgba(154,52,18,0.22)" stroke-width="1.5"/>
+        `,
+        type: `
+          <rect x="52" y="96" width="96" height="122" rx="18" fill="#FFFFFF"/>
+          <text x="100" y="162" text-anchor="middle" fill="#131824" font-family="-apple-system,sans-serif" font-size="44" font-weight="800">Aa</text>
+          <text x="100" y="198" text-anchor="middle" fill="#2945F5" font-family="ui-monospace,monospace" font-size="11" font-weight="700">-0.025em</text>
+        `,
+        glass: `
+          <circle cx="220" cy="148" r="98" fill="rgba(32,201,142,0.18)"/>
+        `,
+        nap: `
+          <text x="318" y="92" fill="#2945F5" font-family="ui-monospace,monospace" font-size="18" font-weight="800">z</text>
+          <text x="338" y="68" fill="#2945F5" font-family="ui-monospace,monospace" font-size="24" font-weight="800">Z</text>
+          <rect x="336" y="198" width="44" height="44" rx="10" fill="#141923"/>
+          <path d="M 380 208 C 394 208, 394 230, 380 230" fill="none" stroke="#141923" stroke-width="5" stroke-linecap="round"/>
+        `,
+        orbit: `
+          <ellipse cx="220" cy="150" rx="146" ry="52" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.55" transform="rotate(-18 220 150)"/>
+          <circle cx="354" cy="108" r="6" fill="#FF5436"/>
+        `
+      }[c.prop] || "";
+
+      const frontOverlay = c.prop === "glass" ? `
+        <rect x="86" y="180" width="268" height="84" rx="20" fill="rgba(16,24,22,0.72)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+        <line x1="108" y1="181" x2="332" y2="181" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+        <text x="220" y="216" text-anchor="middle" fill="#F2FAF6" font-family="ui-monospace,monospace" font-size="13" font-weight="700">backdrop-filter: blur(26px)</text>
+        <text x="220" y="242" text-anchor="middle" fill="#5BF2BC" font-family="ui-monospace,monospace" font-size="11" font-weight="600">3:14 AM · LIQUID GLASS OK</text>
+      ` : c.prop === "bento" ? `
+        <rect x="128" y="206" width="184" height="40" rx="14" fill="#D8BA94" stroke="#9B774D" stroke-width="1.4"/>
+        <text x="220" y="230" text-anchor="middle" fill="#53371B" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">R_in = R_out - pad</text>
+      ` : "";
+
+      const calicoSvg = c.calico ? `
+        <path d="M 156 124 A 66 54 0 0 1 218 96 L 194 140 Z" fill="#EC8B34"/>
+        <path d="M 226 96 A 66 54 0 0 1 284 126 L 246 140 Z" fill="#2A303C"/>
+      ` : "";
+
+      const tabbySvg = c.tabby ? `
+        <path d="M 208 100 L 212 118 M 220 96 L 220 120 M 232 100 L 228 118" stroke="#BC5612" stroke-width="4" stroke-linecap="round"/>
+      ` : "";
+
+      const eyesSvg = (c.sleepy || isHappy) ? `
+        <path d="M 182 150 Q 194 136 206 150" fill="none" stroke="#18202E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 234 150 Q 246 136 258 150" fill="none" stroke="#18202E" stroke-width="4" stroke-linecap="round"/>
+      ` : `
+        <circle cx="194" cy="148" r="13.5" fill="${c.eye}"/>
+        <circle class="pupil" cx="${194 + pupilDX}" cy="${148 + pupilDY}" r="7.5" fill="#0B0F17"/>
+        <circle class="pupil-glint" cx="${190 + pupilDX * 0.7}" cy="${143 + pupilDY * 0.7}" r="3.2" fill="#FFFFFF"/>
+        <circle cx="246" cy="148" r="13.5" fill="${c.eye}"/>
+        <circle class="pupil" cx="${246 + pupilDX}" cy="${148 + pupilDY}" r="7.5" fill="#0B0F17"/>
+        <circle class="pupil-glint" cx="${242 + pupilDX * 0.7}" cy="${143 + pupilDY * 0.7}" r="3.2" fill="#FFFFFF"/>
+      `;
+
+      const glassesSvg = c.glasses ? `
+        <circle cx="194" cy="148" r="21" fill="rgba(255,255,255,0.08)" stroke="${c.glasses}" stroke-width="2.6"/>
+        <circle cx="246" cy="148" r="21" fill="rgba(255,255,255,0.08)" stroke="${c.glasses}" stroke-width="2.6"/>
+        <line x1="215" y1="148" x2="225" y2="148" stroke="${c.glasses}" stroke-width="2.6"/>
+      ` : "";
+
+      const helmetSvg = c.helmet ? `
+        <circle cx="220" cy="150" r="88" fill="rgba(125,211,252,0.10)" stroke="rgba(255,255,255,0.52)" stroke-width="2.5"/>
+        <path d="M 164 102 A 74 74 0 0 1 210 78" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.72"/>
+      ` : "";
+
+      const whiskerCol = (c.bg === "#F3EDE2" || c.bg === "#E9EEF5") ? "#7C6654" : "rgba(244,247,252,0.68)";
+
+      catSvg.innerHTML = `
+        ${propSvg}
+        <path class="anim-tail" d="M 284 210 C 330 206, 344 156, 316 132" fill="none" stroke="${c.fur}" stroke-width="15" stroke-linecap="round"/>
+        <g class="anim-float">
+          <ellipse cx="220" cy="210" rx="68" ry="52" fill="${c.fur}" stroke="rgba(128,148,180,0.22)" stroke-width="1.5"/>
+          <path d="M 188 186 Q 220 202 252 186 Q 246 242 220 248 Q 194 242 188 186 Z" fill="${c.belly}"/>
+
+          <g class="anim-ear-l">
+            <path d="M 162 122 L 152 72 L 200 98 Z" fill="${c.fur}" stroke="rgba(128,148,180,0.22)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M 166 114 L 160 86 L 188 102 Z" fill="${c.earIn}"/>
+          </g>
+          <g class="anim-ear-r">
+            <path d="M 278 122 L 288 72 L 240 98 Z" fill="${c.fur}" stroke="rgba(128,148,180,0.22)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M 274 114 L 280 86 L 252 102 Z" fill="${c.earIn}"/>
+          </g>
+
+          <ellipse cx="220" cy="148" rx="68" ry="55" fill="${c.fur}" stroke="rgba(128,148,180,0.24)" stroke-width="1.5"/>
+          ${calicoSvg}
+          ${tabbySvg}
+          <path d="M 180 172 Q 220 152 260 172 Q 248 202 220 204 Q 192 202 180 172 Z" fill="${c.belly}"/>
+          ${eyesSvg}
+          ${glassesSvg}
+          <polygon points="220,168 214,161 226,161" fill="#F48AA0"/>
+          <path d="M 208 174 Q 214 181 220 173 Q 226 181 232 174" fill="none" stroke="#1E2534" stroke-width="2.4" stroke-linecap="round"/>
+          <g stroke="${whiskerCol}" stroke-width="1.6" stroke-linecap="round">
+            <line x1="168" y1="164" x2="136" y2="158"/>
+            <line x1="166" y1="174" x2="134" y2="177"/>
+            <line x1="272" y1="164" x2="304" y2="158"/>
+            <line x1="274" y1="174" x2="306" y2="177"/>
+          </g>
+          ${helmetSvg}
+        </g>
+        ${frontOverlay}
+      `;
+    }
+
+    function selectCat(index) {
+      catIdx = (index + CATS.length) % CATS.length;
+      const c = CATS[catIdx];
+      catRole.textContent = c.role;
+      catQuote.textContent = c.quotes[Math.floor(Math.random() * c.quotes.length)];
+      document.querySelectorAll(".cat-dot").forEach((btn, i) => {
+        btn.setAttribute("aria-pressed", String(i === catIdx));
+      });
+      renderCatSVG();
+    }
+
+    // Build 6 cat switcher pills
+    CATS.forEach((c, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-dot";
+      btn.textContent = c.id;
+      btn.setAttribute("aria-label", `Switch to ${c.role}`);
+      btn.setAttribute("aria-pressed", String(i === 0));
+      btn.addEventListener("click", () => selectCat(i));
+      catDotsEl.appendChild(btn);
+    });
+
+    // Cursor-tracking cat eyes!
+    document.getElementById("catStage").addEventListener("pointermove", e => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const rect = catViewport.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+      pupilDX = nx * 4.5;
+      pupilDY = ny * 3.5;
+      const pupils = catSvg.querySelectorAll(".pupil");
+      const glints = catSvg.querySelectorAll(".pupil-glint");
+      if (pupils.length === 2) {
+        pupils[0].setAttribute("cx", String(194 + pupilDX));
+        pupils[0].setAttribute("cy", String(148 + pupilDY));
+        pupils[1].setAttribute("cx", String(246 + pupilDX));
+        pupils[1].setAttribute("cy", String(148 + pupilDY));
+        glints[0].setAttribute("cx", String(190 + pupilDX * 0.7));
+        glints[0].setAttribute("cy", String(143 + pupilDY * 0.7));
+        glints[1].setAttribute("cx", String(242 + pupilDX * 0.7));
+        glints[1].setAttribute("cy", String(143 + pupilDY * 0.7));
+      }
+    });
+
+    // Petting the cat spawns funny floating spring particles + happy eyes!
+    function petCat(clientX, clientY) {
+      petCount += 1;
+      petCounterEl.textContent = `Pets given: ${petCount} · Auto: ${autoPlay ? "ON" : "OFF"}`;
+      isHappy = true;
+      renderCatSVG();
+      clearTimeout(happyTimer);
+      happyTimer = setTimeout(() => { isHappy = false; renderCatSVG(); }, 950);
+
+      const rect = catViewport.getBoundingClientRect();
+      const px = clientX ? clientX - rect.left : rect.width * 0.5;
+      const py = clientY ? clientY - rect.top : rect.height * 0.42;
+      const tag = document.createElement("span");
+      tag.className = "float-particle";
+      tag.style.left = `${px}px`;
+      tag.style.top = `${py}px`;
+      tag.textContent = PET_REACTIONS[petCount % PET_REACTIONS.length];
+      catViewport.appendChild(tag);
+      setTimeout(() => tag.remove(), 980);
+
+      // Cycle quote on every 2nd pet for constant humor!
+      const c = CATS[catIdx];
+      catQuote.textContent = c.quotes[petCount % c.quotes.length];
+    }
+
+    catViewport.addEventListener("click", e => petCat(e.clientX, e.clientY));
+    catViewport.addEventListener("keydown", e => {
+      if (e.key === "Enter") petCat();
+      if (e.key === " ") { e.preventDefault(); selectCat(catIdx + 1); }
+    });
+
+    document.getElementById("nextCatBtn").addEventListener("click", () => selectCat(catIdx + 1));
+
+    const autoBtn = document.getElementById("autoToggle");
+    let cycleTimer = setInterval(() => {
+      if (autoPlay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        selectCat(catIdx + 1);
+      }
+    }, 5200);
+
+    autoBtn.addEventListener("click", () => {
+      autoPlay = !autoPlay;
+      autoBtn.setAttribute("aria-pressed", String(autoPlay));
+      autoBtn.textContent = autoPlay ? "Auto Cycle" : "Paused";
+      petCounterEl.textContent = `Pets given: ${petCount} · Auto: ${autoPlay ? "ON" : "OFF"}`;
+    });
+
+    selectCat(0);
+
+    // =========================================================================
+    // 2. HEADER CONTROLS & COPY INSTALL COMMAND
+    // =========================================================================
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      const nextLight = document.body.dataset.theme !== "light";
+      document.body.dataset.theme = nextLight ? "light" : "dark";
+      themeBtn.setAttribute("aria-pressed", String(nextLight));
+      themeBtn.textContent = nextLight ? "Obsidian" : "Daylight";
+    });
+
+    const rtBtn = document.getElementById("rtToggle");
+    rtBtn.addEventListener("click", () => {
+      const next = rtBtn.getAttribute("aria-pressed") !== "true";
+      rtBtn.setAttribute("aria-pressed", String(next));
+      document.body.classList.toggle("reduce-transparency", next);
+    });
+
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      const cmd = "npx skills add programmistpotato/Apple-Design-Skill";
+      try { await navigator.clipboard.writeText(cmd); } catch (_) {}
+      copyBtn.classList.add("copied");
+      copyBtn.textContent = "Copied";
+      setTimeout(() => { copyBtn.classList.remove("copied"); copyBtn.textContent = "Copy"; }, 1800);
+    });
+
+    // =========================================================================
+    // 3. INTERACTIVE BEFORE / AFTER SHOWCASE TABS
+    // =========================================================================
+    const SHOWCASES = [
+      {
+        label: "AeroSynth",
+        src: "./assets/before-after/01-spatial-studio-3d-before-after.png",
+        desc: "AeroSynth Lab — Dark dot-matrix 3D blueprint stage, 4-layer optical glass, analog rotary dials, and precision caliper timeline."
+      },
+      {
+        label: "BotaLab",
+        src: "./assets/before-after/02-tactile-customizer-3d-before-after.png",
+        desc: "BotaLab — Electric ultramarine 3D crystal flacon with mirror-chrome stopper, M3E shape-morphing pills, and tactile note modifiers."
+      },
+      {
+        label: "HeliosGrid",
+        src: "./assets/before-after/03-polarized-energy-bento-before-after.png",
+        desc: "HeliosGrid — Polarized porcelain + obsidian 3D ceramic energy bay, emerald focal action card with binary squircles, and hatched solar bars."
+      },
+      {
+        label: "Cadence",
+        src: "./assets/before-after/04-editorial-ai-canvas-before-after.png",
+        desc: "Cadence — Pure white editorial AI sheet inside a soft mist frame, typography state machine without chat bubbles, and inline AI pills."
+      },
+      {
+        label: "Kinetik Lab",
+        src: "./assets/before-after/05-daylight-spatial-3d-before-after.png",
+        desc: "Kinetik Lab — Breaking purple AI slop with a seamless #EEF1F6 3D brushed-titanium & quartz orb, CAD dimension tags, and frosted daylight glass."
+      }
+    ];
+
+    const baTabsEl = document.getElementById("baTabs");
+    const baImg = document.getElementById("baImg");
+    const baDesc = document.getElementById("baDesc");
+    const baMeta = document.getElementById("baMeta");
+
+    SHOWCASES.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "morph-tab";
+      btn.textContent = s.label;
+      btn.setAttribute("aria-pressed", String(idx === 0));
+      btn.addEventListener("click", () => {
+        baTabsEl.querySelectorAll(".morph-tab").forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+        baImg.style.opacity = "0.25";
+        setTimeout(() => {
+          baImg.src = s.src;
+          baImg.alt = s.desc;
+          baDesc.textContent = s.desc;
+          baMeta.textContent = `0${idx + 1} / 05`;
+          baImg.style.opacity = "1";
+        }, 120);
+      });
+      baTabsEl.appendChild(btn);
+    });
+
+    // =========================================================================
+    // 4. 13-SKILL ARCHITECTURE EXPLORER
+    // =========================================================================
+    const SKILLS = [
+      { name: "anti-ai-slop", kind: "domain", lines: 48, desc: "Mandatory 5-line <design-lock>, 12 AI-slop Kill -> Replace rules, breaking distributional convergence." },
+      { name: "apple-principles", kind: "domain", lines: 38, desc: "Apple's 8 principles (Purpose -> Delight), subtraction mindset, and brand-agnostic translation." },
+      { name: "craft-spatial-3d", kind: "domain", lines: 49, desc: "4-layer optical glass, M3E shape morphing, 3D blueprint stages, rotary/caliper HUDs, tactile customizers." },
+      { name: "craft-surfaces", kind: "domain", lines: 50, desc: "Concentric corner math (R_in = R_out - pad), hairline light & matte obsidian depth, chrome-only blur." },
+      { name: "craft-typography", kind: "domain", lines: 43, desc: "Editorial serif x tight sans, mono telemetry, -0.025em display tracking, tabular-nums, 55-72ch measure." },
+      { name: "craft-color", kind: "domain", lines: 42, desc: "90/10 neutral discipline, soft light ink without halation, luminance-stepped Dark Mode, WCAG contrast." },
+      { name: "craft-motion", kind: "domain", lines: 49, desc: "Spring physics, single focal choreography beat, instant 0ms keys, scale(0.95+) floor, Reduce Motion." },
+      { name: "craft-layout", kind: "domain", lines: 35, desc: "Break 3-card monotony, 4/8px proximity, 44px/32px hitboxes, floating toolbars, zero CLS layout shift." },
+      { name: "craft-accessibility-writing", kind: "domain", lines: 38, desc: "6 blocking WCAG 2.2 checks (:focus-visible, keyboard, 200% zoom) + calm specific verb copy." },
+      { name: "design-review", kind: "verb", lines: 32, desc: "Multi-lens critique outputting Summary, Blocking Issues, Improvements, Craft Polish, and Exact Fixes." },
+      { name: "stress-test", kind: "verb", lines: 32, desc: "Adversarial 12-vector fracture test across 320px, 2560px, 200% zoom, 3x copy, RTL, and empty/1k states." },
+      { name: "design-variants", kind: "verb", lines: 23, desc: "Generates 2-3 structurally distinct original explorations from 10 aesthetic poles (never color swaps)." },
+      { name: "explain-craft", kind: "verb", lines: 25, desc: "Reverse-engineers why an interface feels human and award-caliber vs. AI-generated in measurable metrics." }
+    ];
+
+    const skillsGrid = document.getElementById("skillsGrid");
+    function renderSkills(filter = "all") {
+      skillsGrid.innerHTML = "";
+      SKILLS.filter(s => filter === "all" || s.kind === filter).forEach(s => {
+        const a = document.createElement("a");
+        a.className = "skill-tile";
+        a.href = `https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/${s.name}/SKILL.md`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `
+          <div class="skill-top">
+            <span class="skill-name">${s.name}</span>
+            <span class="skill-kind">${s.kind} · ${s.lines}L</span>
+          </div>
+          <p>${s.desc}</p>
+        `;
+        skillsGrid.appendChild(a);
+      });
+    }
+    renderSkills();
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderSkills(btn.dataset.filter);
+      });
+    });
+
+    // Scroll reveal observer
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

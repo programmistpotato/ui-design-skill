@@ -1,39 +1,77 @@
-# Apple Design Principles & Anti-Slop Suite (`apple-design`)
+<div align="center">
+  <a href="https://programmistpotato.github.io/Apple-Design-Skill/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/github/cat-hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/github/cat-hero-light.svg" />
+      <img src="./assets/github/cat-hero-dark.svg" alt="Animated designer cat pushing purple AI slop off an optical glass desk" width="100%" />
+    </picture>
+  </a>
 
-An **AI-native, token-efficient, anti-AI-slop** design engineering skill suite — synthesizing **Apple's 8 design principles & Liquid Glass**, **Google Material 3 Expressive** (shape morphing, spring physics, floating toolbars), **Anthropic / OpenAI / DeepSeek / Higgsfield–Seedance** skill engineering, and abstract craft patterns from tactile consumer apps, **CSS Design Awards**, and **Dribbble**.
+  <br />
+  <br />
 
-**Apply the principles — never clone Apple's skin or any third-party design 1:1.** Every visual example, 3D studio render, and interactive demo in this repository is a **100% original, copyright-safe product invention** built by cross-pollinating abstract craft ideas into brand-new domains and palettes.
+  <p>
+    <a href="https://programmistpotato.github.io/Apple-Design-Skill/">
+      <img src="https://img.shields.io/badge/LIVE_ANIMATED_CAT_STUDIO-Open_GitHub_Page-20C98E?style=for-the-badge&labelColor=0D121B" alt="Open Live Animated GitHub Page" />
+    </a>
+    <a href="#modular-skills-architecture-9-domain--4-verb--13-skills--85-lines-each">
+      <img src="https://img.shields.io/badge/Skills-13_Modular_(<=50L)-2945F5?style=for-the-badge&labelColor=0D121B" alt="13 Modular Skills" />
+    </a>
+    <a href="#cli-craft--anti-slop-auditor">
+      <img src="https://img.shields.io/badge/Strict_Audit-100%2F100_PASS-149E72?style=for-the-badge&labelColor=0D121B" alt="100/100 Strict Audit" />
+    </a>
+  </p>
+
+  <p>
+    <strong>An AI-native, token-efficient, anti-AI-slop design engineering skill suite</strong> — synthesizing <strong>Apple Liquid Glass &amp; 8 Principles</strong>, <strong>Google Material 3 Expressive</strong>, and <strong>Anthropic / OpenAI / DeepSeek / Seedance</strong> skill engineering into <strong>100% original IP</strong>.
+  </p>
+</div>
+
+---
+
+## Live Rotating Studio Cats (Constantly Changing Moods)
+
+<div align="center">
+  <a href="https://programmistpotato.github.io/Apple-Design-Skill/">
+    <img src="./assets/github/cat-design-moods.gif" alt="Five constantly changing animated designer cats reviewing UI craft, concentric bento boxes, typography kerning, Liquid Glass, and napping after a 100/100 audit" width="880" />
+  </a>
+  <p>
+    <sub>
+      Meet the QA team: Tuxedo AI-Slop Critic · Bento Calico Loaf · Ginger Kerning Nerd · 3 AM Void Glass Cat · Ragdoll Nap Mode.<br />
+      <strong>Want cursor-tracking cat eyes &amp; interactive petting?</strong> Open the <a href="https://programmistpotato.github.io/Apple-Design-Skill/"><strong>Live Animated GitHub Page</strong></a> (or run <code>open index.html</code> locally).
+    </sub>
+  </p>
+</div>
 
 ---
 
 ## Why This Skill Uses Fewer Tokens & Produces Better UI
 
-* **3-Tier Progressive Disclosure (Anthropic / OpenAI):** Tiny `~40-token` YAML triggers -> ultra-lean `<= 85-line` skills (`~300–550` tokens each) -> Tier-3 [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) (`0` tokens loaded until requested).
+* **3-Tier Progressive Disclosure (Anthropic / OpenAI):** Tiny `~40-token` YAML triggers -> ultra-lean `<= 50-line` skills -> Tier-3 [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) (`0` tokens loaded until requested).
 * **Telegraphic `Ban -> Replace` Rules (OpenAI / DeepSeek):** Zero conversational filler; crisp tables and XML `<design-lock>` delimiters let reasoning models spend tokens on spatial and typographic decisions rather than reading prose.
 * **Global Art-Direction Lock First (Higgsfield / Seedance + Anthropic):** Forces a mandatory 5-line `<design-lock>` (Direction, Type Pair, 5-token Palette, Section Rhythm, 1 Signature Motion/3D Beat) *before* writing code.
+* **Principles Only — Zero 1:1 Clones:** Every visual showcase, raytraced 3D render, and live demo is a 100% original, copyright-safe product invention.
 * **Zero-Token CLI Offloading:** `scripts/audit_design_craft.py` runs deterministic checks (focus rings, ink halation, `scale(0)`/`linear` motion, `backdrop-filter`, purple AI gradients, buzzword copy, `animate-pulse`) locally before spending LLM review tokens.
 
 ---
 
 ## Original Before & After Visual Showcase (100% Custom 2026 Concepts & Raytraced 3D)
 
-Every showcase below invents an original domain and pairs custom physically raytraced 3D renders (`assets/3d/`) with cross-pollinated spatial, optical glass, and M3E craft principles:
-
 ### 1. Spatial 3D Studio, Analog Hardware Dials & Caliper HUD (*AeroSynth Lab*)
 ![Spatial 3D Audio Studio Before and After](./assets/before-after/01-spatial-studio-3d-before-after.png)
-Replaces cramped legacy gray tool sliders with a dark dot-matrix blueprint stage (`#0B0E14`), a custom raytraced anodized acoustic resonator + glowing coral phase ring, 4-layer smoked optical glass panels housing analog rotary dials, `45°` diagonal-hatched harmonic headroom bars, and a precision hardware-caliper timeline scrubber.
+Dark dot-matrix blueprint stage (`#0B0E14`), custom raytraced anodized acoustic resonator + coral phase ring, 4-layer smoked optical glass panels housing analog rotary dials, `45°` diagonal-hatched harmonic headroom bars, and a precision hardware-caliper timeline scrubber.
 
 ### 2. Category-Breaking Chromatic 3D Customizer & M3E Shape Morphing (*BotaLab*)
 ![Tactile 3D Scent Customizer Before and After](./assets/before-after/02-tactile-customizer-3d-before-after.png)
-Breaks predictable beige e-commerce clichés with an electric ultramarine (`#2945F5`) 3D studio stage housing a custom raytraced crystal flacon & mirror-chrome orb cap, M3E shape-morphing concentration toggles (`14px` squircle <-> `9999px` pill), tactile floating ingredient modifier cards, a dashed formula batch ticket, and binary action squircles.
+Electric ultramarine (`#2945F5`) 3D studio stage housing a custom raytraced crystal flacon & mirror-chrome orb cap, M3E shape-morphing concentration toggles (`14px` squircle <-> `9999px` pill), tactile floating ingredient modifier cards, a dashed formula batch ticket, and binary action squircles.
 
 ### 3. Polarized Microgrid Bento, 3D Ceramic Core & Binary Squircles (*HeliosGrid*)
 ![Polarized Home Microgrid OS Before and After](./assets/before-after/03-polarized-energy-bento-before-after.png)
-Transforms dense utility tables into a polarized porcelain workspace paired with an obsidian 3D solid-state ceramic battery bay, a single-zone vivid emerald focal card with stark binary black/white squircle actions (`Sell Grid` vs `Store Home`), `45°` hatched solar capture forecast bars, and compact `2×2` appliance squircles.
+Polarized porcelain workspace paired with an obsidian 3D solid-state ceramic battery bay, a single-zone vivid emerald focal card with stark binary black/white squircle actions (`Sell Grid` vs `Store Home`), `45°` hatched solar capture forecast bars, and compact `2×2` appliance squircles.
 
 ### 4. Editorial AI Canvas, Typography State Machine & Inline Actions (*Cadence*)
 ![Editorial AI Canvas Before and After](./assets/before-after/04-editorial-ai-canvas-before-after.png)
-Eliminates noisy chat-bubble AI sidebars by cradling a pure white `#FFFFFF` editorial reading sheet inside a soft atmospheric mist frame, using typographic contrast as state (muted past text -> crisp bold commitments), injecting contextual AI pills (`Verify Spec`) directly inline, and anchoring playback with a dark hardware-caliper audio scrubber.
+Pure white `#FFFFFF` editorial reading sheet cradled inside a soft atmospheric mist frame, using typographic contrast as state (muted past text -> crisp bold commitments), injecting contextual AI pills (`Verify Spec`) directly inline, and anchoring playback with a dark hardware-caliper audio scrubber.
 
 ### 5. Anti-AI-Slop, Daylight Spatial 3D & Friendly CAD Gizmos (*Kinetik Lab*)
 ![Daylight Spatial 3D Before and After](./assets/before-after/05-daylight-spatial-3d-before-after.png)
@@ -43,13 +81,14 @@ Replaces classic purple-to-pink SaaS hero slop and identical emoji cards with a 
 
 ## Original Live Interactive 2026 HTML Demos (Offline-Ready, `100/100` Strict Audit)
 
-Open any self-contained interactive demo directly in your browser (zero build step, zero external CDNs):
+Try them live on **GitHub Pages** or open locally (zero build step, zero external CDNs):
 
-| Demo | What You Can Test Live | Open Locally |
+| Demo | What You Can Test Live | Live / Local |
 | :--- | :--- | :--- |
-| [spatial-audio-studio.html](./examples/spatial-audio-studio.html) | **AeroSynth Lab:** Clickable analog rotary Cutoff/Resonance dials reshaping `45°` hatched harmonic bars, interactive drag/click hardware-caliper audio scrubber + playback, `±5deg` 3D tilt + specular sheen, `Reduce Transparency` toggle | `open examples/spatial-audio-studio.html` |
-| [tactile-scent-customizer.html](./examples/tactile-scent-customizer.html) | **BotaLab:** Electric ultramarine 3D crystal flacon with pointer tilt, M3E shape-morphing concentration toggles (`Mist / Parfum / Extrait`), interactive `+`/`-` botanical note cards updating blend bars, live batch code & pricing | `open examples/tactile-scent-customizer.html` |
-| [energy-bento-editorial-ai.html](./examples/energy-bento-editorial-ai.html) | **HeliosGrid & Cadence Dual Playground:** Polarized microgrid OS with binary `Sell Grid` / `Store Home` squircles + hoverable hatched solar bars, **plus** switchable Editorial AI Canvas with clickable focus lines, inline `Verify Spec` pills, and caliper scrubber | `open examples/energy-bento-editorial-ai.html` |
+| [index.html](./index.html) | **Animated Cat Craft Studio:** 6 constantly changing cursor-tracking designer cats (pettable with spring particles!), Daylight/Obsidian switch, interactive Before/After viewer & 13-skill explorer | [Open Live Site](https://programmistpotato.github.io/Apple-Design-Skill/) · `open index.html` |
+| [spatial-audio-studio.html](./examples/spatial-audio-studio.html) | **AeroSynth Lab:** Clickable analog rotary Cutoff/Resonance dials reshaping `45°` hatched harmonic bars, drag/click hardware-caliper audio scrubber, `±5deg` 3D tilt | [Open Live Demo](https://programmistpotato.github.io/Apple-Design-Skill/examples/spatial-audio-studio.html) |
+| [tactile-scent-customizer.html](./examples/tactile-scent-customizer.html) | **BotaLab:** Electric ultramarine 3D crystal flacon with pointer tilt, M3E shape-morphing concentration toggles, live `+`/`-` botanical note cards & dynamic batch ticket | [Open Live Demo](https://programmistpotato.github.io/Apple-Design-Skill/examples/tactile-scent-customizer.html) |
+| [energy-bento-editorial-ai.html](./examples/energy-bento-editorial-ai.html) | **HeliosGrid & Cadence Dual Playground:** Polarized microgrid OS with binary `Sell Grid` / `Store Home` squircles + hoverable hatched solar bars, plus bubble-free Editorial AI Canvas | [Open Live Demo](https://programmistpotato.github.io/Apple-Design-Skill/examples/energy-bento-editorial-ai.html) |
 
 ---
 
@@ -57,10 +96,10 @@ Open any self-contained interactive demo directly in your browser (zero build st
 
 ```bash
 # Skills CLI (Claude Code, Cursor, Codex, Antigravity, etc.)
-npx skills add educationhome/Apple-Design-Skill
+npx skills add programmistpotato/Apple-Design-Skill
 
 # Or clone directly
-git clone https://github.com/educationhome/Apple-Design-Skill.git .agents/skills/apple-design
+git clone https://github.com/programmistpotato/Apple-Design-Skill.git .agents/skills/apple-design
 ```
 
 ---
@@ -98,6 +137,6 @@ git clone https://github.com/educationhome/Apple-Design-Skill.git .agents/skills
 Run zero-dependency static checks on `.html`, `.css`, `.jsx`, `.tsx`, `.vue`, `.svelte`, or `.swift` files:
 
 ```bash
-python3 scripts/audit_design_craft.py examples/ --strict
+python3 scripts/audit_design_craft.py index.html examples/ --strict
 python3 scripts/audit_design_craft.py src/ --json
 ```
