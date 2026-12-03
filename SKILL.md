@@ -123,4 +123,5 @@ Load reference files on demand to preserve context window:
 | [apple-tokens.json](./resources/apple-tokens.json) / [swiftui-starter.swift](./resources/swiftui-starter.swift) | Multi-platform design tokens JSON and native SwiftUI starter (`TabView`, `SplitView`, `WelcomeSheet`) |
 | [ios-app-blueprint.html](./examples/ios-app-blueprint.html) / [macos-app-blueprint.html](./examples/macos-app-blueprint.html) | Live offline 1:1 interactive iOS and macOS blueprints |
 | [apple-web-bento.html](./examples/apple-web-bento.html) / [visionos-window-blueprint.html](./examples/visionos-window-blueprint.html) | Live offline 1:1 `Apple.com` Bento page and `visionOS` spatial glass window |
+| [assets/before-after/](./assets/before-after/) | Visual Before & After comparison PNGs for iOS, macOS, Apple.com Web, and Dark Mode / Liquid Glass |
 | [audit_apple_design.py](./scripts/audit_apple_design.py) | CLI auditor checking HTML/CSS/JSX/TSX/Swift for Apple compliance (`--strict`, `--json`) |

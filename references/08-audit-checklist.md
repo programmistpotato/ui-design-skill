@@ -55,6 +55,13 @@ Score every screen or prototype before shipping. Each check is binary: **Pass (`
 
 ---
 
+## Visual Before & After Reference
+
+![iOS Settings Before and After](../assets/before-after/01-ios-settings-before-after.png)
+![Dark Mode and Liquid Glass Before and After](../assets/before-after/04-dark-mode-glass-before-after.png)
+
+---
+
 ## Top 12 AI Anti-Slop Quick Fixes
 
 | Generic AI Symptom | 30-Second 1:1 Apple Fix |

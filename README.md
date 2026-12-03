@@ -16,6 +16,28 @@ A complete, structured, production-ready **AI Agent Skill** for designing, engin
 
 ---
 
+## Before & After Visual Examples
+
+See the exact visual difference between generic AI/template UI and **1:1 Apple HIG craftsmanship** enforced by this skill:
+
+### 1. iOS Settings & Navigation (`Inset Grouped` + `Liquid Glass Tab Bar`)
+![iOS Settings Before and After](./assets/before-after/01-ios-settings-before-after.png)
+Replaces gradient headers, raw emoji icons, clunky borders, and 6 cramped tabs with 1:1 `Large Title`, `29x29pt` squircle SVG badges, `60pt` hairline insets, `51x31pt` switches, and a floating `Liquid Glass` tab bar ([live demo](./examples/ios-app-blueprint.html)).
+
+### 2. macOS Desktop Workspace (`Split View` + `Unified Toolbar` + `Inspector`)
+![macOS Workspace Before and After](./assets/before-after/02-macos-workspace-before-after.png)
+Replaces bloated web-admin chrome with `12pt` traffic lights, a `220pt` translucent sidebar, a `52pt` unified toolbar (`Cmd+F`), `13pt` desktop typography, and a trailing contextual inspector ([live demo](./examples/macos-app-blueprint.html)).
+
+### 3. Apple.com Web & Bento Grid (`#F5F5F7` Canvas + `-0.028em` Tracking)
+![Apple.com Web Bento Before and After](./assets/before-after/03-web-bento-before-after.png)
+Replaces generic SaaS gradient banners and uniform `8px` cards with `#F5F5F7` / `#1D1D1F` contrast, sticky `52px` frosted navigation, sculptural display typography, and concentric `28px` Bento tiles ([live demo](./examples/apple-web-bento.html)).
+
+### 4. Dark Mode Elevation & `Liquid Glass` Discipline
+![Dark Mode and Liquid Glass Before and After](./assets/before-after/04-dark-mode-glass-before-after.png)
+Replaces muddy glass-on-glass blur and low-contrast dark cards with OLED `#000000 -> #1C1C1E -> #2C2C2E` luminance elevation, dark-tuned `#0A84FF` / `#30D158` accents, and chrome-only `Liquid Glass` ([live demo](./examples/ios-app-blueprint.html)).
+
+---
+
 ## 10-Second Installation
 
 `SKILL.md` sits directly at the repository root so cloning installs the skill cleanly with zero extra nesting:
@@ -45,7 +67,13 @@ git clone https://github.com/educationhome/Apple-Design-Skill.git .cursor/skills
 ```text
 Apple-Design-Skill/
 ├── SKILL.md                                  # Core agent entry point (Design Contract, Workflow, 12 Sacred Numbers)
-├── README.md                                 # Overview & installation
+├── README.md                                 # Overview, visual gallery & installation
+├── assets/
+│   └── before-after/                         # Retina Before vs. After visual comparison PNGs
+│       ├── 01-ios-settings-before-after.png
+│       ├── 02-macos-workspace-before-after.png
+│       ├── 03-web-bento-before-after.png
+│       └── 04-dark-mode-glass-before-after.png
 ├── references/
 │   ├── 01-principles-and-evolution.md        # Apple HIG (1984-2026), Dieter Rams, & Liquid Glass laws
 │   ├── 02-foundations-tokens.md              # Colors (Light/Dark), SF Pro scales, concentricity & materials
