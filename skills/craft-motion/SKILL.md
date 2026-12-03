@@ -1,82 +1,40 @@
 ---
 name: craft-motion
 description: >-
-  Enforces restraint-first UI motion: Seedance single-motion-beat rule, instant
-  0ms keyboard navigation, exact durations (120-220ms), scale >= 0.95 floor,
-  CSS scroll-driven timelines, and Reduce Motion. Use when animating UI states.
-  Skip for static layout or color.
+  Design UI motion that explains a state change, preserves spatial context,
+  confirms an action, or responds to direct manipulation. Use when adding or
+  reviewing transitions, gestures, or animated demos.
 ---
 
-# Craft: Motion Engineering & Single-Beat Restraint
+# Craft: purposeful motion
 
-Great motion clarifies spatial relationships with **one** deliberate focal choreography beat per view — never scattered hover bounces everywhere.
+Name what the motion communicates. Keep input, focus, selection, and status updates immediate. A short animation can follow the change without delaying work.
 
-* **Owns:** Motion selection, durations, easing/spring curves, scale floors, GPU properties, Reduce Motion.
-* **Defer:** Surface styling -> [craft-surfaces](../craft-surfaces/SKILL.md); Layout -> [craft-layout](../craft-layout/SKILL.md).
-
----
-
-## 1. Instant vs. Animated Split
-
-| Interaction | Behavior & Timing |
+| Interaction | Starting point |
 | :--- | :--- |
-| Keyboard arrow nav & rapid repeated shortcuts | **Instant (`0ms`)** — sliding highlights lag behind fast key presses |
-| Hover tooltips after first tooltip is open | **Instant (`0ms`)** handoff |
-| Active button press | `100–140ms`, `scale(0.97)` |
-| Toggles, tabs, checkboxes | `150–220ms` (`--ease-snappy`) |
-| Popovers, menus, dropdowns | Enter `180–220ms` from `scale(0.96)` at trigger `transform-origin`; exit `120–150ms` |
-| Drawers, sheets, scroll-linked reveals | `260–380ms` (`--ease-out-expo` or CSS `animation-timeline: scroll()`) |
+| Keyboard focus, repeated shortcuts, a dragged slider | Immediate. Keep the visual state synchronized with the input. |
+| Button feedback, toggles, tabs | 120–200 ms |
+| Menu or popover | 150–220 ms in, 100–150 ms out. Set the origin near the trigger. |
+| Drawer or related layout change | 220–350 ms. Preserve where the view came from and where focus returns. |
+| Product demo or illustrative reveal | One short sequence, with a meaningful static result and direct user control. |
 
-## 2. Exact Curves, GPU Only & Reduce Motion
+Use an ease-out curve for entry and a quicker exit. Animate opacity or transforms where practical. Animate clipping for a comparison when it conveys the split. Measure on a narrow or low-powered device when effects cover a large area. Avoid hiding useful content behind a delayed entrance.
+
+## Implementation
+
+- Use CSS for small state transitions. Use the Web Animations API for a cancellable sequence. Use an existing motion library when layout coordination, exit handling, or gestures justify it.
+- Stop or replace the active animation when the user interrupts it. Pause off-screen decorative work. Preserve scroll position and avoid unnecessary layout updates.
+- Prefer a single demonstration near the relevant content. For movement that starts automatically and lasts longer than five seconds alongside other content, provide a pause, stop, or hide control when required by WCAG.
+- Respect `prefers-reduced-motion` in CSS and JavaScript. Show final states immediately, including when the preference changes while the page is open. Keep the interaction and its feedback available.
 
 ```css
-:root {
-  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+.control {
+  transition: background-color 160ms ease-out, transform 160ms ease-out;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
-  }
+  .control { transition: none; }
 }
 ```
-* **Spring Equivalents:** Snappy `stiffness: 420, damping: 32`; Smooth `stiffness: 300, damping: 32`; animate strictly `transform`, `opacity`, `clip-path`.
 
-| Ban | Replace With |
-| :--- | :--- |
-| `scale(0)` enter animations or `linear` UI easing | `scale(0.95)`–`scale(0.97)` + `--ease-snappy` / spring |
-| Animating `width`/`height`/`top`/`left` or `animate-pulse` badges | GPU-only `transform`/`opacity` + static crisp status pill |
-
-## 3. Motion Recipes (copy-paste, Quiet Future)
-
-```css
-:root { --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1); }
-
-/* Reveal on scroll: once, small distance, staggered by 60ms */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-sheet), transform 600ms var(--ease-sheet); transition-delay: calc(var(--i, 0) * 60ms); }
-.reveal.in { opacity: 1; transform: none; }
-
-/* Hand-drawn underline that draws itself */
-.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms 400ms var(--ease-sheet) forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }      /* add pathLength="1" on the <path> */
-
-/* Headline words rising in sequence */
-.word { display: inline-block; opacity: 0; transform: translateY(0.4em); animation: rise 700ms var(--ease-sheet) forwards; animation-delay: calc(var(--i) * 70ms); }
-@keyframes rise { to { opacity: 1; transform: none; } }
-```
-
-```js
-// One observer for every .reveal; reveal once, then stop watching.
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-```
-
-| Use | Duration | Distance |
-| :--- | :--- | :--- |
-| Scroll reveal | `500–700ms` | `12–20px` |
-| Stagger between siblings | `50–80ms` | — |
-| Count-up of a key number | `900–1200ms`, ease-out | once only |
-| Hover on cards | colour or shadow only, `200ms` | `0` |
-
-Rules: animate only `opacity`, `transform`, `clip-path`, `stroke-dashoffset`. Reveal once, never on every scroll back. Under `prefers-reduced-motion`, show everything immediately.
+Test input during motion, returning to the view, keyboard focus, and reduced motion. See [the homepage comparison](../../index.html) for a one-time reveal paired with a native keyboard-operable range input.

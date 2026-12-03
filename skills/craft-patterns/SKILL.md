@@ -13,7 +13,7 @@ description: >-
 
 General patterns noted while studying current product design ([reference study](../../references/reference-analysis.md)). They are structural principles: apply them with your own brand, content and palette, never to recreate someone else's screen. Working code: [examples/](../../examples/).
 
-Pick **four to six** per screen. All twelve at once is its own kind of template.
+Choose the patterns that address the screen’s actual task. A focused view may need just one. Keep labels and state distinctions legible with or without the styling.
 
 | # | Pattern | Use for | Core rule |
 | :--- | :--- | :--- | :--- |

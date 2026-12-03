@@ -1,34 +1,18 @@
 ---
 name: anti-ai-slop
 description: >-
-  Breaks LLM distributional convergence so UI never looks AI-generated. Enforces
-  a mandatory 5-line <design-lock> before coding, 12 Kill->Replace rules, and 6
-  CSSDA/Dribbble aesthetic directions. Use before generating any new UI. Skip for
-  pure backend tasks.
+  Identify generic visual and content patterns in a UI, then make the screen
+  specific to its product and task. Use when choosing a visual direction or
+  reviewing a layout that feels interchangeable.
 ---
 
-# Anti-AI-Slop Protocol (Break Distributional Convergence)
+# Common Template Pitfalls
 
-Without explicit art-direction constraints, LLMs sample the statistical center of training templates (Inter + purple gradient + 3 identical cards). Lock direction **before** writing markup.
+Use the [design lock](../../SKILL.md) to decide what leads, what the product sounds like, and which details serve the main task. The pairs below are diagnostic examples. Apply the changes that improve the actual interface and preserve established brand choices.
 
-* **Owns:** Pre-code `<design-lock>`, aesthetic pole selection, AI-slop `Kill -> Replace` rules.
-* **Defer:** Surface CSS -> [craft-surfaces](../craft-surfaces/SKILL.md); Typography -> [craft-typography](../craft-typography/SKILL.md); Deep CSSDA/Dribbble tokens -> [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md).
+## Visual directions
 
----
-
-## 1. Mandatory 5-Line `<design-lock>` (Write Before Coding)
-
-```xml
-<design-lock>
-1. Direction: [Hairline Swiss | Matte Obsidian | Warm Editorial | Mono+Acid | Brutalist | Tactile Spatial]
-2. Type Pair: [Display face + tracking] x [Body/UI face] + [Mono telemetry]
-3. Palette (5 tokens): Canvas / Surface / Rim / Ink / 1 Accent (zero rainbow gradients)
-4. Rhythm: [Vary section density: e.g., Open-stage hero -> Asymmetric 7/5 split -> Hairline specs]
-5. Signature Beat: [Single intentional motion/craft detail — never scattered animations]
-</design-lock>
-```
-
----
+See the [direction study](../../references/award-patterns-and-directions.md) for visual starting points. Test the structure and content before bringing over the palette or typography.
 
 ## 2. The 12 AI-Slop Tells (`Kill -> Replace`)
 
@@ -62,6 +46,6 @@ Generators average; people decide. Add evidence of decisions.
 | Icons in identical tinted squares | Icons only where they replace words; elsewhere, words |
 | Same `12px` radius on everything | A radius system: shell, card, inner, pill |
 | Five accent colours | One accent, used once per view |
-| Perfect, lifeless geometry only | One hand-drawn mark: a doodle, an underline, a rotated tag |
+| A signature mark that could belong anywhere | An annotation, detail, or interaction that belongs to the domain |
 | Generic CTAs ("Get Started", "Learn More") | Verbs about the task ("Move money", "Water now", "Add to tasks") |
 | Every card animates on hover | Hover changes colour; one signature motion per page |

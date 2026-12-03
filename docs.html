@@ -138,7 +138,7 @@
         ['Start here', [['overview', 'SKILL.md', 'Overview'], ['read-the-brief'], ['quiet-future'], ['design-recipes'], ['craft-patterns'], ['anti-ai-slop']]],
         ['Principles and craft', [['apple-principles'], ['craft-surfaces'], ['craft-typography'], ['craft-color'], ['craft-motion'], ['craft-layout'], ['craft-spatial-3d'], ['craft-accessibility-writing']]],
         ['Procedures', [['design-review'], ['stress-test'], ['design-variants'], ['explain-craft']]],
-        ['Reference', [['examples', 'examples/README.md', 'Examples'], ['reference-analysis', 'references/reference-analysis.md', 'Reference study'], ['award-patterns', 'references/award-patterns-and-directions.md', 'Directions']]]
+        ['Reference', [['implementation', 'references/implementation.md', 'Implementation and stacks'], ['examples', 'examples/README.md', 'Examples'], ['reference-analysis', 'references/reference-analysis.md', 'Reference study'], ['award-patterns', 'references/award-patterns-and-directions.md', 'Directions']]]
       ];
       var DOCS = [];
       function pretty(slug) { var t = slug.replace(/-/g, ' '); t = t.replace(/\bai\b/, 'AI').replace(/\b3d\b/, '3D'); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -248,7 +248,7 @@
         p.then(function (md) {
           cache[d.path] = md;
           var r = render(md, d.path), i = DOCS.indexOf(d), prev = DOCS[i - 1], next = DOCS[i + 1];
-          var title = d.slug === 'overview' ? 'Apple Design' : d.title;
+          var title = d.slug === 'overview' ? 'UI Design Skill' : d.title;
           var desc = r.meta.description || '';
           docEl.innerHTML = '<div class="doc-head"><span class="label">' + d.group + ' · ' + d.path + '</span><h1>' + esc(title.replace(/`/g, '')) + '</h1>' + (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
             '<div class="meta"><a class="chip" href="' + REPO + d.path + '" target="_blank" rel="noopener">View source</a><button class="chip" type="button" id="copyPath">Copy path</button></div></div>' +
