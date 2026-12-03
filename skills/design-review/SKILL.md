@@ -31,7 +31,7 @@ Evaluate the target as a principal design engineer. Preserve the product's brand
 4. **Craft Notes:** Concentric radius deltas, heavy shadows, missing `tabular-nums`, optical nudges, `scale(0)`/`linear` motion.
 5. **Exact Code Fixes:** Concrete CSS/component patches with exact numeric values.
 
-## Example Output (for [examples/03-metrics-card/before.html](../../examples/03-metrics-card/before.html))
+## Example Output (for a generated "payments overview" card)
 
 1. **Summary:** Clear single-metric hierarchy, but the surface relies on blur, a heavy shadow and a gradient, and the figures do not align. Reads as generated.
 2. **Blocking:** none (no interactive controls). Add `prefers-reduced-motion` before shipping any animation.

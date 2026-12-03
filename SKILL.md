@@ -26,17 +26,19 @@ Five lines, before markup. This is what stops the output regressing to the stati
 </design-lock>
 ```
 
-Worked example (invoicing app, from [examples/01-landing-hero](./examples/01-landing-hero/)):
+Worked example (from [examples/finance-dashboard.html](./examples/finance-dashboard.html)):
 
 ```xml
 <design-lock>
-1. Direction: Warm Editorial
-2. Type pair: Iowan Old Style / Georgia -0.025em x system sans + SF Mono labels
-3. Palette: #F6F3EE / #FFFFFF / #E4DED3 / #1B1A17 / #1B56FF
-4. Rhythm: open-stage hero with sample invoice -> hairline ledger rows
-5. Signature beat: invoice total counts up once on load, skipped under reduced motion
+1. Direction: Warm Bento (shell-in-shell, hero gradient dissolving into canvas)
+2. Type pair: system grotesque, tight display (-0.03em) x tabular figures x mono labels
+3. Palette: Shell #17120F / Canvas #F5F1EB / Card #FFFFFF / Ink #1B1714 / Accent #E8582F
+4. Rhythm: hero on gradient -> 7/5 bento with unequal card heights -> ledger list
+5. Signature beat: bars rise once on load; hover tooltip follows the bar
 </design-lock>
 ```
+
+**Not sure which direction?** Pick the nearest row in [design-recipes](./skills/design-recipes/SKILL.md), then change the hue, not the structure.
 
 ## Routing: load only what the task needs
 
@@ -51,6 +53,8 @@ Worked example (invoicing app, from [examples/01-landing-hero](./examples/01-lan
 | [craft-color](./skills/craft-color/SKILL.md) | Neutral canvas, one accent, dark mode, contrast |
 | [craft-motion](./skills/craft-motion/SKILL.md) | Springs, one focal beat, scale floors, reduced motion |
 | [craft-layout](./skills/craft-layout/SKILL.md) | Rhythm, spacing, hit targets, layout shift |
+| [design-recipes](./skills/design-recipes/SKILL.md) | Starting points by product type: palette, type, signature, patterns |
+| [craft-patterns](./skills/craft-patterns/SKILL.md) | Twelve UI patterns with code: shell-in-shell, tonal cards, segmented meters, floating dock, more |
 | [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | Layered glass, shape morphing, 3D stages |
 | [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | Blocking WCAG 2.2 checks and UI copy |
 
@@ -67,8 +71,9 @@ Worked example (invoicing app, from [examples/01-landing-hero](./examples/01-lan
 
 | File | Use when |
 | :--- | :--- |
+| [reference-analysis.md](./references/reference-analysis.md) | You want the evidence: palettes and patterns read from 17 current product designs |
 | [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Choosing a direction; read on demand only |
-| [examples/](./examples/) | You need a concrete before/after for a rule. Each pair lists the rule behind every change |
+| [examples/](./examples/) | You need working code for a pattern: a finance dashboard, a mobile app and an AI transcript, all interactive |
 
 ## Audit before reviewing
 
@@ -80,4 +85,8 @@ python3 scripts/audit_design_craft.py <path> --strict
 
 ## Calibrating
 
-The examples show the size of change to aim for: structural decisions first (copy, rhythm, hierarchy), then surfaces and type, then motion. If a result still looks generic after the design lock, the lock was generic; change the direction, not the colours.
+Build order: structure first (nesting, unequal cards, one focal moment), then numbers and type, then colour, then motion. Combine four to six [patterns](./skills/craft-patterns/SKILL.md) per screen. If a result still looks generic after the design lock, the lock was generic: change the direction, not the colours.
+
+## Quality bar
+
+A finished screen should have: nested containers with concentric radii; at least one large, tight-tracked number or headline; one focal moment; controls at `44px`; two accents at most; tabular figures; no uniform row of identical cards. Compare against [examples/](./examples/) before shipping.

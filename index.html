@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apple Design Skill — design principles for AI coding agents</title>
-  <meta name="description" content="An agent skill that applies Apple's design principles without copying Apple's look: a pre-code design lock, thirteen focused sub-skills, and a static auditor." />
+  <meta name="description" content="An agent skill that applies Apple's design principles without copying Apple's look: a pre-code design lock, fifteen focused sub-skills, and a static auditor." />
   <style>
     :root {
       --canvas: #F6F7F9; --surface: #FFFFFF; --rim: #E3E6EB; --ink: #14171C; --ink-2: #566070; --accent: #1B56FF; --accent-ink: #FFFFFF; --code: #EEF0F4;
@@ -69,7 +69,7 @@
     .score { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; }
     .score.bad { color: #C42B1C; } .score.good { color: #0B7A4B; }
     @media (prefers-color-scheme: dark) { .score.bad { color: #FF8A7A; } .score.good { color: #5FD39B; } }
-    iframe { width: 100%; height: 520px; border: 0; border-radius: 8px; background: #fff; display: block; }
+    iframe { width: 100%; height: 640px; border: 0; border-radius: 8px; background: #fff; display: block; }
     .notes { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 14px; color: var(--ink-2); }
     .notes strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
     .open { margin-top: 16px; font-size: 14px; }
@@ -105,6 +105,7 @@
       <nav aria-label="Sections">
         <a href="#how">How it works</a>
         <a href="#examples">Examples</a>
+        <a href="#patterns">Patterns</a>
         <a href="#skills">Skills</a>
         <a href="https://github.com/programmistpotato/Apple-Design-Skill">GitHub</a>
       </nav>
@@ -117,9 +118,9 @@
         <div>
           <span class="mono">Agent skill · MIT</span>
           <h1>Design principles for coding agents, without the template look.</h1>
-          <p class="lead">Left alone, an agent writes the same page every time: a purple gradient, three identical cards, a headline about “workflows”. This skill makes it commit to a direction first, then applies Apple’s principles of hierarchy, restraint and motion to your own brand.</p>
+          <p class="lead">Left alone, an agent writes the same page every time: a purple gradient, three identical cards, a headline about “workflows”. This skill makes it commit to a direction, start from a recipe for your product type, and compose with twelve proven patterns, so people can ship interfaces that look designed.</p>
           <div class="actions">
-            <a class="btn primary" href="#examples">See before and after</a>
+            <a class="btn primary" href="#examples">See the examples</a>
             <a class="btn" href="https://github.com/programmistpotato/Apple-Design-Skill">View on GitHub</a>
           </div>
         </div>
@@ -156,7 +157,7 @@
           <div class="step">
             <span class="mono">02</span>
             <h3>Load only the skill you need</h3>
-            <p>Nine domain skills cover surfaces, type, colour, motion, layout and accessibility. Four procedures handle review, stress tests, variants and explanations. Each is under 50 lines.</p>
+            <p>Eleven domain skills cover recipes, patterns, surfaces, type, colour, motion, layout and accessibility. Four procedures handle review, stress tests, variants and explanations. Each is under 50 lines.</p>
           </div>
           <div class="step">
             <span class="mono">03</span>
@@ -170,23 +171,17 @@
     <section id="examples">
       <div class="wrap">
         <div class="head">
-          <div><span class="mono">Examples</span><h2>Same brief, with and without the skill.</h2></div>
+          <div><span class="mono">Examples</span><h2>Built with the skill. Open them and use them.</h2></div>
           <div class="tabs" role="tablist" aria-label="Example">
-            <button class="tab" role="tab" aria-selected="true" data-ex="0">Landing hero</button>
-            <button class="tab" role="tab" aria-selected="false" data-ex="1">Destructive dialog</button>
-            <button class="tab" role="tab" aria-selected="false" data-ex="2">Metrics card</button>
+            <button class="tab" role="tab" aria-selected="true" data-ex="0">Finance dashboard</button>
+            <button class="tab" role="tab" aria-selected="false" data-ex="1">Plant care app</button>
+            <button class="tab" role="tab" aria-selected="false" data-ex="2">Meeting transcript</button>
           </div>
         </div>
 
-        <div class="compare">
-          <div class="pane">
-            <div class="pane-head"><span class="mono">Before · unconstrained</span><span class="score bad" id="scoreBefore">Audit 0/100</span></div>
-            <iframe id="frameBefore" title="Before example" loading="lazy" sandbox="allow-scripts"></iframe>
-          </div>
-          <div class="pane">
-            <div class="pane-head"><span class="mono">After · skill applied</span><span class="score good" id="scoreAfter">Audit 100/100</span></div>
-            <iframe id="frameAfter" title="After example" loading="lazy" sandbox="allow-scripts"></iframe>
-          </div>
+        <div class="pane">
+          <div class="pane-head"><span class="mono" id="exTitle"></span><span class="score good">Audit 100/100</span></div>
+          <iframe id="frame" title="Example" loading="lazy" sandbox="allow-scripts"></iframe>
         </div>
 
         <div class="notes" id="notes"></div>
@@ -194,10 +189,37 @@
       </div>
     </section>
 
+    <section id="patterns">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="mono">Patterns</span><h2>Twelve moves that separate product design from a template.</h2></div>
+          <p>Read from 17 current product designs, rewritten as rules with code. Use four to six per screen.</p>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Pattern</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>Shell-in-shell</td><td><span>Dark outer shell, <code>10px</code> padding, lighter canvas inside; inner radius is outer minus padding.</span></td></tr>
+            <tr><td>P2</td><td>Tonal cards</td><td><span>One hue family per card, never a new saturated colour for each.</span></td></tr>
+            <tr><td>P3</td><td>Dimmed decimals</td><td><span>Cents and units in a lighter ink: <code>$1,842.<span style="opacity:.45">56</span></code></span></td></tr>
+            <tr><td>P4</td><td>Delta pill</td><td><span>Tinted pill, arrow, tabular figures, for change versus last period.</span></td></tr>
+            <tr><td>P5</td><td>Segmented meter</td><td><span>Eight to sixteen capsules instead of a thin smooth bar.</span></td></tr>
+            <tr><td>P6</td><td>Hatched projection</td><td><span>A 45° hatch means “planned, not real yet”.</span></td></tr>
+            <tr><td>P7</td><td>Dissolving hero gradient</td><td><span>Saturated gradient that ends in the canvas colour, cards overlapping it.</span></td></tr>
+            <tr><td>P8</td><td>Mixed-weight headline</td><td><span>Key phrase bold, the rest regular, a muted last clause.</span></td></tr>
+            <tr><td>P9</td><td>Dark pill or chip</td><td><span>Tooltip and transport share one near-black. One per view.</span></td></tr>
+            <tr><td>P10</td><td>Floating pill nav</td><td><span>Detached dock; only the active tab shows icon and label.</span></td></tr>
+            <tr><td>P11</td><td>Round icon button</td><td><span><code>44px</code> circle; black for primary, white with a hairline for secondary.</span></td></tr>
+            <tr><td>P12</td><td>Typographic state</td><td><span>Active text full ink, the rest recedes. Colour changes, weight doesn’t.</span></td></tr>
+          </tbody>
+        </table>
+        <p class="open"><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-patterns/SKILL.md">Patterns with code</a> · <a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/design-recipes/SKILL.md">Recipes by product type</a> · <a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/references/reference-analysis.md">The 17-shot study</a></p>
+      </div>
+    </section>
+
     <section id="skills">
       <div class="wrap">
         <div class="head">
-          <div><span class="mono">Reference</span><h2>Thirteen skills, one job each.</h2></div>
+          <div><span class="mono">Reference</span><h2>Fifteen skills, one job each.</h2></div>
           <p>The root <a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/SKILL.md">SKILL.md</a> routes to these. Nothing else loads until it is needed.</p>
         </div>
 
@@ -208,6 +230,8 @@
             <tbody>
               <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/anti-ai-slop/SKILL.md">anti-ai-slop</a></td><td>The design lock and twelve generated-UI tells, each with a replacement</td></tr>
               <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/apple-principles/SKILL.md">apple-principles</a></td><td>Apple’s eight principles, translated to web, mobile and desktop stacks</td></tr>
+              <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/design-recipes/SKILL.md">design-recipes</a></td><td>Starting points by product type: palette, type, signature, patterns</td></tr>
+              <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-patterns/SKILL.md">craft-patterns</a></td><td>Twelve UI patterns with code</td></tr>
               <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-surfaces/SKILL.md">craft-surfaces</a></td><td>Concentric radii, hairlines, layered shadows, blur only on floating chrome</td></tr>
               <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-typography/SKILL.md">craft-typography</a></td><td>Pairing, tracking, measure, <code>tabular-nums</code>, wrapping</td></tr>
               <tr><td><a href="https://github.com/programmistpotato/Apple-Design-Skill/blob/main/skills/craft-color/SKILL.md">craft-color</a></td><td>Neutral canvas, one accent, soft ink, dark mode, contrast</td></tr>
@@ -244,28 +268,26 @@
 
   <script>
     var EXAMPLES = [
-      { dir: 'examples/01-landing-hero', before: 0, after: 100, notes: [
-        ['Copy', 'A concrete outcome replaces a headline about “workflows”.'],
-        ['Structure', 'Three emoji cards become ledger rows with one metric each.'],
-        ['Surface', 'Neutral canvas and one accent instead of a three-stop gradient.'] ] },
-      { dir: 'examples/02-destructive-dialog', before: 0, after: 100, notes: [
-        ['Wording', 'The title names the object; buttons name the verb.'],
-        ['Safety', 'Cancel is focused first, and the dialog says what is lost.'],
-        ['Geometry', 'Opaque surface, concentric radii, a visible focus ring.'] ] },
-      { dir: 'examples/03-metrics-card', before: 36, after: 100, notes: [
-        ['Numbers', 'Tabular figures, right-aligned, so columns scan.'],
-        ['Depth', 'A hairline replaces a 40px shadow and backdrop blur.'],
-        ['Motion', 'No pulsing badge, no row scaling on hover.'] ] }
+      { file: 'examples/finance-dashboard.html', title: 'Finance · Marlow', notes: [
+        ['Structure', 'A dark shell and an inner canvas, with the hero gradient dissolving into the cards.'],
+        ['Numbers', 'Dimmed cents, tinted delta pills, a hatched forecast month.'],
+        ['Try', 'Switch Quarter and Year, hover or tab onto a bar.'] ] },
+      { file: 'examples/plant-care-mobile.html', title: 'Productivity · Fernwell', notes: [
+        ['Colour', 'One tint family per card; every action is the same near-black.'],
+        ['Navigation', 'A floating dock expands only the active tab.'],
+        ['Try', 'Mark tasks done, change tabs, pick a day, select a bar.'] ] },
+      { file: 'examples/meeting-transcript.html', title: 'AI assistant · Margin', notes: [
+        ['Type as state', 'Past text recedes, the current line is full ink, weight never changes.'],
+        ['Chrome', 'One dark floating transport pill; everything else is quiet.'],
+        ['Try', 'Press Play or Space, click a line or the waveform.'] ] }
     ];
     var tabs = document.querySelectorAll('.tab');
     function show(i) {
       var e = EXAMPLES[i];
-      document.getElementById('frameBefore').src = e.dir + '/before.html';
-      document.getElementById('frameAfter').src = e.dir + '/after.html';
-      document.getElementById('scoreBefore').textContent = 'Audit ' + e.before + '/100';
-      document.getElementById('scoreAfter').textContent = 'Audit ' + e.after + '/100';
+      document.getElementById('frame').src = e.file;
+      document.getElementById('exTitle').textContent = e.title;
       document.getElementById('notes').innerHTML = e.notes.map(function (n) { return '<div><strong>' + n[0] + '</strong>' + n[1] + '</div>'; }).join('');
-      document.getElementById('openLinks').innerHTML = 'Open <a href="' + e.dir + '/before.html">before</a> · <a href="' + e.dir + '/after.html">after</a> · <a href="examples/README.md">annotated changes</a>';
+      document.getElementById('openLinks').innerHTML = '<a href="' + e.file + '">Open full page</a> · <a href="examples/README.md">What to notice</a>';
       tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); });
     }
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });

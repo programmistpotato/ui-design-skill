@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margin — meeting transcript (Apple Design Skill example)</title>
+  <!--
+    <design-lock>
+    1. Direction: Editorial AI Canvas (typography is the state machine, chrome stays quiet)
+    2. Type pair: system grotesque 26px reading size, tight tracking x mono timestamps
+    3. Palette: Mist gradient #8FA3F2 -> #F1C9A5 / Sheet #FBFBFC / Ink #14161B / Accent #4F6BF0 / Rec #E5484D
+    4. Rhythm: wide reading column, narrow icon rail, floating dark transport pill
+    5. Signature beat: the active line sharpens to full ink; past and future lines recede
+    </design-lock>
+    Patterns used (skills/craft-patterns): P12 typographic state, P7 gradient frame, P9 dark transport pill,
+    P11 round icon buttons, P4 inline AI pill, floating picture tiles at the edges.
+  -->
+  <style>
+    :root {
+      --sheet: #FBFBFC; --ink: #14161B; --ink-2: #6B7280; --ink-3: #B4B9C2; --rim: #E6E8EC;
+      --accent: #4F6BF0; --rec: #E5484D; --live: #2FBF71;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --r-frame: 28px; --pad-frame: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; min-height: 100vh; padding: clamp(12px, 3vw, 40px); display: grid; place-items: center; color: var(--ink); -webkit-font-smoothing: antialiased;
+      background: linear-gradient(135deg, #8FA3F2 0%, #B9B8E8 40%, #F1C9A5 100%); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+    .mono { font: 11.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .03em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    .app { width: min(1080px, 100%); height: min(720px, 92vh); background: var(--sheet); border-radius: var(--r-frame); box-shadow: 0 0 0 1px rgba(20,22,27,.06), 0 40px 80px rgba(40,40,90,.25); display: grid; grid-template-columns: 64px 1fr; overflow: hidden; position: relative; }
+    .rail { border-right: 1px solid var(--rim); display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 10px; }
+    .rail .logo { width: 34px; height: 34px; border-radius: 11px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; margin-bottom: 14px; letter-spacing: -0.04em; }
+    .rbtn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+    .rbtn:hover { background: #F0F2F5; }
+    .rbtn.on { background: var(--accent); color: #fff; }
+    svg.i { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--rim); }
+    .head h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .rec { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rim); font-size: 12.5px; font-weight: 500; }
+    .rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rec); }
+    .spacer { flex: 1; }
+    .search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 999px; background: #F2F4F7; color: var(--ink-2); font-size: 13px; min-width: 190px; }
+    .search svg { width: 15px; height: 15px; }
+    .btn-dark { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; transition: transform 160ms var(--ease); }
+    .btn-dark:active { transform: scale(0.97); }
+
+    /* P12 typographic state: dim past/future, full-ink active */
+    .read { flex: 1; overflow-y: auto; padding: 36px clamp(22px, 6vw, 92px) 140px; scroll-behavior: smooth; }
+    .line { display: grid; grid-template-columns: 40px 1fr 64px; gap: 16px; padding: 14px 0; border: 0; background: none; text-align: left; width: 100%; border-radius: 14px; }
+    .line .who { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; filter: saturate(.4); opacity: .55; transition: opacity 260ms var(--ease), filter 260ms var(--ease); }
+    .line p { font-size: 26px; line-height: 1.3; letter-spacing: -0.025em; font-weight: 500; color: var(--ink-3); text-wrap: pretty; transition: color 260ms var(--ease); }
+    .line p b { font-weight: 700; color: inherit; }
+    .line .mono { text-align: right; padding-top: 10px; }
+    .line.past p { color: #9AA1AD; }
+    .line.active p { color: var(--ink); }
+    .line.active .who { opacity: 1; filter: none; }
+    .line:hover p { color: #5B6270; } .line.active:hover p { color: var(--ink); }
+    /* P4 inline AI pill */
+    .ai { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; margin: 0 4px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: 0; vertical-align: 3px; border: 0; transition: transform 160ms var(--ease); }
+    .ai:active { transform: scale(0.97); }
+
+    /* P9 dark transport pill, floating */
+    .transport { position: absolute; left: 88px; right: 24px; bottom: 22px; height: 64px; border-radius: 32px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 22px; box-shadow: 0 14px 30px rgba(20,22,27,.3); }
+    .tc { font: 12px ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.65); min-width: 38px; }
+    .scrub { position: relative; flex: 1; height: 36px; cursor: pointer; display: flex; align-items: center; gap: 3px; }
+    .scrub i { flex: 1; border-radius: 2px; background: rgba(255,255,255,.22); height: 10px; transition: background-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .scrub i.t { height: 18px; } .scrub i.on { background: #fff; }
+    .scrub .flag { position: absolute; top: -2px; width: 3px; height: 40px; border-radius: 2px; background: var(--live); pointer-events: none; }
+    .scrub:focus-visible { outline-color: #fff; border-radius: 12px; }
+    .tbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
+    .tbtn:hover { background: rgba(255,255,255,.2); } .tbtn:active { transform: scale(0.95); }
+    .tbtn.play { background: #fff; color: var(--ink); }
+    .tbtn:focus-visible { outline-color: #fff; }
+
+    /* floating picture tile, edge-anchored */
+    .tile { position: absolute; right: 22px; top: 82px; width: 150px; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 4px #fff, 0 10px 24px rgba(20,22,27,.18); background: linear-gradient(160deg, #F3D5B5, #D7A98B); display: grid; place-items: end start; padding: 8px; }
+    .tile span { background: rgba(20,22,27,.7); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+    .tile::before { content: ""; position: absolute; left: 50%; top: 40%; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; background: #F9E4D0; box-shadow: 0 46px 0 20px #F9E4D0; opacity: .85; }
+
+    @media (min-width: 761px) { .read { padding-right: 196px; } }
+    @media (max-width: 760px) { .app { grid-template-columns: 1fr; } .rail { display: none; } .transport { left: 14px; } .tile, .search { display: none; } .line p { font-size: 20px; } .line { grid-template-columns: 34px 1fr; } .line .mono { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .read { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke-width="3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.5-3 3-4.5 5.5-4.5s5 1.5 5.5 4.5M16 6.5a3 3 0 0 1 0 5.6M18 14.8c1.6.6 2.6 1.9 3 4.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="rail" aria-label="Navigation">
+      <div class="logo" aria-hidden="true">M</div>
+      <button class="rbtn on" type="button" aria-label="Meetings" aria-current="page"><svg class="i"><use href="#i-home"/></svg></button>
+      <button class="rbtn" type="button" aria-label="People"><svg class="i"><use href="#i-people"/></svg></button>
+      <button class="rbtn" type="button" aria-label="Library"><svg class="i"><use href="#i-folder"/></svg></button>
+      <button class="rbtn" type="button" aria-label="Settings" style="margin-top:auto"><svg class="i"><use href="#i-gear"/></svg></button>
+    </aside>
+
+    <section class="main">
+      <header class="head">
+        <h1>Design review · Tuesday sync</h1>
+        <span class="rec"><i aria-hidden="true"></i>Recorded</span>
+        <span class="spacer"></span>
+        <label class="search"><svg class="i"><use href="#i-search"/></svg><span>Search transcript</span></label>
+        <button class="btn-dark" type="button">Add to tasks</button>
+      </header>
+
+      <div class="read" id="read" aria-label="Transcript" role="log"></div>
+      <div class="tile" aria-label="Speaker video: Jenny"><span>Jenny Wilson</span></div>
+
+      <div class="transport" role="group" aria-label="Playback">
+        <span class="tc" id="tcNow">00:00</span>
+        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="flag" id="flag"></span></div>
+        <span class="tc" id="tcEnd">00:48</span>
+        <button class="tbtn" type="button" id="back" aria-label="Previous line"><svg class="i"><use href="#i-back"/></svg></button>
+        <button class="tbtn play" type="button" id="play" aria-label="Play"><svg class="i" id="playIcon"><use href="#i-play"/></svg></button>
+        <button class="tbtn" type="button" id="fwd" aria-label="Next line"><svg class="i"><use href="#i-fwd"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var LINES = [
+        { who: 'OK', c: '#7B8BEF', t: 0,  d: 8, html: 'Wait, are we sticking to the <b>current brand guide</b> or making changes?' },
+        { who: 'NS', c: '#14161B', t: 8,  d: 12, html: 'For now, let’s stay with the <b>current style</b>. It’ll keep us on schedule. <button class="ai" type="button">Analyze with AI</button> We can adjust later.' },
+        { who: 'OK', c: '#7B8BEF', t: 20, d: 9, html: 'Okay, I’ll send a prototype by <b>Wednesday</b> and a short communication plan.' },
+        { who: 'NS', c: '#14161B', t: 29, d: 10, html: 'Great. Once I see the design, I’ll <b>double-check it against the guide</b> and share comments.' },
+        { who: 'JW', c: '#D98A5B', t: 39, d: 9, html: 'Perfect, the action items are clear. I’ll <b>finalize the timeline</b> and send it today.' }
+      ];
+      var TOTAL = 48, now = 0, playing = false, timer = null, active = -1;
+      var read = document.getElementById('read'), scrub = document.getElementById('scrub'), flag = document.getElementById('flag');
+      var playBtn = document.getElementById('play'), playIcon = document.getElementById('playIcon');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function mmss(s) { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+      // build lines
+      LINES.forEach(function (l, i) {
+        var el = document.createElement('div'); el.className = 'line'; el.setAttribute('role', 'button'); el.tabIndex = 0;
+        el.innerHTML = '<span class="who" style="background:' + l.c + '">' + l.who + '</span><p>' + l.html + '</p><span class="mono">' + mmss(l.t) + '</span>';
+        el.addEventListener('click', function (e) { if (e.target.closest('.ai')) return; seek(l.t); });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter') seek(l.t); });
+        read.appendChild(el);
+      });
+
+      // build waveform ticks
+      var N = 64; for (var i = 0; i < N; i++) { var t = document.createElement('i'); if (i % 8 === 0) t.className = 't'; scrub.insertBefore(t, flag); }
+      var ticks = scrub.querySelectorAll('i');
+
+      function render() {
+        var idx = -1; LINES.forEach(function (l, i) { if (now >= l.t) idx = i; });
+        var rows = read.querySelectorAll('.line');
+        rows.forEach(function (r, i) { r.classList.toggle('active', i === idx); r.classList.toggle('past', i < idx); });
+        if (idx !== active && idx >= 0) { active = idx; rows[idx].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+        var pct = now / TOTAL;
+        ticks.forEach(function (t, i) { t.classList.toggle('on', i / N < pct); });
+        flag.style.left = 'calc(' + (pct * 100) + '% - 1px)';
+        document.getElementById('tcNow').textContent = mmss(now);
+        document.getElementById('tcEnd').textContent = mmss(TOTAL);
+        scrub.setAttribute('aria-valuenow', Math.round(pct * 100));
+      }
+
+      function seek(s) { now = Math.max(0, Math.min(TOTAL - 0.01, s)); render(); }
+      function setPlaying(p) {
+        playing = p; clearInterval(timer);
+        playIcon.firstElementChild.setAttribute('href', p ? '#i-pause' : '#i-play');
+        playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play');
+        if (p) timer = setInterval(function () { now += 0.25; if (now >= TOTAL) { now = 0; active = -1; setPlaying(false); } render(); }, 250);
+      }
+      playBtn.addEventListener('click', function () { setPlaying(!playing); });
+      document.getElementById('back').addEventListener('click', function () { var i = Math.max(0, active - 1); seek(LINES[i].t); });
+      document.getElementById('fwd').addEventListener('click', function () { var i = Math.min(LINES.length - 1, active + 1); seek(LINES[i].t); });
+      scrub.addEventListener('click', function (e) { var r = scrub.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); });
+      scrub.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') seek(now + 3); if (e.key === 'ArrowLeft') seek(now - 3); });
+      document.addEventListener('keydown', function (e) { if (e.code === 'Space' && !e.target.closest('button,[role=slider]')) { e.preventDefault(); setPlaying(!playing); } });
+
+      seek(9);   // start on the second line so the hierarchy is visible immediately
+    })();
+  </script>
+</body>
+</html>

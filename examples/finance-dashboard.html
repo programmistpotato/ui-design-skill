@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marlow — personal finance dashboard (Apple Design Skill example)</title>
+  <!--
+    <design-lock>
+    1. Direction: Warm Bento (shell-in-shell, hero gradient dissolving into canvas)
+    2. Type pair: system grotesque, tight display (-0.03em) x tabular figures x mono labels
+    3. Palette: Shell #17120F / Canvas #F5F1EB / Card #FFFFFF / Ink #1B1714 / Accent #E8582F (+ tint #FBE4DA)
+    4. Rhythm: hero on gradient -> 7/5 bento with unequal card heights -> ledger list
+    5. Signature beat: bars rise once on load; hover tooltip follows the bar
+    </design-lock>
+    Patterns used (skills/craft-patterns): P1 shell-in-shell, P3 dimmed decimals, P4 delta pill,
+    P5 segmented meter, P6 hatched projection bars, P7 dissolving hero gradient, P9 black tooltip.
+  -->
+  <style>
+    :root {
+      --page: #E7E2DA; --shell: #17120F; --canvas: #F5F1EB; --card: #FFFFFF;
+      --ink: #1B1714; --ink-2: #6F675E; --ink-3: #A39A8F; --rim: #ECE6DD;
+      --accent: #E8582F; --accent-tint: #FBE4DA; --up: #12794B; --up-tint: #DDF3E7; --down: #B42318; --down-tint: #FBE3E0;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --r-shell: 30px; --pad-shell: 10px; --r-canvas: calc(var(--r-shell) - var(--pad-shell));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; padding: clamp(12px, 3vw, 40px); -webkit-font-smoothing: antialiased; line-height: 1.45; }
+    h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; font-weight: 600; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+    .mono { font: 11.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+    .num { font-variant-numeric: tabular-nums; }
+    .dim { color: var(--ink-3); }
+
+    /* P1 shell-in-shell: outer radius 30, padding 10 -> inner radius 20 */
+    .shell { max-width: 1180px; margin: 0 auto; background: var(--shell); border-radius: var(--r-shell); padding: var(--pad-shell); box-shadow: 0 1px 2px rgba(23,18,15,.12), 0 30px 60px rgba(23,18,15,.18); }
+    .canvas { background: var(--canvas); border-radius: var(--r-canvas); overflow: hidden; position: relative; }
+
+    /* P7 hero gradient dissolves into canvas */
+    .hero { position: relative; padding: 22px clamp(20px, 3.4vw, 40px) 120px; background: linear-gradient(180deg, #E8582F 0%, #F08E5F 38%, #F7C9A7 68%, var(--canvas) 100%); color: #fff; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { font-weight: 700; letter-spacing: -0.03em; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+    .logo i { width: 22px; height: 22px; border-radius: 7px; background: #fff; display: inline-block; position: relative; }
+    .logo i::after { content: ""; position: absolute; inset: 6px; border-radius: 3px; background: var(--accent); }
+    .nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.22); }
+    .nav button { border: 0; background: transparent; color: #fff; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; font-weight: 500; transition: background-color 160ms var(--ease); }
+    .nav button[aria-current="page"] { background: rgba(255,255,255,.95); color: var(--ink); }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--shell); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; border: 2px solid rgba(255,255,255,.7); }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; margin-top: 44px; }
+    .hero p.kick { font-size: 14px; opacity: .88; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.04; }
+    .hero h1 span { opacity: .65; font-weight: 500; }
+    .cta { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .btn { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; font-size: 14.5px; font-weight: 600; transition: transform 180ms var(--ease); }
+    .btn:active { transform: scale(0.97); }
+    .btn.dark { background: var(--shell); color: #fff; }
+    .btn.light { background: #fff; color: var(--ink); }
+    /* hero side: safe-to-spend with P5 segmented meter */
+    .safe { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); border-radius: 18px; padding: 16px 18px; }
+    .safe .mono { color: rgba(255,255,255,.85); }
+    .safe strong { display: block; font-size: 30px; letter-spacing: -0.03em; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+    .seg { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+    .seg i { height: 22px; border-radius: 6px; background: rgba(255,255,255,.28); }
+    .seg i.on { background: #fff; }
+
+    /* P2 bento with unequal heights, pulled up over the gradient */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding: 0 clamp(14px, 2.4vw, 28px) 28px; margin-top: -76px; position: relative; }
+    .card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 0 0 1px rgba(27,23,20,.04), 0 1px 2px rgba(27,23,20,.04); min-width: 0; }
+    .c-over { grid-column: span 7; } .c-cats { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: transparent; box-shadow: none; padding: 0; }
+    .c-act { grid-column: span 7; } .c-goal { grid-column: span 5; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .card-head h2 { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); }
+    .seg-ctl { display: flex; padding: 3px; border-radius: 999px; background: var(--canvas); }
+    .seg-ctl button { border: 0; background: transparent; min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+    .seg-ctl button[aria-pressed="true"] { background: var(--shell); color: #fff; }
+    .big { font-size: 38px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+    .big small { color: var(--ink-3); font-size: inherit; font-weight: 600; }
+    /* P4 delta pill */
+    .pill { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pill.up { background: var(--up-tint); color: var(--up); } .pill.down { background: var(--down-tint); color: var(--down); }
+
+    /* bar chart: P6 hatched projection, P9 tooltip */
+    .chart { position: relative; height: 190px; margin-top: 18px; display: flex; align-items: flex-end; gap: 6px; }
+    .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; border-radius: 8px; }
+    .bar b { display: block; width: 100%; border-radius: 8px; background: var(--shell); height: 0; transition: height 700ms var(--ease), background-color 160ms var(--ease); }
+    .bar.proj b { background: repeating-linear-gradient(45deg, #D9D2C7 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #D9D2C7; }
+    .bar:hover b, .bar:focus-visible b { background: var(--accent); }
+    .bar:focus-visible { outline-offset: 3px; }
+    .bar span { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font: 11px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+    .tip { position: absolute; z-index: 2; pointer-events: none; background: var(--shell); color: #fff; border-radius: 12px; padding: 7px 11px; font-size: 12.5px; white-space: nowrap; opacity: 0; transform: translate(-50%, 6px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); font-variant-numeric: tabular-nums; }
+    .tip.show { opacity: 1; transform: translate(-50%, 0); }
+    .chart-foot { height: 22px; }
+
+    .cat { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1px rgba(27,23,20,.04); }
+    .cat:nth-child(1) { background: var(--accent-tint); }
+    .cat .mono { display: block; margin-bottom: 14px; }
+    .cat .amt { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .cat .pill { margin-top: 8px; }
+
+    .list { margin-top: 10px; }
+    .row { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--rim); }
+    .row:first-child { border-top: 0; }
+    .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--canvas); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--ink-2); }
+    .row h3 { font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; }
+    .row p { font-size: 12.5px; color: var(--ink-3); }
+    .row .a { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 14.5px; text-align: right; }
+    .row .a.in { color: var(--up); }
+
+    .goal { margin-top: 16px; }
+    .goal + .goal { margin-top: 18px; }
+    .goal-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+    .goal .seg { grid-template-columns: repeat(16, 1fr); gap: 3px; }
+    .goal .seg i { height: 16px; background: var(--canvas); border-radius: 5px; }
+    .goal .seg i.on { background: var(--shell); }
+    .goal:nth-child(3) .seg i.on { background: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; margin-top: 28px; }
+      .nav { display: none; }
+      .c-over, .c-cats, .c-act, .c-goal { grid-column: span 12; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="canvas">
+      <header class="hero">
+        <div class="topbar">
+          <div class="logo"><i aria-hidden="true"></i>Marlow</div>
+          <nav class="nav" aria-label="Primary">
+            <button type="button" aria-current="page">Overview</button>
+            <button type="button">Accounts</button>
+            <button type="button">Budgets</button>
+            <button type="button">Reports</button>
+          </nav>
+          <div class="avatar" aria-label="Signed in as Nadia R.">NR</div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="kick">Thursday, 3 December</p>
+            <h1>Good morning, Nadia. <span>You’re $412 under budget.</span></h1>
+            <div class="cta">
+              <button class="btn dark" type="button">Move money</button>
+              <button class="btn light" type="button">Pay a bill</button>
+            </div>
+          </div>
+          <div class="safe">
+            <span class="mono">Safe to spend until payday</span>
+            <strong>$1,086<span style="opacity:.6">.40</span></strong>
+            <div class="seg" id="heroSeg" aria-hidden="true"></div>
+            <p style="font-size:12.5px;margin-top:10px;opacity:.9">Payday in 6 days · 9 of 14 days elapsed</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card c-over" aria-labelledby="ov">
+          <div class="card-head">
+            <h2 id="ov">Spending overview</h2>
+            <div class="seg-ctl" role="group" aria-label="Range">
+              <button type="button" aria-pressed="false" data-range="q">Quarter</button>
+              <button type="button" aria-pressed="true" data-range="y">Year</button>
+            </div>
+          </div>
+          <div class="big" id="bigTotal">$1,842<small>.56</small></div>
+          <span class="pill down" id="bigDelta">&#9662; 2.48% vs. last month</span>
+          <div class="chart" id="chart" role="list" aria-label="Monthly spending"></div>
+          <div class="chart-foot"></div>
+          <div class="tip" id="tip" role="status"></div>
+        </section>
+
+        <div class="c-cats" aria-label="Top categories">
+          <div class="cat"><span class="mono">Groceries</span><div class="amt">$604<span class="dim">.36</span></div><span class="pill up">&#9652; 2.46%</span></div>
+          <div class="cat"><span class="mono">Dining</span><div class="amt">$206<span class="dim">.48</span></div><span class="pill down">&#9662; 2.62%</span></div>
+          <div class="cat"><span class="mono">Transport</span><div class="amt">$182<span class="dim">.44</span></div><span class="pill up">&#9652; 0.83%</span></div>
+          <div class="cat"><span class="mono">Subscriptions</span><div class="amt">$96<span class="dim">.00</span></div><span class="pill down">&#9662; 1.10%</span></div>
+        </div>
+
+        <section class="card c-act" aria-labelledby="ac">
+          <div class="card-head"><h2 id="ac">Recent activity</h2><span class="mono">Today</span></div>
+          <div class="list">
+            <div class="row"><div class="ico">Ad</div><div><h3>Adobe Creative Cloud</h3><p>Subscription · 09:42</p></div><div class="a">&minus;$59.99</div></div>
+            <div class="row"><div class="ico">Fr</div><div><h3>Freelance payout, Kestrel Studio</h3><p>Deposit · Yesterday</p></div><div class="a in">+$2,400.00</div></div>
+            <div class="row"><div class="ico">Ci</div><div><h3>Cinder Coffee</h3><p>Dining · Yesterday</p></div><div class="a">&minus;$7.80</div></div>
+            <div class="row"><div class="ico">Tr</div><div><h3>City Transit monthly pass</h3><p>Transport · 1 Dec</p></div><div class="a">&minus;$84.00</div></div>
+          </div>
+        </section>
+
+        <section class="card c-goal" aria-labelledby="gl">
+          <div class="card-head"><h2 id="gl">Goals</h2><span class="mono">2 active</span></div>
+          <div class="goal"><div class="goal-top"><strong>Emergency fund</strong><span class="num">$7,200 <span class="dim">/ $10,000</span></span></div><div class="seg" data-fill="72" data-n="16"></div></div>
+          <div class="goal"><div class="goal-top"><strong>Lisbon trip</strong><span class="num">$840 <span class="dim">/ $2,000</span></span></div><div class="seg" data-fill="42" data-n="16"></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var MONTHS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+      var YEAR = [1.1,1.35,1.2,1.5,1.4,1.7,1.55,1.85,1.6,1.9,1.84,1.5];   // $k; last 1 = projection
+      var QTR = [1.9,1.84,1.5];
+      var chart = document.getElementById('chart'), tip = document.getElementById('tip');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function fmt(k) { return '$' + (k * 1000).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+
+      function draw(data, labels, projFrom) {
+        chart.innerHTML = '';
+        var max = Math.max.apply(null, data) * 1.08;
+        data.forEach(function (v, i) {
+          var el = document.createElement('div');
+          el.className = 'bar' + (i >= projFrom ? ' proj' : '');
+          el.tabIndex = 0; el.setAttribute('role', 'listitem');
+          el.setAttribute('aria-label', labels[i] + ': ' + fmt(v) + (i >= projFrom ? ' (projected)' : ''));
+          el.innerHTML = '<b></b><span>' + labels[i] + '</span>';
+          chart.appendChild(el);
+          var b = el.firstChild, h = (v / max * 100) + '%';
+          if (reduce) b.style.height = h; else setTimeout(function () { b.style.height = h; }, 40 + i * 35);
+          function show() {
+            var cr = chart.getBoundingClientRect(), br = el.getBoundingClientRect();
+            tip.textContent = labels[i] + ' · ' + fmt(v) + (i >= projFrom ? ' (projected)' : '');
+            tip.style.left = (br.left - cr.left + br.width / 2 + chart.offsetLeft) + 'px';
+            tip.style.top = (chart.offsetTop + (br.height - (v / max) * br.height) - 38) + 'px';
+            tip.classList.add('show');
+          }
+          el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
+          el.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
+          el.addEventListener('blur', function () { tip.classList.remove('show'); });
+        });
+      }
+      draw(YEAR, MONTHS, 11);
+
+      document.querySelectorAll('[data-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-range]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          if (btn.dataset.range === 'q') draw(QTR, ['Oct','Nov','Dec'], 2); else draw(YEAR, MONTHS, 11);
+        });
+      });
+
+      function seg(el, n, fill) {
+        for (var i = 0; i < n; i++) { var s = document.createElement('i'); if (i < Math.round(n * fill / 100)) s.className = 'on'; el.appendChild(s); }
+      }
+      seg(document.getElementById('heroSeg'), 14, 64);
+      document.querySelectorAll('.goal .seg').forEach(function (el) { seg(el, +el.dataset.n, +el.dataset.fill); });
+    })();
+  </script>
+</body>
+</html>

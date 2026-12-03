@@ -20,25 +20,26 @@ git clone https://github.com/programmistpotato/Apple-Design-Skill.git .agents/sk
 
 ## How it works
 
-1. **Design lock.** Before any UI code, the agent writes five lines: direction, type pair, five colour tokens, section rhythm, one signature motion. See [SKILL.md](./SKILL.md).
-2. **Focused skills.** The root skill routes to thirteen sub-skills of under 50 lines each. Only the relevant ones are loaded.
-3. **Static audit.** [`scripts/audit_design_craft.py`](./scripts/audit_design_craft.py) checks files for known problems with no LLM tokens spent.
+1. **Pick a recipe.** [`design-recipes`](./skills/design-recipes/SKILL.md) maps a product type (finance, health, AI assistant, logistics, education…) to a palette, type approach and signature element.
+2. **Write a design lock.** Five lines before any markup: direction, type pair, five colour tokens, section rhythm, one signature motion. See [SKILL.md](./SKILL.md).
+3. **Compose with patterns.** [`craft-patterns`](./skills/craft-patterns/SKILL.md) holds twelve patterns with code: shell-in-shell, tonal cards, dimmed decimals, segmented meters, floating dock and more.
+4. **Audit.** [`scripts/audit_design_craft.py`](./scripts/audit_design_craft.py) checks files for known problems without spending model tokens.
+
+The patterns and palettes come from a study of 17 current product designs: [references/reference-analysis.md](./references/reference-analysis.md).
 
 ## Examples
 
-Three before/after pairs in [`examples/`](./examples/). Each *before* is typical unconstrained output; each *after* applies the skills. Plain HTML, no build step.
+Three complete, interactive designs in [`examples/`](./examples/). Plain HTML, no build step. Each starts with its design lock and lists the patterns it uses.
 
-| Example | Before → after |
+| Example | What it shows |
 | :--- | :--- |
-| [Landing hero](./examples/01-landing-hero/) | Gradient, buzzwords and three emoji cards → a warm editorial layout with one accent, concrete copy and ledger rows |
-| [Destructive dialog](./examples/02-destructive-dialog/) | "Are you sure? Yes / No" → a named object, a named verb, a safe default and a focus ring |
-| [Metrics card](./examples/03-metrics-card/) | Proportional digits, blur and a heavy shadow → tabular figures, a hairline and concentric radii |
-
-[`examples/README.md`](./examples/README.md) lists every change next to the rule behind it.
+| [Finance dashboard](./examples/finance-dashboard.html) | Shell-in-shell, hero gradient that dissolves into the canvas, dimmed cents, delta pills, hatched forecast bars with tooltips |
+| [Plant care mobile app](./examples/plant-care-mobile.html) | Three screens: tonal cards, segmented meters, mixed-weight headlines, a floating dock that expands only the active tab |
+| [Meeting transcript](./examples/meeting-transcript.html) | Typographic state (past text recedes, current line is full ink), inline AI pill, floating transport pill with a waveform scrubber |
 
 ```bash
-python3 scripts/audit_design_craft.py examples/*/before.html   # 12/100 average
-python3 scripts/audit_design_craft.py examples/*/after.html    # 100/100
+open examples/finance-dashboard.html
+python3 scripts/audit_design_craft.py examples --strict
 ```
 
 ## Skills
@@ -54,6 +55,8 @@ python3 scripts/audit_design_craft.py examples/*/after.html    # 100/100
 | [craft-color](./skills/craft-color/SKILL.md) | Neutral canvas, one accent, soft ink, dark mode, contrast |
 | [craft-motion](./skills/craft-motion/SKILL.md) | Springs, one focal beat, scale floors, reduced motion |
 | [craft-layout](./skills/craft-layout/SKILL.md) | Rhythm, spacing scale, hit targets, layout shift |
+| [design-recipes](./skills/design-recipes/SKILL.md) | Starting points by product type: palette, type, signature, patterns |
+| [craft-patterns](./skills/craft-patterns/SKILL.md) | Twelve UI patterns with code |
 | [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | Layered glass, shape morphing, 3D stages, instrument controls |
 | [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | Six blocking WCAG 2.2 checks and plain, verb-led UI copy |
 
@@ -66,7 +69,7 @@ python3 scripts/audit_design_craft.py examples/*/after.html    # 100/100
 | [design-variants](./skills/design-variants/SKILL.md) | Two or three structurally different directions, not colour swaps |
 | [explain-craft](./skills/explain-craft/SKILL.md) | Why an interface reads as considered or generated, in measurable terms |
 
-Background reading: [award-patterns-and-directions.md](./references/award-patterns-and-directions.md), loaded only on request.
+Background reading: [reference-analysis.md](./references/reference-analysis.md) (evidence for the patterns) and [award-patterns-and-directions.md](./references/award-patterns-and-directions.md), loaded only on request.
 
 ## Auditor
 

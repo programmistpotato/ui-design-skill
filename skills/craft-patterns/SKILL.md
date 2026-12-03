@@ -1,0 +1,74 @@
+---
+name: craft-patterns
+description: >-
+  Twelve reusable UI patterns that separate polished product design from default
+  templates: shell-in-shell, tonal cards, dimmed decimals, delta pills, segmented
+  meters, hatched projections, dissolving hero gradients, mixed-weight headlines,
+  dark transport pills, floating pill navigation, round icon buttons and
+  typographic state. Use when composing dashboards, mobile screens or app UI.
+  Skip for pure style tokens (colour, type scale).
+---
+
+# Craft: UI Patterns (P1–P12)
+
+Derived from studying 17 current product-design shots (see [reference-analysis](../../references/reference-analysis.md)). Each pattern is structural, so apply it to your own brand, never to someone else's layout. Working code: [examples/](../../examples/).
+
+Pick **four to six** per screen. All twelve at once is its own kind of template.
+
+| # | Pattern | Use for | Core rule |
+| :--- | :--- | :--- | :--- |
+| P1 | **Shell-in-shell** | App frames, dashboards | Dark or neutral outer shell, `8–12px` padding, lighter inner canvas. Inner radius = outer − padding |
+| P2 | **Tonal cards** | Lists of tasks, courses, plans | One hue family per card (sage, lilac, blush), icon chip in white `75%`. Never a different saturated colour per card |
+| P3 | **Dimmed decimals** | Money, metrics | Wrap cents or units in a lighter ink: `$1,842<span class=dim>.56</span>` |
+| P4 | **Delta pill** | Trend vs. previous period | `22px` pill, tinted bg + saturated text, arrow glyph, `tabular-nums` |
+| P5 | **Segmented meter** | Quota, progress, battery | `8–16` discrete capsules (`radius 6–9px`, `3–4px` gap). Never a thin smooth bar |
+| P6 | **Hatched projection** | Forecast, planned, remaining | `repeating-linear-gradient(45deg, …)` hairline fill + inset rim for "not real yet" |
+| P7 | **Dissolving hero gradient** | Dashboard top, onboarding | Saturated gradient fades **into the canvas colour** so cards overlap it with `-72px` margin |
+| P8 | **Mixed-weight headline** | Screen titles | One sentence: key phrase `700`, rest `400`, optional muted last clause |
+| P9 | **Dark pill / chip** | Tooltips, transport, tags | Near-black `#14161B`, white text, `12px` radius (tooltip) or full pill (transport). One per view |
+| P10 | **Floating pill nav** | Mobile bottom nav | Detached `64px` dark pill; only the active item expands to icon + label in a white pill |
+| P11 | **Round icon button** | Back, menu, search, notify | `44px` circle; black fill for primary, white + hairline for secondary |
+| P12 | **Typographic state** | Transcripts, steps, reading | Active text full ink, past/future `#9AA1AD`–`#B4B9C2`. Weight stays constant; colour carries state |
+
+## Snippets
+
+```css
+/* P1 shell-in-shell */
+.shell  { background:#17120F; border-radius:30px; padding:10px; }
+.canvas { background:#F5F1EB; border-radius:20px; }          /* 30 − 10 */
+
+/* P3 dimmed decimals + P4 delta pill */
+.dim { color:#A39A8F; }
+.pill { height:22px; padding:0 8px; border-radius:999px; font:600 12px system-ui; font-variant-numeric:tabular-nums; }
+.pill.up { background:#DDF3E7; color:#12794B; }
+
+/* P5 segmented meter */
+.seg   { display:grid; grid-template-columns:repeat(14,1fr); gap:4px; }
+.seg i { height:22px; border-radius:6px; background:rgba(0,0,0,.09); }
+.seg i.on { background:#1B1714; }
+
+/* P6 hatched projection */
+.proj { background:repeating-linear-gradient(45deg,#D9D2C7 0 2px,transparent 2px 6px); box-shadow:inset 0 0 0 1px #D9D2C7; }
+
+/* P7 dissolving hero */
+.hero { background:linear-gradient(180deg,#E8582F 0%,#F08E5F 38%,#F7C9A7 68%,var(--canvas) 100%); padding-bottom:120px; }
+.grid { margin-top:-76px; }
+
+/* P10 floating pill nav: only the active item shows its label */
+.dock button[aria-current] { background:#fff; color:#1D2420; padding:0 18px; }
+.dock button:not([aria-current]) .lbl { display:none; }
+
+/* P12 typographic state */
+.line p { color:#B4B9C2; transition:color 260ms cubic-bezier(.2,.8,.2,1); }
+.line.past p { color:#9AA1AD; } .line.active p { color:#14161B; }
+```
+
+## Misuse
+
+| Mistake | Fix |
+| :--- | :--- |
+| P2 with five unrelated hues | One family per screen, max three tints, plus ink |
+| P5 on a value that needs precision | Show the number beside the meter; the meter is a glance, not a readout |
+| P7 gradient behind body text | Gradient only behind the greeting and one summary; body content sits on the canvas |
+| P10 labels on every tab | Active-only labels; add `aria-label` to the rest |
+| P12 changing weight for state | Weight shifts reflow lines; change colour only |
