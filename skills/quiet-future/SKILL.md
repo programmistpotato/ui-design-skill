@@ -1,70 +1,51 @@
 ---
 name: quiet-future
 description: >-
-  The suite's default visual direction: Apple's clarity and restraint plus the
-  confident, friendly modernism of digital-first retail brands. Cool light
-  canvas, one ultramarine accent, tight medium-weight display type, large soft
-  radii, pill controls, one hand-drawn detail. Use when the user wants something
-  simple, light, futuristic, minimal or clear, or gives no style at all.
+  A flexible visual direction for clear, calm, contemporary UI. Use as a
+  starting point for a new interface when the brief leaves style open or asks
+  for a minimal, light direction. Adapt the theme to the domain and product.
 ---
 
 # Direction: Quiet Future
 
-Simple enough to understand in three seconds, precise enough to feel new, human enough that nobody suspects a generator.
+Set a clear priority with type, space, and calm surfaces. Let the product’s content and interactions supply its character.
 
-## Tokens
+## Starting tokens
 
 ```css
 :root {
-  --canvas: #F3F5F9;  --surface: #FFFFFF;  --tint: #E9EEFF;   --rim: #E3E7EE;
-  --ink: #0E1014;     --ink-2: #5D6472;    --ink-3: #A2A8B4;
-  --accent: #2B50FF;  --accent-ink: #FFFFFF;                    /* one accent, used sparingly */
-  --good: #0F8A5F;    --bad: #D33A2C;
-  --r-shell: 36px; --r-card: 28px; --r-inner: 16px; --r-pill: 999px;
-  --ease: cubic-bezier(0.32, 0.72, 0, 1);                       /* sheet-like spring feel */
-  --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;   /* web font: same look on every OS */
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --serif: "Instrument Serif", Georgia, serif;                                        /* one italic accent word, optional */
+  --canvas: #F3F5F9;
+  --surface: #FFFFFF;
+  --tint: #E9EEFF;
+  --rim: #E3E7EE;
+  --ink: #0E1014;
+  --ink-2: #5D6472;
+  --accent: #2B50FF;
+  --accent-ink: #FFFFFF;
+  --focus: #2B50FF;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --font: "Onest", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 ```
 
-## Type
+Map the roles to existing tokens where possible. Choose one strong accent for identity or action. Give status colors labels or icons and check contrast on their actual surface. Quiet Future works with other hues and with a dark theme when the brief calls for one.
 
-| Role | Size | Weight | Tracking | Leading |
-| :--- | :--- | :--- | :--- | :--- |
-| Display | `48–88px` | `500` | `-0.045em` | `0.95` |
-| Title | `24–32px` | `500` | `-0.03em` | `1.1` |
-| Body | `16–18px` | `400` | `-0.01em` | `1.45` |
-| Label | `11–12px` mono, uppercase | `400` | `+0.06em` | `1.3` |
+## Type and layout
 
-Weight `500` with tight tracking reads confident and light at once; `700` reads loud. Big numbers use `tabular-nums` and dimmed decimals.
+- Use medium-weight, slightly tightened display type on spacious screens. Use readable leading and normal tracking for forms, labels, and reading surfaces. Test Cyrillic or other scripts in the chosen font if the product uses them.
+- Use size, weight, and spacing to make the focal point obvious. Use mono sparingly for identifiers or timestamps. Align dynamic columns with tabular figures.
+- Group related information with space and a shared alignment. Add dividers or layers when they explain relationships. Use tighter density for repeated rows and more room where people read or make an important choice.
+- Choose radii for the project’s geometry. Soft inner and outer corners align well when the inner radius accounts for the inset.
+- Use one recognisable detail when it helps. An appointment grid organized by part of day or a well-labeled focus state can give the view a more specific identity than an illustration.
 
-Load Onest and JetBrains Mono as web fonts (both support Cyrillic) so the look survives Windows and Android; see [craft-typography](../craft-typography/SKILL.md) §3. One accent word may be set in Instrument Serif italic beside the hand-drawn detail, never more.
+## Motion and checks
 
-## Layout and surfaces
+Use [craft motion](../craft-motion/SKILL.md) for a brief transition that explains an action or change. Keep control feedback immediate, respect reduced motion, and make the result understandable in a static frame.
 
-* One focal element per view: a big number, a product, or one headline. Everything else steps back.
-* Large radii (`28px` cards, pills for every control); inner radius = outer minus padding.
-* White cards on the cool canvas, separated by space; one soft shadow `0 1px 2px rgba(14,16,20,.04), 0 12px 32px rgba(14,16,20,.06)` at most.
-* The accent appears in **one** filled object per view (primary button or hero card) plus small state marks.
-* Mono micro-labels (`NEXT PICKUP · 08:40`) give the "future" precision; no neon, no glow, no dark-by-default.
+- Can a new user identify the task and next step?
+- Does the page retain its hierarchy and readable content on a narrow screen?
+- Can users distinguish the active, focused, error, and disabled states?
+- Do the palette and type suit this product and its content?
 
-## The human detail
-
-Add exactly **one** hand-made element per page: a doodle, a sticker, an underline drawn with an SVG path, a slightly rotated tag. Draw it with a `2.5px` round stroke in the accent, imperfect on purpose. It signals that a person decided something.
-
-## Motion
-
-* `240–420ms` with `--ease`; things arrive from `translateY(8px)` and `opacity: 0`, never from `scale(0)`.
-* One signature beat per page (a number counting, a line sharpening, a tab expanding). Hover effects change colour, not size.
-* Respect `prefers-reduced-motion` and `prefers-reduced-transparency`.
-
-## Check before shipping
-
-- [ ] Can a first-time user say what this screen is for in three seconds?
-- [ ] Is there exactly one filled accent object?
-- [ ] Are there at most three text sizes outside the display?
-- [ ] Is there one human-made detail, and only one?
-- [ ] Would it still work in greyscale?
-
-Working examples: [examples/](../../examples/).
+See [working examples](../../examples/README.md) for variations.

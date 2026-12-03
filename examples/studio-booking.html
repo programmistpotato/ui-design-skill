@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln Room · Book a session</title>
+  <link rel="stylesheet" href="product-demos.css">
+</head>
+<body class="booking">
+  <!-- Design lock: time choice leads; clay palette and editorial type; native slot groups, inline confirmation. -->
+  <header class="demo-shell demo-bar">
+    <strong class="demo-brand">Kiln Room</strong>
+    <a href="../index.html#examples">All examples</a>
+  </header>
+  <main class="demo-shell demo-main">
+    <div class="demo-intro">
+      <h1>Find time for clay.</h1>
+      <p>Book a beginner wheel session at the studio in Plagwitz.</p>
+    </div>
+    <div class="split">
+      <form class="panel" id="booking">
+        <fieldset>
+          <legend>Choose a day</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="day" value="Fri 18 Sep" checked> Fri 18 Sep</label>
+            <label class="choice"><input type="radio" name="day" value="Sat 19 Sep"> Sat 19 Sep</label>
+            <label class="choice"><input type="radio" name="day" value="Sun 20 Sep"> Sun 20 Sep</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Available start times</legend>
+          <div class="choices" id="slots"></div>
+          <p class="notice" id="empty" hidden>No times left on this day. Choose another day to check availability.</p>
+        </fieldset>
+        <div class="actions"><button class="btn" type="submit" disabled>Reserve a seat</button></div>
+      </form>
+      <aside class="panel summary" aria-labelledby="class-title">
+        <span class="eyebrow">Studio workshop</span>
+        <h2 id="class-title">Wheel basics</h2>
+        <p>90 minutes with Mina. Clay, tools, and firing included.</p>
+        <strong class="mono">€42 per seat</strong>
+        <div class="booked" id="booked" hidden>
+          <h3 id="booked-title" tabindex="-1">Reservation preview</h3>
+          <p id="confirmation"></p>
+          <div class="actions"><button class="btn secondary" type="button" id="edit">Choose another time</button></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const availability = {
+      'Fri 18 Sep': ['16:00', '18:30'],
+      'Sat 19 Sep': ['10:30', '14:15', '16:00'],
+      'Sun 20 Sep': []
+    };
+    const booking = document.querySelector('#booking');
+    const slots = document.querySelector('#slots');
+    const empty = document.querySelector('#empty');
+    const reserve = booking.querySelector('button');
+    const booked = document.querySelector('#booked');
+    const title = document.querySelector('#booked-title');
+    const confirmation = document.querySelector('#confirmation');
+
+    function showSlots() {
+      const times = availability[booking.elements.day.value];
+      slots.replaceChildren(...times.map(time => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        label.className = 'choice';
+        input.type = 'radio';
+        input.name = 'time';
+        input.value = time;
+        label.append(input, time);
+        return label;
+      }));
+      empty.hidden = Boolean(times.length);
+      reserve.disabled = true;
+      booked.hidden = true;
+    }
+
+    booking.addEventListener('change', event => {
+      if (event.target.name === 'day') showSlots();
+      else {
+        reserve.disabled = false;
+        booked.hidden = true;
+      }
+    });
+    booking.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(booking);
+      const time = values.get('time');
+      if (!availability[values.get('day')].includes(time)) return;
+      confirmation.textContent = values.get('day') + ' at ' + time + ' (studio local time). This demo does not create a booking.';
+      booked.hidden = false;
+      title.focus();
+    });
+    document.querySelector('#edit').addEventListener('click', () => {
+      booked.hidden = true;
+      slots.querySelector(':checked').focus();
+    });
+    showSlots();
+  </script>
+</body>
+</html>

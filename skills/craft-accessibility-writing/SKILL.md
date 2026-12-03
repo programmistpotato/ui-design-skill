@@ -16,7 +16,7 @@ Accessibility is a **hard blocking floor**; calm, concrete microcopy makes inter
 
 ---
 
-## 1. Six Blocking Accessibility Checks
+## 1. Accessibility Checks
 
 1. **Keyboard Navigation:** Full `Tab` / `Shift+Tab`, `Enter`/`Space` activation, `Escape` dismissal, Arrow keys inside menus/tabs.
 2. **Visible Focus Rings:** Never use `outline: none` without a `>= 2px`, `>= 3:1` contrast `:focus-visible` ring (`2px` offset).
@@ -24,6 +24,7 @@ Accessibility is a **hard blocking floor**; calm, concrete microcopy makes inter
 4. **200% Text Scaling:** Use `rem` + `min-height` (never fixed `height` on text buttons/rows).
 5. **System Preferences:** Honor `prefers-reduced-motion` and `prefers-reduced-transparency`.
 6. **Focus Containment:** Trap focus in open modals and restore focus to the trigger on close.
+7. **Contrast and targets.** Check text, focus indicators, and relevant control boundaries in context. Aim for 44 CSS px for touch where practical. For web WCAG 2.2 AA, [Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) is generally 24 by 24 CSS px, with spacing and other exceptions.
 
 ## 2. Calm, Specific UX Copy (Anti-Slop Writing)
 
@@ -33,6 +34,6 @@ Accessibility is a **hard blocking floor**; calm, concrete microcopy makes inter
 
 | Ban (AI / Generic Copy) | Replace With (Human Craft) |
 | :--- | :--- |
-| *"Supercharge / Revolutionize / Seamlessly / Next-Gen!!"* | Specific capability + metric (*"Cut median latency to 18 ms."*) |
+| *"Supercharge / Revolutionize / Seamlessly / Next-Gen!!"* | Specific capability or a measured metric when evidence is available |
 | *"Confirm: Are you sure? [No] [Yes]"* | *"Delete \"Staging Cluster\"?"* -> `[Cancel]` `[Delete]` |
 | `outline: none` on inputs/buttons | `:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }` |

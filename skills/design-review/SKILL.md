@@ -1,48 +1,25 @@
 ---
 name: design-review
 description: >-
-  Audits UI code, PRs, or screenshots across Apple's 8 principles, all 6 craft
-  domains, and the 12 AI-slop tells. Outputs Summary, Blocking Issues,
-  High-Impact Improvements, Craft Notes, and Exact Code Fixes. Invoke for UI
-  reviews. Skip when generating net-new layouts from scratch.
+  Review UI code, rendered screens, or screenshots. Identify issues in the
+  main flow, hierarchy, accessibility, and states. Prioritize evidence-backed
+  findings and give fixes that fit the existing product and its components.
 ---
 
-# Procedure: Multi-Lens Design Review
+# Design review
 
-Evaluate the target as a principal design engineer. Preserve the product's brand, typeface, and palette — never suggest turning it into an Apple UI clone.
+Identify the platform, user, and task first. Follow the main flow in the real route if runnable. Inspect the components and tokens that own the behavior and styling. For screenshots, report visible findings and flag interaction or code details that need a rendered check.
 
-## Protocol
+## What to inspect
 
-1. **Inspect Scope:** Read target markup/CSS/screenshots and identify platform context (Web, Mobile, Desktop).
-2. **Run 8 Audit Lenses:**
-   * **AI-Slop Check:** Flag purple gradients, 3-card monotony, blur-on-cards, buzzwords, decorative `animate-pulse`, emojis in chrome ([anti-ai-slop](../anti-ai-slop/SKILL.md)).
-   * **8 Principles:** Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight ([apple-principles](../apple-principles/SKILL.md)).
-   * **Craft Lenses:** Surfaces, Typography, Color, Motion, Layout, Accessibility & Copy.
-3. **Run CLI Auditor (when code files exist):**
-   ```bash
-   python3 scripts/audit_design_craft.py <target-path>
-   ```
+- **Task and hierarchy.** Can users find the next step? Check labels, content order, competing actions, and the density required by the task.
+- **Interaction and recovery.** Check keyboard and touch, focus order and return, validation, feedback, and the loading, empty, error, and success states that the flow reaches.
+- **Responsive and accessible layout.** Look for clipping at narrow widths and zoom. Measure contrast for the actual text or control and its surface. Check semantic names, target size, and reduced motion where applicable.
+- **Consistency.** Compare type, spacing, color, and states to the existing design system. Check for [common template pitfalls](../anti-ai-slop/SKILL.md) if the design feels interchangeable.
+- **Evidence.** Use the [accessibility guide](../craft-accessibility-writing/SKILL.md) and [stress test](../stress-test/SKILL.md) to reproduce relevant findings. The static auditor can flag code patterns when the target files are supported.
 
-## Required 5-Part Output Format
+## Report
 
-1. **Summary:** 2–3 sentences grading hierarchy, originality, and craft.
-2. **Blocking Issues (Must Fix):** Missing `:focus-visible`, contrast `< 4.5:1`, missing `aria-label`, keyboard traps, `320px`/`200%` clipping, missing `prefers-reduced-motion`.
-3. **High-Impact Improvements:** AI-slop tells, broken section rhythm, competing CTAs, heavy modality, vague copy.
-4. **Craft Notes:** Concentric radius deltas, heavy shadows, missing `tabular-nums`, optical nudges, `scale(0)`/`linear` motion.
-5. **Exact Code Fixes:** Concrete CSS/component patches with exact numeric values.
+Lead with issues that stop people from completing the task. For each finding, name the affected route or component, give a reproduction or visible observation, explain the impact, and propose the smallest concrete fix. Add refinement notes only when they materially improve the result. State what you tested and where verification was limited.
 
-## Example Output (for a generated "payments overview" card)
-
-1. **Summary:** Clear single-metric hierarchy, but the surface relies on blur, a heavy shadow and a gradient, and the figures do not align. Reads as generated.
-2. **Blocking:** none (no interactive controls). Add `prefers-reduced-motion` before shipping any animation.
-3. **High-impact:**
-   * Replace the gradient and `backdrop-filter` card with an opaque surface and a `1px #EAECF0` rim.
-   * Remove `animate-pulse` from the delta; show a static `+12.5% vs. October`.
-   * Drop emoji from the title.
-4. **Craft notes:** proportional digits in the amount column; card and rows share a `12px` radius; rows `scale(1.05)` on hover with `linear` easing.
-5. **Exact fixes:**
-   ```css
-   .card { background: #fff; border: 1px solid #EAECF0; border-radius: 16px; }
-   .num  { text-align: right; font-variant-numeric: tabular-nums; }
-   tbody tr:hover { background: #FAFAFB; }   /* no transform */
-   ```
+Example: A filter menu closes on Escape, and focus lands at the top of the page. Keyboard users have to tab back through the header. Configure the existing popover to restore focus to the filter button, and verify that the applied filter survives reopening it.

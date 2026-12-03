@@ -12,9 +12,19 @@
 
 The comparison iframes need a web server (GitHub Pages, or `python3 -m http.server` in the repo root); browsers block them on `file://`.
 
+## Additional interactive demos
+
+These examples have their own briefs in the [homepage prompt library](../index.html#prompts). They use semantic HTML, shared CSS, and small scripts. Demo operations use sample data in the browser.
+
+| Demo | Try | Design decisions |
+| :--- | :--- | :--- |
+| [Workspace preferences](./workspace-settings.html) | Change the appearance, save, then change another value and discard | Group preferences in labeled rows. Give pending and saved states their own feedback. |
+| [Support inbox](./support-inbox.html) | Search for a ticket, archive it, then restore it | Keep a distinct queue and reading pane. Show a recovery action for an archived conversation. |
+| [Studio booking](./studio-booking.html) | Check Sunday’s availability, pick a Saturday slot, and confirm | Keep the price and duration visible beside the choice. Give a clear next step when a day is full. |
+
 ## The "with skill" pages
 
-Built with the skill in its default direction, [Quiet Future](../skills/quiet-future/SKILL.md). Plain HTML, no dependencies, no build step. Each file opens with its `<design-lock>`.
+The five paired examples use the original [Quiet Future](../skills/quiet-future/SKILL.md) visual direction. Their pages use plain HTML and run without a build step. Each file opens with its `<design-lock>`.
 
 ```bash
 open examples/finance-dashboard.html
@@ -44,7 +54,7 @@ python3 scripts/audit_design_craft.py examples/without-skill              # 14/1
 
 ## Using them
 
-* Copy the `<design-lock>` comment first, then swap in your brand's tokens.
+* Treat the design lock as a note about the product’s hierarchy and behavior. Adapt the tokens to your project.
 * Keep the structure (one focal element, nesting, one accent), not the colours.
 * Keep the accessibility parts: focus rings, labels on icon-only buttons, `aria-pressed` on toggles, `prefers-reduced-motion`.
 

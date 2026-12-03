@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldwork · Workspace preferences</title>
+  <link rel="stylesheet" href="product-demos.css">
+</head>
+<body>
+  <!-- Design lock: preferences lead; quiet rows and violet state; native checkboxes and radios; saved-state feedback. -->
+  <header class="demo-shell demo-bar">
+    <strong class="demo-brand">Fieldwork</strong>
+    <a href="../index.html#examples">All examples</a>
+  </header>
+  <main class="demo-shell demo-main">
+    <div class="demo-intro">
+      <h1>Workspace preferences</h1>
+      <p>Choose what reaches you and how Fieldwork looks on this device.</p>
+    </div>
+    <div class="split">
+      <form class="panel" id="settings">
+        <section>
+          <h2>Notifications</h2>
+          <div class="row"><label for="mentions">Mentions <small>When someone tags you in an update</small></label><input id="mentions" name="mentions" type="checkbox" checked></div>
+          <div class="row"><label for="digest">Weekly digest <small>A summary of open work every Monday</small></label><input id="digest" name="digest" type="checkbox"></div>
+        </section>
+        <section>
+          <fieldset>
+            <legend>Appearance</legend>
+            <div class="choices">
+              <label class="choice"><input name="theme" type="radio" value="system" checked> System</label>
+              <label class="choice"><input name="theme" type="radio" value="light"> Light</label>
+              <label class="choice"><input name="theme" type="radio" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+        </section>
+        <div class="actions">
+          <button class="btn" type="submit" aria-disabled="true">Save preferences</button>
+          <button class="btn secondary" type="button" id="discard" aria-disabled="true">Discard changes</button>
+        </div>
+        <p class="status" role="status" id="status"></p>
+      </form>
+      <aside class="panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">Appearance preview</h2>
+        <div class="settings-preview" id="preview" data-theme="system">
+          <span class="mono" id="theme-label">SYSTEM</span>
+          <div class="sample-preview">
+            <h3>Thursday notes</h3>
+            <p>Rina updated the trail survey.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const form = document.querySelector('#settings');
+    const save = form.querySelector('[type="submit"]');
+    const discard = document.querySelector('#discard');
+    const status = document.querySelector('#status');
+    const preview = document.querySelector('#preview');
+    const themeLabel = document.querySelector('#theme-label');
+    const fields = form.elements;
+
+    function readPreferences() {
+      return { theme: fields.theme.value, mentions: fields.mentions.checked, digest: fields.digest.checked };
+    }
+
+    let saved = readPreferences();
+    let changed = false;
+
+    function update(message = '') {
+      const current = readPreferences();
+      changed = Object.keys(saved).some(key => current[key] !== saved[key]);
+      preview.dataset.theme = current.theme;
+      themeLabel.textContent = current.theme.toUpperCase();
+      save.setAttribute('aria-disabled', String(!changed));
+      discard.setAttribute('aria-disabled', String(!changed));
+      status.textContent = message || (changed ? 'Unsaved changes' : '');
+    }
+
+    form.addEventListener('change', () => update());
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!changed) return;
+      saved = readPreferences();
+      update('Preferences saved for this demo.');
+    });
+    discard.addEventListener('click', () => {
+      if (!changed) return;
+      fields.theme.value = saved.theme;
+      fields.mentions.checked = saved.mentions;
+      fields.digest.checked = saved.digest;
+      update('Changes discarded.');
+    });
+    update();
+  </script>
+</body>
+</html>

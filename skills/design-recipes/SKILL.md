@@ -9,7 +9,7 @@ description: >-
 
 # Design Recipes (pick one, then write the `<design-lock>`)
 
-A recipe is a starting point, not a template: change the hue, keep the structure. **Default: [quiet-future](../quiet-future/SKILL.md).** Use another row only when the product clearly asks for it. Palettes below are original to this suite. Patterns are in [craft-patterns](../craft-patterns/SKILL.md).
+A recipe is a starting point for a new layout. Adapt structure and styling to the user’s primary task and any existing brand. [Quiet Future](../quiet-future/SKILL.md) is available when the brief leaves the direction open. Palettes below are original to this suite. Patterns are in [craft-patterns](../craft-patterns/SKILL.md).
 
 | Product type | Canvas / ink / accent | Type | Signature | Patterns |
 | :--- | :--- | :--- | :--- | :--- |
@@ -30,11 +30,11 @@ A recipe is a starting point, not a template: change the hue, keep the structure
 
 1. Match the product to a row. If none fits, use Quiet Future.
 2. Write the `<design-lock>` (see [SKILL.md](../../SKILL.md)) with the row's palette, type and signature.
-3. At most **two** accents; everything else is canvas, ink and tints of one hue.
-4. Check [anti-ai-slop](../anti-ai-slop/SKILL.md) §3 "Human tells", then run the auditor.
+3. Choose a clear accent for the main action and keep semantic status colors distinct.
+4. Check the real content, interaction states, and responsive hierarchy. Use the [template pitfalls](../anti-ai-slop/SKILL.md) when the screen feels generic.
 
 ## Holds in every recipe
 
-* Near-black is tinted, never `#000`. Off-white is tinted to match.
+* Check foreground contrast on each surface in each supported theme.
 * One focal moment per view: one big number, or one photo, or one gradient.
-* Money: `tabular-nums` and dimmed cents. Controls: `44px`. The primary action is the strongest object on screen.
+* Money benefits from aligned or tabular digits. Aim for 44 CSS px touch targets where feasible and check smaller controls against the applicable accessibility requirements.
