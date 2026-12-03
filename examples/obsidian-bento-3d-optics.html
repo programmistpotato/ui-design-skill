@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Bento &amp; 3D Optical Refraction Stage (2026 Craft Demo)</title>
+  <style>
+    :root {
+      --bg-obsidian: #0C100D;
+      --carbon-card: #0B0D0C;
+      --carbon-border: rgba(255, 255, 255, 0.09);
+      --ink-light: #F3F6F4;
+      --ink-muted: #8E9A92;
+      --mint-a: #6CF5A8;
+      --mint-b: #8BF56E;
+      --chartreuse: #D5F265;
+      --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(108, 245, 168, 0.10), transparent 40%),
+        var(--bg-obsidian);
+      color: var(--ink-light);
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(14px, 2.4vw, 32px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 320ms var(--ease-spring), color 320ms var(--ease-spring);
+    }
+
+    body[data-theme="light"] {
+      background: #E6EAF0;
+      color: #12161F;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    button, input { font: inherit; color: inherit; }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--mint-a);
+      outline-offset: 2px;
+    }
+
+    body[data-theme="light"] button:focus-visible {
+      outline-color: #0F4C81;
+    }
+
+    .playground {
+      width: min(1200px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Mode Switcher Bar */
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(20, 24, 22, 0.78);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid var(--carbon-border);
+    }
+
+    body[data-theme="light"] .mode-pills {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(17, 22, 34, 0.10);
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      min-height: 38px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 200ms var(--ease-spring), color 200ms var(--ease-spring);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--mint-a);
+      color: #09110B;
+    }
+
+    body[data-theme="light"] .mode-btn[aria-pressed="true"] {
+      background: #141923;
+      color: #F5F7FA;
+    }
+
+    .bar-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ctrl-pill {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--carbon-border);
+      background: rgba(20, 24, 22, 0.72);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-spring);
+    }
+
+    body[data-theme="light"] .ctrl-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(17, 22, 34, 0.12);
+      color: #141923;
+    }
+
+    .ctrl-pill[aria-pressed="true"] {
+      background: #F3F6F4;
+      color: #0B0D0C;
+    }
+
+    body[data-theme="light"] .ctrl-pill[aria-pressed="true"] {
+      background: #141923;
+      color: #F5F7FA;
+    }
+
+    .panel-view[hidden] { display: none; }
+
+    /* ============================================================
+       MODE A: OBSIDIAN CARBON BENTO & LUMINOUS EXCHANGE ANCHOR
+       ============================================================ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .bento-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    /* Inverted Luminous Mint-to-Lime Focal Action Card */
+    .swap-focal {
+      border-radius: 26px;
+      padding: 24px;
+      background: linear-gradient(155deg, var(--mint-a) 0%, var(--mint-b) 100%);
+      color: #0C140E;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 22px 48px rgba(108, 245, 168, 0.16);
+    }
+
+    .swap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pair-badge {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(12, 20, 14, 0.10);
+    }
+
+    .swap-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .swap-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(12, 20, 14, 0.08);
+    }
+
+    .slot-label {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .slot-amount {
+      width: 170px;
+      border: 0;
+      background: transparent;
+      text-align: right;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #0B120C;
+    }
+
+    .slot-amount:focus { outline: none; }
+
+    .slot-output {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flip-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #7AF58D;
+      background: #0D110E;
+      color: var(--mint-a);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .flip-btn.flipped {
+      transform: translate(-50%, -50%) rotate(180deg);
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exchange-cta {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 9999px;
+      border: 0;
+      background: #0C100D;
+      color: #F4F8F5;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-spring), background-color 180ms var(--ease-spring);
+    }
+
+    .exchange-cta:hover { background: #171E19; }
+    .exchange-cta:active { transform: scale(0.97); }
+
+    /* Matte Carbon Analytics Cards */
+    .carbon-tile {
+      border-radius: 26px;
+      padding: 24px;
+      background: var(--carbon-card);
+      border: 1px solid var(--carbon-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .carbon-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carbon-head h2 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .carbon-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mint-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(108, 245, 168, 0.14);
+      color: var(--mint-a);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 45-deg Diagonal-Hatched Capacity Pill Bars */
+    .hatched-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 176px;
+      padding-top: 8px;
+    }
+
+    .bar-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .bar-cap {
+      width: 100%;
+      border-radius: 10px 10px 4px 4px;
+      border: 1px solid rgba(213, 242, 101, 0.24);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(213, 242, 101, 0.20),
+        rgba(213, 242, 101, 0.20) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      transition: border-color 180ms var(--ease-spring);
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 10px;
+      background: var(--chartreuse);
+      transition: transform 200ms var(--ease-spring), filter 200ms var(--ease-spring);
+    }
+
+    .bar-col:hover .bar-fill,
+    .bar-col.active .bar-fill {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .sector-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sector-stat strong { display: block; font-size: 14px; margin-top: 2px; }
+    .delta-pos { color: var(--mint-a); font-weight: 700; margin-left: 4px; font-size: 11.5px; }
+    .delta-neg { color: #F87171; font-weight: 700; margin-left: 4px; font-size: 11.5px; }
+
+    /* Bezier Telemetry Chart */
+    .usage-big {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bezier-wrap {
+      position: relative;
+      cursor: crosshair;
+    }
+
+    .chart-dates {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Thick Gradient Block Donut */
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: auto 0;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-center strong { font-size: 24px; letter-spacing: -0.03em; }
+    .donut-center span { font-size: 12px; color: var(--ink-muted); }
+
+    .round-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .round-item {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+    }
+
+    .round-item strong { color: var(--ink-light); }
+
+    /* ============================================================
+       MODE B: 3D OPTICAL REFRACTION STAGE (DARK PRISM / DAYLIGHT ORB)
+       ============================================================ */
+    .optics-stage {
+      border-radius: 30px;
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+      background: #07080D;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.45);
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 32px;
+      transition: background-color 320ms var(--ease-spring);
+    }
+
+    body[data-theme="light"] .optics-stage {
+      background: #EEF1F6;
+      border-color: rgba(17, 22, 34, 0.08);
+      box-shadow: 0 28px 68px rgba(15, 23, 42, 0.14);
+    }
+
+    .optics-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .optics-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .optics-title-split {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .optics-title-split h1 {
+      font-size: clamp(36px, 5.2vw, 66px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+    }
+
+    .optics-hud-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .glass-lens {
+      width: min(340px, 100%);
+      border-radius: 24px;
+      padding: 20px 22px;
+      background: rgba(14, 17, 26, 0.56);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 44px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 240ms var(--ease-spring), background-color 260ms var(--ease-spring);
+    }
+
+    body[data-theme="light"] .glass-lens {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 18px 40px rgba(15, 23, 42, 0.08);
+      color: #141923;
+    }
+
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.24), transparent 65%);
+    }
+
+    .lens-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+
+    body[data-theme="light"] .lens-kicker { color: #0F4C81; }
+
+    .lens-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lens-desc {
+      font-size: 13px;
+      line-height: 1.48;
+      opacity: 0.78;
+      margin-top: 6px;
+    }
+
+    .floating-dock {
+      position: relative;
+      z-index: 3;
+      align-self: center;
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 9999px;
+      background: rgba(18, 22, 32, 0.62);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    body[data-theme="light"] .floating-dock {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .dock-btn {
+      border: 0;
+      background: transparent;
+      min-height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.76;
+      transition: background-color 180ms var(--ease-spring), opacity 180ms var(--ease-spring);
+    }
+
+    .dock-btn[aria-pressed="true"] {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    body[data-theme="light"] .dock-btn[aria-pressed="true"] {
+      background: #141923;
+      color: #F5F7FA;
+    }
+
+    /* Reduce Transparency Fallbacks */
+    body.reduce-transparency .glass-lens,
+    body.reduce-transparency .floating-dock,
+    body.reduce-transparency .mode-pills,
+    body.reduce-transparency .ctrl-pill {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    body.reduce-transparency .glass-lens,
+    body.reduce-transparency .floating-dock {
+      background: #131722;
+    }
+
+    body[data-theme="light"].reduce-transparency .glass-lens,
+    body[data-theme="light"].reduce-transparency .floating-dock {
+      background: #FFFFFF;
+      border-color: rgba(17, 22, 34, 0.16);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-lens, .floating-dock, .mode-pills, .ctrl-pill {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .bento-grid, .bento-bottom { grid-template-columns: 1fr; }
+      .sector-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <main class="playground">
+    <header class="mode-bar">
+      <nav class="mode-pills" aria-label="Showcase mode">
+        <button type="button" class="mode-btn" id="modeBento" aria-pressed="true">Obsidian Swap Bento</button>
+        <button type="button" class="mode-btn" id="modeOptics" aria-pressed="false">3D Refraction Stage</button>
+      </nav>
+
+      <div class="bar-right">
+        <button type="button" class="ctrl-pill" id="reduceTransBtn" aria-pressed="false">Reduce Transparency</button>
+      </div>
+    </header>
+
+    <!-- MODE A: OBSIDIAN CARBON BENTO -->
+    <section id="viewBento" class="panel-view" aria-label="Obsidian crypto swap bento">
+      <div class="bento-grid">
+        <article class="swap-focal">
+          <div class="swap-top">
+            <span>Exchange</span>
+            <span class="pair-badge" id="pairLabel">TON &lt;-&gt; ETH</span>
+          </div>
+
+          <div class="swap-stack">
+            <div class="swap-slot">
+              <div>
+                <div class="slot-label">Pay</div>
+                <strong id="fromSym">TON</strong>
+              </div>
+              <input id="swapAmount" class="slot-amount" type="number" step="0.1" min="0" value="480" aria-label="Swap input amount" />
+            </div>
+
+            <button type="button" class="flip-btn" id="flipPairBtn" aria-label="Flip swap direction">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 3V13M5 13L2.5 10.5M5 13L7.5 10.5M11 13V3M11 3L8.5 5.5M11 3L13.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="swap-slot">
+              <div>
+                <div class="slot-label">Receive</div>
+                <strong id="toSym">ETH</strong>
+              </div>
+              <div class="slot-output" id="receiveVal">0.9312</div>
+            </div>
+          </div>
+
+          <div class="fee-row">
+            <span>Network Fee</span>
+            <span id="feeReadout">0.00040 TON · 0.08% Slippage</span>
+          </div>
+
+          <button type="button" class="exchange-cta" id="execSwapBtn">Execute Exchange</button>
+        </article>
+
+        <article class="carbon-tile">
+          <div class="carbon-head">
+            <h2>Trending Sectors</h2>
+            <span class="carbon-meta" id="sectorReadout">45-deg Hatched Capacity · Hover bar</span>
+          </div>
+
+          <div class="hatched-bars" id="hatchedBars" role="group" aria-label="Sector utilization bars"></div>
+
+          <div class="sector-row">
+            <div class="sector-stat"><span class="carbon-meta">Compute</span><strong>8.70%<span class="delta-pos">+2.1%</span></strong></div>
+            <div class="sector-stat"><span class="carbon-meta">AI Layer</span><strong>4.23%<span class="delta-pos">+1.4%</span></strong></div>
+            <div class="sector-stat"><span class="carbon-meta">Privacy</span><strong>4.23%<span class="delta-neg">-2.0%</span></strong></div>
+            <div class="sector-stat"><span class="carbon-meta">Rollups</span><strong>6.12%<span class="delta-pos">+1.8%</span></strong></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="bento-bottom">
+        <article class="carbon-tile">
+          <div class="carbon-head">
+            <div>
+              <div class="carbon-meta">Estimated Usage</div>
+              <div class="usage-big" id="usageReadout">1,343,453</div>
+            </div>
+            <span class="mint-badge" id="usageDelta">+0.25%</span>
+          </div>
+
+          <div class="bezier-wrap" id="bezierWrap">
+            <svg width="100%" height="126" viewBox="0 0 560 126" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mintGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6CF5A8" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#6CF5A8" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 10 96 C 110 88, 174 52, 260 66 C 344 78, 398 34, 468 42 C 506 46, 534 26, 550 18 L 550 122 L 10 122 Z" fill="url(#mintGlow)"/>
+              <path d="M 10 104 C 122 98, 210 76, 304 82 C 392 88, 466 58, 550 48" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+              <path d="M 10 96 C 110 88, 174 52, 260 66 C 344 78, 398 34, 468 42 C 506 46, 534 26, 550 18" stroke="#6CF5A8" stroke-width="2.8" stroke-linecap="round"/>
+              <line id="scrubLine" x1="398" y1="14" x2="398" y2="118" stroke="rgba(108,245,168,0.35)" stroke-dasharray="4 4"/>
+              <rect id="scrubDot" x="393" y="42" width="10" height="10" rx="2" transform="rotate(45 398 47)" fill="#6CF5A8"/>
+            </svg>
+            <div class="chart-dates">
+              <span>Feb 22</span><span>Apr 10</span><span>Jun 04</span><span>Jul 27</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="carbon-tile">
+          <div class="carbon-head">
+            <h2>Current Round</h2>
+            <span class="mint-badge">Initialised</span>
+          </div>
+          <div class="donut-layout">
+            <div class="donut-box">
+              <svg width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6CF5A8"/>
+                    <stop offset="100%" stop-color="#60A5FA"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="72" cy="72" r="56" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="16"/>
+                <circle cx="72" cy="72" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="78" transform="rotate(-90 72 72)"/>
+              </svg>
+              <div class="donut-center">
+                <strong>4,134</strong>
+                <span>of 4,377</span>
+              </div>
+            </div>
+            <div class="round-list">
+              <div class="round-item"><span>Fees</span><strong>0.13 ETH</strong></div>
+              <div class="round-item"><span>Staked</span><strong>34,532</strong></div>
+              <div class="round-item"><span>Supply</span><strong>$12.5B</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODE B: 3D OPTICAL REFRACTION STAGE -->
+    <section id="viewOptics" class="panel-view" hidden aria-label="3D optical refraction stage">
+      <div class="optics-stage" id="opticsStage">
+        <img class="optics-bg-img" id="opticsImg" src="../assets/3d/prism-crystal.png" alt="Refractive optical crystal torus and beveled quartz prism" />
+
+        <div class="optics-top">
+          <span id="opticsSpecLeft">PRISM ENGINE · V4.1</span>
+          <span id="opticsSpecRight">IOR 1.52 · DISPERSION 0.04 · 120 HZ</span>
+        </div>
+
+        <div class="optics-title-split">
+          <h1 id="splitLeft">Optical</h1>
+          <h1 id="splitRight">Craft</h1>
+        </div>
+
+        <div class="optics-hud-row">
+          <article class="glass-lens" data-tilt="true">
+            <div class="glass-sheen"></div>
+            <div class="lens-kicker">Smart Diffusion</div>
+            <div class="lens-val">6.8 : 1</div>
+            <p class="lens-desc">Frosted translucent scrim preserves foreground legibility over live 3D specular caustics.</p>
+          </article>
+
+          <article class="glass-lens" data-tilt="true">
+            <div class="glass-sheen"></div>
+            <div class="lens-kicker">Directional Bevel</div>
+            <div class="lens-val" id="lensMaterialVal">1 px Rim</div>
+            <p class="lens-desc">Top inset 1px specular rim and pointer-driven perspective tilt simulate cut crystal depth.</p>
+          </article>
+        </div>
+
+        <div class="floating-dock" role="group" aria-label="3D Studio Lighting">
+          <button type="button" class="dock-btn" id="sceneDark" aria-pressed="true">Obsidian Prism</button>
+          <button type="button" class="dock-btn" id="sceneLight" aria-pressed="false">Daylight Titanium</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mode switching
+    const modeBento = document.getElementById("modeBento");
+    const modeOptics = document.getElementById("modeOptics");
+    const viewBento = document.getElementById("viewBento");
+    const viewOptics = document.getElementById("viewOptics");
+    let opticsLight = false;
+
+    function setMainMode(isOptics) {
+      modeBento.setAttribute("aria-pressed", String(!isOptics));
+      modeOptics.setAttribute("aria-pressed", String(isOptics));
+      viewBento.hidden = isOptics;
+      viewOptics.hidden = !isOptics;
+      document.body.dataset.theme = (isOptics && opticsLight) ? "light" : "dark";
+    }
+
+    modeBento.addEventListener("click", () => setMainMode(false));
+    modeOptics.addEventListener("click", () => setMainMode(true));
+
+    // Reduce transparency toggle
+    const rtBtn = document.getElementById("reduceTransBtn");
+    rtBtn.addEventListener("click", () => {
+      const next = rtBtn.getAttribute("aria-pressed") !== "true";
+      rtBtn.setAttribute("aria-pressed", String(next));
+      document.body.classList.toggle("reduce-transparency", next);
+    });
+
+    // Mode A: Live Swap Calculator + 180-deg flip
+    let flipped = false;
+    const RATE_TON_TO_ETH = 0.00194;
+    const amountInput = document.getElementById("swapAmount");
+    const receiveEl = document.getElementById("receiveVal");
+    const fromSym = document.getElementById("fromSym");
+    const toSym = document.getElementById("toSym");
+    const pairLabel = document.getElementById("pairLabel");
+    const feeReadout = document.getElementById("feeReadout");
+
+    function recalcSwap() {
+      const val = Math.max(0, parseFloat(amountInput.value) || 0);
+      if (!flipped) {
+        fromSym.textContent = "TON";
+        toSym.textContent = "ETH";
+        pairLabel.textContent = "TON <-> ETH";
+        receiveEl.textContent = (val * RATE_TON_TO_ETH).toFixed(4);
+        feeReadout.textContent = `${(val * 0.00008).toFixed(5)} TON · 0.08% Slippage`;
+      } else {
+        fromSym.textContent = "ETH";
+        toSym.textContent = "TON";
+        pairLabel.textContent = "ETH <-> TON";
+        receiveEl.textContent = (val / RATE_TON_TO_ETH).toFixed(2);
+        feeReadout.textContent = `${(val * 0.0002).toFixed(5)} ETH · 0.08% Slippage`;
+      }
+    }
+
+    document.getElementById("flipPairBtn").addEventListener("click", e => {
+      flipped = !flipped;
+      e.currentTarget.classList.toggle("flipped", flipped);
+      amountInput.value = flipped ? "1.25" : "480";
+      recalcSwap();
+    });
+    amountInput.addEventListener("input", recalcSwap);
+    recalcSwap();
+
+    document.getElementById("execSwapBtn").addEventListener("click", e => {
+      const btn = e.currentTarget;
+      btn.textContent = `Swapped ${amountInput.value || 0} ${fromSym.textContent} -> ${receiveEl.textContent} ${toSym.textContent}`;
+      setTimeout(() => { btn.textContent = "Execute Exchange"; }, 2200);
+    });
+
+    // Mode A: 45-deg Hatched Capacity Bars
+    const SECTORS = [
+      { name: "Compute", fill: 68, cap: 24, vol: "$412M" },
+      { name: "Storage", fill: 54, cap: 34, vol: "$284M" },
+      { name: "AI Layer", fill: 79, cap: 18, vol: "$538M" },
+      { name: "Privacy", fill: 46, cap: 42, vol: "$198M" },
+      { name: "Bridges", fill: 71, cap: 22, vol: "$362M" },
+      { name: "Rollups", fill: 84, cap: 14, vol: "$615M" },
+      { name: "Oracles", fill: 60, cap: 28, vol: "$309M" },
+      { name: "DePIN", fill: 74, cap: 20, vol: "$441M" }
+    ];
+    const barsEl = document.getElementById("hatchedBars");
+    const sectorReadout = document.getElementById("sectorReadout");
+
+    SECTORS.forEach((s, idx) => {
+      const col = document.createElement("button");
+      col.type = "button";
+      col.className = "bar-col" + (idx === 5 ? " active" : "");
+      col.setAttribute("aria-label", `${s.name}: ${s.fill}% utilized, ${s.cap}% hatched headroom`);
+      col.innerHTML = `
+        <span class="bar-cap" style="height:${s.cap}%"></span>
+        <span class="bar-fill" style="height:${s.fill}%"></span>
+      `;
+      const show = () => {
+        document.querySelectorAll(".bar-col").forEach(b => b.classList.remove("active"));
+        col.classList.add("active");
+        sectorReadout.textContent = `${s.name} · ${s.fill}% Utilized · ${s.vol} 24h`;
+      };
+      col.addEventListener("mouseenter", show);
+      col.addEventListener("focus", show);
+      col.addEventListener("click", show);
+      barsEl.appendChild(col);
+    });
+
+    // Mode A: Interactive Bezier Scrubbing
+    const bezierWrap = document.getElementById("bezierWrap");
+    const scrubLine = document.getElementById("scrubLine");
+    const scrubDot = document.getElementById("scrubDot");
+    const usageReadout = document.getElementById("usageReadout");
+    const usageDelta = document.getElementById("usageDelta");
+
+    const SCRUB_PTS = [
+      { x: 64, y: 90, val: "1,118,240", delta: "+0.11%" },
+      { x: 164, y: 66, val: "1,204,890", delta: "+0.16%" },
+      { x: 264, y: 66, val: "1,268,120", delta: "+0.19%" },
+      { x: 398, y: 47, val: "1,343,453", delta: "+0.25%" },
+      { x: 516, y: 31, val: "1,428,910", delta: "+0.34%" }
+    ];
+
+    bezierWrap.addEventListener("pointermove", e => {
+      const rect = bezierWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const pt = SCRUB_PTS[Math.min(SCRUB_PTS.length - 1, Math.floor(ratio * SCRUB_PTS.length))];
+      scrubLine.setAttribute("x1", String(pt.x));
+      scrubLine.setAttribute("x2", String(pt.x));
+      scrubDot.setAttribute("x", String(pt.x - 5));
+      scrubDot.setAttribute("y", String(pt.y - 5));
+      scrubDot.setAttribute("transform", `rotate(45 ${pt.x} ${pt.y})`);
+      usageReadout.textContent = pt.val;
+      usageDelta.textContent = pt.delta;
+    });
+
+    // Mode B: Obsidian Prism vs Daylight Titanium Switch + Pointer Tilt
+    const sceneDark = document.getElementById("sceneDark");
+    const sceneLight = document.getElementById("sceneLight");
+    const opticsImg = document.getElementById("opticsImg");
+
+    function setOpticsScene(isDaylight) {
+      opticsLight = isDaylight;
+      sceneDark.setAttribute("aria-pressed", String(!isDaylight));
+      sceneLight.setAttribute("aria-pressed", String(isDaylight));
+      document.body.dataset.theme = isDaylight ? "light" : "dark";
+      if (isDaylight) {
+        opticsImg.src = "../assets/3d/aero-titanium-orb.png";
+        opticsImg.alt = "Brushed aerospace titanium orbital ring around frosted quartz sphere";
+        document.getElementById("opticsSpecLeft").textContent = "KINETIK LAB · DAYLIGHT PBR";
+        document.getElementById("opticsSpecRight").textContent = "QUARTZ IOR 1.49 · GRADE-5 TI · 120 HZ";
+        document.getElementById("splitLeft").textContent = "Spatial";
+        document.getElementById("splitRight").textContent = "Craft";
+        document.getElementById("lensMaterialVal").textContent = "Grade-5 Ti";
+      } else {
+        opticsImg.src = "../assets/3d/prism-crystal.png";
+        opticsImg.alt = "Refractive optical crystal torus and beveled quartz prism";
+        document.getElementById("opticsSpecLeft").textContent = "PRISM ENGINE · V4.1";
+        document.getElementById("opticsSpecRight").textContent = "IOR 1.52 · DISPERSION 0.04 · 120 HZ";
+        document.getElementById("splitLeft").textContent = "Optical";
+        document.getElementById("splitRight").textContent = "Craft";
+        document.getElementById("lensMaterialVal").textContent = "1 px Rim";
+      }
+    }
+
+    sceneDark.addEventListener("click", () => setOpticsScene(false));
+    sceneLight.addEventListener("click", () => setOpticsScene(true));
+
+    const opticsStage = document.getElementById("opticsStage");
+    const lensCards = document.querySelectorAll(".glass-lens");
+    opticsStage.addEventListener("pointermove", e => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = opticsStage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      opticsImg.style.transform = `scale(1.03) translate(${-nx * 10}px, ${-ny * 8}px)`;
+      lensCards.forEach(card => {
+        const cr = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - cr.left}px`);
+        card.style.setProperty("--my", `${e.clientY - cr.top}px`);
+        card.style.transform = `rotateY(${nx * 6}deg) rotateX(${-ny * 5}deg)`;
+      });
+    });
+    opticsStage.addEventListener("pointerleave", () => {
+      opticsImg.style.transform = "scale(1) translate(0, 0)";
+      lensCards.forEach(card => { card.style.transform = "rotateY(0deg) rotateX(0deg)"; });
+    });
+  </script>
+</body>
+</html>

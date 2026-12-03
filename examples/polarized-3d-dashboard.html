@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloFleet — Polarized 3D Telemetry Dashboard (2026 Craft Demo)</title>
+  <style>
+    :root {
+      --bg-stage: #E6ECE6;
+      --surface-main: #F5F7F5;
+      --surface-card: rgba(255, 255, 255, 0.78);
+      --surface-solid: #FFFFFF;
+      --surface-rail: #0E110E;
+      --surface-rail-card: #161B16;
+      --ink-primary: #141814;
+      --ink-secondary: #535E53;
+      --ink-rail: #F3F6F3;
+      --ink-rail-muted: #9AA69A;
+      --accent-lime: #B8E93E;
+      --accent-lime-hover: #C6F156;
+      --hairline: rgba(20, 24, 20, 0.08);
+      --hairline-rail: rgba(255, 255, 255, 0.09);
+      --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --radius-shell: 28px;
+      --radius-card: 20px;
+      --radius-inner: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(184, 233, 62, 0.22), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(180, 210, 185, 0.26), transparent 42%),
+        var(--bg-stage);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(14px, 2.4vw, 32px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid #2A7A1C;
+      outline-offset: 2px;
+    }
+
+    .rail-dark button:focus-visible {
+      outline-color: var(--accent-lime);
+    }
+
+    /* Main Polarized Shell */
+    .shell {
+      width: min(1260px, 100%);
+      border-radius: var(--radius-shell);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 8%, rgba(184, 233, 62, 0.24), transparent 36%),
+        var(--surface-main);
+      box-shadow:
+        0 0 0 1px rgba(20, 24, 20, 0.07),
+        0 28px 64px rgba(18, 28, 18, 0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 356px;
+    }
+
+    .workspace {
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Top Chrome Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface-rail);
+      color: var(--accent-lime);
+      display: grid;
+      place-items: center;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 14px rgba(18, 24, 18, 0.05);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 200ms var(--ease-spring), color 200ms var(--ease-spring), transform 140ms var(--ease-spring);
+    }
+
+    .seg-btn:hover { color: var(--ink-primary); }
+    .seg-btn:active { transform: scale(0.97); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface-rail);
+      color: var(--ink-rail);
+      box-shadow: 0 4px 12px rgba(14, 17, 14, 0.18);
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-pill {
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 180ms var(--ease-spring), color 180ms var(--ease-spring);
+    }
+
+    .toggle-pill[aria-pressed="true"] {
+      background: var(--surface-rail);
+      color: var(--ink-rail);
+      border-color: var(--surface-rail);
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-head h1 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero-head p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .search-box {
+      position: relative;
+      width: min(260px, 100%);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 14px 0 38px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.86);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      transition: border-color 180ms var(--ease-spring), box-shadow 180ms var(--ease-spring);
+    }
+
+    .search-input:focus {
+      border-color: rgba(20, 24, 20, 0.28);
+      box-shadow: 0 0 0 3px rgba(184, 233, 62, 0.35);
+      outline: none;
+    }
+
+    /* Frosted Telemetry Strip (3 KPI Tiles) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .frosted-tile {
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      background: var(--surface-card);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 26px rgba(18, 28, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+    }
+
+    .tile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .status-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(184, 233, 62, 0.28);
+      color: #264809;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-chip.alert {
+      background: rgba(220, 38, 38, 0.12);
+      color: #991B1B;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .gauge-svg {
+      width: 156px;
+      height: 82px;
+      overflow: visible;
+    }
+
+    .gauge-arc-fill {
+      transition: stroke-dashoffset 420ms var(--ease-spring);
+    }
+
+    .gauge-center {
+      position: absolute;
+      top: 46px;
+      text-align: center;
+    }
+
+    .gauge-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .gauge-meta {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-big {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin-top: 12px;
+    }
+
+    .kpi-delta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2B5E10;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .alert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    .alert-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Dispatch Roster Panel (Opaque Solid Surface for Content Clarity) */
+    .dispatch-panel {
+      background: var(--surface-solid);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--hairline);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(18, 28, 18, 0.04);
+      flex: 1;
+    }
+
+    .dispatch-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr 0.7fr 104px;
+      gap: 12px;
+      padding: 0 12px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .driver-entry {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr 0.7fr 104px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: var(--radius-inner);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-spring), border-color 180ms var(--ease-spring);
+    }
+
+    .driver-entry:hover {
+      background: #F4F7F4;
+    }
+
+    .driver-entry.selected {
+      background: #EFF5EA;
+      border-color: rgba(132, 184, 30, 0.35);
+    }
+
+    .driver-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .driver-route {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .driver-odds {
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-btn {
+      border: 0;
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background: var(--accent-lime);
+      color: #141910;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-spring), transform 140ms var(--ease-spring);
+    }
+
+    .track-btn:hover { background: var(--accent-lime-hover); }
+    .track-btn:active { transform: scale(0.96); }
+
+    .empty-state {
+      padding: 28px 12px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Inverted Matte-Obsidian Right Telemetry Rail */
+    .rail-dark {
+      background: var(--surface-rail);
+      color: var(--ink-rail);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-left: 1px solid var(--hairline-rail);
+    }
+
+    .rail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rail-id {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(184, 233, 62, 0.16);
+      color: var(--accent-lime);
+      border: 1px solid rgba(184, 233, 62, 0.28);
+    }
+
+    .vehicle-stage {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0A0D0A;
+      border: 1px solid var(--hairline-rail);
+      aspect-ratio: 16 / 10;
+      position: relative;
+      perspective: 700px;
+    }
+
+    .vehicle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .telemetry-summary h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .telemetry-summary p {
+      font-size: 13px;
+      color: var(--ink-rail-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .rail-btn {
+      min-height: 40px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-spring), background-color 180ms var(--ease-spring);
+    }
+
+    .rail-btn:active { transform: scale(0.96); }
+
+    .rail-btn.secondary {
+      background: #1C221C;
+      color: var(--ink-rail);
+      border: 1px solid var(--hairline-rail);
+    }
+
+    .rail-btn.secondary:hover { background: #242C24; }
+
+    .rail-btn.primary {
+      background: var(--accent-lime);
+      color: #11160C;
+      border: 0;
+    }
+
+    .rail-btn.primary:hover { background: var(--accent-lime-hover); }
+
+    .eta-card {
+      flex: 1;
+      min-height: 196px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 80% 35%, rgba(184, 233, 62, 0.14), transparent 55%),
+        var(--surface-rail-card);
+      border: 1px solid var(--hairline-rail);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eta-badge {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(14, 17, 14, 0.85);
+      border: 1px solid rgba(184, 233, 62, 0.35);
+      color: var(--accent-lime);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eta-svg {
+      width: 100%;
+      height: 86px;
+      overflow: visible;
+    }
+
+    .eta-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-rail-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-toast {
+      font-size: 12px;
+      color: var(--accent-lime);
+      min-height: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Reduce Transparency Mode (User Toggle + OS Preference) */
+    body.reduce-transparency .seg-control,
+    body.reduce-transparency .toggle-pill,
+    body.reduce-transparency .frosted-tile {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: #FFFFFF;
+      border-color: rgba(20, 24, 20, 0.14);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .seg-control, .toggle-pill, .frosted-tile {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #FFFFFF;
+        border-color: rgba(20, 24, 20, 0.14);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background:
+          radial-gradient(circle at 82% 14%, rgba(184, 233, 62, 0.14), transparent 44%),
+          #121612;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .dispatch-header, .driver-entry {
+        grid-template-columns: 1fr 1.2fr 88px;
+      }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace" aria-label="Fleet dispatch workspace">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2.5 11.5L7.5 3.5H13.5L8.5 11.5H2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>VeloFleet</span>
+        </div>
+
+        <nav class="seg-control" aria-label="Telemetry timeframe">
+          <button type="button" class="seg-btn" data-period="today" aria-pressed="true">Today</button>
+          <button type="button" class="seg-btn" data-period="week" aria-pressed="false">Week</button>
+          <button type="button" class="seg-btn" data-period="month" aria-pressed="false">Month</button>
+        </nav>
+
+        <div class="top-tools">
+          <button type="button" class="toggle-pill" id="transparencyToggle" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 2V14" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Reduce Transparency</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-head">
+        <div>
+          <h1>Track Every Mile. Deliver On Time.</h1>
+          <p>Polarized daylight dispatch paired with live 3D electric vehicle telemetry.</p>
+        </div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.9 10.9L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input id="driverSearch" class="search-input" type="search" placeholder="Filter driver, ID, or city..." aria-label="Filter dispatch rows" />
+        </div>
+      </div>
+
+      <section class="kpi-strip" aria-label="Key fleet telemetry">
+        <article class="frosted-tile">
+          <div class="tile-head">
+            <span>Fleet Status</span>
+            <span class="status-chip" id="activePct">86% Active</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 160 88" aria-hidden="true">
+              <path d="M 16 76 A 64 64 0 0 1 144 76" fill="none" stroke="rgba(20,24,20,0.10)" stroke-width="12" stroke-linecap="round"/>
+              <path id="gaugeArc" class="gauge-arc-fill" d="M 16 76 A 64 64 0 0 1 144 76" fill="none" stroke="#A6DB2A" stroke-width="12" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="28"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val" id="vehicleTotal">248</div>
+            </div>
+            <div class="gauge-meta" id="fleetBreakdown">214 Moving · 22 Idle · 12 Charge</div>
+          </div>
+        </article>
+
+        <article class="frosted-tile">
+          <div class="tile-head">
+            <span>On-Time Rate</span>
+            <span id="periodLabel">Today</span>
+          </div>
+          <div>
+            <div class="kpi-big" id="onTimeRate">92.4%</div>
+            <div class="kpi-delta" id="onTimeDelta">+3.1% vs prior 7 days</div>
+          </div>
+        </article>
+
+        <article class="frosted-tile">
+          <div class="tile-head">
+            <span>Live Alerts</span>
+            <span class="status-chip alert" id="alertCount">3 Open</span>
+          </div>
+          <ul class="alert-list" id="alertList">
+            <li><span class="dot" style="background:#DC2626"></span>Delay A9 South Corridor</li>
+            <li><span class="dot" style="background:#D97706"></span>Charge EV-402 (18% SOC)</li>
+            <li><span class="dot" style="background:#16A34A"></span>Dock 4 Dispatch Cleared</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="dispatch-panel" aria-label="Active driver routes">
+        <div class="dispatch-header">
+          <span>Driver</span>
+          <span>Vehicle / Route</span>
+          <span class="hide-sm">On-Time Odds</span>
+          <span>Action</span>
+        </div>
+        <div class="dispatch-list" id="dispatchList"></div>
+      </section>
+    </section>
+
+    <aside class="rail-dark" aria-label="Selected vehicle 3D telemetry">
+      <div class="rail-top">
+        <span class="rail-id" id="railTitle">Live Trip · EV-408</span>
+        <span class="rail-pill" id="railStatus">ON ROUTE</span>
+      </div>
+
+      <div class="vehicle-stage" id="vehicleStage">
+        <img class="vehicle-img" id="vehicleImg" src="../assets/3d/ev-fleet-3d.png" alt="Studio 3D electric cargo van in white and chartreuse-lime" />
+      </div>
+
+      <div class="telemetry-summary">
+        <h2 id="railPayload">Cargo Payload · 78% Battery</h2>
+        <p id="railMetrics">612 km remaining · 84 km/h · Marco Rivera</p>
+      </div>
+
+      <div class="rail-actions">
+        <button type="button" class="rail-btn secondary" id="callBtn">Call Driver</button>
+        <button type="button" class="rail-btn primary" id="msgBtn">Send Route</button>
+      </div>
+
+      <div class="rail-toast" id="railToast" role="status" aria-live="polite"></div>
+
+      <div class="eta-card">
+        <span class="eta-badge" id="railEta">ETA 2h 10m</span>
+        <svg class="eta-svg" viewBox="0 0 280 90" aria-hidden="true">
+          <path id="routePath" d="M 18 72 C 92 66, 152 34, 262 20" fill="none" stroke="#B8E93E" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="18" cy="72" r="5" fill="#F3F6F3"/>
+          <circle id="routeDestDot" cx="262" cy="20" r="6" fill="#B8E93E"/>
+        </svg>
+        <div class="eta-footer">
+          <span id="railCorridor">A9 South · Clear Corridor</span>
+          <span id="railTemp">Cargo 4.2 °C</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const PERIODS = {
+      today: {
+        label: "Today",
+        pct: 86,
+        total: 248,
+        breakdown: "214 Moving · 22 Idle · 12 Charge",
+        onTime: "92.4%",
+        delta: "+3.1% vs prior 7 days",
+        alerts: "3 Open",
+        items: [
+          ["#DC2626", "Delay A9 South Corridor"],
+          ["#D97706", "Charge EV-402 (18% SOC)"],
+          ["#16A34A", "Dock 4 Dispatch Cleared"]
+        ]
+      },
+      week: {
+        label: "Last 7 Days",
+        pct: 92,
+        total: 261,
+        breakdown: "240 Moving · 14 Idle · 7 Charge",
+        onTime: "95.2%",
+        delta: "+4.6% vs prior week",
+        alerts: "2 Open",
+        items: [
+          ["#D97706", "Fast-Charger Bay 2 Calibration"],
+          ["#16A34A", "Munich Hub Zero-Idle Streak"],
+          ["#16A34A", "99.1% Cold-Chain Compliance"]
+        ]
+      },
+      month: {
+        label: "30-Day Rolling",
+        pct: 89,
+        total: 254,
+        breakdown: "226 Moving · 19 Idle · 9 Charge",
+        onTime: "93.8%",
+        delta: "+2.4% vs prior 30 days",
+        alerts: "1 Open",
+        items: [
+          ["#D97706", "Scheduled Tire Rotation (6 EVs)"],
+          ["#16A34A", "41.8 t CO2 Avoided This Month"],
+          ["#16A34A", "All Long-Haul Corridors Nominal"]
+        ]
+      }
+    };
+
+    const FLEET = [
+      {
+        id: "EV-408",
+        driver: "Marco Rivera",
+        route: "Berlin -> Munich",
+        odds: "96%",
+        status: "ON ROUTE",
+        battery: "78% Battery",
+        payload: "Cargo Payload",
+        metrics: "612 km remaining · 84 km/h",
+        eta: "ETA 2h 10m",
+        corridor: "A9 South · Clear Corridor",
+        temp: "Cargo 4.2 °C",
+        path: "M 18 72 C 92 66, 152 34, 262 20"
+      },
+      {
+        id: "EV-219",
+        driver: "Sana Patel",
+        route: "Hamburg -> Frankfurt",
+        odds: "91%",
+        status: "PRIORITY",
+        battery: "64% Battery",
+        payload: "Medical Cold-Box",
+        metrics: "448 km remaining · 92 km/h",
+        eta: "ETA 1h 35m",
+        corridor: "A7 Central · Light Rain",
+        temp: "Cargo 2.1 °C",
+        path: "M 18 68 C 86 22, 168 58, 262 24"
+      },
+      {
+        id: "EV-114",
+        driver: "Elena Novak",
+        route: "Cologne -> Stuttgart",
+        odds: "88%",
+        status: "CHARGING",
+        battery: "91% Battery",
+        payload: "Precision Optics",
+        metrics: "366 km remaining · 0 km/h",
+        eta: "ETA 3h 05m",
+        corridor: "A3 Fast-Charge · 240 kW",
+        temp: "Cargo 18.0 °C",
+        path: "M 18 62 C 110 74, 174 36, 262 28"
+      },
+      {
+        id: "EV-502",
+        driver: "Liam Chen",
+        route: "Dusseldorf -> Zurich",
+        odds: "94%",
+        status: "ON ROUTE",
+        battery: "83% Battery",
+        payload: "Battery Modules",
+        metrics: "588 km remaining · 88 km/h",
+        eta: "ETA 4h 20m",
+        corridor: "A5 Rhine · Express Lane",
+        temp: "Cargo 14.5 °C",
+        path: "M 18 76 C 102 48, 176 42, 262 16"
+      }
+    ];
+
+    let selectedId = "EV-408";
+    const listEl = document.getElementById("dispatchList");
+    const searchEl = document.getElementById("driverSearch");
+
+    function updateRail(item) {
+      selectedId = item.id;
+      document.getElementById("railTitle").textContent = `Live Trip · ${item.id}`;
+      document.getElementById("railStatus").textContent = item.status;
+      document.getElementById("railPayload").textContent = `${item.payload} · ${item.battery}`;
+      document.getElementById("railMetrics").textContent = `${item.metrics} · ${item.driver}`;
+      document.getElementById("railEta").textContent = item.eta;
+      document.getElementById("railCorridor").textContent = item.corridor;
+      document.getElementById("railTemp").textContent = item.temp;
+      document.getElementById("routePath").setAttribute("d", item.path);
+      document.getElementById("railToast").textContent = "";
+      renderList(searchEl.value);
+    }
+
+    function renderList(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = FLEET.filter(f =>
+        `${f.driver} ${f.id} ${f.route}`.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">No vehicles match "${query.replace(/[<>&"]/g, "")}".</div>`;
+        return;
+      }
+      listEl.innerHTML = "";
+      for (const item of filtered) {
+        const row = document.createElement("div");
+        row.className = "driver-entry" + (item.id === selectedId ? " selected" : "");
+        row.innerHTML = `
+          <span class="driver-name">${item.driver}</span>
+          <span class="driver-route">${item.id} · ${item.route}</span>
+          <span class="driver-odds hide-sm">${item.odds}</span>
+          <button type="button" class="track-btn">Track</button>
+        `;
+        row.addEventListener("click", () => updateRail(item));
+        listEl.appendChild(row);
+      }
+    }
+
+    function setPeriod(key) {
+      const data = PERIODS[key];
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.period === key));
+      });
+      document.getElementById("activePct").textContent = `${data.pct}% Active`;
+      document.getElementById("vehicleTotal").textContent = String(data.total);
+      document.getElementById("fleetBreakdown").textContent = data.breakdown;
+      document.getElementById("periodLabel").textContent = data.label;
+      document.getElementById("onTimeRate").textContent = data.onTime;
+      document.getElementById("onTimeDelta").textContent = data.delta;
+      document.getElementById("alertCount").textContent = data.alerts;
+      const offset = Math.round(201 * (1 - data.pct / 100));
+      document.getElementById("gaugeArc").setAttribute("stroke-dashoffset", String(offset));
+      const ul = document.getElementById("alertList");
+      ul.innerHTML = data.items.map(([color, txt]) =>
+        `<li><span class="dot" style="background:${color}"></span>${txt}</li>`
+      ).join("");
+    }
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => setPeriod(btn.dataset.period));
+    });
+    searchEl.addEventListener("input", e => renderList(e.target.value));
+
+    document.getElementById("callBtn").addEventListener("click", () => {
+      const cur = FLEET.find(f => f.id === selectedId);
+      document.getElementById("railToast").textContent = `Voice dispatch link ready for ${cur.driver} (${cur.id}).`;
+    });
+
+    document.getElementById("msgBtn").addEventListener("click", () => {
+      const cur = FLEET.find(f => f.id === selectedId);
+      document.getElementById("railToast").textContent = `Updated waypoint manifest pushed to ${cur.id}.`;
+    });
+
+    const trBtn = document.getElementById("transparencyToggle");
+    trBtn.addEventListener("click", () => {
+      const active = trBtn.getAttribute("aria-pressed") === "true";
+      trBtn.setAttribute("aria-pressed", String(!active));
+      document.body.classList.toggle("reduce-transparency", !active);
+    });
+
+    // Subtle pointer depth response on 3D EV vehicle showcase
+    const stage = document.getElementById("vehicleStage");
+    const img = document.getElementById("vehicleImg");
+    stage.addEventListener("pointermove", e => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = stage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      img.style.transform = `scale(1.04) rotateY(${nx * 4}deg) rotateX(${-ny * 3}deg)`;
+    });
+    stage.addEventListener("pointerleave", () => {
+      img.style.transform = "scale(1) rotateY(0deg) rotateX(0deg)";
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
