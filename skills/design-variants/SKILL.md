@@ -1,37 +1,23 @@
 ---
 name: design-variants
 description: >-
-  Generates 2-3 genuinely distinct, brand-faithful UI architectural variants
-  that all obey Apple's 8 principles and hard accessibility floors, complete
-  with a trade-off matrix and recommendation. Invoke when exploring design
-  directions.
+  Explores 2-3 genuinely distinct UI architectural directions selected from the
+  6 non-AI aesthetic poles (never trivial color swaps), obeying Apple's 8
+  principles and accessibility floors. Invoke when exploring layout or product
+  directions. Skip when auditing an existing PR.
 ---
 
-# Procedure: Design Variants Exploration
+# Procedure: Divergent Design Variants
 
-When exploring directions for a screen or component, **never output trivial color swaps**. Produce **2 or 3 structurally distinct designs** that share the user's own brand identity while solving the problem with different hierarchy and density trade-offs.
+Never produce trivial color swaps. Generate **2–3 structurally distinct directions** faithful to the user's brand while breaking AI-template convergence.
 
-## Rules for Every Variant
-1. **Brand-True:** Keep the user's brand colors, typography, and domain voice — do not turn any variant into an iOS/macOS clone.
-2. **Principles-Compliant:** Every variant must pass all 8 Apple principles ([apple-principles](../apple-principles/SKILL.md)) and hard accessibility floors ([craft-accessibility-writing](../craft-accessibility-writing/SKILL.md)).
-3. **Distinct Structural Thesis:** Vary information architecture, spatial layout, progressive disclosure, or interaction model — not just border radius.
+## Rules
+1. **Pick Divergent Aesthetic Poles:** Select distinct directions from [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md) (*Hairline Swiss*, *Matte Obsidian*, *Warm Editorial*, *Mono+Acid*, *Technical Brutalist*, *Tactile Spatial*).
+2. **Vary Structure, Not Just Paint:** Change hierarchy, section rhythm, disclosure depth, or typography pairing across variants.
+3. **Pass All Principles & Floors:** Every variant must honor the 8 Apple principles ([apple-principles](../apple-principles/SKILL.md)) and blocking WCAG 2.2 checks.
 
----
-
-## Archetypal Exploration Axes
-
-Pick the 2–3 axes most relevant to the user's product:
-
-* **Direction A — Quiet / Progressive Disclosure:** Maximum whitespace, single primary flow, secondary details tucked into clean drawers/popovers. Best for onboarding, consumer tools, focused creation.
-* **Direction B — High-Density / Keyboard-First:** Compact spacing, multi-pane or split visibility, scannable `tabular-nums` tables, command bar shortcuts. Best for pro dashboards, developer tools, analytics.
-* **Direction C — Editorial / Modular Summary:** Bold typographic hierarchy, asymmetric grid tiles encoding priority by size, calm prose rhythm. Best for overview hubs, storefronts, reports.
-
----
-
-## Required Output Format
-
-For each variant, provide:
-1. **Structural Thesis** (1–2 sentences + ASCII layout sketch)
-2. **Exact Key Tokens** (type scale, spacing, radii, surface luminance, motion timing)
-3. **Trade-Offs** (Scannability, Information Density, Mobile Ergonomics, Cognitive Load)
-4. **Clear Recommendation:** State which direction fits the user's primary workflow best and why.
+## Required Output Per Variant
+1. **`<design-lock>` Header:** Direction, Type Pair, 5-token Palette, Rhythm, Signature Beat.
+2. **ASCII Layout Skeleton:** Clear spatial zones and visual focal point.
+3. **Trade-Off Matrix:** Compare variants across *Scannability*, *Information Density*, *Mobile Ergonomics*, and *Cognitive Load*.
+4. **Clear Recommendation:** Pick the best fit for the user's primary workflow and explain why.

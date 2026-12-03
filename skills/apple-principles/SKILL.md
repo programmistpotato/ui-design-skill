@@ -2,44 +2,37 @@
 name: apple-principles
 description: >-
   Applies Apple's 8 core design principles (Purpose, Agency, Responsibility,
-  Familiarity, Flexibility, Simplicity, Craft, Delight) to any product, brand,
-  or tech stack without copying Apple's visual skin. Use when architecting,
-  evaluating, or refining web, mobile, desktop, or cross-platform interfaces.
+  Familiarity, Flexibility, Simplicity, Craft, Delight) to any brand or stack
+  without cloning Apple's visual skin. Use when making UX or product architecture
+  decisions. Skip for low-level CSS math.
 ---
 
-# Apple Design Principles (Brand- & Stack-Agnostic)
+# Apple's 8 Design Principles (Brand- & Stack-Agnostic)
 
-**Apply the principles, never clone the skin.** Preserve the product's own brand, typeface, and color identity. Never fake iOS Dynamic Islands, macOS traffic lights, or Apple system palettes onto non-Apple apps unless the user explicitly asks for native Apple platform chrome.
+**Apply the principles, never clone the skin.** Preserve the product's brand, typeface, and palette. Never inject fake iOS Dynamic Islands or macOS traffic lights into non-Apple apps.
 
-## Scope
-* **Owns:** High-level product judgment, interaction philosophy, the 8 Apple design principles, and cross-platform translation rules.
-* **Does Not Own:** Specific CSS pixel tokens or code recipes — defer to [craft-surfaces](../craft-surfaces/SKILL.md), [craft-typography](../craft-typography/SKILL.md), [craft-color](../craft-color/SKILL.md), [craft-motion](../craft-motion/SKILL.md), [craft-layout](../craft-layout/SKILL.md), and [craft-accessibility-writing](../craft-accessibility-writing/SKILL.md).
-
----
-
-## The 8 Design Principles
-
-1. **Purpose** — Every element, animation, and word must justify its existence. Remove decorative borders, redundant labels, and vanity metrics before adding anything new.
-2. **Agency** — Users stay in control. Actions are predictable, direct, interruptible mid-flight, and reversible (`Undo` beats nagging confirmation dialogs).
-3. **Responsibility** — Accessibility, contrast, ergonomics, privacy, `Reduce Motion`, and `Reduce Transparency` are hard blocking floors — never optional post-launch polish.
-4. **Familiarity** — Honor platform mental models: native scroll physics, standard keyboard shortcuts (`Esc` closes, `Tab` advances, `Cmd/Ctrl+K` searches), and clear click/hover affordances.
-5. **Flexibility** — Interfaces survive real-world stress: `320px` narrow viewports to ultrawide monitors, `200%` text scaling, long translations, RTL mirroring, and empty/offline states.
-6. **Simplicity** — Strip visual noise so hierarchy reads in under a second. Group related items by proximity (`whitespace`) instead of wrapping every block in heavy boxes.
-7. **Craft** — Precision lives in the seams: concentric corner radii, layered ambient/contact shadows, optical icon alignment, `tabular-nums`, and restrained easing curves.
-8. **Delight** — Subtle, tactile responsiveness earned through physical timing and clarity — never gimmicky bounce loops or confetti that slow repeat workflows.
+* **Owns:** Product judgment, subtraction mindset, cross-platform ergonomics.
+* **Defer:** Anti-slop lock -> [anti-ai-slop](../anti-ai-slop/SKILL.md); Concrete CSS rules -> `craft-*` skills.
 
 ---
 
-## Cross-Platform Translation Rule
+## The 8 Principles -> Concrete Engineering Rules
 
-| Stack | How Principles Apply Without Cloning Apple Skin |
+| Principle | Engineering Mandate |
 | :--- | :--- |
-| **Web / React / Tailwind** | Respect native browser history/scroll, semantic HTML, `:focus-visible`, and the brand's own tokens with disciplined contrast and spacing. |
-| **Desktop (Electron / Tauri)** | Support keyboard-first density, multi-pane clarity, `Esc`/shortcut conventions, and window resizing down to compact widths. |
-| **Mobile (Flutter / RN / Native)** | Respect safe areas, `44x44px` minimum touch targets, thumb-zone primary actions, and edge/swipe gesture expectations. |
+| **1. Purpose** | Every element justifies its pixels. Subtract decorative boxes, extra borders, and vanity copy first. |
+| **2. Agency** | Users stay in control: actions are direct, interruptible mid-flight, and reversible (`Undo` beats modal nags). |
+| **3. Responsibility** | Accessibility (`>= 4.5:1` contrast, `:focus-visible`, `200%` zoom, Reduced Motion/Transparency) is blocking. |
+| **4. Familiarity** | Honor platform idioms: native scroll, `Esc` closes, `Tab` navigates, `Cmd/Ctrl+K` searches. |
+| **5. Flexibility** | Layouts survive `320px` mobile, `2560px` ultrawide, `3x` copy length, RTL, and empty/offline states. |
+| **6. Simplicity** | Group by whitespace/proximity instead of borders; cap mobile bottom nav at `3–5` peer items. |
+| **7. Craft** | Precision lives in seams: concentric radii, layered rims/shadows, optical nudges, `tabular-nums`. |
+| **8. Delight** | Earned tactile responsiveness through physical timing — never gimmicks that slow repeat workflows. |
 
 ---
 
-## Do / Avoid
-* **Do:** Ask *"What can we delete from this screen without losing clarity?"* on every pass.
-* **Avoid:** Imitating Apple hardware bezels, copying `#007AFF` over an existing brand color, or adding frosted blur everywhere just to look "premium."
+## Cross-Platform Translation
+
+* **Web / React / Tailwind:** Native scroll, semantic `<button>`/`<nav>`, visible `:focus-visible`, custom brand tokens.
+* **Desktop (Electron / Tauri):** High `13–14px` density, keyboard shortcuts, collapsible panes, clean window resizing.
+* **Mobile (Flutter / RN / Native):** `Safe Area` insets, `44x44px` touch floor, thumb-zone primary CTAs, swipe-back.

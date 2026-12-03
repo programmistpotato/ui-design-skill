@@ -223,7 +223,53 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 )
                 break
 
-    # 10. Positive craft signals
+    # 10. AI-Slop Tells: purple/indigo SaaS gradients, buzzword filler, decorative animate-pulse
+    purple_grad_re = re.compile(
+        r"(?:linear-gradient\([^)]*(?:#6366f1|#7c3aed|#8b5cf6|#a855f7|#6d28d9|#4f46e5)[^)]*(?:#ec4899|#06b6d4|#a855f7)|from-(?:indigo|violet|purple)-\d{3}.*to-(?:purple|pink|cyan)-\d{3})",
+        re.IGNORECASE,
+    )
+    for idx, line in enumerate(lines, start=1):
+        if purple_grad_re.search(line):
+            findings.append(
+                Finding(
+                    "WARN",
+                    "ai-slop-purple-gradient",
+                    "Cliche purple/indigo gradient detected; replace with neutral/parchment/obsidian canvas + 1 surgical accent.",
+                    idx,
+                )
+            )
+            break
+
+    if path.suffix.lower() in {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}:
+        buzzword_re = re.compile(
+            r"\b(?:supercharge your|revolutionize your|next-gen|seamlessly)\b|let's go!!|are you sure\?",
+            re.IGNORECASE,
+        )
+        for idx, line in enumerate(lines, start=1):
+            if buzzword_re.search(line):
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "ai-slop-buzzword-copy",
+                        "Generic AI marketing/alert copy detected; use concrete metrics and specific imperative verbs.",
+                        idx,
+                    )
+                )
+                break
+
+        for idx, line in enumerate(lines, start=1):
+            if "animate-pulse" in line and not re.search(r"skeleton|loading|placeholder", line, re.IGNORECASE):
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "ai-slop-animate-pulse",
+                        "Decorative `animate-pulse` on non-skeleton element; use crisp static status pills or subtle deliberate motion.",
+                        idx,
+                    )
+                )
+                break
+
+    # 11. Positive craft signals
     if re.search(r"tabular-nums", text, re.IGNORECASE):
         findings.append(Finding("PASS", "typography-tabular-nums", "`tabular-nums` enabled for numeric stability."))
     if re.search(r"text-wrap\s*:\s*balance", text, re.IGNORECASE):

@@ -1,40 +1,38 @@
 ---
 name: craft-accessibility-writing
 description: >-
-  Enforces hard blocking WCAG 2.2 accessibility floors (keyboard navigation,
-  focus rings, ARIA, 200% text scaling) and calm, specific UX writing (alerts,
-  empty states, error recovery). Use on every interface component and screen.
+  Enforces blocking WCAG 2.2 accessibility floors (keyboard nav, :focus-visible,
+  ARIA, 200% zoom) and calm, specific UX copy free of AI marketing buzzwords.
+  Use on every interactive component, alert, empty state, and label. Skip for
+  CSS shadows or motion curves.
 ---
 
-# Craft: Accessibility Floors & Calm UX Writing
+# Craft: Blocking Accessibility & Human UX Copy
 
-Accessibility is a **blocking requirement**, not polish. Clear, respectful microcopy is part of interface ergonomics.
+Accessibility is a **hard blocking floor**; calm, concrete microcopy makes interfaces trustworthy.
 
-## Scope
-* **Owns:** Keyboard navigation, focus rings, screen reader semantics, `200%` text scaling, and UX microcopy (labels, empty states, alerts, errors).
-* **Does Not Own:** Contrast math tokens ([craft-color](../craft-color/SKILL.md)) or motion timing ([craft-motion](../craft-motion/SKILL.md)).
-
----
-
-## 1. Hard Blocking Accessibility Floors
-
-Every component must pass all 6 checks before shipping:
-
-1. **Keyboard Navigation:** Reachable via `Tab` / `Shift+Tab`, activatable via `Enter` / `Space`, dismissible via `Escape` (modals/menus/popovers), arrow-key navigable inside menus/tabs/radio groups.
-2. **Visible Focus Rings:** **Never** write `outline: none` without an unmistakable `:focus-visible` ring (`>= 2px`, `>= 3:1` contrast, `2px` offset).
-3. **Semantic Structure & Labels:** Use native `<button>`, `<a href>`, `<nav>`, `<main>` before `<div>`. Every icon-only button requires a clear `aria-label`; toggles require `aria-checked` / `aria-pressed`.
-4. **200% Text Scaling:** Use `rem` for font sizes and `min-height` (never fixed `height`) on buttons and rows containing text so zooming to `200%` never clips labels.
-5. **Motion & Transparency Preferences:** Honor `prefers-reduced-motion` and `prefers-reduced-transparency`.
-6. **Logical Reading Order:** DOM order matches visual focus order; trap focus inside open modal dialogs and restore focus to the trigger element on close.
+* **Owns:** Keyboard reachability, focus rings, semantic HTML/ARIA, `200%` text scaling, and human UX writing.
+* **Defer:** Color contrast math -> [craft-color](../craft-color/SKILL.md); Motion prefs -> [craft-motion](../craft-motion/SKILL.md).
 
 ---
 
-## 2. Calm, Specific UX Writing
+## 1. Six Blocking Accessibility Checks
 
-* **Tone:** Direct, calm, human, zero exclamation marks (`!`) in UI chrome, zero filler (*"Please note..."*, *"Oops! Something went wrong :("*).
-* **Action-Named Buttons:** Every button uses an imperative verb naming the outcome (`Save Changes`, `Delete Project`, `Continue`, `Export CSV`) — never vague `OK` or `Yes / No`.
-* **Destructive Confirmations:**
-  * **Avoid:** `"Confirm"` / `"Are you sure you want to proceed?"` -> `[No]` `[Yes]`.
-  * **Write:** `"Delete \"Q4 Roadmap\"?"` / `"This permanently removes the project and its 12 files."` -> `[Cancel]` `[Delete Project]` (destructive red).
-* **Designed Empty States:** Never leave a blank canvas. Pair a quiet monochrome icon + clear 2–4 word heading (*"No Invoices Yet"*) + 1-line explanation + single primary CTA (*"Create Invoice"*).
-* **Human Error Recovery:** State *what* failed and *how to recover* (*"Couldn't save changes. Check your connection and try again."*) with a direct `Retry` button.
+1. **Keyboard Navigation:** Full `Tab` / `Shift+Tab`, `Enter`/`Space` activation, `Escape` dismissal, Arrow keys inside menus/tabs.
+2. **Visible Focus Rings:** Never use `outline: none` without a `>= 2px`, `>= 3:1` contrast `:focus-visible` ring (`2px` offset).
+3. **Semantic Elements & ARIA:** Native `<button>`, `<a>`, `<nav>`, `<main>` first; explicit `aria-label` on icon-only buttons; `aria-checked`/`aria-expanded` on controls.
+4. **200% Text Scaling:** Use `rem` + `min-height` (never fixed `height` on text buttons/rows).
+5. **System Preferences:** Honor `prefers-reduced-motion` and `prefers-reduced-transparency`.
+6. **Focus Containment:** Trap focus in open modals and restore focus to the trigger on close.
+
+## 2. Calm, Specific UX Copy (Anti-Slop Writing)
+
+* **Domain Specificity Over Hype:** Replace generic AI copy with concrete numbers, time, and verbs.
+* **Empty States (`0` items):** Monochrome icon + 2–4 word title (*"No Invoices Yet"*) + 1-line guidance + 1 CTA (*"Create Invoice"*).
+* **Error Recovery:** State *what* failed + direct `Retry` action (*"Couldn't save changes. Check your connection and try again."*).
+
+| Ban (AI / Generic Copy) | Replace With (Human Craft) |
+| :--- | :--- |
+| *"Supercharge / Revolutionize / Seamlessly / Next-Gen!!"* | Specific capability + metric (*"Cut median latency to 18 ms."*) |
+| *"Confirm: Are you sure? [No] [Yes]"* | *"Delete \"Staging Cluster\"?"* -> `[Cancel]` `[Delete]` |
+| `outline: none` on inputs/buttons | `:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }` |

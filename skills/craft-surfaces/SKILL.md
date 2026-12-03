@@ -1,76 +1,50 @@
 ---
 name: craft-surfaces
 description: >-
-  Enforces surface craft: concentric border radii, layered ambient/contact
-  shadows, crisp hairline rims, optical alignment, icon weight matching, and
-  translucent chrome restraint. Use when styling cards, modals, buttons,
-  toolbars, or icons in any UI codebase.
+  Enforces surface craft: concentric border radii, Dribbble-grade hairline
+  light (#EAECF0) and matte obsidian (#0C0E12/#1F222A) cards, layered shadows,
+  optical icon alignment, and chrome-only blur. Use when styling containers,
+  cards, modals, or icons. Skip for color or typography rules.
 ---
 
 # Craft: Surfaces, Geometry & Optical Alignment
 
-Surfaces feel expensive when nested corners align mathematically, edges separate cleanly without harsh borders, and icons sit optically balanced next to text.
-
-## Scope
-* **Owns:** Corner radius math, elevation shadows, hairline borders, optical icon nudges, SVG stroke discipline, and translucent/glass restraint.
-* **Does Not Own:** Color palettes ([craft-color](../craft-color/SKILL.md)), typography ([craft-typography](../craft-typography/SKILL.md)), or spacing rhythm ([craft-layout](../craft-layout/SKILL.md)).
+* **Owns:** Corner radius math, rims, layered shadows, optical nudges, SVG stroke parity, chrome-only translucency.
+* **Defer:** Color contrast -> [craft-color](../craft-color/SKILL.md); Spacing -> [craft-layout](../craft-layout/SKILL.md).
 
 ---
 
-## 1. Concentric Border Radii
-
-Nested rounded shapes must share a single center of curvature:
-
-$$R_{\text{inner}} = \max(0,\ R_{\text{outer}} - \text{padding})$$
-
-* **Example:** A `24px` card with `12px` padding requires `12px` inner buttons/tiles (`24 - 12 = 12`). If padding is `20px` inside a `24px` card, inner elements use `4px` or `9999px` pill geometry.
-* **CSS Helper:**
-  ```css
-  .concentric-parent {
-    --r-outer: 20px;
-    --pad: 12px;
-    border-radius: var(--r-outer);
-    padding: var(--pad);
-  }
-  .concentric-child {
-    border-radius: max(0px, calc(var(--r-outer) - var(--pad)));
-  }
-  ```
-
----
-
-## 2. Layered Shadows & Hairline Rims (Never Harsh Borders)
-
-Single heavy `box-shadow` declarations look muddy. Combine a `1px` hairline ring with a tight contact shadow and a wide low-alpha ambient shadow:
+## 1. Concentric Radii (`R_inner = max(0, R_outer - padding)`)
 
 ```css
-/* Light mode elevated card */
-.surface-card {
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 8px 24px rgba(0, 0, 0, 0.06);
-}
+.concentric-parent { --r-outer: 20px; --pad: 12px; border-radius: var(--r-outer); padding: var(--pad); }
+.concentric-child  { border-radius: max(0px, calc(var(--r-outer) - var(--pad))); }
+```
 
-/* Dark mode elevated card (luminance + top specular rim, no black drop shadow) */
-.dark .surface-card {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+## 2. Hairline Framing vs. Layered Shadows (Dribbble / CSSDA Standard)
+
+```css
+/* Option A — Hairline Precision (Untitled UI / Swiss SaaS): clean 1px separation */
+.hairline-card { background: #FFFFFF; border: 1px solid #EAECF0; }
+.dark .hairline-card { background: #14171F; border: 1px solid #1F222A; }
+
+/* Option B — Tactile Layered Elevation (Spatial Depth): rim + contact + soft ambient */
+.elevated-card {
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+}
+.dark .elevated-card {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
 }
 ```
 
----
+## 3. Optical Alignment & Chrome-Only Blur
 
-## 3. Optical Alignment & Icon Discipline
+* **Optical Nudges:** Shift asymmetric play triangles `+1.5px` right (`translateX(1.5px)`).
+* **Icon Parity:** Match SVG stroke (`1.5–2px`, `stroke-linecap="round"`) to adjacent font weight; zero raw emojis in chrome.
+* **Blur Restraint:** Apply `backdrop-filter` **only** to floating nav/command bars (`-webkit-backdrop-filter` paired + `prefers-reduced-transparency` solid fallback). Never blur content cards or stack glass on glass.
 
-* **Optical Centering:** Geometric bounding boxes lie on asymmetric shapes. Nudge play triangles `+1px` to `+2px` horizontally (`translateX(1px)`) so they feel centered inside circles.
-* **Stroke Weight Matching:** Pair icon stroke thickness (`1.5px–2px`, `stroke-linecap="round"`, `stroke-linejoin="round"`) with the weight of adjacent text. Never mix solid, thin, and duotone icon sets on the same toolbar.
-* **Zero Emoji UI Chrome:** Never use raw emojis inside `<button>`, `<nav>`, or settings rows. Use crisp monochrome vector icons.
-
----
-
-## 4. Translucent / Glass Chrome Restraint
-
-* **Chrome Only:** Apply `backdrop-filter` blur strictly to **floating navigation** (sticky headers, floating toolbars, command palettes, popovers). **Never** apply blur to content cards, list rows, or stacked modals over blur (no glass-on-glass).
-* **Compatibility & Contrast:** Always pair `-webkit-backdrop-filter` with `backdrop-filter`, guarantee $\ge 4.5:1$ foreground contrast over scrolling content, and include a solid opaque fallback under `@media (prefers-reduced-transparency: reduce)`.
+| Ban | Replace With |
+| :--- | :--- |
+| Uniform `12px` radius on card and child | `R_inner = max(0, R_outer - padding)` |
+| Heavy `box-shadow: 0 16px 32px rgba(0,0,0,0.4)` | `1px` hairline rim or `0.04–0.08` layered ambient shadow |
+| `backdrop-filter` on list rows / cards | Opaque surface + `1px` rim; blur only on floating chrome |

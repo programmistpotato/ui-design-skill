@@ -1,57 +1,35 @@
 ---
 name: craft-layout
 description: >-
-  Enforces spatial layout engineering: 4/8px proximity rhythm, 44px touch
-  targets, modality ladder, CLS prevention, safe areas, and responsive clarity.
-  Use when structuring screens, grids, forms, or navigation.
+  Enforces spatial layout craft: breaking 3-card monotony via CSSDA open-stage
+  and Dribbble asymmetric grids, 4/8px proximity grouping, 44px touch targets,
+  modality ladder, and CLS safety. Use when structuring layouts or navigation.
+  Skip for color or motion.
 ---
 
-# Craft: Layout, Proximity & Ergonomics
+# Craft: Layout, Proximity & Asymmetric Rhythm
 
-Strong layout communicates structure through **proximity and whitespace** rather than cluttering screens with boxes and divider lines.
+Group meaning by **proximity and whitespace**, vary structural rhythm across sections, and enforce ergonomic hitboxes.
 
-## Scope
-* **Owns:** Spacing scale, proximity grouping, hit target sizing, modality selection, safe areas, and layout stability.
-* **Does Not Own:** Card border radius or shadow formulas ([craft-surfaces](../craft-surfaces/SKILL.md)).
-
----
-
-## 1. The Proximity & Whitespace Scale (`4px / 8px`)
-
-Group elements by **distance**, not by drawing borders around everything:
-
-$$\text{Internal Padding} \le \text{Sibling Gap} < \text{Section Gap}$$
-
-* **Tight (`4px`–`8px`):** Label to its helper hint, icon to its text, tightly paired metadata.
-* **Component (`12px`–`16px`):** Padding inside list rows, form groups, and mobile cards.
-* **Section (`24px`–`48px`):** Separation between unrelated groups of controls or content blocks.
-* **One Primary Action Per Region:** Keep at most one solid primary CTA per viewport/dialog; demote secondary actions to subtle fills or borderless text buttons.
+* **Owns:** Section rhythm, `4/8px` proximity scale, `44px`/`32px` hit targets, modality ladder, CLS & flex resilience.
+* **Defer:** Radius math -> [craft-surfaces](../craft-surfaces/SKILL.md); Text sizing -> [craft-typography](../craft-typography/SKILL.md).
 
 ---
 
-## 2. Hit Target Ergonomics
+## 1. Break 3-Card Monotony & Group by Proximity
 
-* **Touch Platforms (Mobile / Tablet / Responsive Web):** Minimum interactive target **`44 x 44px`**.
-* **Dense Desktop Web/Native:** Minimum comfortable target **`32 x 32px`** (with `4px–8px` clearance between destructive and safe actions).
-* **Invisible Hitbox Expansion:** If a visual icon is `16–20px`, expand its clickable area via padding or a transparent pseudo-element (`inset: -10px`) so visual rhythm stays tight while taps never miss.
+* **Vary Section Architecture:** Never stack identical 3-column card rows down a page. Mix **open-stage negative space** (CSSDA `premotio` pattern), **asymmetric `7/5` editorial splits**, **structured hairline ledgers**, and **Bento showcase grids**.
+* **Proximity Rule (`4px / 8px`):** $\text{Internal Padding} \le \text{Sibling Gap} < \text{Section Gap}$ (`4–8px` tight pair, `12–16px` sibling cards/fields, `24–48px` distinct sections).
+* **One Primary CTA Per Region:** Demote secondary actions to ghost/text links.
 
----
+## 2. Hit Targets, Modality Ladder & Stability
 
-## 3. The Modality Ladder (Lightest Interruption First)
+* **Hitboxes:** `44 x 44px` minimum on touch/mobile web (`32 x 32px` dense desktop). Expand small `16–20px` icons with padding or `::after { inset: -10px; }`.
+* **Modality Ladder (lightest first):** `Inline Edit -> Popover -> Sheet/Drawer -> Modal Dialog -> Blocking Alert`.
+* **Stability:** Reserve `aspect-ratio` / skeleton heights (zero CLS), add `min-width: 0` on flex text containers, pad fixed bars with `env(safe-area-inset-*)`, cap mobile bottom nav at `3–5` items.
 
-Always pick the least disruptive pattern that finishes the user's task:
-
-```text
-Inline Edit / Disclosure  ->  Popover / Menu  ->  Drawer / Sheet  ->  Modal Dialog  ->  Blocking Alert
-(Zero context loss)           (Anchored small)    (Multi-field)       (Focused task)     (Irreversible only)
-```
-
-* **Navigation Restraint:** Limit mobile bottom navigation to `3–5` peer destinations; use collapsible sidebars or command bars (`Cmd/Ctrl+K`) for deep desktop workspaces.
-
----
-
-## 4. Layout Stability & Resilience
-
-* **Zero Cumulative Layout Shift (CLS):** Reserve explicit `aspect-ratio` or container height for images, async badges, and skeletons before data arrives.
-* **Safe Areas:** Pad fixed bottom/top bars with `env(safe-area-inset-bottom)` / `env(safe-area-inset-top)` so notches and home bars never clip controls.
-* **Flexbox Safety:** Set `min-width: 0` on text containers inside `display: flex` rows so long strings wrap or truncate cleanly instead of pushing sibling buttons off-screen.
+| Ban | Replace With |
+| :--- | :--- |
+| Repeating 3 identical `rounded-xl` cards | Open-stage hero + asymmetric `7/5` or hairline spec grid |
+| Wrapping every form field in heavy borders | `24px` section gaps + `12px` field gaps on clean canvas |
+| Fixed `height: 28px` buttons clipping on zoom | `min-height: 44px` (touch) / `32px` (desktop) + flex wrap |
