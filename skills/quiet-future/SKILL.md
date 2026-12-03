@@ -22,8 +22,9 @@ Simple enough to understand in three seconds, precise enough to feel new, human 
   --good: #0F8A5F;    --bad: #D33A2C;
   --r-shell: 36px; --r-card: 28px; --r-inner: 16px; --r-pill: 999px;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);                       /* sheet-like spring feel */
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;   /* web font: same look on every OS */
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Instrument Serif", Georgia, serif;                                        /* one italic accent word, optional */
 }
 ```
 
@@ -37,6 +38,8 @@ Simple enough to understand in three seconds, precise enough to feel new, human 
 | Label | `11–12px` mono, uppercase | `400` | `+0.06em` | `1.3` |
 
 Weight `500` with tight tracking reads confident and light at once; `700` reads loud. Big numbers use `tabular-nums` and dimmed decimals.
+
+Load Onest and JetBrains Mono as web fonts (both support Cyrillic) so the look survives Windows and Android; see [craft-typography](../craft-typography/SKILL.md) §3. One accent word may be set in Instrument Serif italic beside the hand-drawn detail, never more.
 
 ## Layout and surfaces
 

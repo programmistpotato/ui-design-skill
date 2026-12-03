@@ -41,3 +41,36 @@ p { text-wrap: pretty; max-width: 65ch; }
 | `0em` tracking on `40px+` headlines | `-0.025em` to `-0.03em` optical display tracking |
 | Proportional digits in KPIs/timers/tables | `font-variant-numeric: tabular-nums` |
 | Unbounded `120ch` paragraphs or `min-width: auto` overflow | `max-width: 65ch` prose + `min-width: 0` on flex children |
+
+## 3. Choosing Fonts That Don't Break
+
+System stacks look right on a Mac and wrong elsewhere: `-apple-system` becomes Segoe UI on Windows and Roboto on Android, and tight tracking tuned for SF Pro turns cramped. **Ship a web font** unless the product must feel native.
+
+| Role | Free pick (OFL) | Why | Cyrillic |
+| :--- | :--- | :--- | :--- |
+| UI + display grotesque | **Onest** | Neutral, slightly rounded, holds tight tracking at 500 | Yes |
+| UI + display, more neutral | **Golos Text**, **Inter Tight** | Calm, dense; Inter Tight only for display sizes | Yes |
+| Mono labels and numbers | **JetBrains Mono**, **Geist Mono** | Clear `0`/`O`, good at 11–13px | JetBrains: yes |
+| One expressive accent word | **Instrument Serif** italic | Human contrast against a grotesque; one word per page, never body | No (Latin only) |
+
+Rules:
+
+* **Two families, three at most.** A grotesque for everything, a mono for labels. A serif italic only for one accent word.
+* **Check the language first.** If the product has Russian, Ukrainian or Greek text, every family that renders it must support that script; otherwise the browser mixes fallback glyphs mid-word.
+* **Load properly:** `preconnect` to the font host, request only used weights (`400;500;600`), `display=swap`, and keep a matched fallback stack after the web font.
+* **Re-tune tracking per font.** `-0.045em` suits SF Pro and Onest at 500; wide faces need `-0.02em`; never tighten text under `16px`.
+* **Never** Inter at default tracking for headlines, Poppins for product UI, or more than one display face.
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" />
+```
+
+```css
+:root {
+  --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Instrument Serif", Georgia, serif;   /* one accent word only */
+}
+```
