@@ -1,6 +1,8 @@
-# Award Patterns, AI-Lab Token Engineering & 6 Aesthetic Directions (Tier-3 Reference)
+# Award Patterns, AI-Lab Token Engineering & 10 Original Aesthetic Directions (Tier-3 Reference)
 
-*Tier-3 On-Demand Reference — `0` tokens loaded at startup; read only when choosing a new aesthetic direction or auditing against award-caliber craft.*
+*Tier-3 On-Demand Reference — `0` tokens loaded at startup; read only when choosing a new aesthetic direction or synthesizing cross-industry craft principles.*
+
+> **Originality & IP Rule:** Every pattern below is an **abstract structural, optical, or ergonomic principle**. Always cross-pollinate 2–3 principles into a fresh domain, original color tokens, and custom assets — **never copy any existing product or showcase shot 1:1**.
 
 ---
 
@@ -17,48 +19,32 @@ Synthesized from official engineering guides by **Anthropic**, **OpenAI**, **Dee
 
 ---
 
-## 2. Live Analysis: CSS Design Awards (Page 1, Dec 2026)
+## 2. Cross-Ecosystem Craft Synthesis (Apple × Google M3E × Tactile Consumer × Editorial Awards)
 
-Observed across `https://www.cssdesignawards.com/` page 1 (`premotio`, `LiveDGAP`, `Siman Li — Portfolio`, `Autopilot`, `Shutabug`, `Interactive 3D Locker Room`, `Carnilove`, `SNOWFLAKE`, `Sadok Cervantes — Portfolio`, `Orchestrated`, `Q'in Saba Italy Travel`):
-
-1. **Open-Stage Negative Space (`premotio`):** Leaves the hero center completely open as an uncluttered stage while splitting tight grotesque headlines (`Designed already` / `Now make it (move)`) against `10–12px` utility copy.
-2. **Editorial Serif + Live Monospace Telemetry (`Siman Li`, `LiveDGAP`, `Q'in Saba`):** Pairs expressive italic/high-contrast serifs (*"Tailored to the highest standards."*) with ultra-small monospace context strips (`New York • 9:01 PM • 38°F • Clear`).
-3. **Warm Parchment & Tactile Shadows (`Q'in Saba Italy Travel`, `Carnilove`):** Rejects sterile `#FFFFFF` SaaS cards in favor of sun-bleached `#F4EFE6` parchment, deep terracotta accents, and organic shadow depth.
-4. **High-Contrast Nocturnal & Interactive Worlds (`Sadok Cervantes`, `Orchestrated`, `Shutabug`, `SNOWFLAKE`):** Replaces stacked card grids with playable hardware focus (`A/B/Enter/Backspace` keycaps), `#0B0B0B` matte monochrome, or refractive studio lighting.
-
----
-
-## 3. Live Analysis: Dribbble Popular (Web, Mobile & Product Design)
-
-Observed across trending shots (`Untitled UI`, `Splitwork®`, `Foldline`, `HuHealth`, `Certex Innova`, `SlabPixel Kovačić`, `Chat Page AI`, `AI Coding Agent Panel`, `Roveo`, `Expo`, `Nixtio`, `HALO LAB Jewel`):
-
-1. **Hairline Light Precision vs. Matte Obsidian Dark:** Light UIs (`Untitled UI`, `Certex Innova`, `Roveo`) separate `#FFFFFF` / `#F8F9FA` surfaces via `1px #EAECF0` hairlines instead of heavy drop shadows. Dark UIs (`SlabPixel`, `Chat Page AI`, `AI Coding Agent Panel`) use `#0C0E12` obsidian with `1px #1F222A` rims.
-2. **Monochrome Base + One Surgical Acid/Cobalt Accent:** Trending shots stay 90% neutral and fire **one** electric accent: acid lime (`#C4FF00`), electric cobalt (`#1B56FF`), terracotta, emerald, or warm butter-yellow (`HuHealth`). Rainbow gradients are nearly absent.
-3. **Oversized `tabular-nums` KPIs + Micro-Telemetry:** Top shots anchor visual hierarchy with giant grotesque numerals (`240 KM`, `110,000+`, `$67,289.76`, `2.4M tokens`), monospace IDs (`INC-2042`), CLI snippets (`npx expo deploy`), and `⌘K` keycaps.
-4. **Restrained Data Visualization & Depth:** Slender rounded-cap vertical bar charts (`SlabPixel`), monochrome area sparklines (`UEXO`), node-graph flows, and depth-intersected display typography (`HALO LAB`, `Foldline`).
+| Source Ecosystem | Abstract Transferable Principles (IP-Safe) |
+| :--- | :--- |
+| **Apple (Liquid Glass & Hardware Craft)** | 4-layer beveled optical glass (Smart Diffusion scrim + `blur(26px) saturate(185%)` + `1px` top inset specular bevel + soft elevation), concentric corner math ($R_{\text{in}} = R_{\text{out}} - \text{pad}$), `tabular-nums`, subtraction mindset, quiet hierarchy. |
+| **Google (Material 3 Expressive)** | **Shape morphing** (controls morph geometry on state change, e.g., `14px` squircle <-> `9999px` pill), **spring physics** (`stiffness`/`damping` instead of rigid linear tweens), **floating contextual toolbars** hovering over content instead of rigid full-width chrome, expressive tonal vibrancy. |
+| **Playful Tactile Customizers** | **Category-breaking chromatic grounds** (e.g., electric ultramarine instead of predictable beige/brown), glossy chrome & glass 3D objects, floating frosted modifier cards with `+`/`-` steppers, dashed notched spec tickets/vouchers, warm lowercase headlines. |
+| **Spatial Instrument & 3D Studios** | **Context-adaptive dark dot-matrix blueprint canvases** (`#0B0E14`) so 3D subjects pop cleanly; **analog-inspired hardware dials** & compasses; **friendly CAD gizmos** (dimension pills `Ø 118 MM`, wireframe orientation cube `FRONT`); layer-breaking subject depth across color seams. |
+| **Polarized Telemetry & Fintech Bento** | **Single-zone color dominance** (90% calm surface + one saturated focal card with **stark binary black/white squircle actions**); compact `2×2` squircle bento tiles replacing dense tables; `45°` diagonal-hatched capacity/headroom caps; smoked glass HUDs broken by **one** crisp light-mode card. |
+| **Editorial AI & CSS Awards Craft** | **Open-stage negative space** with split grotesque display type + live monospace telemetry; **Typography as State Machine** (receding muted past text -> bold crisp active commitments, zero chat bubbles); **inline contextual AI action pills** inside prose; **hardware-caliper audio scrubbers** with fine vertical ticks and a bright zoomed active window. |
 
 ---
 
-## 4. Six Battle-Tested Non-AI Aesthetic Directions
+## 3. Ten Battle-Tested Original Aesthetic Directions
 
-Pick **one** direction inside `<design-lock>` before generating code:
+Pick **one** direction (or cross-pollinate 2 complementary structural traits) inside `<design-lock>` before writing code:
 
-| Direction | Palette (`Canvas / Surface / Rim / Ink / Muted / 1 Accent`) | Type Pairing | Layout Signature |
+| Direction | Palette (`Canvas / Surface / Rim / Ink / Muted / 1 Accent`) | Type Pairing | Original Layout & Craft Signature |
 | :--- | :--- | :--- | :--- |
 | **1. Hairline Swiss SaaS** | `#F8F9FA` / `#FFFFFF` / `#EAECF0` / `#101828` / `#667085` / `#1B56FF` | Tight grotesque (`-0.025em`) + mono IDs (`⌘K`) | Crisp `1px` hairline grid, collapsible tree sidebar, zero heavy shadows |
 | **2. Matte Obsidian Telemetry** | `#0C0E12` / `#14171F` / `#1F222A` / `#F4F4F6` / `#8B92A5` / `#34D399` | Geometric sans + `tabular-nums` + mono badges | Dark luminance stepping, slender pill-cap bars, floating translucent `Cmd+K` bar |
 | **3. Warm Editorial Parchment** | `#F4EFE6` / `#FAF7F2` / `rgba(28,25,23,0.10)` / `#1C1917` / `#78716C` / `#9A3412` | High-contrast editorial serif + tracked sans eyebrow | Asymmetric two-column offset, open negative space, `1px` architectural rules |
-| **4. Monochrome + Acid Kinetic** | `#0B0B0C` / `#141416` / `#26262A` / `#FAFAFA` / `#A1A1AA` / `#C4FF00` | Condensed/grotesque display + mono telemetry strip | Oversized hero numbers (`240 KM`), high-contrast black/white + single acid pop |
+| **4. Monochrome + Acid Kinetic** | `#0B0B0C` / `#141416` / `#26262A` / `#FAFAFA` / `#A1A1AA` / `#C4FF00` | Condensed/grotesque display + mono telemetry strip | Oversized hero numbers (`240 KM`), high-contrast monochrome + single acid pop |
 | **5. Technical Brutalist Monograph** | `#F4F2EE` / `#FFFFFF` / `#18181B` / `#18181B` / `#52525B` / `#DC2626` | Grotesque sans + monospace live coordinates/time | Exposed grid lines, sharp `2–4px` radii, keyboard-first micro-labels |
-| **6. Tactile Spatial Depth** | `#F2F2F7` / `#FFFFFF` / `rgba(0,0,0,0.06)` / `#1D1D1F` / `#6E6E73` / `#0F766E` | Clean humanist sans + rounded numerals | Concentric `20–24px` surfaces, multi-layer ambient/contact shadows, chrome-only blur |
-| **7. Polarized 3D Telemetry (*Fleeto*)** | `#F5F7F5` + `#0E110E` rail / `rgba(255,255,255,0.86)` / `rgba(0,0,0,0.06)` / `#111311` / `#64748B` / `#B8E93E` | Geometric neo-grotesk + thin oversized KPIs (`248`, `86%`) | 73% frosted light dispatch workspace + 27% inverted obsidian 3D-object rail |
-| **8. Atmospheric Smoked Glass (*Surge*)** | `#9C3E1B -> #4E1A0C` photo / `rgba(38,16,10,0.44)` glass + `#F5F4F2` break card / `rgba(255,255,255,0.16)` / `#FFFFFF` / `rgba(255,255,255,0.68)` / `#FF6B1A` | Humanist sans + `tabular-nums` + glowing ECG/stepped viz | Full-bleed warm motion canvas, smoked glass HUD, 1 crisp light-mode map break |
-| **9. Obsidian + Luminous Bento (*Crypto Swap*)** | `#0D110E` / `#0B0D0C` + `#6CF5A8 -> #8BF56E` focal card / `rgba(255,255,255,0.08)` / `#FFFFFF` / `#8B9490` / `#3EF08B` | Tight neo-grotesk + bold black-on-mint figures | Asymmetric `2x2` bento, 45deg hatched bar caps, glowing Bezier + gradient donut |
-
----
-
-## 5. Deep Teardown of 2026 Futuristic 3D & Optical Glass References
-
-1. **Fleeto Fleet Dashboard (Polarized Light/Dark + 3D Object):** Breaks sterile white SaaS monotony by pairing an alabaster workspace (`#F5F7F5` with sage-lime radial bloom) against an inverted obsidian live-telemetry rail (`#0E110E`) framing a studio-lit 3D electric box truck, segmented `86%` radial arc, and chartreuse (`#B8E93E`) pill triggers.
-2. **Surge Fitness HUD (Cinematic Smoked Glass + Contrast Break):** Floats smoked-amber translucent glass panels (`1px rgba(255,255,255,0.16)` specular edges) over warm motion-blurred photography, then snaps user focus with a single crisp `#F5F4F2` light-mode GPS route card and tangible data metaphors (stepped sleep blocks, glowing ECG trace, 10-bottle hydration tracker).
-3. **Crypto Swap Component (Obsidian Bento + Inverted Action Anchor):** Eliminates dark-mode fatigue by turning the primary `Exchange` module into a luminous mint-lime vertical gradient with pitch-black controls and overlapping circular `↕` swap connector, paired with `45deg` diagonal-hatched capacity caps (`repeating-linear-gradient`), glowing Bezier diamond scrubber (`+0.25%`), and thick gradient block donut (`4134 / 4377`).
+| **6. Spatial 3D Blueprint Studio** | `#0B0E14` dot-grid / `rgba(13,17,26,0.60)` glass / `rgba(255,255,255,0.16)` / `#F2F5FA` / `#93A0B8` / `#FF5436` | Crisp neo-grotesk + mono `48 KHZ` spec chips | Single dark-studio 3D focal object, analog rotary dials, `45°` hatched headroom, caliper scrubber |
+| **7. Electric Tactile Customizer** | `#2945F5` hero + `#F7F8FA` deck / `#FFFFFF` / `rgba(19,24,36,0.08)` / `#131824` / `#556178` / `#2945F5` | Warm lowercase grotesque + mono batch tickets | Category-breaking cobalt 3D glass/chrome hero, M3E shape-morphing pills, tactile modifier tiles |
+| **8. Polarized Energy / Fintech Bento** | `#F4F6F4` + `#0D1210` 3D bay / `#FFFFFF` + `#16A678 -> #20C98E` focal / `rgba(19,24,22,0.08)` / `#131816` / `#56645D` / `#149E72` | Lowercase greeting + bold `tabular-nums` kWh/currency | Polarized light/obsidian split, single-zone focal card with binary black/white squircles, `2×2` bento |
+| **9. Editorial AI Reading Canvas** | `#D5E0F6 -> #F4E6DA` mist / `#FFFFFF` sheet / `rgba(255,255,255,0.92)` glass / `#141923` / `#8F9BB0` / `#2945F5` | Clean editorial sans (muted past -> bold active) + mono time | Pure white document sheet, zero chat bubbles, inline contextual AI pills, hardware-caliper scrubber |
+| **10. Daylight Spatial 3D & CAD** | `#EEF1F6` seamless / `rgba(255,255,255,0.68)` frosted / `rgba(255,255,255,0.94)` / `#12161F` / `#545F74` / `#0F4C81` | Open-stage split display + mono CAD dimensions | Seamless daylight 3D titanium/quartz orb, `Ø` dimension callouts, wireframe cube gizmo, specular glass |

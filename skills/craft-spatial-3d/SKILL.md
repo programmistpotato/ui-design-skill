@@ -1,18 +1,19 @@
 ---
 name: craft-spatial-3d
 description: >-
-  Engineers futuristic 3D, optical glass, polarized light/dark splits, smoked
-  atmospheric HUDs, inverted luminous focal bento cards, and tactile hatched
-  data viz without cheesy purple glassmorphism. Use when building spatial, 3D,
-  or translucent next-gen interfaces. Skip for plain editorial or text forms.
+  Engineers original futuristic 3D, 4-layer optical glass, Material 3 Expressive
+  shape morphing, polarized light/dark splits, tactile chromatic customizers,
+  editorial AI canvases, and hardware-inspired controls without copying any
+  reference 1:1 or falling into purple glassmorphism slop. Use when building
+  spatial, 3D, or next-gen translucent interfaces. Skip for plain text forms.
 ---
 
-# Craft: Futuristic 3D, Optical Glass & Spatial Depth
+# Craft: Futuristic 3D, Optical Glass & Expressive Spatial Depth
 
-Modern translucency and 3D work when grounded in **physical light, polarized contrast, and disciplined restraint** — never muddy blur slapped on random purple boxes.
+Synthesize **physical light, polarized contrast, and tactile ergonomics** into original product compositions — **extract principles, never clone a reference 1:1**.
 
-* **Owns:** 4-layer optical glass, polarized light/dark rails, smoked atmospheric HUDs, single 3D hero anchors, tactile chart textures, restrained `±6deg` parallax.
-* **Defer:** Basic card rims -> [craft-surfaces](../craft-surfaces/SKILL.md); Color floors -> [craft-color](../craft-color/SKILL.md); Recipes -> [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md).
+* **Owns:** 4-layer optical glass, M3E shape morphing & floating toolbars, polarized light/dark splits, dot-matrix 3D blueprint stages, analog dials & caliper scrubbers, tactile modifier cards, editorial AI state machines, `±6deg` tilt.
+* **Defer:** Basic card rims -> [craft-surfaces](../craft-surfaces/SKILL.md); Color floors -> [craft-color](../craft-color/SKILL.md); Directions -> [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md).
 
 ---
 
@@ -20,26 +21,29 @@ Modern translucency and 3D work when grounded in **physical light, polarized con
 
 ```css
 .optical-glass {
-  background: rgba(16, 20, 28, 0.56);              /* 1. Smart Diffusion scrim (>= 4.5:1 text contrast) */
+  background: rgba(14, 18, 28, 0.58);              /* 1. Smart Diffusion scrim (>= 4.5:1 text contrast) */
   -webkit-backdrop-filter: blur(26px) saturate(185%);
   backdrop-filter: blur(26px) saturate(185%);      /* 2. Refractive optical blur */
   border: 1px solid rgba(255, 255, 255, 0.16);     /* 3. Directional bevel rim */
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 16px 40px rgba(0, 0, 0, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 18px 40px rgba(0, 0, 0, 0.38);
 }
 @media (prefers-reduced-transparency: reduce) {
-  .optical-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 22, 30, 0.96); }
+  .optical-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 22, 32, 0.96); }
 }
 ```
 
-## 2. Four 2026 Spatial & Futuristic Composition Patterns
+## 2. Six Original Cross-Pollinated 2026 Craft Patterns (Never Clone 1:1)
 
-1. **Polarized Light/Dark + 3D Telemetry (*Fleeto*):** Pair a frosted alabaster workspace (`#F5F7F5`) with an inverted obsidian right rail (`#0E110E`) framing a crisp studio 3D object and acid-lime (`#B8E93E`) action pills.
-2. **Smoked Atmospheric Canvas + Contrast Break (*Surge*):** Float smoked glass telemetry over a warm motion-blurred photographic canvas, interrupted by **one** crisp light-mode card (`#F5F4F2`) as an instant focal anchor.
-3. **Obsidian Bento + Inverted Luminous Action Card (*Crypto Swap*):** Set analytics on matte carbon (`#0B0D0C`, `1px rgba(255,255,255,0.08)`), then invert the single primary action module into a luminous mint-lime gradient (`#6CF5A8 -> #8BF56E`) with pitch-black `#080A09` controls.
-4. **Depth-Intersected 3D Hero & Tactile Viz:** Sandwich **one** studio 3D object (`z:2`) between oversized background display type (`z:1`) and foreground optical glass chrome (`z:3`); cap pointer tilt at `±6deg` (`perspective: 1200px`, disabled under `prefers-reduced-motion`). Use `45deg` diagonal-hatched capacity caps (`repeating-linear-gradient`), glowing Bezier scrubbers, and tangible unit meters.
+1. **Dark Dot-Matrix 3D Studio + Hardware Controls:** Anchor **one** studio-lit 3D object over a quiet dark blueprint grid (`#0B0E14`), flanked by optical glass panels housing analog rotary dials, `45°` diagonal-hatched headroom bars (`repeating-linear-gradient`), and a precision **hardware-caliper timeline scrubber** with vertical ticks and a zoomed active timecode lens.
+2. **Category-Breaking Chromatic Customizers + Tactile Modifiers:** Break category color clichés (e.g., electric ultramarine `#2945F5` instead of beige) to frame a mirror-chrome + refractive 3D object, paired with **M3E shape-morphing controls** (squircle `14px` <-> pill `9999px` on state change), floating `+`/`-` ingredient cards, and dashed notched spec tickets.
+3. **Polarized Light/Dark + Single-Zone Binary Action Focal Card:** Contrast a calm porcelain/light workspace against an inverted matte-obsidian 3D bay, concentrating primary actions inside **one** saturated focal card with stark **binary squircle buttons** (pitch-dark vs. pure-white) and compact `2×2` squircle bento tiles instead of dense tables.
+4. **Atmospheric Canvas + One Crisp Contrast Break:** Float smoked optical glass HUD panels over a warm atmospheric backdrop, then snap focus using **one** opaque light-mode card (`#F5F4F2`) and bespoke physical unit meters.
+5. **Editorial AI Reading-as-State-Machine:** Cradle a pure white `#FFFFFF` reading surface inside a soft atmospheric frame; replace chat bubbles with typographic progression (receding muted past text -> bold crisp active commitments) plus **inline contextual AI pills** inside the prose and peripheral frosted chips.
+6. **Daylight Spatial 3D + Friendly CAD Gizmos:** Float a matte ceramic/titanium + optical quartz sculpture on `#EEF1F6`, annotated by clean dimension pills (`Ø 118 MM`), a minimal wireframe orientation cube (`FRONT`), and restrained `±6deg` pointer tilt (disabled under `prefers-reduced-motion`).
 
-| Ban (Dated / Sloppy 3D & Glass) | Replace With (2026 Craft) |
+| Ban (Dated Slop or 1:1 Clones) | Replace With (Original 2026 Craft) |
 | :--- | :--- |
-| Flat blur on every white/purple card | 4-layer optical glass strictly on floating HUD/chrome + Smart Diffusion |
-| 5 spinning low-poly 3D widgets | 1 studio-lit 3D focal anchor + restrained `±6deg` parallax |
-| All-dark flat Web3 / sci-fi neon clutter | Matte carbon bento + 1 inverted luminous action card or light contrast break |
+| Copying any Dribbble shot's domain/layout 1:1 | Cross-pollinate 2–3 abstract patterns into a fresh domain & palette |
+| Flat blur on every purple/white card | 4-layer optical glass strictly on floating HUD/chrome + Smart Diffusion |
+| Repetitive chat bubbles or cramped sliders | Typography state machine + inline pills, rotary dials, or caliper scrubbers |
+| Rigid static rectangular pill tabs | M3E shape morphing (`14px` <-> `9999px`) + contextual floating toolbars |

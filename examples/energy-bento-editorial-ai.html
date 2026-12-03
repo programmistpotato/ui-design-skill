@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeliosGrid &amp; Cadence — Energy Bento &amp; Editorial AI Canvas (Original 2026 Craft Demo)</title>
+  <style>
+    :root {
+      --bg-stage: #E6ECE8;
+      --ink-dark: #131816;
+      --ink-muted: #56645D;
+      --jade-a: #16A678;
+      --jade-b: #20C98E;
+      --cobalt: #2945F5;
+      --obsidian: #0D1210;
+      --hairline: rgba(19, 24, 22, 0.08);
+      --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg-stage);
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(14px, 2.4vw, 32px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1, h2 { text-wrap: balance; }
+    button { font: inherit; color: inherit; }
+
+    button:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: min(1180px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top M3E Floating Mode Switcher */
+    .switcher-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      min-height: 38px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 200ms var(--ease-spring), color 200ms var(--ease-spring);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--obsidian);
+      color: #F4F8F5;
+    }
+
+    .rt-btn {
+      min-height: 38px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.84);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rt-btn[aria-pressed="true"] {
+      background: var(--obsidian);
+      color: #FFFFFF;
+    }
+
+    .view-panel[hidden] { display: none; }
+
+    /* ============================================================
+       MODE A: HELIOSGRID POLARIZED MICROGRID OS
+       ============================================================ */
+    .helios-shell {
+      border-radius: 30px;
+      overflow: hidden;
+      background: #F4F6F4;
+      box-shadow: 0 0 0 1px var(--hairline), 0 28px 66px rgba(14, 24, 18, 0.14);
+      display: grid;
+      grid-template-columns: 356px minmax(0, 1fr);
+    }
+
+    .obsidian-bay {
+      background: var(--obsidian);
+      color: #F1F6F3;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bay-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bay-brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .bay-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(32, 201, 142, 0.16);
+      color: #63F4BF;
+      border: 1px solid rgba(99, 244, 191, 0.28);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .core-stage {
+      border-radius: 22px;
+      overflow: hidden;
+      height: 236px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #0A0E0C;
+    }
+
+    .core-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .jade-focal {
+      border-radius: 24px;
+      padding: 20px;
+      background: linear-gradient(155deg, var(--jade-a) 0%, var(--jade-b) 100%);
+      color: #091510;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 34px rgba(22, 166, 120, 0.28);
+    }
+
+    .jade-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0.86;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jade-big {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .binary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bin-btn {
+      min-height: 44px;
+      border-radius: 15px;
+      border: 0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-spring), box-shadow 180ms var(--ease-spring);
+    }
+
+    .bin-btn:active { transform: scale(0.96); }
+
+    .bin-dark {
+      background: #0C110E;
+      color: #F4FAF6;
+    }
+
+    .bin-light {
+      background: #FFFFFF;
+      color: #0C110E;
+    }
+
+    .bin-btn[aria-pressed="true"] {
+      box-shadow: 0 0 0 2.5px #091510, 0 8px 18px rgba(9, 21, 16, 0.22);
+    }
+
+    .helios-deck {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .deck-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .deck-head h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .deck-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .tariff-pill {
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #117A58;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .forecast-panel {
+      border-radius: 24px;
+      padding: 20px 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 8px 24px rgba(14, 24, 18, 0.04);
+    }
+
+    .forecast-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hatched-chart {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 158px;
+      margin-top: 16px;
+    }
+
+    .bar-slot {
+      height: 100%;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .bar-cap {
+      width: 100%;
+      border-radius: 8px 8px 3px 3px;
+      border: 1px solid rgba(20, 158, 114, 0.28);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(20, 158, 114, 0.16),
+        rgba(20, 158, 114, 0.16) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+
+    .bar-solid {
+      width: 100%;
+      border-radius: 8px;
+      background: #149E72;
+      transition: transform 180ms var(--ease-spring), filter 180ms var(--ease-spring);
+    }
+
+    .bar-solid.muted { background: #1D2621; }
+
+    .bar-slot:hover .bar-solid,
+    .bar-slot.active .bar-solid {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .sq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sq-tile {
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sq-tile strong { display: block; font-size: 14.5px; }
+    .sq-tile span { font-size: 12.5px; color: var(--ink-muted); }
+
+    .sq-num {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sq-num.pos { color: #11825D; }
+
+    /* ============================================================
+       MODE B: CADENCE EDITORIAL AI RESEARCH CANVAS
+       ============================================================ */
+    .cadence-frame {
+      border-radius: 30px;
+      padding: clamp(16px, 2.2vw, 24px);
+      background: linear-gradient(135deg, #D5E0F6 0%, #EAE7F3 48%, #F4E6DA 100%);
+      box-shadow: 0 0 0 1px var(--hairline), 0 28px 64px rgba(15, 23, 42, 0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 276px;
+      gap: 18px;
+    }
+
+    .paper-sheet {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 26px 30px 22px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .paper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #EFF2F7;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .paper-top h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .paper-meta {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      color: #6B778C;
+    }
+
+    .transcript {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .utterance {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 52px;
+      gap: 14px;
+      align-items: baseline;
+      padding: 12px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-spring);
+    }
+
+    .utterance:hover { background: #F7F9FC; }
+    .utterance.focused { background: #F4F7FF; }
+
+    .u-spk {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #8F9BB0;
+    }
+
+    .u-txt {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #8C97AB;
+      transition: color 180ms var(--ease-spring);
+    }
+
+    .u-time {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      color: #98A3B5;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .utterance.focused .u-spk { color: #141923; }
+    .utterance.focused .u-txt { color: #242C3A; }
+    .utterance.focused .u-txt strong { color: #111622; }
+
+    .inline-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 13px;
+      margin-left: 8px;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: transform 140ms var(--ease-spring), background-color 180ms var(--ease-spring);
+    }
+
+    .inline-pill:active { transform: scale(0.96); }
+    .inline-pill.done {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid rgba(4, 120, 87, 0.22);
+    }
+
+    /* Hardware-Caliper Audio Scrubber */
+    .caliper-dark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      background: #141821;
+      color: #F5F7FA;
+    }
+
+    .cal-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: #FFFFFF;
+      color: #141821;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cal-track {
+      flex: 1;
+      height: 32px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: ew-resize;
+    }
+
+    .c-tk {
+      width: 1.5px;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+    }
+
+    .c-tk.t {
+      height: 16px;
+      background: rgba(255, 255, 255, 0.50);
+    }
+
+    .cal-zoom {
+      position: absolute;
+      left: 60%;
+      top: 1px;
+      transform: translateX(-50%);
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #141821;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: left 140ms var(--ease-spring);
+    }
+
+    /* Peripheral Frosted Optical Glass Rail */
+    .peri-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .peri-glass {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.70);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .peri-k {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #5C687E;
+      margin-bottom: 12px;
+    }
+
+    .spk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .spk-av {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .claim-box {
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 25, 35, 0.06);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #273040;
+      margin-top: 8px;
+    }
+
+    .claim-box strong {
+      display: block;
+      color: #141923;
+      margin-bottom: 3px;
+    }
+
+    body.reduce-transparency .mode-pill-group,
+    body.reduce-transparency .rt-btn,
+    body.reduce-transparency .peri-glass {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: #FFFFFF;
+      border-color: rgba(19, 24, 22, 0.16);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .mode-pill-group, .rt-btn, .peri-glass {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #FFFFFF;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #141A17; }
+    }
+
+    @media (max-width: 960px) {
+      .helios-shell, .cadence-frame { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="switcher-bar">
+      <nav class="mode-pill-group" aria-label="Original product showcase">
+        <button type="button" class="mode-btn" id="btnHelios" aria-pressed="true">HeliosGrid · Energy OS</button>
+        <button type="button" class="mode-btn" id="btnCadence" aria-pressed="false">Cadence · Editorial AI Canvas</button>
+      </nav>
+      <button type="button" class="rt-btn" id="rtToggle" aria-pressed="false">Reduce Transparency</button>
+    </header>
+
+    <!-- MODE A: HELIOSGRID -->
+    <section id="panelHelios" class="view-panel" aria-label="HeliosGrid microgrid dashboard">
+      <div class="helios-shell">
+        <aside class="obsidian-bay">
+          <div class="bay-head">
+            <span class="bay-brand">HeliosGrid</span>
+            <span class="bay-pill" id="reserveBadge">94% RESERVE</span>
+          </div>
+
+          <div class="core-stage">
+            <img src="../assets/3d/ceramic-energy-core-3d.png" alt="Original raytraced matte ceramic solid state battery with glowing emerald optical core" />
+          </div>
+
+          <div class="jade-focal">
+            <div class="jade-top">
+              <span id="flowLabel">Stored Reserve</span>
+              <span id="creditLabel">+$18.40 Today</span>
+            </div>
+            <div class="jade-big" id="kwhVal">14.8 kWh</div>
+            <div class="binary-row" role="group" aria-label="Power routing action">
+              <button type="button" class="bin-btn bin-dark" id="sellBtn" aria-pressed="false">Sell Grid</button>
+              <button type="button" class="bin-btn bin-light" id="storeBtn" aria-pressed="true">Store Home</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="helios-deck">
+          <div class="deck-head">
+            <div>
+              <h1>good afternoon, home</h1>
+              <p class="deck-sub" id="deckSub">Storing surplus solar directly to solid-state ceramic bank.</p>
+            </div>
+            <span class="tariff-pill" id="tariffPill">+$0.34 / kWh Peak</span>
+          </div>
+
+          <article class="forecast-panel">
+            <div class="forecast-top">
+              <span id="hourReadout">Hourly Solar Capture vs. Hatched Headroom (Hover bar)</span>
+              <span style="color:#11825D;">6.4 kW Live</span>
+            </div>
+            <div class="hatched-chart" id="solarBars" role="group" aria-label="Hourly solar capture"></div>
+          </article>
+
+          <div class="sq-grid">
+            <article class="sq-tile">
+              <div><strong>EV Wallbox</strong><span>Solar excess only</span></div>
+              <span class="sq-num" id="evDraw">3.6 kW</span>
+            </article>
+            <article class="sq-tile">
+              <div><strong>Roof Array</strong><span>South azimuth</span></div>
+              <span class="sq-num pos">+6.4 kW</span>
+            </article>
+            <article class="sq-tile">
+              <div><strong>Heat Pump</strong><span>Thermal bank 54°C</span></div>
+              <span class="sq-num">1.1 kW</span>
+            </article>
+            <article class="sq-tile">
+              <div><strong>Grid Export</strong><span id="exportState">Standby mode</span></div>
+              <span class="sq-num pos" id="exportVal">+$18.40</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE B: CADENCE EDITORIAL AI CANVAS -->
+    <section id="panelCadence" class="view-panel" hidden aria-label="Cadence editorial AI canvas">
+      <div class="cadence-frame">
+        <article class="paper-sheet">
+          <div class="paper-top">
+            <h2>Hardware Optics Review · Ep. 14</h2>
+            <span class="paper-meta">CADENCE DESK · CLICK ANY LINE TO FOCUS</span>
+          </div>
+
+          <div class="transcript" id="transcriptList">
+            <div class="utterance" data-t="16:40" data-ratio="0.18">
+              <span class="u-spk">Maya Lin</span>
+              <p class="u-txt">Earlier telemetry showed slight frame drops when three frosted surfaces overlapped during rapid gestures.</p>
+              <span class="u-time">16:40</span>
+            </div>
+            <div class="utterance" data-t="17:18" data-ratio="0.36">
+              <span class="u-spk">Tomasz K.</span>
+              <p class="u-txt">We profiled the composite pass across handheld GPUs and isolated the redundant blur passes.</p>
+              <span class="u-time">17:18</span>
+            </div>
+            <div class="utterance focused" data-t="18:05" data-ratio="0.60">
+              <span class="u-spk">Maya Lin</span>
+              <p class="u-txt">Let's ship the <strong>sub-12ms glass shader</strong> for the <strong>Q3 hardware drop</strong> and cap blur at <strong>24px on battery saver</strong>.<button type="button" class="inline-pill" id="verifyBtn">Verify Spec</button></p>
+              <span class="u-time">18:05</span>
+            </div>
+            <div class="utterance focused" data-t="18:24" data-ratio="0.78">
+              <span class="u-spk">Nadia O.</span>
+              <p class="u-txt">Confirmed — I will <strong>publish the benchmark report by Thursday</strong> and sign off the fallbacks.<button type="button" class="inline-pill done" id="logBtn">Decision Logged</button></p>
+              <span class="u-time">18:24</span>
+            </div>
+          </div>
+
+          <div class="caliper-dark">
+            <button type="button" class="cal-play" id="cadPlay" aria-label="Play audio excerpt">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M2.5 1.8L10.2 6L2.5 10.2V1.8Z"/>
+              </svg>
+            </button>
+            <div class="cal-track" id="cadTrack" role="slider" tabindex="0" aria-label="Audio scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+              <span class="cal-zoom" id="cadZoom">18:05</span>
+            </div>
+            <span style="font-family:ui-monospace,monospace;font-size:11.5px;color:#94A3B8;">1.2×</span>
+          </div>
+        </article>
+
+        <aside class="peri-rail">
+          <div class="peri-glass">
+            <div class="peri-k">Active Room</div>
+            <div class="spk-item"><span class="spk-av" style="background:#141923;">ML</span><span>Maya Lin · Optics</span></div>
+            <div class="spk-item"><span class="spk-av" style="background:#2945F5;">TK</span><span>Tomasz K. · GPU</span></div>
+            <div class="spk-item" style="margin-bottom:0;"><span class="spk-av" style="background:#0F766E;">NO</span><span>Nadia O. · QA</span></div>
+          </div>
+
+          <div class="peri-glass" style="flex:1;">
+            <div class="peri-k">Extracted Claims</div>
+            <div class="claim-box" id="claimSpec">
+              <strong>Shader Frame Budget</strong>
+              Pending verification against Q3 thermal spec.
+            </div>
+            <div class="claim-box">
+              <strong>Benchmark Sign-Off</strong>
+              Owner: Nadia · Due Thursday.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnHelios = document.getElementById("btnHelios");
+    const btnCadence = document.getElementById("btnCadence");
+    const panelHelios = document.getElementById("panelHelios");
+    const panelCadence = document.getElementById("panelCadence");
+
+    function switchMode(isCadence) {
+      btnHelios.setAttribute("aria-pressed", String(!isCadence));
+      btnCadence.setAttribute("aria-pressed", String(isCadence));
+      panelHelios.hidden = isCadence;
+      panelCadence.hidden = !isCadence;
+    }
+    btnHelios.addEventListener("click", () => switchMode(false));
+    btnCadence.addEventListener("click", () => switchMode(true));
+
+    const rtBtn = document.getElementById("rtToggle");
+    rtBtn.addEventListener("click", () => {
+      const next = rtBtn.getAttribute("aria-pressed") !== "true";
+      rtBtn.setAttribute("aria-pressed", String(next));
+      document.body.classList.toggle("reduce-transparency", next);
+    });
+
+    // Mode A: HeliosGrid Binary Squircles
+    const sellBtn = document.getElementById("sellBtn");
+    const storeBtn = document.getElementById("storeBtn");
+
+    function setEnergyMode(selling) {
+      sellBtn.setAttribute("aria-pressed", String(selling));
+      storeBtn.setAttribute("aria-pressed", String(!selling));
+      document.getElementById("reserveBadge").textContent = selling ? "EXPORTING 4.8 KW" : "94% RESERVE";
+      document.getElementById("flowLabel").textContent = selling ? "Active Grid Export" : "Stored Reserve";
+      document.getElementById("kwhVal").textContent = selling ? "+4.8 kW" : "14.8 kWh";
+      document.getElementById("creditLabel").textContent = selling ? "+$26.90 Est." : "+$18.40 Today";
+      document.getElementById("deckSub").textContent = selling
+        ? "Dispatching battery surplus to utility peak-tariff auction at $0.34/kWh."
+        : "Storing surplus solar directly to solid-state ceramic bank.";
+      document.getElementById("exportState").textContent = selling ? "Peak export active" : "Standby mode";
+      document.getElementById("exportVal").textContent = selling ? "+$26.90" : "+$18.40";
+      document.getElementById("evDraw").textContent = selling ? "1.2 kW" : "3.6 kW";
+    }
+    sellBtn.addEventListener("click", () => setEnergyMode(true));
+    storeBtn.addEventListener("click", () => setEnergyMode(false));
+
+    // Mode A: Hatched Solar Forecast Bars
+    const HOURS = [
+      { h: "09:00", fill: 44, cap: 26, kw: "3.1 kW", peak: false },
+      { h: "10:00", fill: 56, cap: 22, kw: "4.2 kW", peak: false },
+      { h: "11:00", fill: 74, cap: 18, kw: "5.8 kW", peak: true },
+      { h: "12:00", fill: 86, cap: 12, kw: "6.4 kW", peak: true },
+      { h: "13:00", fill: 78, cap: 16, kw: "6.1 kW", peak: true },
+      { h: "14:00", fill: 60, cap: 28, kw: "4.6 kW", peak: true },
+      { h: "15:00", fill: 48, cap: 34, kw: "3.4 kW", peak: false },
+      { h: "16:00", fill: 34, cap: 40, kw: "2.3 kW", peak: false }
+    ];
+    const solarBars = document.getElementById("solarBars");
+    const hourReadout = document.getElementById("hourReadout");
+
+    HOURS.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bar-slot" + (idx === 3 ? " active" : "");
+      btn.setAttribute("aria-label", `${item.h}: ${item.kw} captured`);
+      btn.innerHTML = `
+        <span class="bar-cap" style="height:${item.cap}%"></span>
+        <span class="bar-solid${item.peak ? "" : " muted"}" style="height:${item.fill}%"></span>
+      `;
+      const show = () => {
+        document.querySelectorAll(".bar-slot").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        hourReadout.textContent = `${item.h} · ${item.kw} Captured · ${item.cap}% Hatched Cloud Headroom`;
+      };
+      btn.addEventListener("mouseenter", show);
+      btn.addEventListener("focus", show);
+      btn.addEventListener("click", show);
+      solarBars.appendChild(btn);
+    });
+
+    // Mode B: Cadence Editorial State Machine & Caliper
+    const cadTrack = document.getElementById("cadTrack");
+    const cadZoom = document.getElementById("cadZoom");
+    for (let i = 0; i < 33; i++) {
+      const tk = document.createElement("span");
+      tk.className = "c-tk" + (i % 4 === 0 ? " t" : "");
+      cadTrack.insertBefore(tk, cadZoom);
+    }
+
+    function setCadencePos(ratio, label) {
+      const r = Math.max(0.08, Math.min(0.92, ratio));
+      cadZoom.style.left = `${(r * 100).toFixed(1)}%`;
+      if (label) {
+        cadZoom.textContent = label;
+      } else {
+        const totalSec = Math.round(980 + r * 160);
+        cadZoom.textContent = `${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, "0")}`;
+      }
+      cadTrack.setAttribute("aria-valuenow", String(Math.round(r * 100)));
+    }
+
+    document.querySelectorAll(".utterance").forEach(row => {
+      row.addEventListener("click", e => {
+        if (e.target.closest("button")) return;
+        document.querySelectorAll(".utterance").forEach(u => u.classList.remove("focused"));
+        row.classList.add("focused");
+        setCadencePos(parseFloat(row.dataset.ratio), row.dataset.t);
+      });
+    });
+
+    cadTrack.addEventListener("pointerdown", e => {
+      const rect = cadTrack.getBoundingClientRect();
+      setCadencePos((e.clientX - rect.left) / rect.width);
+    });
+
+    const verifyBtn = document.getElementById("verifyBtn");
+    verifyBtn.addEventListener("click", () => {
+      const verified = verifyBtn.classList.toggle("done");
+      verifyBtn.textContent = verified ? "Spec Verified" : "Verify Spec";
+      document.getElementById("claimSpec").innerHTML = verified
+        ? "<strong>Shader Frame Budget (Verified)</strong>Locked &lt;= 12 ms with 24px low-power cap — matches Q3 spec v2.4."
+        : "<strong>Shader Frame Budget</strong>Pending verification against Q3 thermal spec.";
+    });
+  </script>
+</body>
+</html>

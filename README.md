@@ -1,8 +1,8 @@
 # Apple Design Principles & Anti-Slop Suite (`apple-design`)
 
-An **AI-native, token-efficient, anti-AI-slop** design engineering skill suite — synthesizing **Anthropic / OpenAI / DeepSeek / Higgsfield–Seedance** skill-authoring principles, **Apple's 8 design principles**, [`jakubkrehel/skills`](https://github.com/jakubkrehel/skills) modularity, [`dickwu/apple-design-skill`](https://github.com/dickwu/apple-design-skill) review rigor, and live 2026 craft patterns from **CSS Design Awards (Page 1)** and **Dribbble Popular** (including *Fleeto*, *Surge*, and *Crypto Swap* teardowns).
+An **AI-native, token-efficient, anti-AI-slop** design engineering skill suite — synthesizing **Apple's 8 design principles & Liquid Glass**, **Google Material 3 Expressive** (shape morphing, spring physics, floating toolbars), **Anthropic / OpenAI / DeepSeek / Higgsfield–Seedance** skill engineering, and abstract craft patterns from tactile consumer apps, **CSS Design Awards**, and **Dribbble**.
 
-**Apply the principles, never clone Apple's visual skin.** Every skill preserves your product's own brand, typeface, and palette while breaking LLM *distributional convergence* so your UI feels intentionally crafted, spatial, and modern rather than AI-generated.
+**Apply the principles — never clone Apple's skin or any third-party design 1:1.** Every visual example, 3D studio render, and interactive demo in this repository is a **100% original, copyright-safe product invention** built by cross-pollinating abstract craft ideas into brand-new domains and palettes.
 
 ---
 
@@ -15,39 +15,41 @@ An **AI-native, token-efficient, anti-AI-slop** design engineering skill suite �
 
 ---
 
-## Before & After Visual Showcase (Modern 2026 3D, Optical Glass & Bento Craft)
+## Original Before & After Visual Showcase (100% Custom 2026 Concepts & Raytraced 3D)
 
-### 1. Polarized Light/Dark + 3D Telemetry Dashboard
-![Polarized 3D Telemetry Dashboard Before and After](./assets/before-after/01-polarized-3d-dashboard-before-after.png)
-Replaces flat legacy SaaS tables with a frosted alabaster dispatch workspace (`#F5F7F5` + subtle chartreuse bloom), segmented semi-circular radial fleet gauge, and an inverted matte-obsidian right rail (`#0E110E`) framing a studio-lit 3D electric vehicle and acid-lime (`#B8E93E`) action triggers.
+Every showcase below invents an original domain and pairs custom physically raytraced 3D renders (`assets/3d/`) with cross-pollinated spatial, optical glass, and M3E craft principles:
 
-### 2. Atmospheric Smoked Optical Glass HUD & Light Contrast Break
-![Atmospheric Smoked Glass HUD Before and After](./assets/before-after/02-atmospheric-glass-hud-before-after.png)
-Transforms boxed tracker grids into smoked optical glass HUD panels (`blur(26px)` + `1px` specular rims) floating over a full-bleed warm motion-blurred canvas, deliberately interrupted by **one crisp daylight GPS route card (`#F5F4F2`)**, glowing ECG telemetry, and tactile 10-bottle hydration meters.
+### 1. Spatial 3D Studio, Analog Hardware Dials & Caliper HUD (*AeroSynth Lab*)
+![Spatial 3D Audio Studio Before and After](./assets/before-after/01-spatial-studio-3d-before-after.png)
+Replaces cramped legacy gray tool sliders with a dark dot-matrix blueprint stage (`#0B0E14`), a custom raytraced anodized acoustic resonator + glowing coral phase ring, 4-layer smoked optical glass panels housing analog rotary dials, `45°` diagonal-hatched harmonic headroom bars, and a precision hardware-caliper timeline scrubber.
 
-### 3. Obsidian Carbon Bento & Inverted Luminous Action Anchor
-![Obsidian Carbon Bento Before and After](./assets/before-after/03-obsidian-neon-bento-before-after.png)
-Replaces muddy Web3 clutter with a matte carbon (`#0B0D0C`, `1px` hairlines) asymmetric bento anchored by a single **inverted luminous mint-to-lime Exchange focal card (`#6CF5A8 -> #8BF56E`)**, `45°` diagonal-hatched capacity pill bars, glowing dual-curve Bezier telemetry, and a gradient block donut.
+### 2. Category-Breaking Chromatic 3D Customizer & M3E Shape Morphing (*BotaLab*)
+![Tactile 3D Scent Customizer Before and After](./assets/before-after/02-tactile-customizer-3d-before-after.png)
+Breaks predictable beige e-commerce clichés with an electric ultramarine (`#2945F5`) 3D studio stage housing a custom raytraced crystal flacon & mirror-chrome orb cap, M3E shape-morphing concentration toggles (`14px` squircle <-> `9999px` pill), tactile floating ingredient modifier cards, a dashed formula batch ticket, and binary action squircles.
 
-### 4. Refractive 3D Optics & 4-Layer Optical Glass
-![Refractive 3D Optical Glass Before and After](./assets/before-after/04-refractive-3d-optical-glass-before-after.png)
-Upgrades dated 2021 purple glassmorphism into a single studio-lit refractive crystal anchor flanked by 4-layer beveled optical glass (Smart Diffusion scrim `>= 4.5:1`, `blur(28px) saturate(190%)`, directional `1px` top inset specular rim, and floating pill dock).
+### 3. Polarized Microgrid Bento, 3D Ceramic Core & Binary Squircles (*HeliosGrid*)
+![Polarized Home Microgrid OS Before and After](./assets/before-after/03-polarized-energy-bento-before-after.png)
+Transforms dense utility tables into a polarized porcelain workspace paired with an obsidian 3D solid-state ceramic battery bay, a single-zone vivid emerald focal card with stark binary black/white squircle actions (`Sell Grid` vs `Store Home`), `45°` hatched solar capture forecast bars, and compact `2×2` appliance squircles.
 
-### 5. Anti-AI-Slop & 2026 Daylight Spatial 3D
-![Daylight Spatial 3D Before and After](./assets/before-after/05-tactile-daylight-spatial-before-after.png)
-Eliminates distributional purple-to-pink SaaS hero slop, rocket emojis, and identical feature cards in favor of a seamless `#EEF1F6` studio 3D brushed-titanium & optical-quartz orb, open-stage split grotesque typography, frosted daylight specular chrome, and monospace telemetry.
+### 4. Editorial AI Canvas, Typography State Machine & Inline Actions (*Cadence*)
+![Editorial AI Canvas Before and After](./assets/before-after/04-editorial-ai-canvas-before-after.png)
+Eliminates noisy chat-bubble AI sidebars by cradling a pure white `#FFFFFF` editorial reading sheet inside a soft atmospheric mist frame, using typographic contrast as state (muted past text -> crisp bold commitments), injecting contextual AI pills (`Verify Spec`) directly inline, and anchoring playback with a dark hardware-caliper audio scrubber.
+
+### 5. Anti-AI-Slop, Daylight Spatial 3D & Friendly CAD Gizmos (*Kinetik Lab*)
+![Daylight Spatial 3D Before and After](./assets/before-after/05-daylight-spatial-3d-before-after.png)
+Replaces classic purple-to-pink SaaS hero slop and identical emoji cards with a seamless `#EEF1F6` studio 3D brushed-titanium & refractive-quartz sculpture, open-stage split grotesque type, friendly CAD dimension callouts (`Ø 118 MM`) + wireframe orientation cube (`FRONT`), and frosted daylight specular glass.
 
 ---
 
-## Live Interactive 2026 HTML Demos (Offline-Ready, `100/100` Strict Audit)
+## Original Live Interactive 2026 HTML Demos (Offline-Ready, `100/100` Strict Audit)
 
 Open any self-contained interactive demo directly in your browser (zero build step, zero external CDNs):
 
 | Demo | What You Can Test Live | Open Locally |
 | :--- | :--- | :--- |
-| [polarized-3d-dashboard.html](./examples/polarized-3d-dashboard.html) | Timeframe segmented gauge (`Today / Week / Month`), live driver search & row selection driving the inverted obsidian 3D EV rail, `Reduce Transparency` toggle | `open examples/polarized-3d-dashboard.html` |
-| [atmospheric-glass-hud.html](./examples/atmospheric-glass-hud.html) | Smoked glass telemetry views (`Overview / Training / Sleep / Recovery`), clickable 10-bottle hydration counter, interactive light-mode GPS route break card, `Reduce Transparency` toggle | `open examples/atmospheric-glass-hud.html` |
-| [obsidian-bento-3d-optics.html](./examples/obsidian-bento-3d-optics.html) | Dual-mode playground: interactive `TON <-> ETH` luminous swap card + `45°` hatched bar inspection + Bezier scrub, **plus** 3D Optical Refraction Stage (Dark Prism / Daylight Titanium switch + `±6deg` pointer tilt + specular sheen) | `open examples/obsidian-bento-3d-optics.html` |
+| [spatial-audio-studio.html](./examples/spatial-audio-studio.html) | **AeroSynth Lab:** Clickable analog rotary Cutoff/Resonance dials reshaping `45°` hatched harmonic bars, interactive drag/click hardware-caliper audio scrubber + playback, `±5deg` 3D tilt + specular sheen, `Reduce Transparency` toggle | `open examples/spatial-audio-studio.html` |
+| [tactile-scent-customizer.html](./examples/tactile-scent-customizer.html) | **BotaLab:** Electric ultramarine 3D crystal flacon with pointer tilt, M3E shape-morphing concentration toggles (`Mist / Parfum / Extrait`), interactive `+`/`-` botanical note cards updating blend bars, live batch code & pricing | `open examples/tactile-scent-customizer.html` |
+| [energy-bento-editorial-ai.html](./examples/energy-bento-editorial-ai.html) | **HeliosGrid & Cadence Dual Playground:** Polarized microgrid OS with binary `Sell Grid` / `Store Home` squircles + hoverable hatched solar bars, **plus** switchable Editorial AI Canvas with clickable focus lines, inline `Verify Spec` pills, and caliper scrubber | `open examples/energy-bento-editorial-ai.html` |
 
 ---
 
@@ -71,12 +73,12 @@ git clone https://github.com/educationhome/Apple-Design-Skill.git .agents/skills
 | :--- | :--- |
 | [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | Mandatory 5-line `<design-lock>`, 12 AI-slop `Kill -> Replace` rules, breaking distributional convergence |
 | [apple-principles](./skills/apple-principles/SKILL.md) | **8 Apple Principles** (`Purpose` -> `Delight`) + cross-platform translation |
-| [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | 4-layer optical glass, polarized light/dark rails, smoked atmospheric HUDs, single 3D hero, `45°` hatched viz, `±6deg` tilt |
+| [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | 4-layer optical glass, M3E shape morphing, 3D blueprint studios, rotary/caliper HUDs, tactile customizers, editorial AI canvases |
 | [craft-surfaces](./skills/craft-surfaces/SKILL.md) | Concentric radii, hairline light (`#EAECF0`) & matte obsidian (`#0C0E12`), optical nudges, chrome-only blur |
 | [craft-typography](./skills/craft-typography/SKILL.md) | Editorial serif x tight sans, mono telemetry (`⌘K`), `-0.025em` tracking, `tabular-nums`, `55-72ch` |
 | [craft-color](./skills/craft-color/SKILL.md) | Neutral/parchment/obsidian canvas + `90/10` single accent, soft light ink, luminance Dark Mode, WCAG |
-| [craft-motion](./skills/craft-motion/SKILL.md) | Seedance single-beat discipline, instant `0ms` keys, `scale(0.95+)` floor, GPU-only props, Reduce Motion |
-| [craft-layout](./skills/craft-layout/SKILL.md) | Break 3-card monotony, `4/8px` proximity, `44px`/`32px` hitboxes, modality ladder, CLS safety |
+| [craft-motion](./skills/craft-motion/SKILL.md) | Spring physics, single-beat discipline, instant `0ms` keys, `scale(0.95+)` floor, GPU-only props, Reduce Motion |
+| [craft-layout](./skills/craft-layout/SKILL.md) | Break 3-card monotony, `4/8px` proximity, `44px`/`32px` hitboxes, floating toolbars, CLS safety |
 | [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | 6 blocking WCAG 2.2 checks (`:focus-visible`, keyboard, `200%` zoom) + calm verb UX copy |
 
 ### Verb Skills (User-Invoked Procedures) & Tier-3 Reference
@@ -85,9 +87,9 @@ git clone https://github.com/educationhome/Apple-Design-Skill.git .agents/skills
 | :--- | :--- |
 | [design-review](./skills/design-review/SKILL.md) | Multi-lens audit (AI-Slop + 8 Principles + 6 Craft Lenses) -> Summary, Blocking, Improvements, Craft, Fixes |
 | [stress-test](./skills/stress-test/SKILL.md) | Adversarial 12-vector fracture test (`320px`, `2560px`, `200%` zoom, `3x` copy, RTL, empty/`1,000+` items, keyboard) |
-| [design-variants](./skills/design-variants/SKILL.md) | Generates 2–3 structurally distinct explorations from the 9 aesthetic poles (never color swaps) |
+| [design-variants](./skills/design-variants/SKILL.md) | Generates 2–3 structurally distinct original explorations from the 10 aesthetic poles (never color swaps) |
 | [explain-craft](./skills/explain-craft/SKILL.md) | Reverse-engineers why an interface feels human/award-caliber vs. AI-generated in measurable metrics |
-| [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Tier-3 on-demand teardown of CSSDA Page 1, Dribbble Popular (*Fleeto*, *Surge*, *Crypto Swap*), and 9 Aesthetic Direction tokens |
+| [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Tier-3 on-demand synthesis of Apple, Google M3E, tactile customizers, CSSDA & Dribbble principles + 10 original directions |
 
 ---
 
