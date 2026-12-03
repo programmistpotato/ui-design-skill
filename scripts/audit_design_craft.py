@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Apple Design Skill — Automated HIG & Liquid Glass Auditor (Zero Dependencies)
+Design Craft Auditor — Brand-Agnostic Principles Checker (Zero Dependencies)
 
-Scans .html, .css, .jsx, .tsx, and .swift files for Apple 1:1 design
-compliance, Liquid Glass discipline, typography, dark mode, touch targets,
-emoji-as-icon misuse, spring motion, and accessibility safeguards.
+Audits .html, .css, .jsx, .tsx, .vue, .svelte, and .swift files against
+universal design-engineering craft floors (focus rings, ink softness,
+motion scale/easing floors, backdrop-filter hygiene, touch targets,
+emoji-as-icon misuse, and accessibility media queries) without enforcing
+Apple's visual brand, fonts, or colors.
 """
 
 from __future__ import annotations
@@ -16,11 +18,9 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-SUPPORTED_EXTENSIONS = {".html", ".htm", ".css", ".jsx", ".tsx", ".swift"}
+SUPPORTED_EXTENSIONS = {".html", ".htm", ".css", ".jsx", ".tsx", ".vue", ".svelte", ".swift"}
 
-EMOJI_RE = re.compile(
-    r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF]"
-)
+EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
 
 
 @dataclass
@@ -58,26 +58,9 @@ def find_line(lines: list[str], pattern: re.Pattern[str]) -> int | None:
 def audit_web_file(path: Path, text: str) -> list[Finding]:
     findings: list[Finding] = []
     lines = text.splitlines()
-    is_desktop_scoped = "macos" in path.name.lower() or "mac-window" in text
+    is_dense_desktop = "desktop" in path.name.lower() or "dense" in path.name.lower()
 
-    # 1. System Font Stack
-    has_apple_font = bool(
-        re.search(r"-apple-system|SF Pro|BlinkMacSystemFont|system-ui", text, re.IGNORECASE)
-    )
-    if has_apple_font:
-        findings.append(Finding("PASS", "typography-font", "Apple/system font stack detected."))
-    elif re.search(r"font-family\s*:", text, re.IGNORECASE):
-        line_no = find_line(lines, re.compile(r"font-family\s*:", re.IGNORECASE))
-        findings.append(
-            Finding(
-                "FAIL",
-                "typography-font",
-                "Custom font-family found without -apple-system / SF Pro stack.",
-                line_no,
-            )
-        )
-
-    # 2. Pure #000 text color on web
+    # 1. Pure #000 text ink on light web surfaces
     pure_black_text = re.compile(
         r"(?:^|[;{\s])color\s*:\s*(?:#000\b|#000000\b|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))",
         re.IGNORECASE,
@@ -87,29 +70,29 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
             findings.append(
                 Finding(
                     "WARN",
-                    "color-pure-black-text",
-                    "Pure #000000 text detected; Apple.com & web UI prefer #1D1D1F or semantic var(--apple-label-primary).",
+                    "ink-pure-black",
+                    "Pure #000000 text ink detected; prefer deep neutral ink (e.g. #18181B or #1D1D1F) to reduce halation.",
                     idx,
                 )
             )
             break
 
-    # 3. Dark Mode Support
-    has_dark = bool(
-        re.search(r"prefers-color-scheme\s*:\s*dark|data-theme=[\"']dark[\"']|\[data-theme=\"dark\"\]", text, re.IGNORECASE)
-    )
-    if has_dark:
-        findings.append(Finding("PASS", "dark-mode", "Dark mode tokens / media query present."))
-    else:
-        findings.append(
-            Finding(
-                "WARN",
-                "dark-mode",
-                "No prefers-color-scheme: dark or [data-theme=\"dark\"] semantic mapping found.",
+    # 2. Stripped focus outlines without :focus-visible replacement (Blocking A11y)
+    if re.search(r"outline\s*:\s*(?:none|0)\b", text, re.IGNORECASE):
+        if not re.search(r":focus-visible", text, re.IGNORECASE):
+            line_no = find_line(lines, re.compile(r"outline\s*:\s*(?:none|0)\b", re.IGNORECASE))
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "focus-outline-stripped",
+                    "`outline: none/0` found without a `:focus-visible` ring replacement (blocking accessibility issue).",
+                    line_no,
+                )
             )
-        )
+        else:
+            findings.append(Finding("PASS", "focus-visible-ring", "`:focus-visible` keyboard focus styling present."))
 
-    # 4. Motion anti-pattern: linear transitions
+    # 3. Linear UI transitions (exclude spinners)
     linear_re = re.compile(r"transition[^;]*\blinear\b", re.IGNORECASE)
     for idx, line in enumerate(lines, start=1):
         if linear_re.search(line) and "spin" not in line.lower():
@@ -117,13 +100,27 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 Finding(
                     "FAIL",
                     "motion-linear",
-                    "Linear transition detected; Apple UI uses spring curves (--ease-apple-snappy / .smooth).",
+                    "Linear UI transition detected; use eased or spring curves (e.g. cubic-bezier(0.2, 0.8, 0.2, 1)).",
                     idx,
                 )
             )
             break
 
-    # 5. Accessibility: prefers-reduced-motion
+    # 4. Scaling UI from 0 (recommend 0.95-0.97 floor)
+    scale_zero_re = re.compile(r"scale\(\s*0(?:\.0+)?\s*\)", re.IGNORECASE)
+    for idx, line in enumerate(lines, start=1):
+        if scale_zero_re.search(line):
+            findings.append(
+                Finding(
+                    "WARN",
+                    "motion-scale-zero",
+                    "`scale(0)` detected; enter popovers/menus from `scale(0.95)`-`scale(0.97)` anchored at transform-origin.",
+                    idx,
+                )
+            )
+            break
+
+    # 5. Reduce Motion safeguard
     if re.search(r"transition|@keyframes|animation", text, re.IGNORECASE):
         if re.search(r"prefers-reduced-motion", text, re.IGNORECASE):
             findings.append(Finding("PASS", "a11y-reduced-motion", "prefers-reduced-motion safeguard present."))
@@ -132,15 +129,14 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 Finding(
                     "WARN",
                     "a11y-reduced-motion",
-                    "Animations/transitions used without @media (prefers-reduced-motion: reduce).",
+                    "Animations/transitions used without `@media (prefers-reduced-motion: reduce)`.",
                 )
             )
 
-    # 6. Liquid Glass Safari prefix + prefers-reduced-transparency + content misuse
+    # 6. Translucent chrome hygiene (Safari prefix, reduced transparency, chrome-only rule)
     has_backdrop = bool(re.search(r"backdrop-filter\s*:", text, re.IGNORECASE))
     if has_backdrop:
-        has_webkit = bool(re.search(r"-webkit-backdrop-filter\s*:", text, re.IGNORECASE))
-        if has_webkit:
+        if re.search(r"-webkit-backdrop-filter\s*:", text, re.IGNORECASE):
             findings.append(Finding("PASS", "glass-safari-prefix", "-webkit-backdrop-filter paired with backdrop-filter."))
         else:
             line_no = find_line(lines, re.compile(r"backdrop-filter\s*:", re.IGNORECASE))
@@ -148,7 +144,7 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 Finding(
                     "FAIL",
                     "glass-safari-prefix",
-                    "Missing -webkit-backdrop-filter before backdrop-filter (required for Safari).",
+                    "Missing `-webkit-backdrop-filter` before `backdrop-filter` (required for Safari).",
                     line_no,
                 )
             )
@@ -160,24 +156,24 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 Finding(
                     "WARN",
                     "a11y-reduced-transparency",
-                    "Liquid Glass used without @media (prefers-reduced-transparency: reduce) fallback.",
+                    "`backdrop-filter` used without `@media (prefers-reduced-transparency: reduce)` opaque fallback.",
                 )
             )
 
         blocks = re.findall(r"([.#][a-zA-Z0-9_-]+)\s*\{([^}]*)\}", text, re.DOTALL)
         for selector, body in blocks:
             if re.search(r"backdrop-filter", body, re.IGNORECASE) and re.search(
-                r"(?:row|list-item|article|feed|table|bento-card)", selector, re.IGNORECASE
+                r"(?:row|list-item|article|feed|table|content-card)", selector, re.IGNORECASE
             ):
                 findings.append(
                     Finding(
                         "WARN",
                         "glass-on-content",
-                        f"Liquid Glass detected on content selector '{selector}'; reserve glass for floating chrome only.",
+                        f"Blur detected on content selector '{selector}'; keep translucency strictly on floating chrome.",
                     )
                 )
 
-    # 7. Harsh shadows check (outer dark drop-shadows alpha >= 0.5 on light UI)
+    # 7. Harsh opaque drop shadows on light surfaces
     shadow_re = re.compile(
         r"box-shadow\s*:[^;]*rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*(?:0?\.[5-9]\d*|1(?:\.0+)?)\s*\)",
         re.IGNORECASE,
@@ -188,29 +184,33 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 Finding(
                     "FAIL",
                     "shadow-harsh",
-                    "Harsh opaque box-shadow (alpha >= 0.5) detected on light UI; Apple uses soft 0.04-0.18 shadows.",
+                    "Harsh opaque drop shadow (alpha >= 0.5) on light UI; use layered soft ambient/contact shadows + 1px rim.",
                     idx,
                 )
             )
             break
 
-    # 8. Small touch targets on non-macOS web/mobile views
-    if not is_desktop_scoped:
-        btn_blocks = re.findall(r"((?:button|\.(?:btn|tab-item|nav-glass-pill|icon-btn))[^{]*)\{([^}]*)\}", text, re.DOTALL | re.IGNORECASE)
+    # 8. Small touch targets (< 36px fixed height on buttons/tabs)
+    if not is_dense_desktop:
+        btn_blocks = re.findall(
+            r"((?:button|\.(?:btn|tab-item|icon-btn))[^{]*)\{([^}]*)\}",
+            text,
+            re.DOTALL | re.IGNORECASE,
+        )
         for selector, body in btn_blocks:
-            h_match = re.search(r"(?:^|[;\s])(?:height|min-height)\s*:\s*(\d+)px", body, re.IGNORECASE)
+            h_match = re.search(r"(?:^|[;\s])height\s*:\s*(\d+)px", body, re.IGNORECASE)
             if h_match and int(h_match.group(1)) < 36 and "min-height" not in body.lower():
                 findings.append(
                     Finding(
                         "WARN",
                         "touch-target-small",
-                        f"Selector '{selector.strip()}' sets height {h_match.group(1)}px (< 44pt Apple touch target).",
+                        f"Selector '{selector.strip()}' sets fixed height {h_match.group(1)}px (< 44px touch target floor; also breaks 200% zoom).",
                     )
                 )
                 break
 
-    # 9. Emoji used as UI icon inside <button> or <nav>
-    if path.suffix.lower() in {".html", ".htm", ".jsx", ".tsx"}:
+    # 9. Emoji used as UI chrome inside <button> or <nav>
+    if path.suffix.lower() in {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}:
         ui_chrome = re.findall(r"<(?:button|nav)\b[^>]*>.*?</(?:button|nav)>", text, re.DOTALL | re.IGNORECASE)
         for snippet in ui_chrome:
             if EMOJI_RE.search(snippet):
@@ -218,14 +218,18 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                     Finding(
                         "WARN",
                         "emoji-as-ui-icon",
-                        "Emoji detected inside <button> or <nav>; Apple interfaces use SF Symbols or round-stroke SVGs.",
+                        "Raw emoji found inside <button> or <nav>; use crisp monochrome vector icons matching text weight.",
                     )
                 )
                 break
 
-    # 10. Tabular numbers check
+    # 10. Positive craft signals
     if re.search(r"tabular-nums", text, re.IGNORECASE):
-        findings.append(Finding("PASS", "typography-tabular-nums", "tabular-nums alignment enabled."))
+        findings.append(Finding("PASS", "typography-tabular-nums", "`tabular-nums` enabled for numeric stability."))
+    if re.search(r"text-wrap\s*:\s*balance", text, re.IGNORECASE):
+        findings.append(Finding("PASS", "typography-wrap-balance", "`text-wrap: balance` enabled for headlines."))
+    if re.search(r"prefers-color-scheme\s*:\s*dark|data-theme=[\"']dark[\"']|\.dark\b", text, re.IGNORECASE):
+        findings.append(Finding("PASS", "dark-mode-support", "Dark mode styling rules present."))
 
     return findings
 
@@ -248,10 +252,10 @@ def audit_swift_file(path: Path, text: str) -> list[Finding]:
         findings.append(Finding("PASS", "swift-motion", "No linear UI animations detected."))
 
     if re.search(r"style:\s*\.continuous|ContainerRelativeShape|capsule", text):
-        findings.append(Finding("PASS", "swift-geometry", "Continuous/concentric Apple geometry used."))
+        findings.append(Finding("PASS", "swift-geometry", "Continuous/concentric geometry used."))
 
     if re.search(r"\.monospacedDigit\(\)", text):
-        findings.append(Finding("PASS", "swift-tabular-digits", "monospacedDigit() used for numeric stability."))
+        findings.append(Finding("PASS", "swift-tabular-digits", "`monospacedDigit()` used for numeric stability."))
 
     return findings
 
@@ -267,15 +271,15 @@ def score_findings(findings: list[Finding]) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit files against Apple HIG & Liquid Glass 1:1 standards.")
+    parser = argparse.ArgumentParser(description="Audit UI code against universal design-engineering craft floors.")
     parser.add_argument("paths", nargs="+", help="Files or directories to audit")
     parser.add_argument("--strict", action="store_true", help="Exit with code 1 if any FAIL finding occurs")
-    parser.add_argument("--json", action="store_true", help="Output audit results as JSON")
+    parser.add_argument("--json", action="store_true", help="Output structured JSON report")
     args = parser.parse_args()
 
     files = collect_files(args.paths)
     if not files:
-        print("No supported files (.html, .css, .jsx, .tsx, .swift) found.", file=sys.stderr)
+        print("No supported files (.html, .css, .jsx, .tsx, .vue, .svelte, .swift) found.", file=sys.stderr)
         return 1
 
     total_fails = 0
