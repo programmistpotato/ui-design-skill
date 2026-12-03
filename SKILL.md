@@ -1,92 +1,87 @@
 ---
 name: apple-design
 description: >-
-  Applies Apple's design principles (hierarchy, restraint, physical motion,
-  craft) to web, mobile and desktop UI without copying Apple's visual style, and
-  keeps generated interfaces from converging on template defaults. Use when
-  building, polishing, reviewing, stress-testing or explaining an interface.
-  Skip for backend-only work.
+  Designs and reviews interfaces using Apple's principles: clarity, restraint,
+  precision and physical motion, with a default "Quiet Future" look (simple,
+  light, minimal, quietly futuristic) that does not read as AI-generated.
+  Translates vague requests ("make it clean", "сделай красиво", "like Apple")
+  into concrete decisions. Use when building, polishing, reviewing or explaining
+  web, mobile or desktop UI. Skip for backend-only work.
 ---
 
-# Apple Design (`apple-design`)
+# Apple Design
 
-Apply principles, not skins. Keep the product's own brand, typeface and palette.
+Apply Apple's principles, never Apple's skin. Keep the product's own brand.
 
-## Step 0: Write a design lock before any new UI
+## The order of work
 
-Five lines, before markup. This is what stops the output regressing to the statistical average.
+1. **Read the brief.** Turn every adjective into a decision with [read-the-brief](./skills/read-the-brief/SKILL.md). Don't ask what you can sensibly assume; state the assumption instead.
+2. **Pick a direction.** No style given → [quiet-future](./skills/quiet-future/SKILL.md). A clear product type → the matching row in [design-recipes](./skills/design-recipes/SKILL.md).
+3. **Write the design lock** (below), before any markup.
+4. **Compose** with four to six [patterns](./skills/craft-patterns/SKILL.md). Write real, specific content.
+5. **Check** against [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) (including §3 "Human tells"), then run the auditor.
+
+## The design lock
 
 ```xml
 <design-lock>
-1. Direction: [Hairline Swiss | Matte Obsidian | Warm Editorial | Spatial 3D Studio | Tactile Customizer | Polarized Bento | Editorial AI Canvas]
-2. Type pair: [display face + tracking] x [UI face] + [mono for metadata]
+1. Direction: [Quiet Future | a design-recipes row | your own, named]
+2. Type: [display face, weight, tracking] x [UI face] + [mono for labels]
 3. Palette: canvas / surface / rim / ink / one accent
 4. Rhythm: [how sections differ in density; never three identical cards]
-5. Signature beat: [one deliberate motion, depth or craft detail]
+5. Signature: [one motion beat] + [one human-made detail]
 </design-lock>
 ```
 
-Worked example (from [examples/finance-dashboard.html](./examples/finance-dashboard.html)):
+Worked example ([examples/finance-dashboard.html](./examples/finance-dashboard.html)):
 
 ```xml
 <design-lock>
-1. Direction: Warm Bento (shell-in-shell, hero gradient dissolving into canvas)
-2. Type pair: system grotesque, tight display (-0.03em) x tabular figures x mono labels
-3. Palette: Shell #17120F / Canvas #F5F1EB / Card #FFFFFF / Ink #1B1714 / Accent #E8582F
-4. Rhythm: hero on gradient -> 7/5 bento with unequal card heights -> ledger list
-5. Signature beat: bars rise once on load; hover tooltip follows the bar
+1. Direction: Quiet Future
+2. Type: system grotesque 500 at -0.045em x tabular figures + mono labels
+3. Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF
+4. Rhythm: accent balance card + quiet side card -> chart beside a category list -> activity and goals
+5. Signature: balance counts up once; one hand-drawn spark on the balance card
 </design-lock>
 ```
 
-**Not sure which direction?** Pick the nearest row in [design-recipes](./skills/design-recipes/SKILL.md), then change the hue, not the structure.
+## Five rules that decide most outcomes
 
-## Routing: load only what the task needs
+1. **One thing first.** Every screen has one focal element: a number, a product, or a headline. Everything else steps back.
+2. **One accent, once.** One filled accent object per view. The rest is canvas, ink and tints.
+3. **Medium weight, tight tracking.** Display at `500` and `-0.045em` reads confident and light; `700` reads loud.
+4. **Nest, don't box.** Shell → canvas → card, each radius smaller by the padding. Space separates; borders rarely do.
+5. **Leave a fingerprint.** Specific content, odd real numbers, one hand-drawn detail. That is what makes it look authored.
 
-**Domain skills** (`skills/*`, background standards)
+## Routing
 
-| Skill | Owns |
+| Need | Load |
 | :--- | :--- |
-| [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | Design lock, twelve generated-UI tells with replacements |
-| [apple-principles](./skills/apple-principles/SKILL.md) | Apple's eight principles, translated per stack |
-| [craft-surfaces](./skills/craft-surfaces/SKILL.md) | Concentric radii, hairlines, layered shadows, chrome-only blur |
-| [craft-typography](./skills/craft-typography/SKILL.md) | Pairing, tracking, measure, `tabular-nums`, wrapping |
-| [craft-color](./skills/craft-color/SKILL.md) | Neutral canvas, one accent, dark mode, contrast |
-| [craft-motion](./skills/craft-motion/SKILL.md) | Springs, one focal beat, scale floors, reduced motion |
-| [craft-layout](./skills/craft-layout/SKILL.md) | Rhythm, spacing, hit targets, layout shift |
-| [design-recipes](./skills/design-recipes/SKILL.md) | Starting points by product type: palette, type, signature, patterns |
-| [craft-patterns](./skills/craft-patterns/SKILL.md) | Twelve UI patterns with code: shell-in-shell, tonal cards, segmented meters, floating dock, more |
-| [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | Layered glass, shape morphing, 3D stages |
-| [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | Blocking WCAG 2.2 checks and UI copy |
+| Understand a vague request | [read-the-brief](./skills/read-the-brief/SKILL.md) |
+| Default look | [quiet-future](./skills/quiet-future/SKILL.md) |
+| Look by product type | [design-recipes](./skills/design-recipes/SKILL.md) |
+| Layout and component patterns with code | [craft-patterns](./skills/craft-patterns/SKILL.md) |
+| Avoid the generated look | [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) |
+| Product judgement | [apple-principles](./skills/apple-principles/SKILL.md) |
+| Surfaces, type, colour, motion, layout | [craft-surfaces](./skills/craft-surfaces/SKILL.md), [craft-typography](./skills/craft-typography/SKILL.md), [craft-color](./skills/craft-color/SKILL.md), [craft-motion](./skills/craft-motion/SKILL.md), [craft-layout](./skills/craft-layout/SKILL.md) |
+| 3D, glass, shape morphing | [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) |
+| Accessibility and UI copy | [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) |
+| Review, stress-test, variants, explain | [design-review](./skills/design-review/SKILL.md), [stress-test](./skills/stress-test/SKILL.md), [design-variants](./skills/design-variants/SKILL.md), [explain-craft](./skills/explain-craft/SKILL.md) |
+| Working code to copy from | [examples/](./examples/) |
+| Where the patterns came from | [references/reference-analysis.md](./references/reference-analysis.md) |
 
-**Procedures** (invoked on request)
-
-| Skill | Use when |
-| :--- | :--- |
-| [design-review](./skills/design-review/SKILL.md) | Reviewing code, a PR or a screenshot |
-| [stress-test](./skills/stress-test/SKILL.md) | Probing narrow widths, zoom, long copy, RTL, empty and huge lists |
-| [design-variants](./skills/design-variants/SKILL.md) | Exploring two or three structurally different directions |
-| [explain-craft](./skills/explain-craft/SKILL.md) | Explaining why an interface feels considered or generated |
-
-**Reference and examples**
-
-| File | Use when |
-| :--- | :--- |
-| [reference-analysis.md](./references/reference-analysis.md) | You want the evidence: palettes and patterns read from 17 current product designs |
-| [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Choosing a direction; read on demand only |
-| [examples/](./examples/) | You need working code for a pattern: a finance dashboard, a mobile app and an AI transcript, all interactive |
-
-## Audit before reviewing
-
-Run the static checker first so review tokens go to judgement, not to finding missing focus rings.
+## Audit
 
 ```bash
 python3 scripts/audit_design_craft.py <path> --strict
 ```
 
-## Calibrating
+## Done means
 
-Build order: structure first (nesting, unequal cards, one focal moment), then numbers and type, then colour, then motion. Combine four to six [patterns](./skills/craft-patterns/SKILL.md) per screen. If a result still looks generic after the design lock, the lock was generic: change the direction, not the colours.
+- [ ] Someone new can say what the screen is for in three seconds.
+- [ ] One focal element, one accent object, one human detail.
+- [ ] Controls `44px`, visible focus, `prefers-reduced-motion` respected.
+- [ ] Content is specific and plausible; no placeholder names or round numbers.
+- [ ] Auditor passes with `--strict`.
 
-## Quality bar
-
-A finished screen should have: nested containers with concentric radii; at least one large, tight-tracked number or headline; one focal moment; controls at `44px`; two accents at most; tabular figures; no uniform row of identical cards. Compare against [examples/](./examples/) before shipping.
+**Rights.** Never reproduce another product's layout, imagery, copy or branding. Use references for principles only, and write original content.

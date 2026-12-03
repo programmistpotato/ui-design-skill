@@ -1,30 +1,43 @@
 # Examples
 
-Three complete, interactive designs built with the skill. Plain HTML, no dependencies, no build step. Each opens with its `<design-lock>` and lists which [patterns](../skills/craft-patterns/SKILL.md) it uses.
+**Start with [compare.html](./compare.html):** one prompt, two results, a slider between them. The left page is what an agent writes on its own ([`without-skill/`](./without-skill/)); the right page is the same agent with this skill. Prompt, text, names and numbers are identical, so only the design differs. Drag the handle, use ← → on it, or switch prompts.
+
+| Prompt | Without skill | With skill |
+| :--- | :--- | :--- |
+| Personal finance dashboard | [without-skill/finance-dashboard.html](./without-skill/finance-dashboard.html) · audit 0/100 | [finance-dashboard.html](./finance-dashboard.html) · 100/100 |
+| Plant care app, three screens | [without-skill/plant-care-mobile.html](./without-skill/plant-care-mobile.html) · 36/100 | [plant-care-mobile.html](./plant-care-mobile.html) · 100/100 |
+| Interview transcript player | [without-skill/interview-transcript.html](./without-skill/interview-transcript.html) · 0/100 | [interview-transcript.html](./interview-transcript.html) · 100/100 |
+
+The comparison iframes need a web server (GitHub Pages, or `python3 -m http.server` in the repo root); browsers block them on `file://`.
+
+## The "with skill" pages
+
+Built with the skill in its default direction, [Quiet Future](../skills/quiet-future/SKILL.md). Plain HTML, no dependencies, no build step. Each file opens with its `<design-lock>`.
 
 ```bash
 open examples/finance-dashboard.html
-python3 scripts/audit_design_craft.py examples --strict     # 100/100 on all three
+python3 scripts/audit_design_craft.py examples/*.html --strict             # 100/100
+python3 scripts/audit_design_craft.py examples/without-skill              # 12/100 average
 ```
 
-| Example | Recipe | Patterns | Try |
-| :--- | :--- | :--- | :--- |
-| [finance-dashboard.html](./finance-dashboard.html) | Finance | P1 P3 P4 P5 P6 P7 P9 | Switch Quarter/Year; hover or tab onto a bar for its tooltip |
-| [plant-care-mobile.html](./plant-care-mobile.html) | Productivity | P2 P5 P6 P8 P10 P11 | Mark tasks done; tap a dock tab; pick a day; select a bar |
-| [meeting-transcript.html](./meeting-transcript.html) | AI assistant | P4 P9 P11 P12 | Press Play or Space; click any line or the waveform; arrow keys seek |
+| Example | Patterns | Try |
+| :--- | :--- | :--- |
+| [finance-dashboard.html](./finance-dashboard.html) | P3 P4 P5 P6 P9 P11 | Switch 6/12 months; hover or tab onto a bar |
+| [plant-care-mobile.html](./plant-care-mobile.html) | P2 P5 P6 P8 P10 P11 | Mark tasks done; change dock tabs; pick a day; select a bar |
+| [interview-transcript.html](./interview-transcript.html) | P1 P11 P12 | Press Play or Space; click a line, a highlight or the track; change speed |
 
 ## What to notice
 
-**Finance dashboard.** The shell is `30px` with `10px` padding, so the canvas inside is `20px`. The hero gradient ends in the canvas colour, so cards pull up over it without a seam. Every amount has dimmed cents; every delta is a tinted pill; the forecast month is hatched, not coloured.
+**Finance.** The balance card is the only filled accent object on the page. Everything else is white on a cool canvas. Every amount has dimmed cents, the forecast month is hatched, and categories use a 20-step meter instead of a pie chart. The hand-drawn spark is the single human detail.
 
-**Plant care.** One hue family per card (sage, lilac, blush), but every action button is the same near-black. The headline mixes weights in a single sentence. The dock expands only its active tab, and the day and bar selections use the same near-black as primary actions.
+**Plant care.** One tint family per card, one accent button per screen ("Water now"). Headlines are medium weight with a single coloured word. The dock labels only the active tab.
 
-**Meeting transcript.** Weight never changes between lines; only colour does, so nothing reflows when playback advances. The waveform is the only dark object, and it floats. Reduced motion disables auto-scroll animation and bar growth.
+**Interview transcript.** Weight never changes between lines; only colour does, so nothing reflows as playback moves. Highlights are tinted inside the current line only, and their marks sit on the track. The title's underline is drawn by hand.
 
 ## Using them
 
-* Copy the `<design-lock>` comment first, then change tokens to your brand.
-* Keep the structure (nesting, unequal cards, one focal beat), not the colours.
-* If you adopt a pattern, keep its accessibility parts: focus rings, labels on icon-only buttons, `aria-pressed` on toggles, `prefers-reduced-motion`.
+* Copy the `<design-lock>` comment first, then swap in your brand's tokens.
+* Keep the structure (one focal element, nesting, one accent), not the colours.
+* Keep the accessibility parts: focus rings, labels on icon-only buttons, `aria-pressed` on toggles, `prefers-reduced-motion`.
 
-These are original designs informed by [the reference study](../references/reference-analysis.md). They are not reproductions of any shot.
+All names, numbers, quotes and companies in these files are fictional and original. No layout, image or copy is taken from any reference.

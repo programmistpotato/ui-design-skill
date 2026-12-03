@@ -46,3 +46,22 @@ Without explicit art-direction constraints, LLMs sample the statistical center o
 | 10 | `"Are you sure? Yes / No"` alerts | Specific verb confirmation: `"Delete Staging Cluster?"` -> `[Cancel]` `[Delete]` |
 | 11 | Every card scales/bounces on hover | Quiet surfaces; reserve motion for interactive controls and 1 focal beat |
 | 12 | Blank void on `0` items | Quiet icon + 3-word heading + 1-line guidance + single primary CTA |
+
+---
+
+## 3. Human Tells (make it look authored, not generated)
+
+Generators average; people decide. Add evidence of decisions.
+
+| Generated looks like | Authored looks like |
+| :--- | :--- |
+| Round or famous numbers (`12,345`, `$99`, `+25%`) | Odd, plausible numbers with cents and context (`$1,086.40`, `+3.7% vs. Oct`) |
+| "John Doe", "Acme", "Lorem ipsum" | Specific names, places, times (`Nadia R.`, `Cinder Coffee`, `08:40`) |
+| Everything centred and symmetrical | Deliberate asymmetry: `7/5` split, an off-grid sticker, a cropped image |
+| Every heading the same weight | One heading with a weight change inside the sentence |
+| Icons in identical tinted squares | Icons only where they replace words; elsewhere, words |
+| Same `12px` radius on everything | A radius system: shell, card, inner, pill |
+| Five accent colours | One accent, used once per view |
+| Perfect, lifeless geometry only | One hand-drawn mark: a doodle, an underline, a rotated tag |
+| Generic CTAs ("Get Started", "Learn More") | Verbs about the task ("Move money", "Water now", "Add to tasks") |
+| Every card animates on hover | Hover changes colour; one signature motion per page |

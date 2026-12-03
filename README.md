@@ -1,8 +1,8 @@
 # Apple Design Skill
 
-An agent skill that applies Apple's design principles to your own product, without copying Apple's look.
+An agent skill that designs interfaces the way Apple thinks about them (clarity, restraint, precision) and makes them look authored, not generated.
 
-Left unconstrained, a coding agent produces the same page every time: a purple gradient, three identical cards, an `Inter` headline at default tracking, "Supercharge your workflow". This skill makes the agent commit to an art direction before it writes markup, then gives it short, specific rules for surfaces, type, colour, motion, layout and accessibility.
+Ask an agent for "a clean dashboard" and you usually get the same page: a purple gradient, three identical cards, "Supercharge your workflow". This skill reads what you meant, picks a direction, locks it in five lines, then builds with tested patterns and specific content. Its default look, **Quiet Future**, is simple, light, minimal and quietly futuristic: a cool light canvas, one electric accent, medium-weight tight type, large soft radii, and one hand-drawn detail.
 
 **[Live site and examples →](https://programmistpotato.github.io/Apple-Design-Skill/)**
 
@@ -20,27 +20,23 @@ git clone https://github.com/programmistpotato/Apple-Design-Skill.git .agents/sk
 
 ## How it works
 
-1. **Pick a recipe.** [`design-recipes`](./skills/design-recipes/SKILL.md) maps a product type (finance, health, AI assistant, logistics, education…) to a palette, type approach and signature element.
-2. **Write a design lock.** Five lines before any markup: direction, type pair, five colour tokens, section rhythm, one signature motion. See [SKILL.md](./SKILL.md).
-3. **Compose with patterns.** [`craft-patterns`](./skills/craft-patterns/SKILL.md) holds twelve patterns with code: shell-in-shell, tonal cards, dimmed decimals, segmented meters, floating dock and more.
-4. **Audit.** [`scripts/audit_design_craft.py`](./scripts/audit_design_craft.py) checks files for known problems without spending model tokens.
+1. **Read the brief.** [`read-the-brief`](./skills/read-the-brief/SKILL.md) turns words like "simple", "futuristic", "like Apple" or "make it not look like AI" into concrete decisions, and states assumptions instead of asking.
+2. **Pick a direction.** [`quiet-future`](./skills/quiet-future/SKILL.md) by default, or a row from [`design-recipes`](./skills/design-recipes/SKILL.md) for a specific product type.
+3. **Write a design lock.** Five lines before any markup. See [SKILL.md](./SKILL.md).
+4. **Compose with patterns.** [`craft-patterns`](./skills/craft-patterns/SKILL.md) holds twelve patterns with code.
+5. **Check and audit.** [`anti-ai-slop`](./skills/anti-ai-slop/SKILL.md) lists the tells of generated UI and what authored UI does instead; [`scripts/audit_design_craft.py`](./scripts/audit_design_craft.py) checks code without spending model tokens.
 
-The patterns and palettes come from a study of 17 current product designs: [references/reference-analysis.md](./references/reference-analysis.md).
+## Examples: same prompt, with and without
 
-## Examples
+**[Open the comparison →](https://programmistpotato.github.io/Apple-Design-Skill/examples/compare.html)** Drag the slider between what an agent writes on its own and what it writes with this skill. Same prompt, same text, same numbers; only the design differs.
 
-Three complete, interactive designs in [`examples/`](./examples/). Plain HTML, no build step. Each starts with its design lock and lists the patterns it uses.
+| Prompt | Without skill | With skill |
+| :--- | :--- | :--- |
+| Personal finance dashboard | [audit 0/100](./examples/without-skill/finance-dashboard.html) | [audit 100/100](./examples/finance-dashboard.html) |
+| Plant care app, three screens | [audit 36/100](./examples/without-skill/plant-care-mobile.html) | [audit 100/100](./examples/plant-care-mobile.html) |
+| Interview transcript player | [audit 0/100](./examples/without-skill/interview-transcript.html) | [audit 100/100](./examples/interview-transcript.html) |
 
-| Example | What it shows |
-| :--- | :--- |
-| [Finance dashboard](./examples/finance-dashboard.html) | Shell-in-shell, hero gradient that dissolves into the canvas, dimmed cents, delta pills, hatched forecast bars with tooltips |
-| [Plant care mobile app](./examples/plant-care-mobile.html) | Three screens: tonal cards, segmented meters, mixed-weight headlines, a floating dock that expands only the active tab |
-| [Meeting transcript](./examples/meeting-transcript.html) | Typographic state (past text recedes, current line is full ink), inline AI pill, floating transport pill with a waveform scrubber |
-
-```bash
-open examples/finance-dashboard.html
-python3 scripts/audit_design_craft.py examples --strict
-```
+What changed and why: [examples/README.md](./examples/README.md).
 
 ## Skills
 
@@ -48,7 +44,9 @@ python3 scripts/audit_design_craft.py examples --strict
 
 | Skill | Covers |
 | :--- | :--- |
-| [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | The design lock and twelve generated-UI tells, each with a replacement |
+| [read-the-brief](./skills/read-the-brief/SKILL.md) | Turns vague words into concrete design decisions |
+| [quiet-future](./skills/quiet-future/SKILL.md) | The default direction: tokens, type, surfaces, motion, checklist |
+| [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | Generated-UI tells and the authored alternatives |
 | [apple-principles](./skills/apple-principles/SKILL.md) | Apple's eight principles, translated to web, mobile and desktop |
 | [craft-surfaces](./skills/craft-surfaces/SKILL.md) | Concentric radii, hairlines, layered shadows, blur only on floating chrome |
 | [craft-typography](./skills/craft-typography/SKILL.md) | Pairing, tracking, measure, `tabular-nums`, wrapping |
@@ -81,6 +79,6 @@ python3 scripts/audit_design_craft.py src/ --strict   # non-zero exit on FAIL
 
 Supports `.html`, `.css`, `.jsx`, `.tsx`, `.vue`, `.svelte` and `.swift`. No dependencies. It catches missing `:focus-visible`, `scale(0)`, linear easing, `backdrop-filter` misuse, pure-black text, emoji used as icons and a missing `prefers-reduced-motion`. It cannot judge hierarchy or taste; that is what the review skills are for.
 
-## Scope
+## Rights
 
-Principles only. Nothing here reproduces Apple's visual identity or any third-party product.
+Principles only. Nothing here reproduces Apple's visual identity or any third-party product's layout, imagery, copy or branding. All example content is fictional and original. References are credited in [reference-analysis.md](./references/reference-analysis.md) and used for general principles only.

@@ -6,24 +6,24 @@
   <title>Fernwell — plant care mobile app (Apple Design Skill example)</title>
   <!--
     <design-lock>
-    1. Direction: Tonal Pastel (one hue family per card, near-black for every primary action)
-    2. Type pair: system grotesque, mixed weight inside one headline x tabular figures x mono labels
-    3. Palette: Stage #DCE5DC / Screen #F4F6F2 / Ink #1D2420 / Sage #D9E7DB / Lilac #E4E1F6 / Blush #F8DDE5
+    1. Direction: Quiet Future with tonal cards (skills/quiet-future)
+    2. Type pair: system grotesque, display 500 at -0.045em, one bold phrase per headline x mono labels
+    3. Palette: Stage #E6EAF1 / Screen #F3F5F9 / Ink #0E1014 / Accent #2B50FF / tints Mint #DDF3EA, Sky #E9EEFF, Lilac #EEE9FF
     4. Rhythm: headline + chips -> tonal cards -> floating pill nav; each screen differs in density
-    5. Signature beat: bottom pill expands its label for the active tab; tasks check off in place
+    5. Signature beat: the dock expands its active tab; one hand-drawn sprout beside the first headline
     </design-lock>
     Patterns used (skills/craft-patterns): P2 tonal cards, P5 segmented meter, P6 hatched bars, P8 mixed-weight
     headline, P10 floating pill nav, P11 round icon buttons, P9 black tooltip chip.
   -->
   <style>
     :root {
-      --stage: #DCE5DC; --screen: #F4F6F2; --card: #FFFFFF; --ink: #1D2420; --ink-2: #5E6A62; --ink-3: #9BA59E; --rim: #E4E9E3;
-      --sage: #D9E7DB; --lilac: #E4E1F6; --blush: #F8DDE5; --sun: #F6EBC3;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --stage: #E6EAF1; --screen: #F3F5F9; --card: #FFFFFF; --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --rim: #E3E7EE;
+      --sage: #DDF3EA; --lilac: #E9EEFF; --blush: #EEE9FF; --accent: #2B50FF;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--stage); color: var(--ink); min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; -webkit-font-smoothing: antialiased; line-height: 1.4;
-      background-image: radial-gradient(rgba(29,36,32,.09) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+      background-image: radial-gradient(rgba(14,16,20,.07) 1.2px, transparent 1.2px); background-size: 22px 22px; }
     h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
     button { font: inherit; color: inherit; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
@@ -31,9 +31,9 @@
     .row { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
 
     /* Device: outer radius 46, bezel 8 -> inner 38 (concentric) */
-    .phone { width: 340px; background: var(--ink); border-radius: 46px; padding: 8px; box-shadow: 0 1px 2px rgba(29,36,32,.2), 0 30px 60px rgba(29,36,32,.22); }
+    .phone { width: 340px; background: var(--ink); border-radius: 50px; padding: 8px; box-shadow: 0 1px 2px rgba(14,16,20,.16), 0 30px 60px rgba(14,16,20,.16); }
     .phone:nth-child(2) { margin-top: 36px; }
-    .screen { position: relative; height: 700px; background: var(--screen); border-radius: 38px; overflow: hidden; padding: 56px 18px 100px; }
+    .screen { position: relative; height: 720px; background: var(--screen); border-radius: 42px; overflow: hidden; padding: 56px 18px 100px; }
     .status { position: absolute; top: 16px; left: 28px; right: 28px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .island { position: absolute; top: 10px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: var(--ink); }
     .scroll { height: 100%; overflow: hidden; }
@@ -46,8 +46,11 @@
     svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* P8 mixed-weight headline */
-    h1 { font-size: 31px; line-height: 1.08; font-weight: 400; margin-bottom: 14px; }
-    h1 b { font-weight: 700; }
+    h1 { font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; margin-bottom: 16px; position: relative; }
+    h1 b { font-weight: 500; color: var(--accent); }
+    h1 .nw { white-space: nowrap; }
+    h1 .sprout { display: inline-block; width: 28px; height: 28px; margin: -6px 0 0 2px; vertical-align: top; transform: rotate(10deg); }
+    h1 .sprout path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     h1 span { color: var(--ink-3); }
 
     .chips { display: flex; gap: 6px; margin-bottom: 14px; }
@@ -56,10 +59,10 @@
     .chip small { opacity: .6; margin-left: 4px; }
 
     /* P2 tonal cards: outer 24, inner icon 12 */
-    .tcard { border-radius: 24px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; transition: opacity 200ms var(--ease); }
+    .tcard { border-radius: 28px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; transition: opacity 200ms var(--ease); }
     .tcard.sage { background: var(--sage); } .tcard.lilac { background: var(--lilac); } .tcard.blush { background: var(--blush); }
-    .tcard .tag { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.75); display: grid; place-items: center; }
-    .tcard h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 2px; }
+    .tcard .tag { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.8); display: grid; place-items: center; }
+    .tcard h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 2px; }
     .tcard p { font-size: 12.5px; color: var(--ink-2); }
     .tcard .foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .check { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease); }
@@ -71,42 +74,43 @@
     .seg { display: flex; gap: 3px; flex: 1; }
     .seg i { flex: 1; height: 22px; border-radius: 7px; background: rgba(29,36,32,.09); }
     .seg i.on { background: var(--ink); }
-    .tcard.lilac .seg i.on { background: #4B3FA8; } .tcard.blush .seg i.on { background: #B73A63; } .tcard.sage .seg i.on { background: #2F6B45; }
+    .tcard.lilac .seg i.on { background: var(--accent); } .tcard.blush .seg i.on { background: #6B4FE0; } .tcard.sage .seg i.on { background: #0F8A5F; }
+    .check.primary { background: var(--accent); }
 
     /* Screen 2 */
-    .stat { border-radius: 24px; padding: 16px; margin-bottom: 10px; }
+    .stat { border-radius: 28px; padding: 16px; margin-bottom: 10px; }
     .stat.lilac { background: var(--lilac); } .stat.sage { background: var(--sage); }
     .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .badge { height: 24px; padding: 0 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
-    .big { font-size: 42px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 12px; }
+    .big { font-size: 56px; font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 12px; }
     .big small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
     .stat .seg i { height: 26px; border-radius: 9px; }
-    .week { background: var(--card); border-radius: 24px; padding: 14px 14px 12px; box-shadow: 0 0 0 1px var(--rim); }
+    .week { background: var(--card); border-radius: 28px; padding: 14px 14px 12px; box-shadow: 0 0 0 1px var(--rim); }
     .week-bars { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 130px; margin: 14px 0 8px; }
     .wb { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; border: 0; background: transparent; padding: 0; }
     .wb b { width: 100%; border-radius: 10px; background: var(--sage); display: block; transition: background-color 160ms var(--ease), height 600ms var(--ease); height: 0; }
     .wb.proj b { background: repeating-linear-gradient(45deg, #CFD8D0 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #CFD8D0; }
-    .wb[aria-pressed="true"] b { background: var(--ink); }
+    .wb[aria-pressed="true"] b { background: var(--accent); }
     .wb .chipv { position: absolute; left: 50%; transform: translate(-50%, -6px); top: auto; background: var(--ink); color: #fff; border-radius: 9px; padding: 3px 7px; font-size: 11px; font-weight: 600; opacity: 0; transition: opacity 140ms var(--ease); font-variant-numeric: tabular-nums; pointer-events: none; }
     .wb[aria-pressed="true"] .chipv { opacity: 1; }
     .days { display: flex; gap: 8px; } .days span { flex: 1; text-align: center; font-size: 11px; color: var(--ink-3); }
 
     /* Screen 3 */
-    .cal { background: var(--card); border-radius: 24px; padding: 14px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 12px; }
+    .cal { background: var(--card); border-radius: 28px; padding: 14px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 12px; }
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
     .cal-grid .dow { font-size: 11px; color: var(--ink-3); padding-bottom: 4px; }
     .cal-grid button { aspect-ratio: 1; border: 0; border-radius: 50%; background: transparent; font-size: 13px; position: relative; transition: background-color 150ms var(--ease); }
     .cal-grid button:hover { background: var(--screen); }
-    .cal-grid button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-    .cal-grid button.dot::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 2px); padding: 2px; border-radius: 50%; background: #2F6B45; }
+    .cal-grid button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .cal-grid button.dot::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 2px); padding: 2px; border-radius: 50%; background: var(--accent); }
     .cal-grid button[aria-pressed="true"].dot::after { background: #fff; }
     .sched { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: 20px; padding: 10px 10px 10px 14px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 8px; }
     .sched h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; } .sched p { font-size: 12px; color: var(--ink-2); }
     .time { height: 34px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
 
     /* P10 floating pill nav: active item expands to icon + label */
-    .dock { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: var(--ink); padding: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 24px rgba(29,36,32,.28); }
+    .dock { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: var(--ink); padding: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 24px rgba(14,16,20,.24); }
     .dock button { height: 48px; min-width: 48px; border-radius: 24px; border: 0; background: transparent; color: rgba(255,255,255,.7); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; font-size: 13.5px; font-weight: 600; transition: background-color 220ms var(--ease), color 220ms var(--ease), padding 220ms var(--ease); }
     .dock button .lbl { display: none; }
     .dock button[aria-current="page"] { background: #fff; color: var(--ink); padding: 0 18px; }
@@ -142,7 +146,7 @@
             <button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
             <button class="rbtn ghost" type="button" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
           </div>
-          <h1>Your plants need <b>three things</b> <span>today.</span></h1>
+          <h1>Three small jobs <span>for your</span> <b>plants</b> <span class="nw">today<svg class="sprout" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31c0-7 0-12 1-17M18 15c-1-6-6-9-12-8 1 6 6 9 12 8zM18 13c2-5 6-8 11-7-1 5-5 8-11 7z"/></svg></h1>
           <div class="chips" role="group" aria-label="Filter">
             <button class="chip" type="button" aria-pressed="true">All<small>14</small></button>
             <button class="chip" type="button" aria-pressed="false">Indoor<small>9</small></button>
@@ -153,7 +157,7 @@
             <div class="tag"><svg class="i"><use href="#i-drop"/></svg></div>
             <div><h3>Water the monstera</h3><p>Living room · every 7 days</p></div>
             <div class="foot"><div class="seg" aria-label="Soil moisture 3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-              <button class="check" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg><span>Done</span></button></div>
+              <button class="check primary" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg><span>Water now</span></button></div>
           </article>
           <article class="tcard lilac" data-task>
             <div class="tag"><svg class="i"><use href="#i-sun"/></svg></div>
@@ -183,7 +187,7 @@
         <div class="island"></div><div class="status"><span>9:41</span><span>88%</span></div>
         <div class="scroll">
           <div class="bar-top"><button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><button class="rbtn ghost" type="button" aria-label="Add"><svg class="i"><use href="#i-plus"/></svg></button></div>
-          <h1>Care <b>this month</b></h1>
+          <h1>December, <span>so far</span></h1>
 
           <div class="stat lilac">
             <div class="stat-top"><span class="mono">Waterings</span><span class="badge">72% done</span></div>
@@ -212,7 +216,7 @@
         <div class="island"></div><div class="status"><span>9:41</span><span>88%</span></div>
         <div class="scroll">
           <div class="bar-top"><button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><button class="rbtn ghost" type="button" aria-label="Add"><svg class="i"><use href="#i-plus"/></svg></button></div>
-          <h1>December <b>schedule</b></h1>
+          <h1>What’s <span>coming</span> up</h1>
           <div class="cal">
             <div class="cal-head"><strong style="font-size:15px;letter-spacing:-0.02em">December 2026</strong><span class="mono">7 tasks</span></div>
             <div class="cal-grid" id="calGrid"></div>
@@ -248,7 +252,8 @@
           var card = btn.closest('[data-task]'), done = !card.classList.contains('done');
           card.classList.toggle('done', done);
           btn.setAttribute('aria-pressed', String(done));
-          btn.querySelector('span').textContent = done ? 'Undo' : 'Done';
+          btn.dataset.label = btn.dataset.label || btn.querySelector('span').textContent;
+          btn.querySelector('span').textContent = done ? 'Undo' : btn.dataset.label;
         });
       });
 

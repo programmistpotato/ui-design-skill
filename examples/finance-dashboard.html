@@ -3,248 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marlow — personal finance dashboard (Apple Design Skill example)</title>
+  <title>Marlow — personal finance (Apple Design Skill example)</title>
   <!--
     <design-lock>
-    1. Direction: Warm Bento (shell-in-shell, hero gradient dissolving into canvas)
-    2. Type pair: system grotesque, tight display (-0.03em) x tabular figures x mono labels
-    3. Palette: Shell #17120F / Canvas #F5F1EB / Card #FFFFFF / Ink #1B1714 / Accent #E8582F (+ tint #FBE4DA)
-    4. Rhythm: hero on gradient -> 7/5 bento with unequal card heights -> ledger list
-    5. Signature beat: bars rise once on load; hover tooltip follows the bar
+    1. Direction: Quiet Future (skills/quiet-future)
+    2. Type pair: system grotesque, display 500 at -0.045em x mono labels x tabular figures
+    3. Palette: Canvas #F3F5F9 / Surface #FFFFFF / Rim #E3E7EE / Ink #0E1014 / Accent #2B50FF
+    4. Rhythm: accent balance card + quiet side card -> chart beside a category list -> activity and goals
+    5. Signature beat: the balance counts up once; one hand-drawn spark on the balance card
     </design-lock>
-    Patterns used (skills/craft-patterns): P1 shell-in-shell, P3 dimmed decimals, P4 delta pill,
-    P5 segmented meter, P6 hatched projection bars, P7 dissolving hero gradient, P9 black tooltip.
+    Patterns: P3 dimmed decimals, P4 delta pill, P5 segmented meter, P6 hatched forecast, P9 dark tooltip, P11 round buttons.
+    All names, numbers and copy are fictional.
   -->
   <style>
     :root {
-      --page: #E7E2DA; --shell: #17120F; --canvas: #F5F1EB; --card: #FFFFFF;
-      --ink: #1B1714; --ink-2: #6F675E; --ink-3: #A39A8F; --rim: #ECE6DD;
-      --accent: #E8582F; --accent-tint: #FBE4DA; --up: #12794B; --up-tint: #DDF3E7; --down: #B42318; --down-tint: #FBE3E0;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --r-shell: 30px; --pad-shell: 10px; --r-canvas: calc(var(--r-shell) - var(--pad-shell));
+      --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
+      --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4;
+      --accent: #2B50FF; --good: #0F8A5F; --good-tint: #DDF3EA; --bad: #D33A2C; --bad-tint: #FBE6E3;
+      --r-card: 28px; --r-inner: 16px;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--page); color: var(--ink); min-height: 100vh; padding: clamp(12px, 3vw, 40px); -webkit-font-smoothing: antialiased; line-height: 1.45; }
-    h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; font-weight: 600; }
-    button { font: inherit; color: inherit; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-    .mono { font: 11.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.45; letter-spacing: -0.01em; }
+    h1, h2, h3 { text-wrap: balance; font-weight: 500; }
+    button { font: inherit; color: inherit; cursor: pointer; letter-spacing: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+    .label { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
     .num { font-variant-numeric: tabular-nums; }
     .dim { color: var(--ink-3); }
 
-    /* P1 shell-in-shell: outer radius 30, padding 10 -> inner radius 20 */
-    .shell { max-width: 1180px; margin: 0 auto; background: var(--shell); border-radius: var(--r-shell); padding: var(--pad-shell); box-shadow: 0 1px 2px rgba(23,18,15,.12), 0 30px 60px rgba(23,18,15,.18); }
-    .canvas { background: var(--canvas); border-radius: var(--r-canvas); overflow: hidden; position: relative; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px clamp(16px, 3vw, 32px) 48px; }
 
-    /* P7 hero gradient dissolves into canvas */
-    .hero { position: relative; padding: 22px clamp(20px, 3.4vw, 40px) 120px; background: linear-gradient(180deg, #E8582F 0%, #F08E5F 38%, #F7C9A7 68%, var(--canvas) 100%); color: #fff; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .logo { font-weight: 700; letter-spacing: -0.03em; font-size: 20px; display: flex; align-items: center; gap: 8px; }
-    .logo i { width: 22px; height: 22px; border-radius: 7px; background: #fff; display: inline-block; position: relative; }
-    .logo i::after { content: ""; position: absolute; inset: 6px; border-radius: 3px; background: var(--accent); }
-    .nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.22); }
-    .nav button { border: 0; background: transparent; color: #fff; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; font-weight: 500; transition: background-color 160ms var(--ease); }
-    .nav button[aria-current="page"] { background: rgba(255,255,255,.95); color: var(--ink); }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--shell); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; border: 2px solid rgba(255,255,255,.7); }
-    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; margin-top: 44px; }
-    .hero p.kick { font-size: 14px; opacity: .88; margin-bottom: 6px; }
-    .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.04; }
-    .hero h1 span { opacity: .65; font-weight: 500; }
-    .cta { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .btn { min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; font-size: 14.5px; font-weight: 600; transition: transform 180ms var(--ease); }
+    /* Top bar */
+    .top { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .brand { font-size: 22px; font-weight: 600; letter-spacing: -0.05em; }
+    .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); margin-left: auto; }
+    .tabs button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
+    .tabs button[aria-current="page"] { background: var(--ink); color: #fff; }
+    .tabs button:hover:not([aria-current]) { color: var(--ink); }
+    .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); display: grid; place-items: center; color: var(--ink); }
+    .rbtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    .me { width: 44px; height: 44px; border-radius: 50%; background: #D9DFEA; display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { background: var(--surface); border-radius: var(--r-card); padding: 24px; box-shadow: 0 1px 2px rgba(14,16,20,.04), 0 12px 32px rgba(14,16,20,.05); min-width: 0; }
+    .s7 { grid-column: span 7; } .s5 { grid-column: span 5; }
+
+    /* The one accent object */
+    .balance { background: var(--accent); color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; }
+    .balance .label { color: rgba(255,255,255,.72); }
+    .balance .big { font-size: clamp(52px, 7vw, 88px); font-weight: 500; letter-spacing: -0.05em; line-height: .95; margin: 18px 0 12px; font-variant-numeric: tabular-nums; }
+    .balance .big span { opacity: .5; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .balance .pill { background: rgba(255,255,255,.16); color: #fff; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; font-size: 15px; font-weight: 500; transition: transform 240ms var(--ease), background-color 240ms var(--ease); }
     .btn:active { transform: scale(0.97); }
-    .btn.dark { background: var(--shell); color: #fff; }
-    .btn.light { background: #fff; color: var(--ink); }
-    /* hero side: safe-to-spend with P5 segmented meter */
-    .safe { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); border-radius: 18px; padding: 16px 18px; }
-    .safe .mono { color: rgba(255,255,255,.85); }
-    .safe strong { display: block; font-size: 30px; letter-spacing: -0.03em; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
-    .seg { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
-    .seg i { height: 22px; border-radius: 6px; background: rgba(255,255,255,.28); }
-    .seg i.on { background: #fff; }
+    .btn.white { background: #fff; color: var(--ink); }
+    .btn.ghost { background: rgba(255,255,255,.16); color: #fff; }
+    .btn.ghost:hover { background: rgba(255,255,255,.24); }
+    .balance .doodle { position: absolute; right: 26px; top: 22px; width: 64px; height: 64px; transform: rotate(-8deg); }
+    .balance .doodle path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* P2 bento with unequal heights, pulled up over the gradient */
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding: 0 clamp(14px, 2.4vw, 28px) 28px; margin-top: -76px; position: relative; }
-    .card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 0 0 1px rgba(27,23,20,.04), 0 1px 2px rgba(27,23,20,.04); min-width: 0; }
-    .c-over { grid-column: span 7; } .c-cats { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: transparent; box-shadow: none; padding: 0; }
-    .c-act { grid-column: span 7; } .c-goal { grid-column: span 5; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
-    .card-head h2 { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); }
+    .safe h2 { font-size: 15px; color: var(--ink-2); font-weight: 400; margin-top: 10px; }
+    .safe .amt { font-size: 44px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; margin: 8px 0 22px; font-variant-numeric: tabular-nums; }
+    .seg { display: grid; gap: 4px; }
+    .seg i { height: 28px; border-radius: 9px; background: var(--tint); }
+    .seg i.on { background: var(--ink); }
+    .safe .foot { display: flex; justify-content: space-between; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+
+    /* Chart */
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .head h2 { font-size: 17px; letter-spacing: -0.02em; }
     .seg-ctl { display: flex; padding: 3px; border-radius: 999px; background: var(--canvas); }
-    .seg-ctl button { border: 0; background: transparent; min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
-    .seg-ctl button[aria-pressed="true"] { background: var(--shell); color: #fff; }
-    .big { font-size: 38px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
-    .big small { color: var(--ink-3); font-size: inherit; font-weight: 600; }
-    /* P4 delta pill */
-    .pill { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .pill.up { background: var(--up-tint); color: var(--up); } .pill.down { background: var(--down-tint); color: var(--down); }
-
-    /* bar chart: P6 hatched projection, P9 tooltip */
-    .chart { position: relative; height: 190px; margin-top: 18px; display: flex; align-items: flex-end; gap: 6px; }
-    .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; border-radius: 8px; }
-    .bar b { display: block; width: 100%; border-radius: 8px; background: var(--shell); height: 0; transition: height 700ms var(--ease), background-color 160ms var(--ease); }
-    .bar.proj b { background: repeating-linear-gradient(45deg, #D9D2C7 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #D9D2C7; }
+    .seg-ctl button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: background-color 240ms var(--ease), color 240ms var(--ease); }
+    .seg-ctl button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(14,16,20,.08); }
+    .total { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .total strong { font-size: 36px; font-weight: 500; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+    .pill.good { background: var(--good-tint); color: var(--good); } .pill.bad { background: var(--bad-tint); color: var(--bad); }
+    .chart-wrap { position: relative; margin-top: 24px; }
+    .chart { height: 180px; display: flex; align-items: flex-end; gap: 8px; }
+    .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; border-radius: 10px; }
+    .bar b { display: block; width: 100%; border-radius: 10px; background: #D9DFEA; transition: background-color 200ms var(--ease); }
+    .bar.now b { background: var(--ink); }
+    .bar.proj b { background: repeating-linear-gradient(45deg, #C9D0DC 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #C9D0DC; }
     .bar:hover b, .bar:focus-visible b { background: var(--accent); }
-    .bar:focus-visible { outline-offset: 3px; }
-    .bar span { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font: 11px ui-monospace, Menlo, monospace; color: var(--ink-3); }
-    .tip { position: absolute; z-index: 2; pointer-events: none; background: var(--shell); color: #fff; border-radius: 12px; padding: 7px 11px; font-size: 12.5px; white-space: nowrap; opacity: 0; transform: translate(-50%, 6px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); font-variant-numeric: tabular-nums; }
+    .months { display: flex; gap: 8px; margin-top: 10px; }
+    .months span { flex: 1; text-align: center; font: 11px var(--mono); color: var(--ink-3); }
+    .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; padding: 7px 11px; border-radius: 12px; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; transform: translate(-50%, 4px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
     .tip.show { opacity: 1; transform: translate(-50%, 0); }
-    .chart-foot { height: 22px; }
 
-    .cat { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1px rgba(27,23,20,.04); }
-    .cat:nth-child(1) { background: var(--accent-tint); }
-    .cat .mono { display: block; margin-bottom: 14px; }
-    .cat .amt { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .cat .pill { margin-top: 8px; }
+    /* Category list */
+    .cats { margin-top: 14px; }
+    .cat { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 0; border-top: 1px solid var(--rim); }
+    .cat:first-child { border-top: 0; }
+    .cat h3 { font-size: 15px; letter-spacing: -0.015em; }
+    .cat .amt { font-size: 15px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+    .cat .seg { grid-template-columns: repeat(20, 1fr); gap: 3px; }
+    .cat .seg i { height: 8px; border-radius: 3px; }
+    .cat .pill { height: 22px; font-size: 12px; justify-self: end; }
 
-    .list { margin-top: 10px; }
-    .row { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--rim); }
+    /* Activity & goals */
+    .row { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rim); }
     .row:first-child { border-top: 0; }
-    .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--canvas); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--ink-2); }
-    .row h3 { font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; }
-    .row p { font-size: 12.5px; color: var(--ink-3); }
-    .row .a { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 14.5px; text-align: right; }
-    .row .a.in { color: var(--up); }
+    .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--canvas); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .row h3 { font-size: 15px; letter-spacing: -0.015em; }
+    .row p { font-size: 13px; color: var(--ink-3); }
+    .row .a { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+    .row .a.in { color: var(--good); }
+    .goal { margin-top: 18px; }
+    .goal-top { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 10px; }
+    .goal .seg { grid-template-columns: repeat(18, 1fr); gap: 3px; }
+    .goal .seg i { height: 18px; border-radius: 6px; }
+    .goal .seg i.on { background: var(--ink); }
 
-    .goal { margin-top: 16px; }
-    .goal + .goal { margin-top: 18px; }
-    .goal-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
-    .goal .seg { grid-template-columns: repeat(16, 1fr); gap: 3px; }
-    .goal .seg i { height: 16px; background: var(--canvas); border-radius: 5px; }
-    .goal .seg i.on { background: var(--shell); }
-    .goal:nth-child(3) .seg i.on { background: var(--accent); }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; margin-top: 28px; }
-      .nav { display: none; }
-      .c-over, .c-cats, .c-act, .c-goal { grid-column: span 12; }
-    }
+    @media (max-width: 920px) { .s7, .s5 { grid-column: span 12; } .tabs { display: none; } .top .rbtn { margin-left: auto; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="canvas">
-      <header class="hero">
-        <div class="topbar">
-          <div class="logo"><i aria-hidden="true"></i>Marlow</div>
-          <nav class="nav" aria-label="Primary">
-            <button type="button" aria-current="page">Overview</button>
-            <button type="button">Accounts</button>
-            <button type="button">Budgets</button>
-            <button type="button">Reports</button>
-          </nav>
-          <div class="avatar" aria-label="Signed in as Nadia R.">NR</div>
-        </div>
+  <div class="wrap">
+    <header class="top">
+      <span class="brand">marlow</span>
+      <nav class="tabs" aria-label="Primary">
+        <button type="button" aria-current="page">Overview</button>
+        <button type="button">Accounts</button>
+        <button type="button">Budgets</button>
+        <button type="button">Reports</button>
+      </nav>
+      <button class="rbtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+      <div class="me" aria-label="Nadia Rahimi">NR</div>
+    </header>
 
-        <div class="hero-grid">
-          <div>
-            <p class="kick">Thursday, 3 December</p>
-            <h1>Good morning, Nadia. <span>You’re $412 under budget.</span></h1>
-            <div class="cta">
-              <button class="btn dark" type="button">Move money</button>
-              <button class="btn light" type="button">Pay a bill</button>
-            </div>
-          </div>
-          <div class="safe">
-            <span class="mono">Safe to spend until payday</span>
-            <strong>$1,086<span style="opacity:.6">.40</span></strong>
-            <div class="seg" id="heroSeg" aria-hidden="true"></div>
-            <p style="font-size:12.5px;margin-top:10px;opacity:.9">Payday in 6 days · 9 of 14 days elapsed</p>
+    <main class="grid">
+      <section class="card balance s7" aria-labelledby="bal">
+        <svg class="doodle" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c1 9 3 17 6 20 4 3 12 4 20 5-8 1-16 3-19 6-3 4-5 12-7 21-1-9-3-17-6-20-4-4-12-6-20-7 8-1 16-3 19-6 4-3 6-11 7-19z"/></svg>
+        <div>
+          <span class="label" id="bal">Total balance · 4 accounts</span>
+          <div class="big" id="balance">$38,214<span>.07</span></div>
+          <span class="pill">+3.7% since 1 Nov</span>
+        </div>
+        <div class="actions">
+          <button class="btn white" type="button">Move money</button>
+          <button class="btn ghost" type="button">Pay a bill</button>
+        </div>
+      </section>
+
+      <section class="card safe s5" aria-labelledby="safeT">
+        <span class="label">Payday · Fri 11 Dec</span>
+        <h2 id="safeT">Safe to spend until payday</h2>
+        <div class="amt">$1,086<span class="dim">.40</span></div>
+        <div class="seg" id="safeSeg" style="grid-template-columns:repeat(14,1fr)" aria-hidden="true"></div>
+        <div class="foot"><span>9 of 14 days used</span><span class="num">≈ $217 a day</span></div>
+      </section>
+
+      <section class="card s7" aria-labelledby="sp">
+        <div class="head">
+          <h2 id="sp">Spending</h2>
+          <div class="seg-ctl" role="group" aria-label="Range">
+            <button type="button" aria-pressed="false" data-range="6">6 months</button>
+            <button type="button" aria-pressed="true" data-range="12">12 months</button>
           </div>
         </div>
-      </header>
-
-      <main class="grid">
-        <section class="card c-over" aria-labelledby="ov">
-          <div class="card-head">
-            <h2 id="ov">Spending overview</h2>
-            <div class="seg-ctl" role="group" aria-label="Range">
-              <button type="button" aria-pressed="false" data-range="q">Quarter</button>
-              <button type="button" aria-pressed="true" data-range="y">Year</button>
-            </div>
-          </div>
-          <div class="big" id="bigTotal">$1,842<small>.56</small></div>
-          <span class="pill down" id="bigDelta">&#9662; 2.48% vs. last month</span>
+        <div class="total"><strong>$2,317<span class="dim">.62</span></strong><span class="pill good">&darr; 4.1% vs. October</span></div>
+        <div class="chart-wrap">
           <div class="chart" id="chart" role="list" aria-label="Monthly spending"></div>
-          <div class="chart-foot"></div>
+          <div class="months" id="months" aria-hidden="true"></div>
           <div class="tip" id="tip" role="status"></div>
-        </section>
-
-        <div class="c-cats" aria-label="Top categories">
-          <div class="cat"><span class="mono">Groceries</span><div class="amt">$604<span class="dim">.36</span></div><span class="pill up">&#9652; 2.46%</span></div>
-          <div class="cat"><span class="mono">Dining</span><div class="amt">$206<span class="dim">.48</span></div><span class="pill down">&#9662; 2.62%</span></div>
-          <div class="cat"><span class="mono">Transport</span><div class="amt">$182<span class="dim">.44</span></div><span class="pill up">&#9652; 0.83%</span></div>
-          <div class="cat"><span class="mono">Subscriptions</span><div class="amt">$96<span class="dim">.00</span></div><span class="pill down">&#9662; 1.10%</span></div>
         </div>
+      </section>
 
-        <section class="card c-act" aria-labelledby="ac">
-          <div class="card-head"><h2 id="ac">Recent activity</h2><span class="mono">Today</span></div>
-          <div class="list">
-            <div class="row"><div class="ico">Ad</div><div><h3>Adobe Creative Cloud</h3><p>Subscription · 09:42</p></div><div class="a">&minus;$59.99</div></div>
-            <div class="row"><div class="ico">Fr</div><div><h3>Freelance payout, Kestrel Studio</h3><p>Deposit · Yesterday</p></div><div class="a in">+$2,400.00</div></div>
-            <div class="row"><div class="ico">Ci</div><div><h3>Cinder Coffee</h3><p>Dining · Yesterday</p></div><div class="a">&minus;$7.80</div></div>
-            <div class="row"><div class="ico">Tr</div><div><h3>City Transit monthly pass</h3><p>Transport · 1 Dec</p></div><div class="a">&minus;$84.00</div></div>
-          </div>
-        </section>
+      <section class="card s5" aria-labelledby="wh">
+        <div class="head"><h2 id="wh">Where it went</h2><span class="label">December</span></div>
+        <div class="cats" id="cats"></div>
+      </section>
 
-        <section class="card c-goal" aria-labelledby="gl">
-          <div class="card-head"><h2 id="gl">Goals</h2><span class="mono">2 active</span></div>
-          <div class="goal"><div class="goal-top"><strong>Emergency fund</strong><span class="num">$7,200 <span class="dim">/ $10,000</span></span></div><div class="seg" data-fill="72" data-n="16"></div></div>
-          <div class="goal"><div class="goal-top"><strong>Lisbon trip</strong><span class="num">$840 <span class="dim">/ $2,000</span></span></div><div class="seg" data-fill="42" data-n="16"></div></div>
-        </section>
-      </main>
-    </div>
+      <section class="card s7" aria-labelledby="ac">
+        <div class="head"><h2 id="ac">Recent activity</h2><span class="label">This week</span></div>
+        <div style="margin-top:8px">
+          <div class="row"><div class="ico">NE</div><div><h3>Northline Energy</h3><p>Bills · Today, 07:12</p></div><div class="a">&minus;$64.18</div></div>
+          <div class="row"><div class="ico">SK</div><div><h3>Studio Kestrel, invoice 0412</h3><p>Deposit · Yesterday</p></div><div class="a in">+$3,150.00</div></div>
+          <div class="row"><div class="ico">PL</div><div><h3>Pâtisserie Lune</h3><p>Eating out · Yesterday</p></div><div class="a">&minus;$11.40</div></div>
+          <div class="row"><div class="ico">MC</div><div><h3>Metro card top-up</h3><p>Transport · 2 Dec</p></div><div class="a">&minus;$40.00</div></div>
+        </div>
+      </section>
+
+      <section class="card s5" aria-labelledby="gl">
+        <div class="head"><h2 id="gl">Goals</h2><span class="label">2 active</span></div>
+        <div class="goal"><div class="goal-top"><span>Emergency fund</span><span class="num">$6,450 <span class="dim">/ $9,000</span></span></div><div class="seg" data-fill="72"></div></div>
+        <div class="goal"><div class="goal-top"><span>Porto in May</span><span class="num">$1,120 <span class="dim">/ $2,400</span></span></div><div class="seg" data-fill="47"></div></div>
+      </section>
+    </main>
   </div>
 
   <script>
     (function () {
-      var MONTHS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
-      var YEAR = [1.1,1.35,1.2,1.5,1.4,1.7,1.55,1.85,1.6,1.9,1.84,1.5];   // $k; last 1 = projection
-      var QTR = [1.9,1.84,1.5];
-      var chart = document.getElementById('chart'), tip = document.getElementById('tip');
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function fill(el, n, pct, cls) { el.innerHTML = ''; for (var i = 0; i < n; i++) { var s = document.createElement('i'); if (i < Math.round(n * pct / 100)) s.className = cls || 'on'; el.appendChild(s); } }
 
-      function fmt(k) { return '$' + (k * 1000).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+      fill(document.getElementById('safeSeg'), 14, 64);
+      document.querySelectorAll('.goal .seg').forEach(function (el) { fill(el, 18, +el.dataset.fill); });
 
-      function draw(data, labels, projFrom) {
-        chart.innerHTML = '';
-        var max = Math.max.apply(null, data) * 1.08;
-        data.forEach(function (v, i) {
-          var el = document.createElement('div');
-          el.className = 'bar' + (i >= projFrom ? ' proj' : '');
-          el.tabIndex = 0; el.setAttribute('role', 'listitem');
-          el.setAttribute('aria-label', labels[i] + ': ' + fmt(v) + (i >= projFrom ? ' (projected)' : ''));
-          el.innerHTML = '<b></b><span>' + labels[i] + '</span>';
-          chart.appendChild(el);
-          var b = el.firstChild, h = (v / max * 100) + '%';
-          if (reduce) b.style.height = h; else setTimeout(function () { b.style.height = h; }, 40 + i * 35);
+      // Categories: share of monthly spend as a 20-step meter
+      var CATS = [['Rent & bills', 1140.00, 49, '+0.0%', ''], ['Groceries', 388.19, 17, '+6.2%', 'bad'], ['Eating out', 171.45, 7, '−12.8%', 'good'], ['Transport', 96.30, 4, '−1.4%', 'good']];
+      var cats = document.getElementById('cats');
+      CATS.forEach(function (c) {
+        var d = document.createElement('div'); d.className = 'cat';
+        var dollars = Math.floor(c[1]), cents = (c[1] - dollars).toFixed(2).slice(1);
+        d.innerHTML = '<h3>' + c[0] + '</h3><div class="amt">$' + dollars.toLocaleString('en-US') + '<span class="dim">' + cents + '</span></div>' +
+          '<div class="seg" aria-label="' + c[2] + '% of spending"></div>' + (c[4] ? '<span class="pill ' + c[4] + '">' + c[3] + '</span>' : '<span class="pill" style="color:var(--ink-3)">fixed</span>');
+        cats.appendChild(d);
+        var seg = d.querySelector('.seg'); for (var i = 0; i < 20; i++) { var s = document.createElement('i'); if (i < Math.round(c[2] / 5)) s.className = 'on'; seg.appendChild(s); }
+      });
+
+      // Chart
+      var ALL = [['Jan',2.41],['Feb',2.18],['Mar',2.55],['Apr',2.29],['May',2.62],['Jun',2.47],['Jul',2.71],['Aug',2.39],['Sep',2.58],['Oct',2.42],['Nov',2.32],['Dec',2.20]];
+      var chart = document.getElementById('chart'), months = document.getElementById('months'), tip = document.getElementById('tip');
+      function fmt(k) { return '$' + Math.round(k * 1000).toLocaleString('en-US'); }
+      function draw(n) {
+        var data = ALL.slice(-n), max = 2.9;
+        chart.innerHTML = ''; months.innerHTML = '';
+        data.forEach(function (m, i) {
+          var last = i === data.length - 1, cur = i === data.length - 2;
+          var b = document.createElement('div');
+          b.className = 'bar' + (last ? ' proj' : cur ? ' now' : '');
+          b.tabIndex = 0; b.setAttribute('role', 'listitem');
+          var txt = m[0] + ' · ' + fmt(m[1]) + (last ? ' forecast' : '');
+          b.setAttribute('aria-label', txt);
+          b.innerHTML = '<b style="height:' + (m[1] / max * 100) + '%"></b>';
+          chart.appendChild(b);
+          var s = document.createElement('span'); s.textContent = m[0].slice(0, n > 6 ? 1 : 3); months.appendChild(s);
           function show() {
-            var cr = chart.getBoundingClientRect(), br = el.getBoundingClientRect();
-            tip.textContent = labels[i] + ' · ' + fmt(v) + (i >= projFrom ? ' (projected)' : '');
-            tip.style.left = (br.left - cr.left + br.width / 2 + chart.offsetLeft) + 'px';
-            tip.style.top = (chart.offsetTop + (br.height - (v / max) * br.height) - 38) + 'px';
-            tip.classList.add('show');
+            var cr = chart.getBoundingClientRect(), br = b.getBoundingClientRect(), h = m[1] / max * cr.height;
+            tip.textContent = txt; tip.style.left = (br.left - cr.left + br.width / 2) + 'px'; tip.style.top = (cr.height - h - 40) + 'px'; tip.classList.add('show');
           }
-          el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
-          el.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
-          el.addEventListener('blur', function () { tip.classList.remove('show'); });
+          function hide() { tip.classList.remove('show'); }
+          b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+          b.addEventListener('mouseleave', hide); b.addEventListener('blur', hide);
         });
       }
-      draw(YEAR, MONTHS, 11);
-
+      draw(12);
       document.querySelectorAll('[data-range]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          document.querySelectorAll('[data-range]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          if (btn.dataset.range === 'q') draw(QTR, ['Oct','Nov','Dec'], 2); else draw(YEAR, MONTHS, 11);
+          document.querySelectorAll('[data-range]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
+          draw(+btn.dataset.range);
         });
       });
 
-      function seg(el, n, fill) {
-        for (var i = 0; i < n; i++) { var s = document.createElement('i'); if (i < Math.round(n * fill / 100)) s.className = 'on'; el.appendChild(s); }
+      // Signature beat: balance counts up once
+      if (!reduce) {
+        var el = document.getElementById('balance'), end = 38214.07, t0 = performance.now();
+        (function tick(now) {
+          var t = Math.min(1, (now - t0) / 1100), v = end * (1 - Math.pow(1 - t, 4)), d = Math.floor(v), c = (v - d).toFixed(2).slice(1);
+          el.innerHTML = '$' + d.toLocaleString('en-US') + '<span>' + c + '</span>';
+          if (t < 1) requestAnimationFrame(tick);
+        })(t0);
       }
-      seg(document.getElementById('heroSeg'), 14, 64);
-      document.querySelectorAll('.goal .seg').forEach(function (el) { seg(el, +el.dataset.n, +el.dataset.fill); });
     })();
   </script>
 </body>

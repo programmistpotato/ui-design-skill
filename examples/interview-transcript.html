@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margin — interview transcript (Apple Design Skill example)</title>
+  <!--
+    <design-lock>
+    1. Direction: Quiet Future, reading mode (skills/quiet-future)
+    2. Type pair: system grotesque 28px reading size, 500, -0.03em x mono timestamps
+    3. Palette: Canvas #F3F5F9 / Sheet #FFFFFF / Rim #E3E7EE / Ink #0E1014 / Accent #2B50FF
+    4. Rhythm: wide reading column + narrow highlights rail, player docked at the bottom of the sheet
+    5. Signature beat: the current sentence sharpens to full ink; one hand-drawn underline in the title
+    </design-lock>
+    Patterns: P1 shell-in-shell, P11 round buttons, P12 typographic state.
+    The interview, names and quotes are fictional.
+  -->
+  <style>
+    :root {
+      --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
+      --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --ink-4: #C6CBD4;
+      --accent: #2B50FF;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; min-height: 100vh; padding: clamp(12px, 3vw, 36px); letter-spacing: -0.01em; }
+    h1, h2 { text-wrap: balance; font-weight: 500; }
+    button { font: inherit; color: inherit; cursor: pointer; letter-spacing: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+    .label { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+    /* P1: shell 36 - padding 8 = sheet 28 */
+    .shell { max-width: 1120px; margin: 0 auto; background: #E6EAF1; border-radius: 36px; padding: 8px; }
+    .sheet { background: var(--surface); border-radius: 28px; display: grid; grid-template-columns: 1fr 280px; overflow: hidden; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .head { padding: 28px 40px 18px; display: flex; align-items: flex-start; gap: 10px; }
+    .head h1 { font-size: 32px; letter-spacing: -0.04em; line-height: 1.05; margin-top: 10px; }
+    .head h1 .u { position: relative; white-space: nowrap; }
+    .head h1 svg { position: absolute; left: -4px; bottom: -10px; width: calc(100% + 8px); height: 14px; }
+    .head h1 svg path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+    .head p { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
+    .head .sp { flex: 1; }
+    .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--canvas); display: grid; place-items: center; color: var(--ink); flex: none; transition: background-color 240ms var(--ease); }
+    .rbtn:hover { background: #E7EBF2; }
+    svg.i { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* P12 typographic state: colour changes, weight never does */
+    .read { overflow-y: auto; padding: 12px 40px 24px; height: 460px; scroll-behavior: smooth; }
+    .line { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 12px 0; cursor: pointer; border-radius: 14px; }
+    .line .who { padding-top: 7px; }
+    .line .who b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-3); transition: color 320ms var(--ease); }
+    .line .who span { font: 11px var(--mono); color: var(--ink-4); font-variant-numeric: tabular-nums; }
+    .line p { font-size: 28px; line-height: 1.28; letter-spacing: -0.03em; font-weight: 500; color: var(--ink-4); text-wrap: pretty; transition: color 320ms var(--ease); }
+    .line.past p { color: #8A919E; }
+    .line.active p { color: var(--ink); }
+    .line.active .who b { color: var(--accent); }
+    .line:hover:not(.active) p { color: #6B7280; }
+    .mark { border-radius: 6px; padding: 0 4px; margin: 0 -4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color 320ms var(--ease); }
+    .line.active .mark { background: var(--tint); }
+
+    /* Player, docked */
+    .player { margin: 0 24px 24px; padding: 8px 10px 8px 8px; border-radius: 999px; background: var(--canvas); display: flex; align-items: center; gap: 14px; }
+    .tc { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 40px; }
+    .track { position: relative; flex: 1; height: 44px; display: flex; align-items: center; cursor: pointer; }
+    .track:focus-visible { outline-offset: 0; }
+    .track .rail { position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: #DCE1EA; }
+    .track .fill { position: absolute; left: 0; height: 6px; border-radius: 3px; background: var(--ink); width: 0; }
+    .track .knob { position: absolute; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--rim), 0 2px 6px rgba(14,16,20,.18); }
+    .track .tick { position: absolute; top: 9px; width: 2px; height: 7px; border-radius: 1px; background: var(--accent); margin-left: -1px; }
+    .play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; transition: transform 240ms var(--ease); }
+    .play:active { transform: scale(0.95); }
+    .play svg { width: 20px; height: 20px; }
+    .speed { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* Highlights rail */
+    .side { border-left: 1px solid var(--rim); padding: 28px 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+    .side .label { padding: 0 8px; }
+    .side h2 { font-size: 15px; letter-spacing: -0.015em; margin: 8px 8px 12px; display: flex; justify-content: space-between; }
+    .side h2 span { color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
+    .hl { text-align: left; border: 0; background: transparent; border-radius: 18px; padding: 12px; width: 100%; transition: background-color 240ms var(--ease); }
+    .hl:hover { background: var(--canvas); }
+    .hl[aria-current="true"] { background: var(--tint); }
+    .hl span { font: 11px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .hl p { font-size: 14px; line-height: 1.4; margin-top: 4px; color: var(--ink); }
+    .people { margin-top: auto; padding: 18px 8px 0; border-top: 1px solid var(--rim); font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+    .people b { color: var(--ink); font-weight: 500; }
+
+    @media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--rim); } .line p { font-size: 22px; } .line { grid-template-columns: 1fr; gap: 4px; } .head, .read { padding-left: 22px; padding-right: 22px; } .speed { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .read { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <div class="sheet">
+      <section class="main">
+        <header class="head">
+          <div>
+            <span class="label">Interview · 21 Nov · 1 min excerpt</span>
+            <h1>Ines Duarte on <span class="u">slow kilns<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c30-5 62-6 96-3 33 2 64 1 98-4"/></svg></span></h1>
+            <p>Ceramics studio, Porto. Recorded for the spring issue.</p>
+          </div>
+          <span class="sp"></span>
+          <button class="rbtn" type="button" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>
+          <button class="rbtn" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+        </header>
+
+        <div class="read" id="read" role="log" aria-label="Transcript"></div>
+
+        <div class="player" role="group" aria-label="Playback">
+          <button class="play" type="button" id="play" aria-label="Play"><svg class="i"><use href="#i-play" id="playUse"/></svg></button>
+          <span class="tc" id="now">00:00</span>
+          <div class="track" id="track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="rail"></span><span class="fill" id="fill"></span><span class="knob" id="knob"></span>
+          </div>
+          <span class="tc">01:10</span>
+          <button class="speed" type="button" id="speed" aria-label="Playback speed">1×</button>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="Highlights">
+        <span class="label">Highlights</span>
+        <h2>Marked by you <span>3</span></h2>
+        <div id="hls"></div>
+        <div class="people"><b>Ines Duarte</b>, ceramicist<br /><b>Tom Ashby</b>, interviewer</div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var LINES = [
+        { who: 'Tom', t: 0,  html: 'You fire everything twice. Most studios stopped doing that years ago.' },
+        { who: 'Ines', t: 9, html: 'They did, and the pots are fine. But a second, slower firing gives the glaze <span class="mark">time to settle into the clay</span>. You can feel it with your thumb.', hl: 'A second, slower firing lets the glaze settle into the clay.' },
+        { who: 'Tom', t: 24, html: 'How slow is slow?' },
+        { who: 'Ines', t: 28, html: 'Fourteen hours up, and I let it cool <span class="mark">for two full days</span>. If I open it early, I hear the pieces ping as they crack.', hl: 'Fourteen hours up, two full days to cool.' },
+        { who: 'Tom', t: 44, html: 'Does anyone notice the difference when they buy a cup?' },
+        { who: 'Ines', t: 50, html: 'Not on the shelf. They notice after a year, when <span class="mark">the glaze still hasn’t crazed</span> and it’s still the cup they reach for.', hl: 'People notice after a year, when the glaze hasn’t crazed.' }
+      ];
+      var TOTAL = 70, now = 0, playing = false, timer = null, active = -1, rate = 1;
+      var read = document.getElementById('read'), track = document.getElementById('track'), fill = document.getElementById('fill'), knob = document.getElementById('knob');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function mmss(s) { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+      LINES.forEach(function (l) {
+        var d = document.createElement('div'); d.className = 'line'; d.tabIndex = 0; d.setAttribute('role', 'button');
+        d.innerHTML = '<div class="who"><b>' + l.who + '</b><span>' + mmss(l.t) + '</span></div><p>' + l.html + '</p>';
+        d.addEventListener('click', function () { seek(l.t); });
+        d.addEventListener('keydown', function (e) { if (e.key === 'Enter') seek(l.t); });
+        read.appendChild(d);
+        if (l.hl) {
+          var tk = document.createElement('span'); tk.className = 'tick'; tk.style.left = (l.t / TOTAL * 100) + '%'; track.appendChild(tk);
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'hl'; b.dataset.t = l.t;
+          b.innerHTML = '<span>' + mmss(l.t) + ' · ' + l.who + '</span><p>' + l.hl + '</p>';
+          b.addEventListener('click', function () { seek(l.t); });
+          document.getElementById('hls').appendChild(b);
+        }
+      });
+
+      function render() {
+        var idx = 0; LINES.forEach(function (l, i) { if (now >= l.t) idx = i; });
+        var rows = read.querySelectorAll('.line');
+        rows.forEach(function (r, i) { r.classList.toggle('active', i === idx); r.classList.toggle('past', i < idx); });
+        if (idx !== active) {
+          active = idx;
+          read.scrollTo({ top: rows[idx].offsetTop - read.offsetTop - 60, behavior: reduce ? 'auto' : 'smooth' });
+          document.querySelectorAll('.hl').forEach(function (h) { h.setAttribute('aria-current', String(+h.dataset.t === LINES[idx].t)); });
+        }
+        var p = now / TOTAL * 100;
+        fill.style.width = p + '%'; knob.style.left = p + '%';
+        track.setAttribute('aria-valuenow', Math.round(p));
+        document.getElementById('now').textContent = mmss(now);
+      }
+      function seek(s) { now = Math.max(0, Math.min(TOTAL - 0.01, s)); render(); }
+      function setPlaying(p) {
+        playing = p; clearInterval(timer);
+        document.getElementById('playUse').setAttribute('href', p ? '#i-pause' : '#i-play');
+        document.getElementById('play').setAttribute('aria-label', p ? 'Pause' : 'Play');
+        if (p) timer = setInterval(function () { now += 0.25 * rate; if (now >= TOTAL) { now = 0; setPlaying(false); } render(); }, 250);
+      }
+      document.getElementById('play').addEventListener('click', function () { setPlaying(!playing); });
+      document.getElementById('speed').addEventListener('click', function () { rate = rate === 1 ? 1.5 : rate === 1.5 ? 2 : 1; this.textContent = rate + '×'; });
+      track.addEventListener('click', function (e) { var r = track.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); });
+      track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') seek(now + 5); if (e.key === 'ArrowLeft') seek(now - 5); });
+      document.addEventListener('keydown', function (e) { if (e.code === 'Space' && !e.target.closest('button,[role=slider],[role=button]')) { e.preventDefault(); setPlaying(!playing); } });
+      seek(10);
+    })();
+  </script>
+</body>
+</html>

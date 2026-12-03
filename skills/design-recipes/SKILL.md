@@ -1,42 +1,40 @@
 ---
 name: design-recipes
 description: >-
-  Ready-to-use design starting points by product type: finance, health,
-  productivity, AI assistant, mobility, food and drink, logistics, education,
-  kids, creative tools, automotive. Each recipe gives a palette, type approach,
-  signature element and the patterns to combine. Use at the start of a new
-  screen or product when the user has not specified a look.
+  Starting points by product type: finance, health, productivity, AI assistant,
+  mobility, food and drink, logistics, education, kids, creative tools,
+  automotive. Each recipe gives a palette, type approach, signature element and
+  the patterns to combine. Use at the start of a new screen or product.
 ---
 
 # Design Recipes (pick one, then write the `<design-lock>`)
 
-Each recipe is a **starting point**, not a template. Change the hue, keep the structure. Palettes were read from 17 current shots ([reference-analysis](../../references/reference-analysis.md)); patterns are in [craft-patterns](../craft-patterns/SKILL.md).
+A recipe is a starting point, not a template: change the hue, keep the structure. **Default: [quiet-future](../quiet-future/SKILL.md).** Use another row only when the product clearly asks for it. Palettes below are original to this suite. Patterns are in [craft-patterns](../craft-patterns/SKILL.md).
 
-| Product type | Palette (canvas / ink / accent) | Type | Signature | Patterns |
+| Product type | Canvas / ink / accent | Type | Signature | Patterns |
 | :--- | :--- | :--- | :--- | :--- |
-| **Finance, banking** | `#F5F1EB` / `#1B1714` / `#E8582F` hero gradient | Tight grotesque; dimmed cents | Hero gradient dissolves into a card grid | P1 P3 P4 P5 P6 P7 |
-| **Health, wellness** | `#E4E4E4` shell `#101010` / lime `#B5D04D` + lavender `#7D7897` | Grotesque `600`, small mono labels | Overlapping circles as data; unequal bento | P1 P2 P4 P6 |
-| **Productivity, automation** | `#EFF2F8` or sage `#DCE5DC` / `#1D2420` / pastel tints | Mixed-weight headlines | Capsule quota meters, round black icon buttons | P2 P5 P8 P10 P11 |
-| **AI assistant, meetings** | Mist gradient `#8FA3F2→#F1C9A5` + sheet `#FBFBFC` / `#14161B` / `#4F6BF0` | `24–28px` reading size, mono timestamps | Dim past, full-ink present; inline AI pill | P9 P11 P12 |
-| **Mobility, rentals** | `#D9D9D2` / `#0F100F` / amber `#ED7013` | Clean sans, large product name | Full-bleed map or product photo beside a light panel | P1 P10 P11 |
-| **Food and drink** | Photo-led; `#F8F8F9` / `#17150A` / `#6D995D` | Expressive italic serif for product names | Full-bleed photography with overlaid title | P10 P11 |
-| **Logistics, tracking** | `#FBF2EF` / `#130B09` / terracotta `#B15741` | Sans `600`, route codes in mono | Ticket-style cards, floating dock with one orange action | P2 P10 |
-| **Education (adult)** | `#E5E3EB` / `#131316` / lilac `#AD9BCC` + mint `#A7C8C4` | Rounded geometric sans | Tonal cards, circular gauge, calendar | P2 P5 P11 |
-| **Kids, playful** | `#D27F62` / `#1D110B` / orange `#FC1B02` + lime `#8FEE0E` | Heavy condensed uppercase display | Flat bold stickers, big character art, tight crop | P8 |
-| **Creative tools** | `#020201` / `#FEFEFD` / yellow `#E4B41C` | Rounded sans `700`, large cards | Colour-blocked backdrop with white feature cards | P1 P11 |
-| **Automotive, devices** | `#050505` / `#FEFEFE` / violet `#4D26E8` + amber `#FF8D07` | Mono labels, tabular IDs | Perforated ticket cards, gradient health meters | P4 P5 |
-| **Team analytics (dark)** | `#04010C` / `#FDFDFE` / `#2E1BB9` + red `#D3211B` | Huge numerals, mono captions | Avatar halos, tick-mark meters | P5 P9 |
+| **Default: Quiet Future** | `#F3F5F9` / `#0E1014` / `#2B50FF` | Medium-weight display, `-0.045em` | One accent object, one hand-drawn detail | P1 P3 P5 P8 P11 |
+| **Finance, banking** | `#F3F5F9` / `#0E1014` / `#2B50FF` hero card | Big tabular balance, dimmed cents | Accent balance card over a calm grid | P1 P3 P4 P5 P6 |
+| **Health, wellness** | `#EEF2EE` / `#121512` / `#3FAE6B` + `#C9E86B` | Medium grotesque, mono vitals | Unequal bento, rings or circles as data | P1 P2 P4 P6 |
+| **Productivity, automation** | `#F2F4F1` / `#151A17` / tints `#DDEFE4` `#E7E3FA` `#FBE3EA` | Mixed-weight headlines | Quota capsules, round black buttons | P2 P5 P8 P10 P11 |
+| **AI assistant, notes** | `#F3F5F9` / `#0E1014` / `#2B50FF` | `24–28px` reading size, mono times | Text that sharpens as it becomes current | P11 P12 |
+| **Mobility, rentals** | `#E6E6E1` / `#111211` / `#F2762E` | Large product name, plain sans | Map or product photo beside a light panel | P1 P10 P11 |
+| **Food and drink** | `#F7F6F2` / `#151410` / one brand hue | Expressive display for product names | Photography first, controls as pills | P10 P11 |
+| **Logistics, tracking** | `#FAF5F2` / `#17100D` / `#C4532F` | Route codes in mono | Ticket-edge cards, dock with one action | P2 P10 |
+| **Education** | `#EEEDF5` / `#141418` / tints `#D9D0F0` `#CFE7E2` `#F5ECC8` | Rounded sans | Tonal cards, circular gauge | P2 P5 P11 |
+| **Kids, playful** | `#F6E9DF` / `#1C120C` / `#FF4A1C` + `#A6F03A` | Heavy condensed caps | Flat stickers, one big character | P8 |
+| **Creative tools** | `#0D0D0C` / `#FAFAF8` / `#F2C230` | Rounded sans `700` | Colour-blocked stage, white cards | P1 P11 |
+| **Automotive, devices** | `#0B0B0C` / `#F6F6F7` / `#5B3CF0` + `#FF9A1F` | Mono IDs | Perforated ticket cards, gradient meters | P4 P5 |
 
 ## How to use
 
-1. Match the product to a row. If none fits, take the nearest and change the **hue only**.
-2. Write the `<design-lock>` with the recipe's palette, type and signature (see [SKILL.md](../../SKILL.md)).
-3. Use at most **two** accents. Everything else is canvas, ink and tints of the main hue.
-4. Check against [anti-ai-slop](../anti-ai-slop/SKILL.md), then run the auditor.
+1. Match the product to a row. If none fits, use Quiet Future.
+2. Write the `<design-lock>` (see [SKILL.md](../../SKILL.md)) with the row's palette, type and signature.
+3. At most **two** accents; everything else is canvas, ink and tints of one hue.
+4. Check [anti-ai-slop](../anti-ai-slop/SKILL.md) §3 "Human tells", then run the auditor.
 
-## Constraints that hold in every recipe
+## Holds in every recipe
 
-* Near-black is a tinted black (`#14161B`, `#17120F`), never `#000`. Off-white is warm or cool to match.
-* One focal moment per view: one gradient, or one big number, or one photo.
-* Numbers use `tabular-nums`; money gets dimmed cents.
-* Controls are `44px`; the primary action is the darkest element on screen.
+* Near-black is tinted, never `#000`. Off-white is tinted to match.
+* One focal moment per view: one big number, or one photo, or one gradient.
+* Money: `tabular-nums` and dimmed cents. Controls: `44px`. The primary action is the strongest object on screen.

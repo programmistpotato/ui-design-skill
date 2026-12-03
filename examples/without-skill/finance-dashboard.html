@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marlow — WITHOUT the skill (same prompt, same content)</title>
+  <!--
+    Reproduction of typical unconstrained agent output for the same prompt and the same content
+    as ../finance-dashboard.html. Kept deliberately: purple gradients, emoji icons, equal cards,
+    heavy shadows, 700 weight everywhere, linear hover scaling, stripped focus outline.
+  -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, "Segoe UI", Arial, sans-serif; background: #F9FAFB; color: #000; }
+    button { font: inherit; cursor: pointer; border: none; outline: none; transition: all .3s linear; }
+    button:hover { transform: scale(1.05); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 32px 48px; }
+
+    .top { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .brand { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, #7C3AED, #EC4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tabs { display: flex; gap: 8px; margin-left: auto; }
+    .tabs button { padding: 10px 16px; border-radius: 12px; background: transparent; font-weight: 600; color: #6B7280; font-size: 14px; }
+    .tabs button.on { background: linear-gradient(90deg, #6366F1, #8B5CF6); color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,.4); }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.1); font-size: 16px; }
+    .me { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #EC4899); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.12); transition: all .3s linear; }
+    .card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+    .s7 { grid-column: span 7; } .s5 { grid-column: span 5; }
+    h2 { font-size: 18px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; color: #6B7280; text-transform: uppercase; }
+
+    .balance { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%); color: #fff; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+    .balance .label { color: rgba(255,255,255,.85); }
+    .big { font-size: 56px; font-weight: 800; margin: 16px 0 10px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.25); backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    .actions { display: flex; gap: 12px; margin-top: 24px; }
+    .btn { padding: 14px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+    .btn.white { background: #fff; color: #6366F1; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    .btn.glass { background: rgba(255,255,255,.2); color: #fff; backdrop-filter: blur(10px); }
+
+    .safe .amt { font-size: 40px; font-weight: 800; margin: 10px 0 18px; color: #111827; }
+    .bar-track { height: 12px; border-radius: 999px; background: #E5E7EB; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366F1, #EC4899); }
+    .foot { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; color: #6B7280; }
+
+    .head { display: flex; justify-content: space-between; align-items: center; }
+    .seg button { padding: 8px 14px; border-radius: 10px; background: #F3F4F6; font-weight: 600; font-size: 13px; color: #6B7280; }
+    .seg button.on { background: #6366F1; color: #fff; }
+    .total { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .total strong { font-size: 34px; font-weight: 800; }
+    .green { color: #10B981; font-weight: 700; font-size: 14px; } .red { color: #EF4444; font-weight: 700; font-size: 14px; }
+    .chart { height: 180px; display: flex; align-items: flex-end; gap: 10px; margin-top: 24px; }
+    .chart div { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #8B5CF6, #6366F1); transition: all .3s linear; }
+    .chart div:hover { transform: scaleY(1.05); filter: brightness(1.2); }
+    .months { display: flex; gap: 10px; margin-top: 8px; } .months span { flex: 1; text-align: center; font-size: 11px; color: #9CA3AF; }
+
+    .cat { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+    .emoji { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: #EEF2FF; }
+    .cat .info { flex: 1; } .cat .row { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+    .cat .bar-track { height: 8px; }
+
+    .tx { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #F3F4F6; }
+    .tx .info { flex: 1; } .tx h3 { font-size: 15px; font-weight: 700; } .tx p { font-size: 13px; color: #9CA3AF; }
+    .tx .amt { font-weight: 700; }
+
+    .goal { margin-top: 18px; } .goal .row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="brand">💰 marlow</span>
+      <nav class="tabs">
+        <button class="on">🏠 Overview</button>
+        <button>💳 Accounts</button>
+        <button>📊 Budgets</button>
+        <button>📈 Reports</button>
+      </nav>
+      <button class="icon-btn">🔍</button>
+      <div class="me">NR</div>
+    </header>
+
+    <main class="grid">
+      <section class="card balance s7">
+        <div>
+          <span class="label">✨ Total balance · 4 accounts</span>
+          <div class="big">$38,214.07</div>
+          <span class="badge">🚀 +3.7% since 1 Nov</span>
+        </div>
+        <div class="actions">
+          <button class="btn white">💸 Move money</button>
+          <button class="btn glass">🧾 Pay a bill</button>
+        </div>
+      </section>
+
+      <section class="card safe s5">
+        <span class="label">📅 Payday · Fri 11 Dec</span>
+        <h2 style="margin-top:8px">Safe to spend until payday</h2>
+        <div class="amt">$1,086.40</div>
+        <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+        <div class="foot"><span>9 of 14 days used</span><span>≈ $217 a day</span></div>
+      </section>
+
+      <section class="card s7">
+        <div class="head"><h2>📊 Spending</h2><div class="seg"><button>6 months</button> <button class="on">12 months</button></div></div>
+        <div class="total"><strong>$2,317.62</strong><span class="green">↓ 4.1% vs. October</span></div>
+        <div class="chart" id="chart"></div>
+        <div class="months" id="months"></div>
+      </section>
+
+      <section class="card s5">
+        <div class="head"><h2>🎯 Where it went</h2><span class="label">December</span></div>
+        <div style="margin-top:10px">
+          <div class="cat"><div class="emoji">🏠</div><div class="info"><div class="row"><span>Rent &amp; bills</span><span>$1,140.00</span></div><div class="bar-track"><div class="bar-fill" style="width:49%"></div></div></div></div>
+          <div class="cat"><div class="emoji">🛒</div><div class="info"><div class="row"><span>Groceries <span class="red">+6.2%</span></span><span>$388.19</span></div><div class="bar-track"><div class="bar-fill" style="width:17%"></div></div></div></div>
+          <div class="cat"><div class="emoji">🍔</div><div class="info"><div class="row"><span>Eating out <span class="green">−12.8%</span></span><span>$171.45</span></div><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div></div></div>
+          <div class="cat"><div class="emoji">🚇</div><div class="info"><div class="row"><span>Transport <span class="green">−1.4%</span></span><span>$96.30</span></div><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div></div></div>
+        </div>
+      </section>
+
+      <section class="card s7">
+        <div class="head"><h2>🧾 Recent activity</h2><span class="label">This week</span></div>
+        <div style="margin-top:8px">
+          <div class="tx"><div class="emoji">⚡</div><div class="info"><h3>Northline Energy</h3><p>Bills · Today, 07:12</p></div><div class="amt">-$64.18</div></div>
+          <div class="tx"><div class="emoji">💼</div><div class="info"><h3>Studio Kestrel, invoice 0412</h3><p>Deposit · Yesterday</p></div><div class="amt" style="color:#10B981">+$3,150.00</div></div>
+          <div class="tx"><div class="emoji">🥐</div><div class="info"><h3>Pâtisserie Lune</h3><p>Eating out · Yesterday</p></div><div class="amt">-$11.40</div></div>
+          <div class="tx"><div class="emoji">🚇</div><div class="info"><h3>Metro card top-up</h3><p>Transport · 2 Dec</p></div><div class="amt">-$40.00</div></div>
+        </div>
+      </section>
+
+      <section class="card s5">
+        <div class="head"><h2>🏆 Goals</h2><span class="label">2 active</span></div>
+        <div class="goal"><div class="row"><span>🛟 Emergency fund</span><span>$6,450 / $9,000</span></div><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+        <div class="goal"><div class="row"><span>✈️ Porto in May</span><span>$1,120 / $2,400</span></div><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    var D = [['Jan',2.41],['Feb',2.18],['Mar',2.55],['Apr',2.29],['May',2.62],['Jun',2.47],['Jul',2.71],['Aug',2.39],['Sep',2.58],['Oct',2.42],['Nov',2.32],['Dec',2.20]];
+    D.forEach(function (m) {
+      var b = document.createElement('div'); b.style.height = (m[1] / 2.9 * 100) + '%'; b.title = m[0] + ': $' + Math.round(m[1] * 1000);
+      document.getElementById('chart').appendChild(b);
+      var s = document.createElement('span'); s.textContent = m[0].slice(0, 1); document.getElementById('months').appendChild(s);
+    });
+  </script>
+</body>
+</html>
