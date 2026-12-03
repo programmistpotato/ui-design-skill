@@ -1,6 +1,14 @@
 # Examples
 
-**Start with [compare.html](./compare.html):** one prompt, two results, a slider between them. The left page is what an agent writes on its own ([`without-skill/`](./without-skill/)); the right page is the same agent with this skill. Prompt, text, names and numbers are identical, so only the design differs. Drag the handle, use ← → on it, or switch prompts.
+**Start with [Cut Desk](./compare.html?ex=5).** Both layouts use the same footage, cut versions, notes, and review actions. Drag the divider or use the arrow keys to compare the screens. Open each layout to run the full workflow yourself.
+
+1. Jump to the note at **0:11**.
+2. Resolve both open notes and approve **V03**.
+3. Switch to **V02** and check its independent notes and revision status.
+
+In the focused layout, the decision is beside the title and notes stay alongside a larger preview. In the baseline, the banner and equal-weight cards introduce the workspace and push the decision below it. The comparison illustrates visual and workflow differences with the same underlying logic. The silent sample videos were assembled from four ImageGen frames of a single Atlantic coastal walk.
+
+## Earlier comparisons
 
 | Prompt | Without skill | With skill |
 | :--- | :--- | :--- |
@@ -12,14 +20,12 @@
 
 The comparison iframes need a web server (GitHub Pages, or `python3 -m http.server` in the repo root); browsers block them on `file://`.
 
-## Additional interactive demos
+## Additional interactive demo
 
-These examples have their own briefs in the [homepage prompt library](../index.html#prompts). They use semantic HTML, shared CSS, and small scripts. Demo operations use sample data in the browser.
+Studio booking has a brief in the [homepage prompt library](../index.html#prompts). The demo uses sample data in the browser.
 
 | Demo | Try | Design decisions |
 | :--- | :--- | :--- |
-| [Workspace preferences](./workspace-settings.html) | Change the appearance, save, then change another value and discard | Group preferences in labeled rows. Give pending and saved states their own feedback. |
-| [Support inbox](./support-inbox.html) | Search for a ticket, archive it, then restore it | Keep a distinct queue and reading pane. Show a recovery action for an archived conversation. |
 | [Studio booking](./studio-booking.html) | Check Sunday’s availability, pick a Saturday slot, and confirm | Keep the price and duration visible beside the choice. Give a clear next step when a day is full. |
 
 ## The "with skill" pages

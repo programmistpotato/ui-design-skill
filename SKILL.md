@@ -36,12 +36,12 @@ Composition — How do groups, density, and layout adapt to the available space?
 Behavior and stack — Which components and states matter? What does motion clarify?
 ```
 
-Example for workspace preferences ([demo](./examples/workspace-settings.html)):
+Example for a film review workspace ([demo](./examples/review-desk.html)):
 
-- **Task and hierarchy.** Members change their notification and display preferences. The current values are visible in labeled rows. Saving leads only when changes are pending.
-- **Direction and tokens.** Warm paper, quiet dividers, readable system type, and violet for emphasis. The theme preview reflects the selected appearance.
-- **Composition.** A compact preview sits beside the settings on desktop and follows the form on narrow screens. Labels stay beside the controls they describe.
-- **Behavior and stack.** Native checkboxes and radios, a pending state, and a save confirmation. CSS Grid handles layout. Check that saving keeps keyboard focus and that discarding restores the saved values.
+- **Task and hierarchy.** Reviewers watch a cut, inspect feedback, and decide whether it is ready. Make the current cut and its decision easy to find.
+- **Direction and tokens.** Use a dark frame around the footage, readable text, and a focused accent for the current review action.
+- **Composition.** Give the preview the widest column and put time-coded notes beside it. On narrow screens the notes follow the player and cuts.
+- **Behavior and stack.** Use a native video element, an accessible range input, and shared review state. Check that the time-coded notes seek, approval reflects unresolved notes, and another cut retains its own decision.
 
 ## Minimal, clear, modern
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A film review demo with two layouts, one set of footage, and one workflow.">
+  <title>Cut Desk · Film review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="review-desk/app.css">
+  <script src="review-desk/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to review</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Cut Desk</div>
+      <nav class="demo-nav" aria-label="Demo versions">
+        <a id="other-layout" href="review-desk.html?style=baseline">Open without skill</a>
+        <a href="compare.html?ex=5">Compare layouts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <div class="hero">
+      <div class="project">
+        <p class="eyebrow">Film review</p>
+        <h1>Above the Tide</h1>
+        <ul class="facts" aria-label="Cut details">
+          <li><span>Sequence</span><strong>Cliff walk</strong></li>
+          <li><span>Editor</span><strong>Mina Torres</strong></li>
+          <li><span>Current cut</span><strong id="active-version">V03</strong></li>
+        </ul>
+      </div>
+      <section class="decision" id="decision" aria-labelledby="decision-title">
+        <div class="decision-head">
+          <h2 id="decision-title">Review decision</h2>
+          <span class="decision-state" id="decision-state" data-state="pending">In review</span>
+        </div>
+        <div class="decision-actions">
+          <button type="button" class="button secondary" id="request">Request changes</button>
+          <button type="button" class="button primary" id="approve" aria-disabled="true" aria-describedby="decision-hint">Approve cut</button>
+        </div>
+        <p class="decision-hint" id="decision-hint">Resolve the open notes before approving.</p>
+      </section>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <div class="main-column">
+        <section class="viewer" aria-labelledby="viewer-title">
+          <div class="viewer-head">
+            <h2 id="viewer-title">Cut preview</h2>
+            <span>Silent sample</span>
+          </div>
+          <div class="picture">
+            <video id="video" playsinline muted preload="metadata" width="960" height="540" aria-label="A coastal trail and breaking Atlantic waves"
+              poster="review-desk/cut-03.webp"></video>
+          </div>
+          <div class="transport">
+            <button type="button" class="play" id="play" aria-controls="video" disabled>Play</button>
+            <input id="seek" type="range" min="0" max="18" step=".1" value="0" aria-label="Playback position">
+            <p class="time"><output id="current-time" for="seek">0:00</output><span aria-hidden="true"> / </span><span class="visually-hidden"> of </span><span id="duration">0:18</span></p>
+          </div>
+          <p class="media-message" id="media-message" role="status" hidden></p>
+        </section>
+
+        <section class="cuts" aria-labelledby="cuts-title">
+          <h2 id="cuts-title">Cuts</h2>
+          <div class="cut-options" id="cut-options" role="group" aria-labelledby="cuts-title"></div>
+        </section>
+      </div>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <div class="notes-head">
+          <div>
+            <h2 id="notes-title">Review notes</h2>
+            <p id="note-count">2 open</p>
+          </div>
+          <div class="note-filters" role="group" aria-label="Filter review notes">
+            <button type="button" aria-pressed="true" data-filter="open">Open</button>
+            <button type="button" aria-pressed="false" data-filter="all">All</button>
+          </div>
+        </div>
+        <ul class="note-list" id="note-list"></ul>
+
+        <form class="compose" id="compose">
+          <label for="message">Add a note at <span id="note-time">0:00</span></label>
+          <textarea id="message" rows="2" required maxlength="280" placeholder="What should change at this moment?"></textarea>
+          <button class="button secondary" type="submit">Add note</button>
+        </form>
+      </section>
+    </div>
+
+    <noscript><p class="notice">Enable JavaScript to play the demo cuts and work with review notes.</p></noscript>
+    <p class="visually-hidden" id="feedback" role="status"></p>
+  </main>
+</body>
+</html>

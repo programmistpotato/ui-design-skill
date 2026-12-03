@@ -30,6 +30,7 @@
     .prompt p.out { opacity: 0; transform: translateY(6px); }
     .tabs { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim); }
     .tab { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
+    [hidden] { display: none !important; }
     .tab[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
     /* Stage: shell 32 - pad 8 = 24 */
@@ -62,7 +63,7 @@
     .seg button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: background-color 240ms var(--ease), color 240ms var(--ease); }
     .seg button[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
     .hint { font-size: 14px; color: var(--ink-2); }
-    .hint a { color: var(--accent); text-decoration: none; }
+    .hint a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: .2em; }
 
     /* Design lock */
     .lock { margin-top: 18px; background: var(--surface); border-radius: 28px; padding: 22px 26px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
@@ -87,7 +88,8 @@
         <p id="prompt"></p>
       </div>
       <div class="tabs" role="group" aria-label="Prompt">
-        <button class="tab" type="button" aria-pressed="true" data-i="0">Finance</button>
+        <button class="tab" type="button" aria-pressed="true" data-i="5">Film review</button>
+        <button class="tab" type="button" aria-pressed="false" data-i="0">Finance</button>
         <button class="tab" type="button" aria-pressed="false" data-i="1">Plant care</button>
         <button class="tab" type="button" aria-pressed="false" data-i="2">Transcript</button>
         <button class="tab" type="button" aria-pressed="false" data-i="3">Coffee app</button>
@@ -115,7 +117,10 @@
         <button type="button" data-to="50" aria-pressed="true">Compare</button>
         <button type="button" data-to="0" aria-pressed="false">With skill</button>
       </div>
-      <p class="hint">Drag the handle, or use ← → on it. <a id="openA" href="#">Open the result</a></p>
+      <p class="hint">Drag the handle, or use ← → on it.
+        <a id="openB" href="review-desk.html?style=baseline">Open without skill</a> ·
+        <a id="openA" href="review-desk.html">Open with skill</a>
+      </p>
     </div>
 
     <section class="lock" aria-labelledby="lockT">
@@ -141,7 +146,11 @@
           lock: ['Direction: Quiet Future, playful retail', 'Type: display 500 at −0.05em, leading 0.95 × mono labels × tabular prices', 'Palette: #F3F5F9 / #FFFFFF / #0E1014 / #2B50FF / #E9EEFF', 'Rhythm: greeting → one big accent card → quiet list; one decision per row when customising', 'Signature: price updates as you choose; one hand-drawn steam curl'] },
         { prompt: '“Make a landing page for Northbeam, scheduling software for small clinics: hero, product preview, three features, pricing.”',
           before: 'without-skill/landing-page.html', after: 'landing-page.html', sb: 8, sa: 100, w: 1280, h: 2240,
-          lock: ['Direction: Quiet Future', 'Type: display 500 at −0.055em, leading 0.94 × body 18px × mono labels', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: 7/5 hero with a live product card → 7/5 feature bento → two-tier pricing', 'Signature: a cancelled slot fills from the waitlist once; one hand-drawn underline'] }
+          lock: ['Direction: Quiet Future', 'Type: display 500 at −0.055em, leading 0.94 × body 18px × mono labels', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: 7/5 hero with a live product card → 7/5 feature bento → two-tier pricing', 'Signature: a cancelled slot fills from the waitlist once; one hand-drawn underline'] },
+        { prompt: '“Build a film review workspace with two playable cuts, time-coded notes, and a way to resolve feedback and approve the current cut.”',
+          before: 'review-desk.html?style=baseline&embed=1', after: 'review-desk.html?embed=1',
+          openBefore: 'review-desk.html?style=baseline', openAfter: 'review-desk.html', w: 1280, h: 850,
+          lock: ['Task: review V03 and decide whether it is ready', 'Hierarchy: place the decision at the top and give the frame most of the workspace', 'Composition: keep time-coded notes beside the player and versions just below it', 'Behavior: both layouts share media, seek, notes, approval rules, and per-cut state', 'Try it: jump to 0:11, resolve both open notes, and approve V03'] }
       ];
       var stage = document.getElementById('stage'), handle = document.getElementById('handle');
       var lA = document.getElementById('lAfter'), lB = document.getElementById('lBefore');
@@ -197,9 +206,14 @@
         lA.classList.add('loading'); lB.classList.add('loading');
         loadTimer = setTimeout(function () {
           p.textContent = e.prompt; p.classList.remove('out');
-          document.getElementById('sB').textContent = 'audit ' + e.sb + '/100';
-          document.getElementById('sA').textContent = 'audit ' + e.sa + '/100';
-          document.getElementById('openA').href = e.after;
+          var scoreBefore = document.getElementById('sB');
+          var scoreAfter = document.getElementById('sA');
+          scoreBefore.hidden = e.sb === undefined;
+          scoreAfter.hidden = e.sa === undefined;
+          scoreBefore.textContent = scoreBefore.hidden ? '' : 'audit ' + e.sb + '/100';
+          scoreAfter.textContent = scoreAfter.hidden ? '' : 'audit ' + e.sa + '/100';
+          document.getElementById('openB').href = e.openBefore || e.before;
+          document.getElementById('openA').href = e.openAfter || e.after;
           document.getElementById('lock').innerHTML = e.lock.map(function (l, k) { var s = l.split(': '); return (k + 1) + '. <b>' + s[0] + ':</b> ' + s.slice(1).join(': '); }).join('\n');
           fit();
           setX(50, false);
@@ -211,7 +225,7 @@
           iA.onload = done; iB.onload = done;
           iA.src = e.after; iB.src = e.before;
         }, motion.matches ? 0 : 150);
-        document.querySelectorAll('.tab').forEach(function (t, k) { t.setAttribute('aria-pressed', String(k === i)); });
+        document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-pressed', String(Number(t.dataset.i) === i)); });
       }
 
       // Dragging
@@ -239,7 +253,7 @@
       document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { if (+t.dataset.i !== cur) load(+t.dataset.i); }); });
       addEventListener('resize', fit);
 
-      var start = +(new URLSearchParams(location.search).get('ex') || 0);
+      var start = Number(new URLSearchParams(location.search).get('ex') ?? '5');
       load(Number.isInteger(start) && start >= 0 && start < EX.length ? start : 0);
     })();
   </script>
