@@ -16,7 +16,7 @@ description: >-
 
 ## 1. Award-Winning Type Pairings & Metrics (Any Brand Font)
 
-* **Pairing Pattern (CSSDA / Dribbble):** Contrast an **editorial serif** or **tight grotesque display** (`-0.025em`) against crisp **sans UI** (`14–16px`) and **monospace micro-telemetry** (`INC-2042`, `NYC • 09:41`, `⌘K`).
+* **Pairing pattern:** Contrast an **editorial serif** or **tight grotesque display** (`-0.025em`) against crisp **sans UI** (`14–16px`) and **monospace micro-telemetry** (`INC-2042`, `NYC • 09:41`, `⌘K`).
 
 | Role | Size | Weight | Line Height | Tracking |
 | :--- | :--- | :--- | :--- | :--- |

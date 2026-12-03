@@ -1,64 +1,83 @@
 ---
 name: apple-design
 description: >-
-  Token-efficient, anti-AI-slop design engineering skill suite synthesizing
-  Apple's 8 principles, Google Material 3 Expressive, AI-lab progressive
-  disclosure, and modern 3D/optical glass craft. Apply principles to create
-  100% original UI — never clone Apple's skin or any reference 1:1. Use when
-  building, polishing, reviewing, stress-testing, or explaining Web, Mobile,
-  or Desktop interfaces.
+  Applies Apple's design principles (hierarchy, restraint, physical motion,
+  craft) to web, mobile and desktop UI without copying Apple's visual style, and
+  keeps generated interfaces from converging on template defaults. Use when
+  building, polishing, reviewing, stress-testing or explaining an interface.
+  Skip for backend-only work.
 ---
 
-# Apple Design Principles & Anti-Slop Suite (`apple-design`)
+# Apple Design (`apple-design`)
 
-**Apply principles, never clone skins or references 1:1.** Preserve your product's own brand, domain, and originality while breaking AI-template convergence.
+Apply principles, not skins. Keep the product's own brand, typeface and palette.
 
-## Step 0: Mandatory 5-Line `<design-lock>` (Run Before Any New UI)
+## Step 0: Write a design lock before any new UI
+
+Five lines, before markup. This is what stops the output regressing to the statistical average.
 
 ```xml
 <design-lock>
 1. Direction: [Hairline Swiss | Matte Obsidian | Warm Editorial | Spatial 3D Studio | Tactile Customizer | Polarized Bento | Editorial AI Canvas]
-2. Type Pair: [Display face + tracking] x [UI/Body face] + [Mono telemetry]
-3. Palette (5 tokens): Canvas / Surface / Rim / Ink / 1 Surgical Accent (zero rainbow slop)
-4. Rhythm: [Polarized split / Dot-matrix 3D stage / Pure editorial sheet / Compact 2x2 squircle bento — never 3 identical cards]
-5. Signature Beat: [1 intentional 3D, optical glass, M3E shape-morph, or hardware-caliper detail — zero scattered hover noise]
+2. Type pair: [display face + tracking] x [UI face] + [mono for metadata]
+3. Palette: canvas / surface / rim / ink / one accent
+4. Rhythm: [how sections differ in density; never three identical cards]
+5. Signature beat: [one deliberate motion, depth or craft detail]
 </design-lock>
 ```
 
----
+Worked example (invoicing app, from [examples/01-landing-hero](./examples/01-landing-hero/)):
 
-## Modular Routing (Progressive Disclosure — Load Only What You Need)
+```xml
+<design-lock>
+1. Direction: Warm Editorial
+2. Type pair: Iowan Old Style / Georgia -0.025em x system sans + SF Mono labels
+3. Palette: #F6F3EE / #FFFFFF / #E4DED3 / #1B1A17 / #1B56FF
+4. Rhythm: open-stage hero with sample invoice -> hairline ledger rows
+5. Signature beat: invoice total counts up once on load, skipped under reduced motion
+</design-lock>
+```
 
-### Domain Skills (`skills/*` — Background Standards, <= 85 Lines Each)
+## Routing: load only what the task needs
+
+**Domain skills** (`skills/*`, background standards)
 
 | Skill | Owns |
 | :--- | :--- |
-| [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | `<design-lock>`, 12 AI-slop `Kill -> Replace` rules, breaking distributional convergence |
-| [apple-principles](./skills/apple-principles/SKILL.md) | Apple's 8 principles (`Purpose` -> `Delight`), subtraction mindset, stack translation |
-| [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | 4-layer optical glass, M3E shape morphing, 3D blueprint studios, rotary/caliper HUDs, polarized splits |
-| [craft-surfaces](./skills/craft-surfaces/SKILL.md) | Concentric radii (`R_in = R_out - pad`), hairline/layered shadows, optical nudges, chrome-only blur |
-| [craft-typography](./skills/craft-typography/SKILL.md) | Editorial serif x tight sans, mono telemetry (`⌘K`), `-0.025em` tracking, `tabular-nums`, `55-72ch` |
-| [craft-color](./skills/craft-color/SKILL.md) | 90/10 neutral discipline, soft light ink, luminance-stepped Dark Mode, WCAG contrast |
-| [craft-motion](./skills/craft-motion/SKILL.md) | Spring physics, single focal beat, instant `0ms` keys, `scale(0.95+)` enter, Reduce Motion |
-| [craft-layout](./skills/craft-layout/SKILL.md) | Break 3-card monotony, `4/8px` proximity, `44px`/`32px` hitboxes, floating toolbars, CLS safety |
-| [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | 6 blocking WCAG 2.2 checks (`:focus-visible`, keyboard, `200%` zoom) + calm verb UX copy |
+| [anti-ai-slop](./skills/anti-ai-slop/SKILL.md) | Design lock, twelve generated-UI tells with replacements |
+| [apple-principles](./skills/apple-principles/SKILL.md) | Apple's eight principles, translated per stack |
+| [craft-surfaces](./skills/craft-surfaces/SKILL.md) | Concentric radii, hairlines, layered shadows, chrome-only blur |
+| [craft-typography](./skills/craft-typography/SKILL.md) | Pairing, tracking, measure, `tabular-nums`, wrapping |
+| [craft-color](./skills/craft-color/SKILL.md) | Neutral canvas, one accent, dark mode, contrast |
+| [craft-motion](./skills/craft-motion/SKILL.md) | Springs, one focal beat, scale floors, reduced motion |
+| [craft-layout](./skills/craft-layout/SKILL.md) | Rhythm, spacing, hit targets, layout shift |
+| [craft-spatial-3d](./skills/craft-spatial-3d/SKILL.md) | Layered glass, shape morphing, 3D stages |
+| [craft-accessibility-writing](./skills/craft-accessibility-writing/SKILL.md) | Blocking WCAG 2.2 checks and UI copy |
 
-### Verb Skills (User-Invoked Procedures) & Tier-3 Resources
+**Procedures** (invoked on request)
 
-| Skill / Resource | When to Load |
+| Skill | Use when |
 | :--- | :--- |
-| [design-review](./skills/design-review/SKILL.md) | Review code/PR/screenshot -> Summary, Blocking, Improvements, Craft, Exact Fixes |
-| [stress-test](./skills/stress-test/SKILL.md) | Adversarial 12-vector fracture test (`320px`, `200%` zoom, `3x` copy, RTL, `0`/`1k` items) |
-| [design-variants](./skills/design-variants/SKILL.md) | Generate 2–3 structurally distinct original explorations from the 10 aesthetic poles |
-| [explain-craft](./skills/explain-craft/SKILL.md) | Diagnose why an interface feels human/award-caliber vs. AI-generated |
-| [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Tier-3 on-demand: Apple, Google M3E, tactile customizer, CSSDA & Dribbble principle taxonomy + 10 directions |
-| [examples/](./examples/) · [assets/before-after/](./assets/before-after/) | 3 original interactive 2026 HTML demos + 5 original Before & After comparisons |
+| [design-review](./skills/design-review/SKILL.md) | Reviewing code, a PR or a screenshot |
+| [stress-test](./skills/stress-test/SKILL.md) | Probing narrow widths, zoom, long copy, RTL, empty and huge lists |
+| [design-variants](./skills/design-variants/SKILL.md) | Exploring two or three structurally different directions |
+| [explain-craft](./skills/explain-craft/SKILL.md) | Explaining why an interface feels considered or generated |
 
----
+**Reference and examples**
 
-## Automated Zero-Token Audit
+| File | Use when |
+| :--- | :--- |
+| [award-patterns-and-directions.md](./references/award-patterns-and-directions.md) | Choosing a direction; read on demand only |
+| [examples/](./examples/) | You need a concrete before/after for a rule. Each pair lists the rule behind every change |
 
-Offload static checks to Python before spending review tokens:
+## Audit before reviewing
+
+Run the static checker first so review tokens go to judgement, not to finding missing focus rings.
+
 ```bash
-python3 scripts/audit_design_craft.py <target-path> --strict
+python3 scripts/audit_design_craft.py <path> --strict
 ```
+
+## Calibrating
+
+The examples show the size of change to aim for: structural decisions first (copy, rhythm, hierarchy), then surfaces and type, then motion. If a result still looks generic after the design lock, the lock was generic; change the direction, not the colours.

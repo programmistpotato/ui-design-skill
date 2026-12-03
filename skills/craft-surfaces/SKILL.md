@@ -1,7 +1,7 @@
 ---
 name: craft-surfaces
 description: >-
-  Enforces surface craft: concentric border radii, Dribbble-grade hairline
+  Enforces surface craft: concentric border radii, hairline
   light (#EAECF0) and matte obsidian (#0C0E12/#1F222A) cards, layered shadows,
   optical icon alignment, and chrome-only blur. Use when styling containers,
   cards, modals, or icons. Skip for color or typography rules.
@@ -21,7 +21,7 @@ description: >-
 .concentric-child  { border-radius: max(0px, calc(var(--r-outer) - var(--pad))); }
 ```
 
-## 2. Hairline Framing vs. Layered Shadows (Dribbble / CSSDA Standard)
+## 2. Hairline Framing vs. Layered Shadows
 
 ```css
 /* Option A — Hairline Precision (Untitled UI / Swiss SaaS): clean 1px separation */

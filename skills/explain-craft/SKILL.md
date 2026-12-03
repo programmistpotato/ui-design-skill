@@ -2,7 +2,7 @@
 name: explain-craft
 description: >-
   Reverse-engineers any UI screenshot or codebase and explains why it feels
-  human-crafted, award-caliber, or AI-generated using measurable engineering
+  considered or AI-generated using measurable engineering
   metrics. Invoke to teach or diagnose visual craft. Skip when editing code
   directly.
 ---

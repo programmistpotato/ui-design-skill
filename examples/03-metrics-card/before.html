@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before — Metrics card (typical generated output)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, Arial, sans-serif; background: linear-gradient(135deg, #7c3aed, #ec4899); min-height: 100vh; display: grid; place-items: center; padding: 24px; color: #fff; }
+    .card { width: min(520px, 100%); background: rgba(255,255,255,.15); backdrop-filter: blur(16px); border-radius: 12px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .card h2 { font-size: 16px; margin-bottom: 4px; }
+    .big { font-size: 40px; font-weight: 700; margin: 8px 0 16px; }
+    .big span { font-size: 14px; color: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .4; } }
+    .item { display: flex; justify-content: space-between; background: rgba(255,255,255,.2); border-radius: 12px; padding: 12px; margin-bottom: 8px; font-size: 14px; }
+    .item:hover { transform: scale(1.05); transition: all .3s linear; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📊 Payments Overview</h2>
+    <div class="big">$128,431.20 <span>▲ 12.5%</span></div>
+    <div class="item"><span>Acme Corp</span><span>$12,400.00</span></div>
+    <div class="item"><span>Northwind</span><span>$8,915.50</span></div>
+    <div class="item"><span>Globex</span><span>$1,204.75</span></div>
+    <div class="item"><span>Initech</span><span>$987.10</span></div>
+  </div>
+</body>
+</html>
