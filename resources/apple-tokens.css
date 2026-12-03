@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Apple Design Skill — Official HIG & Liquid Glass Design Tokens (2025–2026)
-   Drop-in CSS tokens + Light/Dark semantic themes + Liquid Glass + Primitives
+   Apple Design Skill — Official HIG & Liquid Glass Design Tokens (2025-2026)
+   Drop-in CSS custom properties, Light/Dark/High-Contrast themes,
+   Liquid Glass chrome utilities, and 1:1 Apple UI primitives.
    ========================================================================== */
 
 :root {
@@ -20,7 +21,7 @@
   --apple-bg-grouped-secondary: #FFFFFF;
   --apple-bg-grouped-tertiary: #F2F2F7;
 
-  /* --- Web Canvas (Apple.com) --- */
+  /* --- Apple.com Web Canvas --- */
   --apple-web-canvas: #F5F5F7;
   --apple-web-surface: #FFFFFF;
   --apple-web-ink: #1D1D1F;
@@ -231,6 +232,18 @@
   --apple-card-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* --- High Contrast Accessibility Mode --- */
+@media (prefers-contrast: more) {
+  :root {
+    --apple-label-secondary: rgba(40, 40, 45, 0.85);
+    --apple-separator: rgba(60, 60, 67, 0.55);
+  }
+  [data-theme="dark"] {
+    --apple-label-secondary: rgba(245, 245, 255, 0.85);
+    --apple-separator: rgba(200, 200, 210, 0.55);
+  }
+}
+
 /* --- Typography Primitives --- */
 .apple-base {
   font-family: var(--apple-font-sans);
@@ -286,7 +299,20 @@
   color: var(--apple-label-secondary);
 }
 
-/* --- Liquid Glass Chrome ONLY (Never use on content lists/cards!) --- */
+.apple-mac-body {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.apple-mac-title {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* --- Liquid Glass Chrome ONLY (Never apply to content lists or cards!) --- */
 .apple-glass-regular {
   background: var(--apple-glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -352,6 +378,14 @@
   background: var(--apple-separator);
 }
 
+.apple-sheet-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: var(--apple-radius-pill);
+  background: var(--apple-label-tertiary);
+  margin: 6px auto 12px;
+}
+
 .apple-btn-filled {
   display: inline-flex;
   align-items: center;
@@ -401,6 +435,16 @@
   padding: 32px;
   box-shadow: var(--apple-shadow-card);
   border: var(--apple-card-border);
+}
+
+.apple-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 8px;
 }
 
 /* --- Accessibility Safeguards (Mandatory in Apple HIG) --- */

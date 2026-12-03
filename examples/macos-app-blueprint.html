@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,6 @@
     :root {
       color-scheme: light dark;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
       --desktop-bg: radial-gradient(circle at 20% 20%, #D9E4F5 0%, #F2E6EA 48%, #E5E7EB 100%);
       --window-bg: #FFFFFF;
@@ -18,7 +17,6 @@
       --inspector-bg: #F9F9FB;
       --label: #1D1D1F;
       --label-secondary: rgba(60, 60, 67, 0.62);
-      --label-tertiary: rgba(60, 60, 67, 0.34);
       --fill: rgba(118, 118, 128, 0.12);
       --separator: rgba(60, 60, 67, 0.14);
       --blue: #007AFF;
@@ -38,7 +36,6 @@
         --inspector-bg: #242426;
         --label: #FFFFFF;
         --label-secondary: rgba(235, 235, 245, 0.62);
-        --label-tertiary: rgba(235, 235, 245, 0.32);
         --fill: rgba(120, 120, 128, 0.24);
         --separator: rgba(255, 255, 255, 0.10);
         --blue: #0A84FF;
@@ -57,7 +54,6 @@
       --inspector-bg: #242426;
       --label: #FFFFFF;
       --label-secondary: rgba(235, 235, 245, 0.62);
-      --label-tertiary: rgba(235, 235, 245, 0.32);
       --fill: rgba(120, 120, 128, 0.24);
       --separator: rgba(255, 255, 255, 0.10);
       --blue: #0A84FF;
@@ -79,10 +75,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
     }
 
-    /* macOS Window Frame */
     .mac-window {
       width: min(1140px, 100%);
       height: 680px;
@@ -106,29 +100,16 @@
       flex-shrink: 0;
       transition: width 280ms var(--ease-snappy), opacity 220ms var(--ease-snappy);
     }
-    .sidebar.collapsed {
-      width: 0;
-      opacity: 0;
-      overflow: hidden;
-      border-right: none;
-    }
+    .sidebar.collapsed { width: 0; opacity: 0; overflow: hidden; border-right: none; }
 
     .traffic-row {
       height: 52px;
       padding: 0 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
     }
-    .traffic-lights {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tl-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16);
-    }
+    .traffic-lights { display: flex; align-items: center; gap: 8px; }
+    .tl-dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16); }
 
     .sidebar-group { padding: 8px 10px; }
     .sidebar-label {
@@ -155,23 +136,10 @@
       transition: background 150ms var(--ease-snappy);
     }
     .sidebar-item:hover { background: var(--fill); }
-    .sidebar-item.active {
-      background: var(--blue);
-      color: #FFFFFF;
-    }
-    .sidebar-count {
-      font-size: 11px;
-      opacity: 0.7;
-      font-variant-numeric: tabular-nums;
-    }
+    .sidebar-item.active { background: var(--blue); color: #FFFFFF; }
+    .sidebar-count { font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; }
 
-    /* Main Right Area (Unified Toolbar + Columns) */
-    .workspace-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .workspace-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 
     /* Unified Toolbar (52pt) */
     .unified-toolbar {
@@ -195,10 +163,9 @@
       border-radius: 9999px;
       background: var(--fill);
     }
-
     .tb-btn {
       height: 28px;
-      padding: 0 10px;
+      padding: 0 11px;
       border: none;
       border-radius: 9999px;
       background: transparent;
@@ -214,13 +181,10 @@
     }
     .tb-btn:hover { background: rgba(120, 120, 128, 0.16); }
     .tb-btn:active { transform: scale(0.96); }
-    .tb-btn.active {
-      background: var(--window-bg);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    }
+    .tb-btn.active { background: var(--window-bg); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 
     .mac-search {
-      width: 200px;
+      width: 220px;
       height: 28px;
       border-radius: 8px;
       background: var(--fill);
@@ -241,14 +205,9 @@
       font-size: 12.5px;
     }
 
-    /* Columns below toolbar */
-    .columns {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-    }
+    .columns { flex: 1; display: flex; min-height: 0; }
 
-    /* Column 2: Content List (270pt) */
+    /* Column 2: Item List (270pt) */
     .item-list {
       width: 270px;
       background: var(--list-bg);
@@ -271,14 +230,8 @@
       transition: background 150ms var(--ease-snappy);
     }
     .note-row:hover { background: var(--fill); }
-    .note-row.active {
-      background: rgba(255, 149, 0, 0.18);
-    }
-    .note-title {
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
+    .note-row.active { background: rgba(255, 149, 0, 0.18); }
+    .note-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
     .note-meta {
       font-size: 12px;
       color: var(--label-secondary);
@@ -287,7 +240,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Column 3: Detail Editor Canvas */
+    /* Column 3: Detail Canvas */
     .editor-canvas {
       flex: 1;
       padding: 28px 36px;
@@ -301,10 +254,7 @@
       margin-bottom: 20px;
       font-variant-numeric: tabular-nums;
     }
-    .editor-body {
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .editor-body { max-width: 560px; margin: 0 auto; }
     .editor-body h1 {
       font-size: 26px;
       line-height: 32px;
@@ -315,15 +265,21 @@
     .editor-body p {
       font-size: 13.5px;
       line-height: 21px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       color: var(--label);
     }
-    .checklist-item {
+    .checklist-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      font-family: var(--font-sans);
       font-size: 13.5px;
-      margin: 8px 0;
+      color: var(--label);
+      background: transparent;
+      border: none;
+      padding: 5px 0;
+      cursor: pointer;
+      text-align: left;
     }
     .check-circle {
       width: 16px; height: 16px;
@@ -332,13 +288,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #FFFFFF;
-      font-size: 10px;
+      color: transparent;
       flex-shrink: 0;
+      transition: background 180ms var(--ease-snappy), color 180ms var(--ease-snappy);
     }
-    .check-circle.done { background: var(--orange); }
+    .checklist-btn.done .check-circle {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+    .checklist-btn.done .check-text {
+      text-decoration: line-through;
+      color: var(--label-secondary);
+    }
 
-    /* Column 4: Inspector Panel (250pt) */
+    /* Column 4: Inspector (250pt) */
     .inspector {
       width: 250px;
       background: var(--inspector-bg);
@@ -348,18 +311,8 @@
       flex-shrink: 0;
       transition: width 260ms var(--ease-snappy), opacity 200ms var(--ease-snappy);
     }
-    .inspector.collapsed {
-      width: 0;
-      padding: 0;
-      opacity: 0;
-      overflow: hidden;
-      border-left: none;
-    }
-    .inspector-group {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 0.5px solid var(--separator);
-    }
+    .inspector.collapsed { width: 0; padding: 0; opacity: 0; overflow: hidden; border-left: none; }
+    .inspector-group { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 0.5px solid var(--separator); }
     .inspector-title {
       font-size: 11px;
       font-weight: 600;
@@ -374,6 +327,8 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .hidden { display: none !important; }
+
     @media (prefers-reduced-transparency: reduce) {
       .sidebar, .unified-toolbar {
         -webkit-backdrop-filter: none;
@@ -381,11 +336,8 @@
         background: var(--glass-fallback);
       }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -394,7 +346,7 @@
     <!-- Column 1: Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="traffic-row">
-        <div class="traffic-lights" aria-label="Управление окном">
+        <div class="traffic-lights" aria-label="Window controls">
           <span class="tl-dot" style="background: #FF5F57;"></span>
           <span class="tl-dot" style="background: #FEBC2E;"></span>
           <span class="tl-dot" style="background: #28C840;"></span>
@@ -403,80 +355,90 @@
 
       <div class="sidebar-group">
         <div class="sidebar-label">iCloud</div>
-        <button class="sidebar-item active"><span>Все заметки</span><span class="sidebar-count">14</span></button>
-        <button class="sidebar-item"><span>Дизайн-система</span><span class="sidebar-count">5</span></button>
-        <button class="sidebar-item"><span>Архитектура HIG</span><span class="sidebar-count">4</span></button>
+        <button class="sidebar-item active"><span>All Notes</span><span class="sidebar-count">14</span></button>
+        <button class="sidebar-item"><span>Design System</span><span class="sidebar-count">5</span></button>
+        <button class="sidebar-item"><span>HIG Architecture</span><span class="sidebar-count">4</span></button>
       </div>
 
       <div class="sidebar-group">
-        <div class="sidebar-label">Теги</div>
+        <div class="sidebar-label">Tags</div>
         <button class="sidebar-item"><span>#liquid-glass</span><span class="sidebar-count">6</span></button>
         <button class="sidebar-item"><span>#swiftui</span><span class="sidebar-count">8</span></button>
       </div>
     </aside>
 
-    <!-- Main Area -->
+    <!-- Main Right Workspace -->
     <div class="workspace-main">
-      <!-- Unified Toolbar (52pt) -->
       <header class="unified-toolbar">
         <div class="toolbar-cluster">
-          <button class="tb-btn" id="toggleSidebarBtn" title="Показать/скрыть Sidebar">Sidebar</button>
-          <button class="tb-btn active">Список</button>
-          <button class="tb-btn">Галерея</button>
+          <button class="tb-btn" id="toggleSidebarBtn">Sidebar</button>
+          <button class="tb-btn active">List</button>
+          <button class="tb-btn">Gallery</button>
         </div>
 
         <div class="mac-search">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Поиск (⌘F)" />
+          <input type="search" id="macSearchInput" placeholder="Search (Cmd+F)" aria-label="Search notes" />
         </div>
 
         <div class="toolbar-cluster">
-          <button class="tb-btn" id="toggleThemeBtn">Тема</button>
-          <button class="tb-btn active" id="toggleInspectorBtn">Инспектор</button>
+          <button class="tb-btn" id="toggleThemeBtn">Theme</button>
+          <button class="tb-btn active" id="toggleInspectorBtn">Inspector</button>
         </div>
       </header>
 
       <div class="columns">
-        <!-- Column 2: Item List -->
-        <section class="item-list" aria-label="Список документов">
+        <!-- Column 2: Content List -->
+        <section class="item-list" aria-label="Notes list">
           <button class="note-row active" data-note="0">
-            <div class="note-title">Анатомия macOS окна 1:1</div>
-            <div class="note-meta"><span>14:20</span><span>Traffic lights &amp; 13pt</span></div>
+            <div class="note-title">macOS Window Anatomy 1:1</div>
+            <div class="note-meta"><span>2:20 PM</span><span>Traffic lights &amp; 13pt</span></div>
           </button>
           <button class="note-row" data-note="1">
-            <div class="note-title">Правила Liquid Glass 2026</div>
-            <div class="note-meta"><span>Вчера</span><span>Smart Diffusion</span></div>
+            <div class="note-title">Liquid Glass 2026 Rules</div>
+            <div class="note-meta"><span>Yesterday</span><span>Smart Diffusion</span></div>
           </button>
           <button class="note-row" data-note="2">
-            <div class="note-title">Шпаргалка концентричности</div>
-            <div class="note-meta"><span>Пн</span><span>R_in = R_out - pad</span></div>
+            <div class="note-title">Concentric Radius Math</div>
+            <div class="note-meta"><span>Mon</span><span>R_in = R_out - pad</span></div>
           </button>
         </section>
 
         <!-- Column 3: Detail Canvas -->
         <main class="editor-canvas">
-          <div class="editor-date">3 декабря 2026 г., 14:20</div>
+          <div class="editor-date">December 3, 2026 at 2:20 PM</div>
           <article class="editor-body" id="editorBody">
-            <h1>Анатомия macOS окна 1:1</h1>
+            <h1>macOS Window Anatomy 1:1</h1>
             <p>
-              На macOS интерфейс плотнее и информативнее мобильного: базовый текст — <strong>13 pt</strong>, боковая панель шириной <strong>220 pt</strong> просвечивает фон рабочего стола, а кнопки управления окном («светофор») имеют диаметр ровно <strong>12 pt</strong> с зазором 8 pt.
+              Desktop interfaces on macOS carry higher density than mobile: default body text sits at <strong>13 pt</strong>, the translucent sidebar spans <strong>220 pt</strong>, and top-left traffic lights measure <strong>12 pt</strong> with an 8 pt gap.
             </p>
-            <div class="checklist-item"><span class="check-circle done">✓</span><span>Sidebar слева с полупрозрачным материалом</span></div>
-            <div class="checklist-item"><span class="check-circle done">✓</span><span>Unified Toolbar 52pt со сгруппированными пилюлями</span></div>
-            <div class="checklist-item"><span class="check-circle"></span><span>Контекстный Inspector справа (250pt)</span></div>
+            <div>
+              <button class="checklist-btn done">
+                <span class="check-circle"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <span class="check-text">Translucent leading Sidebar (220 pt)</span>
+              </button>
+              <button class="checklist-btn done">
+                <span class="check-circle"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <span class="check-text">52 pt Unified Toolbar with clustered glass pills</span>
+              </button>
+              <button class="checklist-btn">
+                <span class="check-circle"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <span class="check-text">Contextual trailing Inspector (250 pt)</span>
+              </button>
+            </div>
           </article>
         </main>
 
         <!-- Column 4: Inspector -->
-        <aside class="inspector" id="inspector" aria-label="Инспектор">
+        <aside class="inspector" id="inspector" aria-label="Inspector">
           <div class="inspector-group">
-            <div class="inspector-title">Документ</div>
-            <div class="inspector-kv"><span>Шрифт</span><span>SF Pro 13pt</span></div>
-            <div class="inspector-kv"><span>Слов</span><span>64</span></div>
-            <div class="inspector-kv"><span>Символов</span><span>412</span></div>
+            <div class="inspector-title">Document</div>
+            <div class="inspector-kv"><span>Typeface</span><span>SF Pro 13pt</span></div>
+            <div class="inspector-kv"><span>Words</span><span id="wordCount">62</span></div>
+            <div class="inspector-kv"><span>Completed</span><span id="doneCount">2 / 3</span></div>
           </div>
           <div class="inspector-group" style="border-bottom: none;">
-            <div class="inspector-title">Параметры HIG</div>
+            <div class="inspector-title">HIG Metrics</div>
             <div class="inspector-kv"><span>Sidebar</span><span>220 pt</span></div>
             <div class="inspector-kv"><span>Toolbar</span><span>52 pt</span></div>
             <div class="inspector-kv"><span>Inspector</span><span>250 pt</span></div>
@@ -488,9 +450,10 @@
 
   <script>
     const html = document.documentElement;
+    const searchInput = document.getElementById("macSearchInput");
+
     document.getElementById("toggleThemeBtn").addEventListener("click", () => {
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
+      html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
     document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
@@ -503,6 +466,21 @@
       inspectorBtn.classList.toggle("active", !collapsed);
     });
 
+    // Cmd+F / Ctrl+F focuses search bar
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll(".note-row").forEach((row) => {
+        row.classList.toggle("hidden", q && !row.textContent.toLowerCase().includes(q));
+      });
+    });
+
     document.querySelectorAll(".sidebar-item").forEach((item) => {
       item.addEventListener("click", () => {
         document.querySelectorAll(".sidebar-item").forEach((i) => i.classList.remove("active"));
@@ -510,18 +488,34 @@
       });
     });
 
+    function updateDoneCount() {
+      const all = document.querySelectorAll(".checklist-btn");
+      const done = document.querySelectorAll(".checklist-btn.done");
+      document.getElementById("doneCount").textContent = `${done.length} / ${all.length}`;
+    }
+
+    document.querySelectorAll(".checklist-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("done");
+        updateDoneCount();
+      });
+    });
+
     const notesData = [
       {
-        title: "Анатомия macOS окна 1:1",
-        text: "На macOS интерфейс плотнее и информативнее мобильного: базовый текст — 13 pt, боковая панель шириной 220 pt просвечивает фон рабочего стола, а кнопки управления окном («светофор») имеют диаметр ровно 12 pt с зазором 8 pt."
+        title: "macOS Window Anatomy 1:1",
+        text: "Desktop interfaces on macOS carry higher density than mobile: default body text sits at 13 pt, the translucent sidebar spans 220 pt, and top-left traffic lights measure 12 pt with an 8 pt gap.",
+        words: 62
       },
       {
-        title: "Правила Liquid Glass 2026",
-        text: "Liquid Glass применяется строго к функциональному слою (панель инструментов, сайдбар, таббар), никогда к самим карточкам или строкам документа. Smart Diffusion гарантирует контраст текста >= 4.5:1."
+        title: "Liquid Glass 2026 Rules",
+        text: "Apply Liquid Glass strictly to floating chrome (toolbars, sidebars, tab bars) — never on list rows or reading cards. Smart Diffusion ensures >= 4.5:1 foreground legibility.",
+        words: 48
       },
       {
-        title: "Шпаргалка концентричности",
-        text: "Вложенные элементы обязаны повторять кривизну родителя по формуле R_inner = max(0, R_outer - padding). Тогда рамки выглядят цельно как единый корпус устройства."
+        title: "Concentric Radius Math",
+        text: "Nested containers must match their parent's curvature center via R_inner = max(0, R_outer - padding) so corner spacing stays uniform.",
+        words: 39
       }
     ];
 
@@ -532,6 +526,7 @@
         const data = notesData[Number(row.dataset.note)];
         document.querySelector("#editorBody h1").textContent = data.title;
         document.querySelector("#editorBody p").textContent = data.text;
+        document.getElementById("wordCount").textContent = String(data.words);
       });
     });
   </script>

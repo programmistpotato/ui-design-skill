@@ -1,67 +1,72 @@
-# 05. Физика анимаций, хаптика, звук и доступность
+# 05. Motion Physics, Haptics, Sound & Accessibility
 
-Интерфейсы Apple ощущаются «живыми» и отзывчивыми не из-за длинных красивых роликов, а благодаря **физике пружин**, сохранению скорости при прерывании жеста и синхронному тактильному отклику.
-
----
-
-## 1. Почему Apple использует пружины (`Spring Physics`), а не `linear` / `ease`
-
-* **Закон инерции:** в реальном мире объекты не стартуют с места мгновенно и не замирают по таймеру. Если пользователь начал смахивать `Sheet` вниз и передумал, перехватив его на полпути, обычная CSS `ease` анимация «дёргается» и обнуляет скорость. Пружина плавно перенаправляет текущий вектор импульса в новую точку.
-* **Функциональность, а не украшение:** движение в Apple отвечает на 3 вопроса: *откуда это пришло, куда оно ушло и что сейчас активно*. Никаких анимаций ради красоты, которые тормозят работу.
+Apple interfaces feel alive and tactile not because of flashy long animations, but because every movement obeys **interruptible spring physics** paired with subtle haptic confirmation and rock-solid accessibility fallbacks.
 
 ---
 
-## 2. Три эталонных пресета SwiftUI и их точные аналоги для Web
+## 1. Why Apple Uses Spring Physics (Never `linear`)
 
-| Пресет SwiftUI | Параметры (`duration`, `bounce`) | Характер движения | Web CSS `cubic-bezier` | Framer Motion / React Spring | Где использовать 1:1 |
+* **Velocity Preservation & Interruptibility:** Real-world objects carry momentum. If a user begins swiping a `Sheet` down and suddenly flicks it back up mid-flight, a timed CSS `ease` curve resets velocity and stutters. A spring smoothly redirects existing momentum toward the new target.
+* **Functional Meaning Only:** Motion answers three spatial questions: *where did this come from, where did it go, and what is active right now?* Never add decorative loops that slow down repeat workflows.
+
+---
+
+## 2. Exact Spring Presets Across SwiftUI, Framer Motion & CSS
+
+| SwiftUI Preset | `duration` / `bounce` | Motion Character | Framer Motion Equivalent | Web CSS Approximation | 1:1 Use Cases |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`.smooth`** | `duration: 0.35–0.5s`, `bounce: 0.0` | Без отскока, благородное плавное затухание | `cubic-bezier(0.25, 0.1, 0.25, 1.0)` | `type: "spring", stiffness: 300, damping: 32` | Выезд `Sheet`, смена размера карточек, раскрытие `Split View` |
-| **`.snappy`** | `duration: 0.25–0.32s`, `bounce: 0.15` | Мгновенный отклик с едва уловимой упругостью | `cubic-bezier(0.2, 0.8, 0.2, 1.0)` | `type: "spring", stiffness: 420, damping: 30` | Тумблеры, `Segmented Control`, нажатие кнопок, смена вкладки |
-| **`.bouncy`** | `duration: 0.45–0.55s`, `bounce: 0.30` | Игривая, заметная упругая осцилляция | `cubic-bezier(0.34, 1.56, 0.64, 1.0)` | `type: "spring", stiffness: 380, damping: 20` | Морфинг `Dynamic Island`, бейджи, подтверждения, лайки/иконки |
+| **`.smooth`** | `0.35–0.50s`, `bounce: 0.0` | Zero overshoot; glides cleanly to rest | `type: "spring", stiffness: 300, damping: 32` | `cubic-bezier(0.25, 0.1, 0.25, 1.0)` | Modal `Sheet` presentation, `Split View` resize, card expansion |
+| **`.snappy`** | `0.24–0.32s`, `bounce: 0.15` | Instant response with tight micro-settle | `type: "spring", stiffness: 420, damping: 30` | `cubic-bezier(0.2, 0.8, 0.2, 1.0)` | `Switch` toggle, `Segmented Control`, button press, tab switch |
+| **`.bouncy`** | `0.45–0.55s`, `bounce: 0.30` | Energetic, visible playful oscillation | `type: "spring", stiffness: 380, damping: 20` | `cubic-bezier(0.34, 1.56, 0.64, 1.0)` | `Dynamic Island` morph, confirmation badges, symbol bounce |
 
-### Устаревшая модель (`response` / `dampingFraction` для iOS < 17)
-* Быстрый снэп: `.spring(response: 0.30, dampingFraction: 0.80)`
-* Плавный переход экрана: `.spring(response: 0.45, dampingFraction: 0.92)`
-* Игривый отскок: `.spring(response: 0.45, dampingFraction: 0.62)`
-
----
-
-## 3. Фирменные переходы Apple (1:1)
-
-1. **Navigation Push (Стек экранов iOS):**
-   * Новый экран выезжает справа (`100% → 0%`), старый уходит влево лишь на **`-30%`** и слегка затемняется (`rgba(0,0,0,0.12)`). Это создаёт ощущение карточной стопки и идеально работает при обратном свайпе от левого края.
-2. **Sheet Modal Presentation:**
-   * Нижний лист поднимается вверх по `.smooth` (`0.4s`), а корневой экран за ним плавно уменьшается до **`scale(0.92)`**, сдвигается на `~10pt` вниз и приобретает скруглённые углы.
-3. **Matched Geometry (Hero Zoom — App Store & Photos):**
-   * Карточка статьи в `App Store` или миниатюра в `Photos` **не открывает новый экран поверх**, а физически расширяется из своих координат на весь экран с непрерывной интерполяцией границ и заголовка.
-4. **Liquid Glass Morphing (`glassEffectID`):**
-   * В iOS 26+ при открытии поиска или раскрытии меню из плавающей пилюли стекло плавно перетекает из формы круга в капсулу или панель как капля жидкости.
-5. **Scroll-Linked (`Apple.com` & `Navigation Bar`):**
-   * В вебе и iOS ключевые трансформации привязаны напрямую к позиции скролла (например, `Large Title` сжимается и уезжает, а в центре навбара проявляется `Inline Title`; на `Apple.com` устройство плавно поворачивается на `<canvas>` синхронно со скроллом).
+### Legacy Pre-iOS 17 Spring Tuning (`response` / `dampingFraction`)
+* Snappy snap: `.spring(response: 0.30, dampingFraction: 0.80)`
+* Smooth layout shift: `.spring(response: 0.45, dampingFraction: 0.92)`
+* Playful bounce: `.spring(response: 0.45, dampingFraction: 0.62)`
 
 ---
 
-## 4. Хаптика (`Taptic Engine` / `.sensoryFeedback`)
+## 3. Signature Apple Transition Choreographies
 
-В iOS и watchOS тактильный отклик синхронизирован с визуальной пружиной:
+1. **Navigation Stack Push (iOS):**
+   * Incoming view slides from `100% -> 0%` on X while the previous view shifts `-30%` left behind a subtle dimming scrim (`rgba(0,0,0,0.12)`), preserving spatial memory for edge-swipe back.
+2. **Stacked Modal `Sheet`:**
+   * Sheet rises with `.smooth` (`0.42s`) while the underlying root screen scales down to **`scale(0.92)`** and rounds its top corners.
+3. **Matched Geometry Hero Zoom (`App Store` & `Photos`):**
+   * Cards and thumbnails expand directly from their grid frame into full-screen detail views with continuous corner-radius and title interpolation.
+4. **`Liquid Glass` Morph (`glassEffectID`):**
+   * In iOS 26+, expanding a floating pill into a search field or menu smoothly morphs the glass capsule boundary like liquid surface tension.
+5. **Scroll-Linked Scrubbing (`Nav Bar` & `Apple.com`):**
+   * `Large Title` collapse and `Apple.com` hardware frame scrubs are bound directly to scroll progress rather than arbitrary timers.
 
-| Тип хаптики (`SwiftUI` / `UIKit`) | Ощущение | Когда запускать |
+---
+
+## 4. Haptics (`Taptic Engine` / SwiftUI `.sensoryFeedback`)
+
+Synchronize subtle tactile payloads with key state thresholds:
+
+| Haptic Type | Physical Feel | When to Trigger |
 | :--- | :--- | :--- |
-| `.selection` (`UISelectionFeedbackGenerator`) | Мягкий микро-щелчок | Прокрутка барабана (`Picker`), смена сегмента, скраббинг графика в `Health` |
-| `.impact(.light)` | Лёгкий точный стук | Нажатие кнопки в тулбаре, притягивание карточки |
-| `.impact(.medium)` | Уверенный тактильный клик | Переключение тумблера, раскрытие контекстного меню |
-| `.impact(.soft)` / `.rigid` | Мягкий упругий / жёсткий удар | Столкновение `Sheet` с границами, перетаскивание |
-| `.success` (`UINotificationFeedbackGenerator`) | Двойной восходящий ритм | Оплата `Apple Pay`, завершение загрузки, галочка успеха |
-| `.warning` / `.error` | Прерывистая вибрация | Ошибка Face ID, неверный пароль, отказ действия |
+| `.selection` | Crisp micro-tick | Wheel `Picker` scroll, `Segmented Control` change, chart scrubbing in `Health` |
+| `.impact(.light)` | Feather-light tap | Toolbar pill tap, card snap |
+| `.impact(.medium)` | Confident click | `Switch` toggle, context menu pop-in |
+| `.impact(.soft)` / `.rigid` | Cushioned / firm stop | `Sheet` detent lock, drag-and-drop snap |
+| `.success` | Double ascending pulse | `Apple Pay` authorization, task completion |
+| `.warning` / `.error` | Sharp double/triple alert | Failed Face ID, invalid passcode, blocked action |
 
 ---
 
-## 5. Звук и обязательная доступность (`Accessibility`)
+## 5. Sound Restraint & Mandatory Accessibility Matrix
 
-* **Звуковой дизайн:** минималистичные, органические микро-звуки (щелчок замка, отправка `Messages` вверх, оплата `Apple Pay`). Звук **никогда** не должен раздражать или перекрывать музыку пользователя.
-* **Reduce Motion (`prefers-reduced-motion: reduce`):**
-  * **Обязательное правило:** при включении этой настройки отключай зум, параллакс, сдвиги, качание и скраббинг-скролл. Заменяй пространственные переходы на чистый, спокойный `opacity` crossfade длительностью `0.18–0.22s`.
-* **Reduce Transparency (`prefers-reduced-transparency: reduce`):**
-  * Все слои `Liquid Glass` и `Vibrancy` автоматически переходят на плотный высококонтрастный фон (`#FFFFFF` / `#1C1C1E` с `0.96–1.0` непрозрачностью) и чёткой `1px` границей.
-* **Dynamic Type & Contrast:**
-  * Верстай через гибкие `flex`/`grid` контейнеры, `min-height` вместо фиксированного `height` (чтобы при увеличении шрифта до `200%` текст переносился, а не обрезался `overflow: hidden`).
+* **System Sounds:** Keep audio cues brief, organic, and quiet (`Messages` send swoosh, lock click, `Apple Pay` chime). Never override user music or play sound for routine taps.
+
+### Mandatory Accessibility Safeguards (Non-Negotiable)
+
+| User Setting | Required UI Behavior | Implementation |
+| :--- | :--- | :--- |
+| **Reduce Motion** | Disable zoom, parallax, bounce, and scroll scrubbing; replace with `0.2s` opacity crossfade | `@media (prefers-reduced-motion: reduce)` · SwiftUI `@Environment(\.accessibilityReduceMotion)` |
+| **Reduce Transparency** | Replace `Liquid Glass` / `Vibrancy` blur with solid high-contrast surfaces + `1px` border | `@media (prefers-reduced-transparency: reduce)` · SwiftUI `@Environment(\.accessibilityReduceTransparency)` |
+| **Increase Contrast** | Strengthen hairlines (`opaqueSeparator`), deepen secondary label opacity, add crisp button borders | `@media (prefers-contrast: more)` · SwiftUI `colorSchemeContrast == .increased` |
+| **Dynamic Type (`AX1–AX5`)** | Text scales up to 200%+; use `min-height` and stack horizontal rows vertically at AX sizes | SwiftUI `ViewThatFits` / `@ScaledMetric`; CSS `rem` + `min-height` (never clip text with fixed `height`) |
+| **VoiceOver & Switch Control** | Every icon-only button has an explicit concise label; decorative badges are hidden | `aria-label`, `role="switch"`, `aria-checked`; SwiftUI `.accessibilityLabel(...)` |
+| **Differentiate Without Color** | Never rely on color alone for status (pair Red/Green with icons or text labels) | Add checkmark/warning symbols alongside status colors |

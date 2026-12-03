@@ -3,18 +3,24 @@
 Apple Design Skill — Automated HIG & Liquid Glass Auditor (Zero Dependencies)
 
 Scans .html, .css, .jsx, .tsx, and .swift files for Apple 1:1 design
-compliance, Liquid Glass discipline, typography, dark mode, motion, and a11y.
+compliance, Liquid Glass discipline, typography, dark mode, touch targets,
+emoji-as-icon misuse, spring motion, and accessibility safeguards.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 SUPPORTED_EXTENSIONS = {".html", ".htm", ".css", ".jsx", ".tsx", ".swift"}
+
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF]"
+)
 
 
 @dataclass
@@ -52,6 +58,7 @@ def find_line(lines: list[str], pattern: re.Pattern[str]) -> int | None:
 def audit_web_file(path: Path, text: str) -> list[Finding]:
     findings: list[Finding] = []
     lines = text.splitlines()
+    is_desktop_scoped = "macos" in path.name.lower() or "mac-window" in text
 
     # 1. System Font Stack
     has_apple_font = bool(
@@ -71,7 +78,10 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
         )
 
     # 2. Pure #000 text color on web
-    pure_black_text = re.compile(r"(?:^|[;{\s])color\s*:\s*(?:#000\b|#000000\b|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))", re.IGNORECASE)
+    pure_black_text = re.compile(
+        r"(?:^|[;{\s])color\s*:\s*(?:#000\b|#000000\b|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))",
+        re.IGNORECASE,
+    )
     for idx, line in enumerate(lines, start=1):
         if pure_black_text.search(line):
             findings.append(
@@ -85,7 +95,9 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
             break
 
     # 3. Dark Mode Support
-    has_dark = bool(re.search(r"prefers-color-scheme\s*:\s*dark|data-theme=[\"']dark[\"']", text, re.IGNORECASE))
+    has_dark = bool(
+        re.search(r"prefers-color-scheme\s*:\s*dark|data-theme=[\"']dark[\"']|\[data-theme=\"dark\"\]", text, re.IGNORECASE)
+    )
     if has_dark:
         findings.append(Finding("PASS", "dark-mode", "Dark mode tokens / media query present."))
     else:
@@ -152,7 +164,6 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 )
             )
 
-        # Check suspicious glass on content rows/cards
         blocks = re.findall(r"([.#][a-zA-Z0-9_-]+)\s*\{([^}]*)\}", text, re.DOTALL)
         for selector, body in blocks:
             if re.search(r"backdrop-filter", body, re.IGNORECASE) and re.search(
@@ -166,21 +177,53 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                     )
                 )
 
-    # 7. Harsh shadows check (outer dark drop-shadows with alpha >= 0.5, excluding white inset specular highlights)
-    shadow_re = re.compile(r"box-shadow\s*:[^;]*(?<!inset\s)rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*(?:0?\.[5-9]\d*|1(?:\.0+)?)\s*\)", re.IGNORECASE)
+    # 7. Harsh shadows check (outer dark drop-shadows alpha >= 0.5 on light UI)
+    shadow_re = re.compile(
+        r"box-shadow\s*:[^;]*rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*(?:0?\.[5-9]\d*|1(?:\.0+)?)\s*\)",
+        re.IGNORECASE,
+    )
     for idx, line in enumerate(lines, start=1):
         if shadow_re.search(line) and "dark" not in "".join(lines[max(0, idx - 8) : idx]).lower():
             findings.append(
                 Finding(
                     "FAIL",
                     "shadow-harsh",
-                    "Harsh opaque box-shadow (alpha >= 0.5) detected on light UI; Apple uses soft 0.04–0.18 shadows.",
+                    "Harsh opaque box-shadow (alpha >= 0.5) detected on light UI; Apple uses soft 0.04-0.18 shadows.",
                     idx,
                 )
             )
             break
 
-    # 8. Tabular numbers check when metrics/timers appear
+    # 8. Small touch targets on non-macOS web/mobile views
+    if not is_desktop_scoped:
+        btn_blocks = re.findall(r"((?:button|\.(?:btn|tab-item|nav-glass-pill|icon-btn))[^{]*)\{([^}]*)\}", text, re.DOTALL | re.IGNORECASE)
+        for selector, body in btn_blocks:
+            h_match = re.search(r"(?:^|[;\s])(?:height|min-height)\s*:\s*(\d+)px", body, re.IGNORECASE)
+            if h_match and int(h_match.group(1)) < 36 and "min-height" not in body.lower():
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "touch-target-small",
+                        f"Selector '{selector.strip()}' sets height {h_match.group(1)}px (< 44pt Apple touch target).",
+                    )
+                )
+                break
+
+    # 9. Emoji used as UI icon inside <button> or <nav>
+    if path.suffix.lower() in {".html", ".htm", ".jsx", ".tsx"}:
+        ui_chrome = re.findall(r"<(?:button|nav)\b[^>]*>.*?</(?:button|nav)>", text, re.DOTALL | re.IGNORECASE)
+        for snippet in ui_chrome:
+            if EMOJI_RE.search(snippet):
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "emoji-as-ui-icon",
+                        "Emoji detected inside <button> or <nav>; Apple interfaces use SF Symbols or round-stroke SVGs.",
+                    )
+                )
+                break
+
+    # 10. Tabular numbers check
     if re.search(r"tabular-nums", text, re.IGNORECASE):
         findings.append(Finding("PASS", "typography-tabular-nums", "tabular-nums alignment enabled."))
 
@@ -227,31 +270,57 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit files against Apple HIG & Liquid Glass 1:1 standards.")
     parser.add_argument("paths", nargs="+", help="Files or directories to audit")
     parser.add_argument("--strict", action="store_true", help="Exit with code 1 if any FAIL finding occurs")
+    parser.add_argument("--json", action="store_true", help="Output audit results as JSON")
     args = parser.parse_args()
 
     files = collect_files(args.paths)
     if not files:
-        print("No supported files (.html, .css, .jsx, .tsx, .swift) found.")
+        print("No supported files (.html, .css, .jsx, .tsx, .swift) found.", file=sys.stderr)
         return 1
 
     total_fails = 0
     scores: list[int] = []
+    report_files: list[dict[str, object]] = []
 
     for fpath in files:
         text = fpath.read_text(encoding="utf-8", errors="ignore")
         findings = audit_swift_file(fpath, text) if fpath.suffix.lower() == ".swift" else audit_web_file(fpath, text)
         file_score = score_findings(findings)
         scores.append(file_score)
+        fails_in_file = sum(1 for item in findings if item.level == "FAIL")
+        total_fails += fails_in_file
 
-        print(f"\n=== {fpath} — Score: {file_score}/100 ===")
-        for item in findings:
-            loc = f" (line {item.line})" if item.line else ""
-            print(f"  [{item.level}] {item.rule}{loc}: {item.message}")
-            if item.level == "FAIL":
-                total_fails += 1
+        if args.json:
+            report_files.append(
+                {
+                    "path": str(fpath),
+                    "score": file_score,
+                    "fails": fails_in_file,
+                    "findings": [asdict(item) for item in findings],
+                }
+            )
+        else:
+            print(f"\n=== {fpath} — Score: {file_score}/100 ===")
+            for item in findings:
+                loc = f" (line {item.line})" if item.line else ""
+                print(f"  [{item.level}] {item.rule}{loc}: {item.message}")
 
     avg = round(sum(scores) / len(scores)) if scores else 0
-    print(f"\nSummary: {len(files)} file(s) audited | Average Score: {avg}/100 | FAILs: {total_fails}")
+
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "filesAudited": len(files),
+                    "averageScore": avg,
+                    "totalFails": total_fails,
+                    "files": report_files,
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(f"\nSummary: {len(files)} file(s) audited | Average Score: {avg}/100 | FAILs: {total_fails}")
 
     if args.strict and total_fails > 0:
         return 1

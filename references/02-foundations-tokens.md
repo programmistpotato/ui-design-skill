@@ -1,163 +1,148 @@
-# 02. Фундаментальные токены: цвета, типографика, сетка и материалы
+# 02. Foundations & Design Tokens: Colors, Typography, Grid & Materials
 
-Этот файл — точный справочник всех значений, которые делают интерфейс визуально неотличимым от системных приложений Apple. Готовые файлы для копирования лежат в [`resources/apple-tokens.css`](../resources/apple-tokens.css) и [`resources/apple-tokens.json`](../resources/apple-tokens.json).
+Use these exact values to achieve 1:1 visual parity with Apple's native frameworks and Apple.com. Ready-to-import token files live in [`resources/apple-tokens.css`](../resources/apple-tokens.css), [`resources/apple-tailwind.css`](../resources/apple-tailwind.css), and [`resources/apple-tokens.json`](../resources/apple-tokens.json).
 
 ---
 
-## 1. Типографика (`SF Pro`, `SF Pro Rounded`, `SF Mono`, `New York`)
+## 1. Typography (`SF Pro`, `SF Pro Rounded`, `SF Mono`, `New York`)
 
-### Системные семейства шрифтов
-* **Основной UI (`San Francisco`):** `SF Pro` — единый вариативный шрифт с автоматической оптической настройкой:
-  * **Text ($\le 19\,\text{pt}$):** более широкий трекинг и открытые апертуры букв для лёгкого чтения длинных текстов.
-  * **Display ($\ge 20\,\text{pt}$):** более плотный трекинг (`-0.015em` … `-0.025em`) для монументальных заголовков.
-* **Дружелюбные цифры и спорт (`SF Pro Rounded`):** используется в `Clock`, `Fitness`, счётчиках, приветственных карточках.
-* **Код, суммы, таймеры (`SF Mono` / `tabular-nums`):** обязательный флаг `font-variant-numeric: tabular-nums` для любых счётчиков, цен, таблиц и времени, чтобы цифры не «прыгали» при обновлении.
-* **Редакционный контент (`New York`):** антиква Apple для `Apple Books`, `Apple News`, цитат и журнальной вёрстки.
+### Apple System Typefaces & Optical Sizing
+* **Primary UI (`San Francisco`):** `SF Pro` dynamically adjusts glyph proportions and tracking by optical size:
+  * **SF Pro Text ($\le 19\,\text{pt}$):** Slightly looser tracking and open apertures for effortless paragraph and list legibility.
+  * **SF Pro Display ($\ge 20\,\text{pt}$):** Tighter negative tracking (`-0.015em` to `-0.025em`) so large titles look cohesive and sculptural.
+* **`SF Pro Rounded`:** Used for friendly metrics, `Clock`, `Fitness` counters, and playful display moments.
+* **`SF Mono` & `tabular-nums`:** Always set `font-variant-numeric: tabular-nums` (SwiftUI `.monospacedDigit()`) on timers, prices, percentages, and table columns so digits never jitter horizontally.
+* **`New York`:** Apple's serif face for editorial reading (`Apple Books`, `Apple News`, pull quotes).
 
-### Стек шрифтов для Web / CSS
+### Web Font Stack
 ```css
 --apple-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 --apple-font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
 --apple-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 --apple-font-serif: "New York", ui-serif, Georgia, serif;
 ```
-> Всегда включай `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;` на Retina-экранах, чтобы тонкие и полужирные начертания выглядели 1:1 как в нативных приложениях.
+> Always enable `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;` so Medium/Semibold weights match native macOS/iOS rendering.
 
-### Шкала текстовых стилей iOS / iPadOS (в `pt` / `px`)
+### iOS / iPadOS Dynamic Type Scale (Default Size)
 
-| Стиль HIG | Размер | Вес | Line Height | Tracking | Где использовать |
+| HIG Text Style | Size | Weight | Line Height | Tracking | Typical Role |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Large Title** | `34 pt` | Bold (`700`) / Regular | `41 pt` | `-0.025em` (`-0.85px`) | Главный заголовок экрана до скролла |
-| **Title 1** | `28 pt` | Bold (`700`) | `34 pt` | `-0.020em` (`-0.55px`) | Крупные заголовки секций и карточек |
-| **Title 2** | `22 pt` | Bold (`700`) | `28 pt` | `-0.015em` (`-0.33px`) | Подзаголовки разделов |
-| **Title 3** | `20 pt` | Semibold (`600`) | `25 pt` | `-0.012em` (`-0.24px`) | Заголовки карточек и блоков |
-| **Headline** | `17 pt` | Semibold (`600`) | `22 pt` | `-0.024em` (`-0.41px`) | Заголовок в Inline NavBar, жирные акценты строк |
-| **Body** | `17 pt` | Regular (`400`) | `22 pt` | `-0.024em` (`-0.41px`) | Основной текст, строки списков |
-| **Callout** | `16 pt` | Regular (`400`) | `21 pt` | `-0.020em` (`-0.32px`) | Второстепенные блоки, пояснения |
-| **Subheadline** | `15 pt` | Regular (`400`) | `20 pt` | `-0.016em` (`-0.24px`) | Подзаголовки ячеек, описания |
-| **Footnote** | `13 pt` | Regular (`400`) | `18 pt` | `-0.006em` (`-0.08px`) | Заголовки/футеры `Inset Grouped` секций, метаданные |
-| **Caption 1** | `12 pt` | Regular (`400`) | `16 pt` | `0em` | Подписи к графикам, мелкие теги |
-| **Caption 2** | `11 pt` | Regular (`400`) | `13 pt` | `+0.006em` (`+0.07px`) | Минимум для iOS! Бейджи, мелкие подписи иконок |
+| **Large Title** | `34 pt` | Bold (`700`) / Regular | `41 pt` | `-0.025em` (`-0.85px`) | Top-level screen title before scroll |
+| **Title 1** | `28 pt` | Bold (`700`) | `34 pt` | `-0.020em` (`-0.55px`) | Major section & editorial card titles |
+| **Title 2** | `22 pt` | Bold (`700`) | `28 pt` | `-0.015em` (`-0.33px`) | Subsection headers, sheet titles |
+| **Title 3** | `20 pt` | Semibold (`600`) | `25 pt` | `-0.012em` (`-0.24px`) | Card headers, list group headers |
+| **Headline** | `17 pt` | Semibold (`600`) | `22 pt` | `-0.024em` (`-0.41px`) | Inline `NavBar` title, emphasized row titles |
+| **Body** | `17 pt` | Regular (`400`) | `22 pt` | `-0.024em` (`-0.41px`) | Primary body copy, list rows |
+| **Callout** | `16 pt` | Regular (`400`) | `21 pt` | `-0.020em` (`-0.32px`) | Secondary descriptions, callout boxes |
+| **Subheadline** | `15 pt` | Regular (`400`) | `20 pt` | `-0.016em` (`-0.24px`) | Supporting subtitles, metadata |
+| **Footnote** | `13 pt` | Regular (`400`) | `18 pt` | `-0.006em` (`-0.08px`) | `Inset Grouped` section headers/footers, timestamps |
+| **Caption 1** | `12 pt` | Regular (`400`) | `16 pt` | `0em` | Chart axes, compact tags |
+| **Caption 2** | `11 pt` | Regular (`400`) | `13 pt` | `+0.006em` (`+0.07px`) | Minimum iOS size! Tab badges, micro labels |
 
-### Отличия типографики на других платформах
-* **macOS:** базовый `Body` — **`13 pt`** (Line Height `16 pt`), минимум **`10 pt`**, `Large Title` — `26 pt` (`32 pt` LH), `Title 1` — `22 pt` (`26 pt` LH).
-* **visionOS:** базовый `Body` — **`17 pt`**, минимум **`12 pt`**. Вес на ступень плотнее (**Medium** вместо Regular, **Bold** вместо Semibold) и чуть шире трекинг, чтобы текст чётко читался поверх полупрозрачного пространственного стекла.
-* **watchOS:** минимум **`12–13 pt`**, `Body` — `16–17 pt` (зависит от 40–49mm корпуса), крупные цифры через `SF Pro Rounded`.
-* **tvOS (10-foot UI):** `Body` — **`29 pt`**, `Title 1` — `76 pt`, `Headline` — `38 pt`, минимум `23 pt` для читаемости с 3 метров.
-* **Apple.com Web:** Hero Display `56–80 px` (`700`, LH `1.05`, tracking `-0.025em`), Section Title `40–48 px` (`600/700`, tracking `-0.015em`), Card Title `24–28 px` (`600`), Body `17 px` (`400`, LH `1.47`, tracking `-0.022em`).
+### Cross-Platform Typography Differences
 
----
-
-## 2. Семантическая система цветов (Light Mode + Dark Mode)
-
-Apple почти никогда не задаёт «фиксированный цвет для одной темы». Все цвета — **семантические токены**, которые автоматически адаптируются к Светлой/Тёмной теме и режиму `Increased Contrast`.
-
-### Поверхности и фоны (`Backgrounds`)
-
-| Токен HIG | Light Mode | Dark Mode (Base) | Dark Mode (Elevated / Modal) | Назначение |
+| Platform | Default `Body` | Minimum Legible | `Large Title` / Hero | Key Adjustment |
 | :--- | :--- | :--- | :--- | :--- |
-| `systemBackground` | `#FFFFFF` | `#000000` | `#1C1C1E` | Основной фон сплошных экранов (Notes, Mail) |
-| `secondarySystemBackground` | `#F2F2F7` | `#1C1C1E` | `#2C2C2E` | Вторичные блоки, карточки на белом фоне |
-| `tertiarySystemBackground` | `#FFFFFF` | `#2C2C2E` | `#3A3A3C` | Третий уровень вложенности |
-| `systemGroupedBackground` | `#F2F2F7` | `#000000` | `#1C1C1E` | Подложка экранов со списками (`Settings`, `Health`) |
-| `secondarySystemGroupedBackground` | `#FFFFFF` | `#1C1C1E` | `#2C2C2E` | Белые скруглённые карточки групп в `Settings` |
-| `tertiarySystemGroupedBackground` | `#F2F2F7` | `#2C2C2E` | `#3A3A3C` | Элементы внутри сгруппированных карточек |
+| **macOS** | `13 pt` (`16 pt` LH) | `10 pt` | `26 pt` (`32 pt` LH) | Higher density for desktop cursor & ~60cm viewing distance |
+| **visionOS** | `17 pt` (`22 pt` LH) | `12 pt` | `29 pt` (`36 pt` LH) | Bump weight one step (`Medium` body, `Bold` titles) + wider tracking for glass legibility |
+| **watchOS** | `16–17 pt` | `12 pt` | `24–30 pt` | High contrast on `#000000`, `SF Pro Rounded` numerals |
+| **tvOS** | `29 pt` (`36 pt` LH) | `23 pt` | `76 pt` (`96 pt` LH) | Tuned for 10-foot (3m) living room viewing |
+| **Apple.com Web** | `17 px` (`25 px` LH) | `12 px` | `56–80 px` (`1.05` LH, `-0.028em`) | Dramatic scale contrast between Hero Display and `17px` prose |
 
-> **Закон глубины Apple в Dark Mode:** чем ближе поверхность к пользователю (например, модальный `Sheet` или `Popover`), тем она **светлее** (`#000000` → `#1C1C1E` → `#2C2C2E` → `#3A3A3C`), а не темнее! Чёрные тени на чёрном фоне не работают.
+---
 
-### Текст и иконки (`Labels`)
+## 2. Semantic Color System (Light, Dark & Elevated Dark)
 
-| Токен HIG | Light Mode | Dark Mode | Назначение |
+Apple colors are **semantic tokens**, not static paint swatches — they adapt automatically across Light Mode, Dark Mode, High Contrast, and Display P3 wide color gamut.
+
+### Surface & Background Tokens
+
+| HIG Token | Light Mode | Dark Mode (Base) | Dark Mode (Elevated / Sheet) | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| `systemBackground` | `#FFFFFF` | `#000000` | `#1C1C1E` | Primary flat canvas (`Notes`, `Mail`, reading view) |
+| `secondarySystemBackground` | `#F2F2F7` | `#1C1C1E` | `#2C2C2E` | Secondary panels, inset search, grouped containers |
+| `tertiarySystemBackground` | `#FFFFFF` | `#2C2C2E` | `#3A3A3C` | Nested modules inside secondary containers |
+| `systemGroupedBackground` | `#F2F2F7` | `#000000` | `#1C1C1E` | Backdrop behind `Inset Grouped` lists (`Settings`, `Health`) |
+| `secondarySystemGroupedBackground` | `#FFFFFF` | `#1C1C1E` | `#2C2C2E` | Rounded white/charcoal card sections in grouped lists |
+| `tertiarySystemGroupedBackground` | `#F2F2F7` | `#2C2C2E` | `#3A3A3C` | Nested pills inside grouped cards |
+
+> **Apple's Dark Mode Elevation Law:** Closer surfaces (such as modal `Sheets` or `Popovers`) become **lighter**, not darker (`#000000` -> `#1C1C1E` -> `#2C2C2E` -> `#3A3A3C`). Drop shadows vanish into pure black, so luminance + subtle `1px rgba(255,255,255,0.08)` borders define depth.
+
+### Label, Fill & Separator Tokens
+
+| HIG Token | Light Mode | Dark Mode | Usage |
 | :--- | :--- | :--- | :--- |
-| `label` | `#000000` *(в вебе `#1D1D1F`)* | `#FFFFFF` | Заголовки и основной текст |
-| `secondaryLabel` | `rgba(60, 60, 67, 0.60)` | `rgba(235, 235, 245, 0.60)` | Подзаголовки, значения справа в строках |
-| `tertiaryLabel` | `rgba(60, 60, 67, 0.30)` | `rgba(235, 235, 245, 0.30)` | Плейсхолдеры, шевроны `>`, неактивный текст |
-| `quaternaryLabel` | `rgba(60, 60, 67, 0.18)` | `rgba(235, 235, 245, 0.18)` | Водяные знаки, декоративные разделители |
+| `label` | `#000000` *(Web: `#1D1D1F`)* | `#FFFFFF` | Headings and primary text |
+| `secondaryLabel` | `rgba(60, 60, 67, 0.60)` | `rgba(235, 235, 245, 0.60)` | Subtitles, trailing list values, section headers |
+| `tertiaryLabel` | `rgba(60, 60, 67, 0.30)` | `rgba(235, 235, 245, 0.30)` | Placeholders, disclosure chevrons `>`, disabled text |
+| `quaternaryLabel` | `rgba(60, 60, 67, 0.18)` | `rgba(235, 235, 245, 0.18)` | Watermarks, subtle decorative dividers |
+| `systemFill` | `rgba(120, 120, 128, 0.20)` | `rgba(120, 120, 128, 0.36)` | Close `(x)` buttons, prominent control fills |
+| `secondarySystemFill` | `rgba(120, 120, 128, 0.16)` | `rgba(120, 120, 128, 0.32)` | Segmented control tracks, secondary fills |
+| `tertiarySystemFill` | `rgba(118, 118, 128, 0.12)` | `rgba(118, 118, 128, 0.24)` | Search bar background, inactive nested pills |
+| `quaternarySystemFill` | `rgba(116, 116, 128, 0.08)` | `rgba(118, 118, 128, 0.18)` | Subtle chart tracks and hover washes |
+| `separator` | `rgba(60, 60, 67, 0.29)` | `rgba(84, 84, 88, 0.65)` | `0.5pt` hairline dividers |
+| `opaqueSeparator` | `#C6C6C8` | `#38383A` | Non-translucent sticky dividers |
 
-### Заливки и разделители (`Fills & Separators`)
+### All 12 Official Apple System Colors
 
-| Токен HIG | Light Mode | Dark Mode | Назначение |
-| :--- | :--- | :--- | :--- |
-| `systemFill` | `rgba(120, 120, 128, 0.20)` | `rgba(120, 120, 128, 0.36)` | Тонкие кнопки, иконки закрытия (`×`) |
-| `secondarySystemFill` | `rgba(120, 120, 128, 0.16)` | `rgba(120, 120, 128, 0.32)` | Поля поиска, фон `Segmented Control` |
-| `tertiarySystemFill` | `rgba(118, 118, 128, 0.12)` | `rgba(118, 118, 128, 0.24)` | Фон поля ввода, неактивные пилюли |
-| `quaternarySystemFill` | `rgba(116, 116, 128, 0.08)` | `rgba(118, 118, 128, 0.18)` | Едва заметные области, графики |
-| `separator` | `rgba(60, 60, 67, 0.29)` | `rgba(84, 84, 88, 0.65)` | Тонкие линии `0.5pt` между строками |
-| `opaqueSeparator` | `#C6C6C8` | `#38383A` | Непрозрачные разделители при скролле |
-
-### Все 12 системных акцентных цветов Apple (Light / Dark)
-
-| Цвет | Light Hex | Light RGB | Dark Hex | Dark RGB | Типичная роль в Apple |
+| Color | Light Hex | Light RGB | Dark Hex | Dark RGB | Signature Apple Role |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Red** | `#FF3B30` | `255, 59, 48` | `#FF453A` | `255, 69, 58` | Удаление, ошибки, запись, `Music` |
-| **Orange** | `#FF9500` | `255, 149, 0` | `#FF9F0A` | `255, 159, 10` | Предупреждения, `Clock` таймер |
-| **Yellow** | `#FFCC00` | `255, 204, 0` | `#FFD60A` | `255, 214, 10` | Избранное, `Notes` акцент |
-| **Green** | `#34C759` | `52, 199, 89` | `#30D158` | `48, 209, 88` | Тумблеры `ON`, успех, `Messages/Phone` |
-| **Mint** | `#00C7BE` | `0, 199, 190` | `#63E6E2` | `99, 230, 226` | Свежие бейджи, здоровье |
-| **Teal** | `#30B0C7` | `48, 176, 199` | `#40C8E0` | `64, 200, 224` | Подкатегории, графики |
-| **Cyan** | `#32ADE6` | `50, 173, 230` | `#64D2FF` | `100, 210, 255` | Погода, небо, умный дом |
-| **Blue** | `#007AFF` | `0, 122, 255` | `#0A84FF` | `10, 132, 255` | **Главный системный акцент**, ссылки, iMessage |
-| **Indigo** | `#5856D6` | `88, 86, 214` | `#5E5CE6` | `94, 92, 230` | Экранное время, системная аналитика |
-| **Purple** | `#AF52DE` | `175, 82, 222` | `#BF5AF2` | `191, 90, 242` | `Podcasts`, творческие акценты |
-| **Pink** | `#FF2D55` | `255, 45, 85` | `#FF375F` | `255, 55, 95` | `Apple Music`, `Health` сердце |
-| **Brown** | `#A2845E` | `162, 132, 94` | `#AC8E68` | `172, 142, 104` | Натуральные категории, заметки |
+| **Red** | `#FF3B30` | `255, 59, 48` | `#FF453A` | `255, 69, 58` | Destructive actions, errors, `Calendar` accent |
+| **Orange** | `#FF9500` | `255, 149, 0` | `#FF9F0A` | `255, 159, 10` | Warnings, `Clock` timers, `Notes` folders |
+| **Yellow** | `#FFCC00` | `255, 204, 0` | `#FFD60A` | `255, 214, 10` | Favorites, highlights, `Notes` accent |
+| **Green** | `#34C759` | `52, 199, 89` | `#30D158` | `48, 209, 88` | Active toggles, success, `Phone` / `Messages` SMS |
+| **Mint** | `#00C7BE` | `0, 199, 190` | `#63E6E2` | `99, 230, 226` | Fresh tags, wellness |
+| **Teal** | `#30B0C7` | `48, 176, 199` | `#40C8E0` | `64, 200, 224` | Subcategories, sleep/data accents |
+| **Cyan** | `#32ADE6` | `50, 173, 230` | `#64D2FF` | `100, 210, 255` | `Weather` sky, home accessories |
+| **Blue** | `#007AFF` | `0, 122, 255` | `#0A84FF` | `10, 132, 255` | **Default System Tint**, links, `iMessage`, `Safari` |
+| **Indigo** | `#5856D6` | `88, 86, 214` | `#5E5CE6` | `94, 92, 230` | `Screen Time`, `Journal`, system intelligence |
+| **Purple** | `#AF52DE` | `175, 82, 222` | `#BF5AF2` | `191, 90, 242` | `Podcasts`, creative modes |
+| **Pink** | `#FF2D55` | `255, 45, 85` | `#FF375F` | `255, 55, 95` | `Apple Music`, `Health` heart |
+| **Brown** | `#A2845E` | `162, 132, 94` | `#AC8E68` | `172, 142, 104` | Warm categories, leather/wood accents |
 
-### Шкала системного серого (`System Gray 1–6`)
+### System Gray Ramp (`Gray 1–6`)
 
-| Уровень | Light Hex | Dark Hex | Применение |
+| Step | Light Hex | Dark Hex | Typical Role |
 | :--- | :--- | :--- | :--- |
-| **Gray 1** | `#8E8E93` | `#8E8E93` | Вторичные иконки, выключенные статусы |
-| **Gray 2** | `#AEAEB2` | `#636366` | Неактивные бордеры и подложки |
-| **Gray 3** | `#C7C7CC` | `#48484A` | Неактивный трек свитча, бейджи |
-| **Gray 4** | `#D1D1D6` | `#3A3A3C` | Тонкие рамки, разделители |
-| **Gray 5** | `#E5E5EA` | `#2C2C2E` | Неактивный фон `Switch`, `Bubble` входящих сообщений |
-| **Gray 6** | `#F2F2F7` | `#1C1C1E` | Групповой фон, карточки |
+| **Gray 1** | `#8E8E93` | `#8E8E93` | Secondary icons, inactive tab glyphs |
+| **Gray 2** | `#AEAEB2` | `#636366` | Subtle borders, secondary badges |
+| **Gray 3** | `#C7C7CC` | `#48484A` | Disabled states, slider tracks |
+| **Gray 4** | `#D1D1D6` | `#3A3A3C` | Hairline borders, control outlines |
+| **Gray 5** | `#E5E5EA` | `#2C2C2E` | Off switch track, incoming chat bubble |
+| **Gray 6** | `#F2F2F7` | `#1C1C1E` | Grouped canvas / dark elevated surface |
 
-### Палитра `Apple.com` Web
-* **Светлый канвас:** `#F5F5F7` (делает белые карточки `#FFFFFF` объёмными без тяжёлых теней)
-* **Основной текст (Light):** `#1D1D1F` (мягкий графит вместо жёсткого `#000000`)
-* **Вторичный текст:** `#6E6E73` (хороший контраст на `#F5F5F7`) и `#86868B` (на тёмном `#000000` или белом)
-* **Кнопка/ссылка CTA:** `#0071E3` (Light) / `#2997FF` (на тёмных Pro-секциях)
-* **Pro-секции:** `#000000` фон + `#161617` или `#1D1D1F` Bento-карточки + `#F5F5F7` текст
+### Apple.com Web Palette
+* **Light Section Canvas:** `#F5F5F7` (makes `#FFFFFF` Bento cards pop cleanly without heavy shadows)
+* **Primary Ink (Light):** `#1D1D1F` (softer than `#000000` on Retina displays)
+* **Secondary Ink:** `#6E6E73` (on light `#F5F5F7`) · `#86868B` (on `#000000` or `#FFFFFF`)
+* **Primary CTA Blue:** `#0071E3` (Light) / `#2997FF` (Dark / Pro sections)
+* **Pro Dark Section:** `#000000` background + `#161617` Bento tiles + `#F5F5F7` headlines
 
-> **Правило одного акцента:** выбери **1 ключевой цвет (`Key Color`)** на всё приложение (например, `#FF9500` для `Notes`, `#FF2D55` для `Music`, `#007AFF` по умолчанию). Красный и зелёный оставляй для семантики (удаление / успех).
+> **The 1-Accent Rule:** Pick **one** `Key Color` per app (`#FF9500` for `Notes`, `#FF2D55` for `Music`, `#007AFF` default). Reserve Red and Green strictly for semantic meaning (destructive / active success).
 
 ---
 
-## 3. Материалы и `Liquid Glass`
+## 3. Materials & `Liquid Glass`
 
-| Материал | CSS / SwiftUI эквивалент | Где используется |
+| Material | CSS / SwiftUI Implementation | Proper Usage |
 | :--- | :--- | :--- |
-| **Liquid Glass Regular** | `backdrop-filter: blur(24px) saturate(180%)`, фон `rgba(255,255,255,0.72)` (Light) / `rgba(36,36,38,0.72)` (Dark), внутренний блик `inset 0 1px 0 rgba(255,255,255,0.55)` | Парящий `Tab Bar`, пилюли в `Navigation Bar`, `Toolbar`, плавающий `Mini-Player` |
-| **Liquid Glass Clear** | Более высокая прозрачность `rgba(255,255,255,0.28)` + мягкая тень текста | Мелкие контролы строго поверх сочных фото, видео или карт |
-| **Black Glass (WWDC 2026)** | Глубокий дымчатый `rgba(18,18,20,0.82)` + `blur(28px) saturate(160%)` + тонкая светлая грань | Профессиональные тёмные интерфейсы, медиаплееры, `Final Cut` / `Music` |
-| **Classic Blur (Vibrancy)** | `UltraThin` / `Thin` / `Regular` / `Thick` | Боковые панели `macOS Sidebar`, липкий хедер `Apple.com` |
+| **Liquid Glass Regular** | `-webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);` + `rgba(255,255,255,0.72)` (Light) / `rgba(34,34,38,0.72)` (Dark) + top `1px` specular inset | Floating `Tab Bar`, `Navigation Bar` capsules, `Toolbar` pills, `Mini-Player` |
+| **Liquid Glass Clear** | Higher transparency (`rgba(255,255,255,0.28)`) + subtle text shadow | Small floating controls strictly over rich photography, maps, or video |
+| **Black Glass (`WWDC 2026`)** | Smoked `rgba(18,18,20,0.82)` + `blur(28px) saturate(160%)` + subtle top highlight | Dark-first pro apps, media players, high-contrast toolbars |
+| **Classic Vibrancy Blur** | `.ultraThinMaterial` / `.thinMaterial` / `.regularMaterial` | `macOS Sidebar`, sticky `Apple.com` local product bar |
 
 ---
 
-## 4. Сетка, непрерывные скругления (`Squircle`) и концентричность
+## 4. Grid, Squircles, Concentricity & Shadows
 
-* **Сетка:** базовый шаг **`8 pt`** (`8, 16, 24, 32, 40, 48`) и микро-шаг **`4 pt`** (`4, 12, 20`) для плотных компонентов.
-* **Squircle (G2 Continuous Curvature):** у прямоугольников Apple дуга угла начинается плавно ещё на прямой линии, без резкого геометрического «перелома».
-  * В **SwiftUI**: `.clipShape(.rect(cornerRadius: 20, style: .continuous))` или `ConcentricRectangle`.
-  * В **Figma**: параметр `Corner Smoothing = 60%`.
-  * В **CSS**: используй крупные сбалансированные `border-radius` + при поддержке браузера `corner-shape: squircle` (или аккуратные SVG-маски для иконок `29×29`).
-
-### Формула концентричности (`Concentricity`)
-
-$$R_{\text{inner}} = \max(0,\ R_{\text{outer}} - \text{padding})$$
-
-```text
-+--------------------------------------------------+  R_outer = 28px
-|  padding = 12px                                  |
-|  +--------------------------------------------+  |
-|  |  Внутренняя карточка / кнопка              |  |  R_inner = 28 - 12 = 16px
-|  |                                            |  |
-|  +--------------------------------------------+  |
-+--------------------------------------------------+
-```
-* **Почему это важно:** когда `R_outer = 28px`, отступ `12px`, а внутри стоит элемент с `R = 28px` или `4px`, зазор по углам становится неравномерным. Вычитание отступа делает рамку математически идеальной.
-
-### Тени по-эппловски
-* **Light Mode:** никогда не делай одну жирную чёрную тень. Всегда пара: мягкая рассеянная (`0 12px 32px rgba(0, 0, 0, 0.08)`) + контактная (`0 2px 6px rgba(0, 0, 0, 0.04)`) + тончайший контур `0.5px solid rgba(0, 0, 0, 0.05)`.
-* **Dark Mode:** вместо тени — более светлый фон карточки (`#1C1C1E` на `#000000`) + тонкая верхняя/общая окантовка `1px solid rgba(255, 255, 255, 0.08)`.
+* **Spacing Grid:** `8 pt` macro rhythm (`8, 16, 24, 32, 40, 48`) with `4 pt` micro increments (`4, 12, 20`) inside compact components.
+* **Squircle (G2 Continuous Curvature):** Corners transition smoothly from straight edges without an abrupt geometric seam.
+  * **SwiftUI:** `.clipShape(.rect(cornerRadius: 24, style: .continuous))` or `ConcentricRectangle`
+  * **Figma:** `Corner Smoothing = 60%`
+  * **CSS:** Use balanced `border-radius` + concentric math; apply `corner-shape: squircle` where supported.
+* **Concentricity Formula:**
+  $$R_{\text{inner}} = \max(0,\ R_{\text{outer}} - \text{padding})$$
+  * *Worked Example:* If a Bento card has `border-radius: 28px` and `padding: 16px`, an inner container inside it should have `border-radius: 12px` (`28 - 16 = 12`).
+* **Shadows:**
+  * **Light Mode:** Always pair a soft ambient shadow (`0 8px 24px rgba(0,0,0,0.06)`) with a tight contact shadow (`0 1px 3px rgba(0,0,0,0.04)`) and a `0.5px` border (`rgba(0,0,0,0.05)`).
+  * **Dark Mode:** Replace drop shadows with luminance elevation + `1px solid rgba(255,255,255,0.08)`.

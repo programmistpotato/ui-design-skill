@@ -1,107 +1,102 @@
-# 04. Каталог компонентов 1:1 (Точная анатомия)
+# 04. 1:1 Component Anatomy & Specifications
 
-Здесь собраны точные размеры, внутренние отступы, состояния и микро-детали ключевых компонентов Apple.
+Exact proportions, padding, radii, states, and micro-details for every core Apple building block.
 
 ---
 
-## 1. `Inset Grouped List` (Эталон как в `Settings` iOS)
+## 1. `Inset Grouped List` (1:1 `Settings` Anatomy)
 
-Самый узнаваемый и интуитивный компонент iOS для форм, настроек и списков параметров.
+Apple's gold standard for preferences, profiles, forms, and structured menus.
 
 ```text
-  <-16pt->  НАСТРОЙКИ АККАУНТА                     (13pt Footnote, uppercase, secondaryLabel)
-  +----------------------------------------------+  card radius: 12pt (classic) / 22pt (iOS 26 concentric)
-  |  [🟦]  Уведомления              Вкл.      >  |  min-height: 44pt; icon: 29x29pt, radius 6.5pt
-  |        ------------------------------------- |  0.5pt hairline; LEFT OFFSET = 60pt (ровно под текстом!)
-  |  [🟩]  Автосинхронизация              (  ●)  |  Switch: 51x31pt
+  <-16pt->  ACCOUNT & SYNC                         (13pt Footnote, uppercase, secondaryLabel)
+  +----------------------------------------------+  radius: 20-22pt (iOS 26) / 10-12pt (classic)
+  |  [Icon]  Notifications              On    >  |  min-height: 44pt; badge: 29x29pt, radius 6.5pt
+  |          ----------------------------------- |  0.5pt hairline; LEFT INSET = 60pt (aligned with text!)
+  |  [Icon]  iCloud Sync                   (  o) |  Switch: 51x31pt
   +----------------------------------------------+
-  <-16pt->  Данные обновляются автоматически.      (13pt Footnote, secondaryLabel)
+  <-16pt->  Changes sync automatically across devices.   (13pt Footnote, secondaryLabel)
 ```
 
-### Точные правила 1:1
-1. **Внешние отступы карточки:** `16 pt` слева и справа от краёв экрана.
-2. **Внутренние отступы строки:** `16 pt` слева до иконки, `16 pt` справа до шеврона/свитча, вертикально `10–12 pt` (общая высота строки **минимум `44 pt`**).
-3. **Квадратный бейдж иконки:** ровно **`29 × 29 pt`**, скругление `.continuous` **`6.5–7 pt`**, внутри — белая иконка `SF Symbols` (~`17 pt`).
-4. **Разделитель (`Separator`):** толщина `0.5 pt` (`1px` hairline), начинается **от левого края текста** (`16 + 29 + 15 = 60 pt`), **никогда** не заходит под цветную иконку и не доходит до последнего разделителя (у последней строки разделителя нет!).
-5. **Правая часть строки (`Trailing Accessory`):**
-   * Значение (`secondaryLabel`) + шеврон `chevron.right` (`13 pt Semibold`, цвет `tertiaryLabel`), зазор между ними `8 pt`.
-   * Или `Switch` (`51 × 31 pt`).
-   * Или синяя галочка `checkmark` (`Tint Color`) при выборе из списка.
-6. **Заголовок и футер секции:** отступ от левого края карточки `16 pt` (итого `32 pt` от края экрана), размер `13 pt`, цвет `secondaryLabel`.
+### Exact Rules
+1. **Outer Screen Margin:** `16 pt` leading and trailing.
+2. **Row Padding & Min Height:** `16 pt` horizontal padding, `10-12 pt` vertical padding, **`44 pt` minimum row height**.
+3. **Leading Icon Badge:** **`29 x 29 pt`** continuous squircle (`6.5-7 pt` radius) filled with a solid/gradient Apple system color and a crisp white `~16-17 pt` `SF Symbol`.
+4. **Hairline Separator Inset:** `0.5 pt` (`1px` hairline) starting at **`60 pt` from the left edge of the card** (`16 + 29 + 15 = 60`), aligned directly beneath the text label — never under the icon, and **omitted on the final row**.
+5. **Trailing Accessories:**
+   * `secondaryLabel` value (`17 pt`) + `chevron.right` (`13 pt Semibold`, `tertiaryLabel`, `8 pt` gap).
+   * Or `Switch` (`51 x 31 pt`).
+   * Or single-selection `checkmark` (`Tint Color`).
+6. **Swipe Actions:** Leading swipe (Pin / Mark Read in Blue/Orange); Trailing swipe (Archive in Indigo/Purple, Delete in Red `#FF3B30`). Full-swipe triggers the outermost action with haptic feedback.
 
 ---
 
-## 2. Кнопки (`Buttons` — 4 официальных стиля + `Liquid Glass`)
+## 2. Buttons (5 Official Styles & Hierarchy)
 
-Apple делит кнопки на строгую иерархию визуального веса. На одном экране **только одна** кнопка должна быть `Filled` (главное действие):
+Never place two competing `Filled` primary buttons side by side. Use this strict visual weight hierarchy:
 
-| Стиль HIG | Внешний вид | Когда применять |
+| Style | Visual Spec | Role |
 | :--- | :--- | :--- |
-| **Plain (Borderless)** | Только текст/иконка цвета `Tint` (`#007AFF`) | Навигационные действия (`Отмена`, `Править`), второстепенные ссылки |
-| **Gray** | Текст цвета `Tint` (или `Label`) на фоне `tertiarySystemFill` (`rgba(118,118,128,0.12)`) | Вспомогательные действия, кнопки в карточках, нейтральные CTA |
-| **Tinted** | Текст цвета `Tint` на полупрозрачной подложке того же цвета (`12–15%` opacity) | Главная второстепенная кнопка (`Скачать` / `Загрузить` в App Store) |
-| **Filled** | Белый текст на сплошной заливке `Tint` | **Главный целевой CTA** на экране (`Купить`, `Продолжить`, `Оплатить`) |
-| **Liquid Glass** | Текст/иконка на парящей стеклянной капсуле (`blur + specular`) | Кнопки внутри `Navigation Bar`, `Toolbar` и поверх медиа/карт |
+| **Plain (Borderless)** | Text or icon in `Tint` (`#007AFF`) | Cancel, Edit, Back, inline navigation links |
+| **Gray** | `Tint` or `label` text on `tertiarySystemFill` (`rgba(118,118,128,0.12)`) | Secondary actions, card utilities, quiet CTAs |
+| **Tinted** | `Tint` text on `12-15%` translucent `Tint` fill | Prominent secondary actions (`Get` in `App Store`, `Add`) |
+| **Filled** | Pure `#FFFFFF` text on solid `Tint` fill | **One primary CTA per view** (`Continue`, `Buy`, `Pay`) |
+| **Liquid Glass** | Text/icon inside floating `.regular` or `.clear` glass capsule | Floating `Nav Bar` / `Toolbar` / media overlay buttons |
 
-### Размеры и состояния кнопок
-* **Форма:** `Capsule` (`border-radius: 9999px` — стандарт в iOS 26+ и `Apple.com`) или `Continuous Rounded` (`12–14 pt` для широких блочных CTA внизу листа, `50 pt` высота).
-* **Размеры:**
-  * `Small` (пилюли в таблицах/карточках, как кнопка `ЗАГРУЗИТЬ` в App Store): высота `28–30 pt`, шрифт `13–15 pt Bold`, горизонтальный padding `14–16 pt`.
-  * `Medium` (обычная кнопка): высота `36–40 pt`, шрифт `15–17 pt Semibold`.
-  * `Large` (полноширинная CTA): высота **`50 pt`**, шрифт `17 pt Semibold`, `width: 100%`.
-* **Нажатие (`Active / Pressed`):** мгновенное уменьшение масштаба `scale(0.96–0.97)` + лёгкое затемнение/подсветка (`opacity: 0.75` для Plain), с пружинным возвратом `.snappy`.
+* **Shapes:** `Capsule` (`border-radius: 9999px` — standard in iOS 26+ and `Apple.com`) or `Continuous Rounded` (`14 pt` for full-width sheet CTAs).
+* **Control Sizes:** `Small` (`28-32 pt` height, e.g. `Get` pill), `Regular` (`36-40 pt`), `Large` (`50 pt` full-width primary CTA, `17 pt Semibold`).
+* **Pressed State:** Immediate subtle scale (`0.96`) + slight opacity shift (`0.75-0.88`) driven by `.snappy` spring.
 
 ---
 
-## 3. Системные контролы (`Controls`)
+## 3. Core Input & Selection Controls
 
-### Переключатель (`Toggle / Switch`)
-* **iOS размер:** строго **`51 × 31 pt`**, внутренний белый круг (`Thumb`) — **`27 × 27 pt`**, отступ бегунка от края `2 pt`.
-* **Цвета:** Выкл — `systemGray5` / `rgba(120,120,128,0.16)`; Вкл — **`#34C759`** (Light) / **`#30D158`** (Dark) (или цвет приложения в `Tinted` вариантах).
-* **Физика:** при удержании бегунок слегка вытягивается по горизонтали (`width: 27px → 33px`), прежде чем перескочить.
+### `Toggle / Switch` (iOS)
+* **Dimensions:** **`51 x 31 pt`** pill; white circular thumb **`27 x 27 pt`** (`2 pt` inset from track edge).
+* **Colors:** Off = `rgba(120,120,128,0.20)` / `Gray 5`; On = `#34C759` (Light) / `#30D158` (Dark).
+* **Micro-Interaction:** On press-and-hold, the thumb elongates slightly horizontally (`27pt -> 33pt`) before snapping across.
 
-### Сегментный переключатель (`Segmented Control`)
-* **Контейнер:** высота `32–36 pt`, фон `tertiarySystemFill`, внутренний отступ `2–3 pt`, радиус `8–9 pt` (или капсула в iOS 26).
-* **Активный ползунок:** белая (Light) или `#636366` (Dark) плашка с мягкой тенью `0 3px 8px rgba(0,0,0,0.12)`, скользящая по пружине `.snappy`.
-* **Правило:** от 2 до 5 коротких слов (без переноса строк!), **не** заменяй им `Tab Bar`.
+### `Segmented Control`
+* **Track:** `32-36 pt` height, `tertiarySystemFill`, `2-3 pt` inner padding, `9 pt` radius (or `Capsule` in iOS 26).
+* **Active Thumb:** Solid `#FFFFFF` (Light) / `#636366` (Dark) pill with soft shadow (`0 3px 8px rgba(0,0,0,0.12)`) gliding via `.snappy` spring.
+* **Rule:** 2-5 short single-word labels (never wrap text). Never use as a top-level `Tab Bar`.
 
-### Поле поиска (`Search Bar`)
-* **Форма:** высота `36 pt` (или `40–44 pt` на парящем острове), радиус `10 pt` (classic) или `9999px` (iOS 26), фон `tertiarySystemFill` / `Liquid Glass`.
-* **Внутри:** иконка лупы `15 pt` цвета `secondaryLabel` слева, текст `17 pt`, кнопка очистки `(×)` и/или диктовки справа. При фокусе справа плавно выезжает кнопка `Отмена`.
+### `Search Bar` + Scope Bar
+* **Dimensions:** `36 pt` inline (`40-44 pt` floating pill), `10-12 pt` radius (classic) or `9999px` (iOS 26), `tertiarySystemFill` or `Liquid Glass`.
+* **Contents:** Leading magnifying glass (`15 pt`, `secondaryLabel`), `17 pt` input, trailing clear `(x)` / dictation mic. On focus, `Cancel` slides in from trailing edge. Optional `Segmented Control` scope bar sits directly underneath (`All | Unread | Flagged`).
 
-### Слайдер (`Slider`)
-* **Трек:** тонкая полоса `4 pt` (или `6 pt` в современных плеерах, расширяющаяся при захвате пальцем!).
-* **Бегунок (`Thumb`):** белый круг `28 × 28 pt` с мягкой тенью (iOS) или парящая прозрачная капля в `Liquid Glass` (iOS 26); в `Apple Music` / `Control Center` бегунок вообще сливается с полосой заполнения без кругляшка.
+### `Text Fields` & `Pickers`
+* Use clean borderless rows inside `Inset Grouped` sections (iOS) or `1px` crisp rounded fields (`6-8 pt` radius, `22-28 pt` height) with system focus ring (`Tint` at `30%` opacity) on macOS.
+* Use inline compact `DatePicker` pills (`Apr 12, 2026` / `9:41 AM` tinted gray pills) that expand inline or in a popover rather than taking permanent screen height.
 
----
-
-## 4. `Bento`-карточки и информационные плитки (`Cards`)
-
-* **Радиусы:** `20–24 pt` на iOS, `24–28 px` на `Apple.com Web`.
-* **Внутренний отступ (`Padding`):** `16–20 pt` на мобильном, `28–36 px` на десктопе.
-* **Анатомия внутри карточки (сверху вниз):**
-  1. Надзаголовок / иконка (`12–13 pt Semibold`, акцентный цвет или `secondaryLabel`, например `ПУЛЬС` или `АККУМУЛЯТОР`).
-  2. Главный заголовок или цифра (`24–48 pt Bold`, `tabular-nums`).
-  3. Краткий поясняющий текст (`15–17 pt`, `secondaryLabel`, не более 2–3 строк).
-  4. Визуальный элемент / график / вложенный концентрический блок (`R_in = R_out - padding`).
+### `Progress & Activity Indicators`
+* **Determinate:** Linear `4 pt` capsule track filled with `Tint` (e.g., file upload), or circular ring (`Fitness`).
+* **Indeterminate:** Apple's 8- or 12-tick radial spinner (`UIActivityIndicatorView` / `ProgressView()`) — never generic bouncing neon dots.
 
 ---
 
-## 5. Мастерство `SF Symbols` (Иконки как часть шрифта)
+## 4. `Bento` Cards & Tiles
 
-В дизайне Apple иконка — это не случайная картинка из интернета, а **глиф, согласованный со шрифтом `SF Pro`**.
+* **Radii:** `20-24 pt` on iOS/iPadOS; `28 px` on `Apple.com Web`.
+* **Internal Padding:** `16-20 pt` mobile; `28-36 px` desktop/web.
+* **Anatomy (Top to Bottom):**
+  1. Kicker / SF Symbol (`12-13 pt Semibold`, uppercase or `Tint` color)
+  2. Hero Metric or Headline (`24-48 pt Bold`, `tabular-nums`)
+  3. Concise supporting line (`15-17 pt`, `secondaryLabel`, max 2-3 lines)
+  4. Visual chart / graphic / concentric inner pill (`R_inner = max(0, R_outer - padding)`).
 
-### 9 начертаний и 3 масштаба
-* `UltraLight`, `Thin`, `Light`, `Regular`, `Medium`, `Semibold`, `Bold`, `Heavy`, `Black`.
-* **Золотое правило:** толщина штриха иконки **всегда** равна весу текста рядом с ней (`17 pt Regular` текст + `Regular` иконка; `17 pt Semibold` кнопка + `Semibold` иконка).
-* **Масштабы (`Image Scale`):** `Small`, `Medium` (по умолчанию), `Large` (для кнопок тулбара без текста).
+---
 
-### 4 режима рендеринга (`Rendering Modes`)
-1. **Monochrome:** один цвет для всей иконки (кнопки, таббар, навигация).
-2. **Hierarchical:** один базовый цвет, где передний слой 100% яркости, а фоновые слои 40% и 20% (создаёт глубину без визуального шума).
-3. **Palette:** 2–3 явно заданных цвета по слоям (например, белый `+` внутри красного круга).
-4. **Multicolor:** фирменные реалистичные цвета Apple (солнце жёлтое, дождь голубой, сердце розовое) — идеально для `Weather`, `Health`, `Settings`.
+## 5. `SF Symbols` Mastery (Icons as Typography)
 
-### Живые анимации и SVG для веба
-* В нативном SwiftUI: `.symbolEffect(.bounce)`, `.pulse`, `.wiggle`, `.rotate`, `.breathe`, `.variableColor`, плюс `variableValue: 0.0...1.0` для Wi-Fi / батареи / громкости.
-* **Если верстаешь под Web (HTML/CSS/React):** используйте иконки со скруглёнными концами штрихов (`stroke-linecap="round"`, `stroke-linejoin="round"`) и толщиной обводки `1.75px–2px` для `20–24px` (аналог `Medium/Semibold` в SF Symbols), избегая острых углов и разных стилей (не мешай плоские и линейные иконки в одном ряду).
+In Apple's system, icons are **typographic glyphs** calibrated to `SF Pro` — never mismatched third-party illustrations or emojis.
+
+* **9 Optical Weights:** `UltraLight`, `Thin`, `Light`, `Regular`, `Medium`, `Semibold`, `Bold`, `Heavy`, `Black`. **Always match icon weight to adjacent text weight** (`17pt Regular` label -> `Regular` symbol; `17pt Semibold` button -> `Semibold` symbol).
+* **3 Scales:** `Small`, `Medium` (default), `Large` (toolbar icon-only buttons).
+* **4 Rendering Modes:**
+  1. **Monochrome:** Single uniform color (`Tab Bars`, `Nav Bars`, list trailing chevrons).
+  2. **Hierarchical:** One base color with automatic opacity layers (`100%`, `40%`, `20%`) for quiet depth.
+  3. **Palette:** 2-3 explicit custom colors per symbol layer.
+  4. **Multicolor:** Apple's semantic realistic colors (`Weather` sun/rain, `Health` heart, `Settings` badges).
+* **Dynamic Animations & Variable Value:** `.symbolEffect(.bounce)`, `.pulse`, `.wiggle`, `.rotate`, `.breathe`, `.variableColor`, plus `variableValue: 0.0...1.0` for signal/battery/volume meters.
+* **Web SVG Equivalence:** When building for the browser, use crisp monochrome SVGs with `stroke-linecap="round"`, `stroke-linejoin="round"`, and `stroke-width: 1.75` to `2.2` at `20-24px` (matching `Medium/Semibold` SF Symbols). Never mix sharp-cornered icons with rounded ones or drop emojis into `<button>` / `<nav>` chrome.

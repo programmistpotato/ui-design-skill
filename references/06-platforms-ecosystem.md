@@ -1,57 +1,72 @@
-# 06. Все 7 платформ экосистемы Apple (1:1 спецификации)
+# 06. All 7 Apple Platforms & Ecosystem Ergonomics (1:1 Specs)
 
-Дизайн Apple **единый по духу (`Liquid Glass`, `SF Pro`, `Concentricity`), но разный по эргономике**. Нельзя просто растянуть экран iPhone на Mac или ТВ. Ниже — точные правила под каждую платформу.
+Apple's design language stays **unified in spirit (`Liquid Glass`, `SF Pro`, `Concentricity`) yet tailored in ergonomics**. Never simply stretch an iPhone layout onto a Mac, Watch, TV, or Spatial canvas.
 
 ---
 
-## Сравнительная матрица всех платформ
+## Side-by-Side Platform Comparison Matrix
 
-| Платформа | Ввод и дистанция | Базовый `Body` / Мин. шрифт | Минимальный `Hit Target` | Главная навигация | Главная особенность расположения |
+| Platform | Input & Viewing Distance | Base `Body` / Min Size | Min Hit Target | Primary Navigation | Key Spatial Signature |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **iOS** | Палец одной рукой (30 см) | `17 pt` / `11 pt` | `44 × 44 pt` | Парящий `Tab Bar` снизу (3–5) + `Nav Stack` | Зона большого пальца снизу, `Dynamic Island`, `Sheet` |
-| **iPadOS** | Палец + Трекпад + Pencil (40 см) | `17 pt` / `11 pt` | `44 × 44 pt` | Сворачиваемый `Sidebar` ↔ Парящий верхний `Tab Bar` | 2–3 колонки, `Popover`, `Hover Magnetism` для курсора |
-| **macOS** | Мышь + Трекпад + Клавиатура (60 см) | `13 pt` / `10 pt` | Компактные (`24–32 pt`) | `Sidebar (200–260pt)` + `Unified Toolbar` + `Menu Bar` | Светофор `12pt` слева вверху, мультиокна, `Inspector` справа |
-| **watchOS** | Запястье, касание + `Digital Crown` | `16–17 pt` / `12 pt` | `44 × 44 pt` (на всю ширину) | Вертикальный скролл + `Smart Stack` + `Page Dots` | Тёмный фон с краёв, `Scene Padding` под изогнутый экран |
-| **tvOS** | Пульт Siri Remote, свайпы (3 метра) | `29 pt` / `23 pt` | Фокусные карточки с шагом `40–60 pt` | Верхняя плавающая полоса `Tab Bar` | Холст `1920×1080`, `Overscan` зона **`90pt` H / `60pt` V** |
-| **visionOS** | Взгляд + щипок пальцами (Пространство) | `17 pt` (Medium) / `12 pt` | **`60 × 60 pt`** | Боковой `Tab Bar` снаружи окна + `Ornaments` | Полупрозрачное стекло, подсветка при взгляде (`Gaze Hover`) |
-| **Apple.com Web** | Курсор / Скролл / Тач | `17 px` / `12 px` | `44 × 44 px` на мобайле | Липкий хедер `44px` + Локальная панель `52px` | `#F5F5F7` канвас, гигантский дисплей, `Bento Grid` |
+| **iOS** | Single thumb (~30 cm) | `17 pt` / `11 pt` | `44 x 44 pt` | Floating bottom `Tab Bar` (3-5) + `Nav Stack` | Thumb-zone actions, `Dynamic Island`, stacked `Sheets` |
+| **iPadOS** | Touch + Trackpad + Pencil (~40 cm) | `17 pt` / `11 pt` | `44 x 44 pt` | Morphing Top `Tab Bar` <-> Left `Sidebar` | `Compact/Regular` size classes, `Popover`, pointer magnetism |
+| **macOS** | Mouse + Trackpad + Keyboard (~60 cm) | `13 pt` / `10 pt` | Compact (`24-32 pt`) | `Sidebar (200-260pt)` + `Unified Toolbar` + `Menu Bar` | `12pt` traffic lights top-left, multi-window, trailing `Inspector` |
+| **watchOS** | Wrist tap + `Digital Crown` (~25 cm) | `16-17 pt` / `12 pt` | `44 x 44 pt` full-width | Vertical scroll + `Smart Stack` + `Page Dots` | Pure `#000000` bezel blend, `Scene Padding` for curved corners |
+| **tvOS** | Siri Remote swipe/click (~3 m) | `29 pt` / `23 pt` | Focus cards (`40-60 pt` gap) | Top floating `Tab Bar` | `1920x1080` canvas, **`90pt` H / `60pt` V** overscan safe zone |
+| **visionOS** | Eye gaze + finger pinch (Spatial) | `17 pt` (`Medium`) / `12 pt` | **`60 x 60 pt`** | External `Tab Bar` & bottom `Ornaments` | Frosted glass windows, gaze-hover glow, physical depth |
+| **Apple.com Web** | Mouse / Scroll / Touch | `17 px` / `12 px` | `44 x 44 px` touch | `44px` global + `52px` sticky frosted bar | `#F5F5F7` canvas, `-0.028em` display headlines, `Bento Grid` |
 
 ---
 
-## 1. iOS (iPhone) — Эргономика большого пальца
-* **Зона внимания vs Зона действия:** важные заголовки и визуал (`Large Title`, графики) живут **вверху**, а всё, на что часто нажимают (поиск в `Safari`, вкладки в `Tab Bar`, поле ввода в `Messages`, кнопка оплаты внизу `Sheet`) — **в нижней трети экрана**.
-* **Навигация жестами:** возврат назад — свайпом от левого края; закрытие модалки — свайпом вниз; обновление — pull-to-refresh с фирменным спиннером.
-* **Фон и отступы:** для списков всегда `#F2F2F7` / `#000000` (`Grouped`), для редакторов и лент — `#FFFFFF` / `#000000`.
+## 1. iOS (iPhone) — One-Handed Thumb Ergonomics
+* **Top for Seeing, Bottom for Acting:** Place `Large Title` and read-only charts near the top; anchor frequent interactive controls (`Safari` address bar, `Tab Bar`, `Messages` composer, `Sheet` primary CTA) in the lower third.
+* **Fluid Gestures:** Edge-swipe from leading edge pops navigation stack; swipe down dismisses sheets; pull-to-refresh triggers system activity spinner.
+* **Background Rule:** `#F2F2F7` / `#000000` (`Grouped`) for structured lists; `#FFFFFF` / `#000000` for editors and full-bleed feeds.
 
-## 2. iPadOS — Гибкость размера и мультизадачность
-* **Переход `Tab Bar ↔ Sidebar` (iPadOS 18–26):** вверху по центру парит компактная пилюля вкладок, а нажатие на кнопку боковой панели слева плавно превращает её в левый `Sidebar` (всё работает на одном компоненте!).
-* **Адаптация к `Stage Manager` и `Split View`:** приложение должно корректно сжиматься до ширины `Compact` (ширина iPhone) внутри окна iPad и автоматически перестраиваться в 2–3 колонки при `Regular` ширине.
-* **Курсор и Apple Pencil:** при наведении трекпадом кнопка слегка «притягивается» и подсвечивается мягким прямоугольником (`Hover Effect`).
+## 2. iPadOS — Adaptive Windows & Pointer Magnetism
+* **Morphing `Tab Bar <-> Sidebar` (iPadOS 18-26+):** A floating top-center capsule displays tabs; tapping the leading sidebar button smoothly morphs it into a full-height left `Sidebar`.
+* **`Stage Manager` & `Split View`:** Support seamless resizing down to `Compact` (iPhone width) and expansion to 2-3 columns (`Regular` width).
+* **Pointer & Apple Pencil:** Interactive icons subtly lift and snap under the cursor (`Hover Effect`); `Popovers` replace full-screen sheets for contextual tools.
 
-## 3. macOS — Продуктивность, плотность и клавиатура
-* **Заголовок и светофор (`Traffic Lights`):** кнопки закрыть (`#FF5F57`), свернуть (`#FEBC2E`), развернуть (`#28C840`) — ровно **`12 × 12 pt`** с шагом `8 pt`, в верхнем левом углу окна (отступ `~12–16 pt` от края). Над ними/рядом живёт `Unified Toolbar` высотой `~52 pt`.
-* **Никакого «мобильного воздуха» на Mac:** на Mac текст **`13 pt`**, строки таблиц плотнее (`24–32 pt`), таблицы с сортируемыми колонками, правая панель `Inspector` (`260–300 pt`), полная поддержка `Cmd+F`, `Cmd+N`, `Cmd+,` (Settings), `Cmd+K` и `Menu Bar` в верхней системной строке.
-* **Окна:** у каждого документа — своё окно; не блокируй весь экран модалками, используй `Sheets`, выезжающие из-под тулбара окна.
+## 3. macOS — Density, Precision & Keyboard-First
+```text
++-------------------------------------------------------------------+
+| (o)(o)(o)  [Sidebar]  [<][>]   Toolbar Pills    [Search (Cmd+F)] |  <- 52pt Unified Toolbar
++---------------+-----------------------------------+---------------+
+| Translucent   |                                   | Inspector     |
+| Sidebar       |  Dense 13pt Content Workspace     | (260-300pt)   |
+| (200-260pt)   |  Tables, Multi-Column, Shortcuts  | Contextual    |
++---------------+-----------------------------------+---------------+
+```
+* **Traffic Lights:** Close (`#FF5F57`), Minimize (`#FEBC2E`), Zoom (`#28C840`) — **`12 x 12 pt`** circles with **`8 pt` spacing**, inset `~12-16 pt` from top-left inside a `52 pt` `Unified Toolbar`.
+* **Desktop Information Density:** `13 pt` body text, compact `24-32 pt` table rows, sortable headers, trailing `Inspector`, full `Menu Bar`, and keyboard shortcuts (`Cmd+F`, `Cmd+N`, `Cmd+,`, `Cmd+K`).
+* **Multi-Window Freedom:** Let documents open in independent windows rather than locking users inside modal overlays.
 
-## 4. watchOS — Быстрый взгляд (`Glanceability`, 2–5 секунд)
-* **Фон всегда чёрный (`#000000`):** интерфейс плавно сливается с чёрной рамкой корпуса. Для карточек внутри — мягкий скруглённый тон (или полупрозрачный цветной градиент).
-* **Кнопки на всю ширину:** крупные скруглённые плашки (`Corner Radius 22–24 pt`), **не больше 1–2 действий на экране**.
-* **Изогнутые углы и `Digital Crown`:** текст никогда не упирается в скруглённые углы (используй системный `Scene Padding`); длинные списки прокручиваются с легким масштабированием/прилипанием по центру при вращении колёсика.
-* **Smart Stack:** вертикальный стек виджетов снизу циферблата, который подсовывает нужное по времени/геопозиции.
+## 4. watchOS — 2-Second Glanceability
+* **Always `#000000` Edge:** Interface melts seamlessly into the physical watch bezel; cards use soft rounded fills (`22-24 pt` radius).
+* **1-2 Actions Max:** Full-width pill buttons; `Scene Padding` keeps text safe from curved corners; `Digital Crown` drives detented vertical scrolling and `Smart Stack` widgets.
 
-## 5. tvOS — Дизайн для гостиной (10-foot UI)
-* **Охранная зона (`Overscan Safe Zone`):** базовый холст **`1920 × 1080`**, но все интерактивные элементы и текст обязаны лежать с отступом **`90 pt` слева/справа** и **`60 pt` сверху/снизу** (фоновые обложки выходят до самого края).
-* **Focus Engine:** на ТВ нет курсора — пользователь всегда видит, **что в фокусе**. Элемент в фокусе увеличивается (`scale ~1.06–1.10`), поднимается с мягкой тенью, а по обложке при движении пальца по пульту пробегает лёгкий блик и 3D-параллакс слоёв.
-* **Минимум текста:** крупные постеры, максимум 1–2 строки подписи; сложный ввод текста заменяется подсказкой продолжить на iPhone.
+## 5. tvOS — 10-Foot Living Room Canvas
+* **Overscan Safe Zone:** Design on **`1920 x 1080`**, keeping all interactive cards, titles, and buttons inset **`90 pt` horizontally** and **`60 pt` vertically** (poster art can bleed edge-to-edge).
+* **Focus Engine:** No cursor exists — the currently focused item scales up (`~1.06-1.10`), casts a soft elevated shadow, and reveals specular tilt parallax as the user scrubs the Siri Remote.
 
-## 6. visionOS — Пространственные окна и орнаменты
-* **Окна из стекла (`.glassBackgroundEffect()`):** тёмного или светлого фона нет — окно само по себе матовое стекло, адаптирующееся под освещение реальной комнаты пользователя.
-* **Орнаменты (`Ornaments`):** главные панели инструментов и таббар не занимают место внутри окна, а **парят снаружи** (слева или снизу с зазором `~20 pt` от границы окна).
-* **Взгляд и щипок (`Eye + Hand`):** минимальный таргет **`60 × 60 pt`**, между кнопками — зазор от `12–16 pt`, чтобы взгляд не перескакивал на соседа. При наведении глаз на элемент срабатывает мягкое свечение (`Hover Highlight`), которое даёт уверенность перед щипком пальцами.
+## 6. visionOS — Spatial Windows & Detached Ornaments
+```text
+   [Lib]          +---------------------------------------+
+   [3D ] <-20pt-> |  Frosted Spatial Glass Window         |
+   [Env]          |  17pt Medium body · 60pt hit targets  |
+   [Set]          |  Gaze hover glow on every control     |
+                  +---------------------------------------+
+                             ^ 20pt gap
+                     [  |<   |>   >|  |  Share  |  Info  ]   <- Bottom Ornament
+                             ---- (Window Grab Bar) ----
+```
+* **Adaptive Glass Windows (`.glassBackgroundEffect()`):** Windows sample real-world room light rather than using flat white/black fills.
+* **Detached `Ornaments`:** Float tab bars (`60x60pt` circular buttons) and media toolbars **`~20 pt` outside** the window edge so content stays unobstructed.
+* **Gaze + Pinch Ergonomics:** `60 x 60 pt` minimum hit targets with `12-16 pt` gaps and automatic hover highlight on eye gaze before pinch.
 
-## 7. Apple.com Web — Эталон продуктового сторителлинга
-1. **Глобальная шапка (`44 px`) + локальная липкая панель продукта (`52 px`):** полупрозрачный `backdrop-filter: blur(20px)`, справа синяя пилюля **`Купить` (`#0071E3`)**.
-2. **Ритм секций:** чередование светлых секций **`#F5F5F7`** (с белыми карточками `#FFFFFF`) и драматических **Pro-секций `#000000`** (с карточками `#161617`).
-3. **Типографика:** короткие рублёные заголовки (3–6 слов) с трекингом `-0.025em`, акцентные фразы в цвете или градиенте, пояснительный абзац шириной `550–680 px` в спокойном сером `#6E6E73` / `#86868B`.
-4. **Асимметричный `Bento Grid`:** сетка `max-width: 1060px` (`gap: 20–24px`), плитки `2×1`, `1×1`, `1×2` с радиусом `28px`, крупными цифрами (`64–96px`), графикой внутри и концентрическими пилюлями.
-5. **Кнопки действий:** основная синяя пилюля `#0071E3` (`Купить`) + текстовая ссылка с шевроном (`Подробнее ›`) без рамки.
+## 7. Apple.com Web — Editorial Storytelling & Bento Architecture
+1. **Sticky Chrome:** `44 px` translucent global header + `52 px` sticky frosted local product bar with trailing `#0071E3` `Buy` pill.
+2. **Light / Pro Dark Cadence:** Alternate `#F5F5F7` canvas sections (`#FFFFFF` cards, `#1D1D1F` ink) with dramatic `#000000` Pro hardware sections (`#161617` cards, `#F5F5F7` ink).
+3. **Typography:** Short, punchy display headlines (`56-80 px`, `-0.028em`) paired with `550-680 px` constrained muted prose (`#6E6E73` / `#86868B`).
+4. **Asymmetric `Bento Grid`:** `max-width: 1060px`, `20-24px` gutters, `28px` tile radii, `tabular-nums` oversized stats, and `Buy` pill + `Learn more >` text link pairs.

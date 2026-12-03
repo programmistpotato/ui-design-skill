@@ -1,64 +1,73 @@
-# 08. Чеклист приёмки 1:1 и карта быстрых исправлений (25 пунктов)
+# 08. 30-Point 1:1 Apple Quality Audit & Anti-Slop Fixes
 
-Используй этот чеклист перед тем, как отдать готовый интерфейс пользователю. Каждый пункт оценивается строго: **Да (1 балл)** или **Нет (0 баллов)**.
-
----
-
-## Блок 1. Иерархия и расположение (5 баллов)
-- [ ] **1. Контент главный (`Content-First`):** интерфейс не спорит с контентом; нет декоративных рамок, лишних градиентов и шума.
-- [ ] **2. Чёткие слои (`Chrome vs Content`):** навигация и тулбары парят над скроллящимся канвасом; соблюдены `Safe Area`.
-- [ ] **3. Правильный архетип навигации:** не больше 3–5 вкладок в `Tab Bar` на iPhone; `Sidebar` (200–260pt) на Mac/iPad; на глубоких экранах есть `< Назад`.
-- [ ] **4. Безошибочный `Large Title` / Заголовок:** корневые экраны начинаются с крупного заголовка (`34pt`), который при скролле сворачивается в центр (`17pt`).
-- [ ] **5. Эргономичные зоны нажатия:** все кнопки, ссылки, ячейки и иконки имеют кликабельную зону не меньше `44×44 pt` (`60×60 pt` на visionOS).
-
-## Блок 2. Типографика и тексты (5 баллов)
-- [ ] **6. Правильное семейство шрифтов:** подключён стек `SF Pro` (`-apple-system`, `BlinkMacSystemFont`) + сглаживание `-webkit-font-smoothing: antialiased`.
-- [ ] **7. Точный трекинг и интерлиньяж:** заголовки `>= 20pt` имеют плотный трекинг (`-0.015em` … `-0.025em`), мелкий текст `<= 13pt` — нейтральный/широкий.
-- [ ] **8. Числовая дисциплина (`tabular-nums`):** все таймеры, цены, счётчики, проценты и колонки цифр выровнены моноширинно (`font-variant-numeric: tabular-nums`).
-- [ ] **9. Нет микро-текста:** на iOS нет текста меньше `11pt` (на macOS — меньше `10pt`, в вебе — меньше `12px`).
-- [ ] **10. Лаконичный тон (`Copywriting`):** короткие заголовки (1–4 слова), понятные глаголы на кнопках (`Сохранить`, `Продолжить`, `Удалить`), нет канцелярита.
-
-## Блок 3. Цвет, Dark Mode и `Liquid Glass` (5 баллов)
-- [ ] **11. Правило одного акцента:** 90% интерфейса нейтральны, а 1 выбранный `Tint Color` чётко обозначает кликабельность и активное состояние.
-- [ ] **12. Нет чистого `#000` текста на светлом вебе:** основной текст на `Apple.com`-стиле — `#1D1D1F`, фон — `#F5F5F7` + белые карточки `#FFFFFF`.
-- [ ] **13. Честная Тёмная тема (`Dark Mode`):** глубина строится осветлением слоёв (`#000000` → `#1C1C1E` → `#2C2C2E`), а не чёрными тенями; оттенки акцентов адаптированы (`#007AFF` → `#0A84FF`).
-- [ ] **14. Дисциплина `Liquid Glass`:** размытое стекло применено **только** к парящим барам, пилюлям и контролам (НИКОГДА не к строкам списков и карточкам статей; НИКОГДА стекло поверх стекла).
-- [ ] **15. Safari-совместимость стекла и контраст:** указаны оба `-webkit-backdrop-filter` и `backdrop-filter`, текст поверх стекла имеет контраст $\ge 4.5:1$ (`Smart Diffusion`).
-
-## Блок 4. Компоненты и концентричность (5 баллов)
-- [ ] **16. Математическая концентричность:** вложенные элементы повторяют радиус родителя по формуле $R_{\text{inner}} = R_{\text{outer}} - \text{padding}$.
-- [ ] **17. Правильные разделители (`Hairline`):** `0.5pt` линии в списках начинаются под текстом (`60pt` слева при наличии `29×29` иконки), а не от края экрана, и отсутствуют у последней строки.
-- [ ] **18. Единая иерархия кнопок:** только одна `Filled` кнопка главного действия на экран; остальные — `Tinted`, `Gray`, `Plain` или `Glass`.
-- [ ] **19. Согласованные иконки:** стиль и толщина штриха иконок (`SF Symbols` или round-stroke SVG) совпадают с весом соседнего текста.
-- [ ] **20. Точные системные мелочи:** `Switch` `51×31pt`, `Sheet Grabber` `36×5pt`, `Traffic Lights` на Mac `12pt` с шагом `8pt` в левом верхнем углу.
-
-## Блок 5. Физика, состояния и доступность (5 баллов)
-- [ ] **21. Пружинная физика вместо `linear`:** все переходы используют spring-пресеты (`.smooth`, `.snappy`, `.bouncy`) или их CSS-кривые без роботоподобных линейных таймингов.
-- [ ] **22. Полные интерактивные состояния:** у каждой кнопки/строки/поля есть `hover` (десктоп), `active/pressed` (`scale(0.96–0.98)`), `focus-visible` и `disabled`.
-- [ ] **23. Мягкие тени (Light) и тонкие грани (Dark):** в светлой теме тени деликатны (`alpha <= 0.14`), в тёмной — окантовка `rgba(255,255,255,0.08)`.
-- [ ] **24. `prefers-reduced-motion`:** при включённой настройке пользователя пространственные сдвиги и зум заменяются плавным `opacity`.
-- [ ] **25. `prefers-reduced-transparency`:** при отключении прозрачности `Liquid Glass` корректно переключается на плотную контрастную подложку.
+Score every screen or prototype before shipping. Each check is binary: **Pass (`1`)** or **Fail (`0`)**.
 
 ---
 
-## Итоговая оценка
-* **23–25 баллов:** Эталонный уровень Apple (`1:1 Native Feel`).
-* **18–22 балла:** Хорошо, но не хватает полировки микро-деталей (проверь разделители, радиусы, тени и трекинг).
-* **< 18 баллов:** Интерфейс выглядит как сторонний шаблон — пересмотри архитектуру расположения (`03-layout-and-navigation.md`) и палитру (`02-foundations-tokens.md`).
+## Block 1: Hierarchy & Spatial Placement (5 pts)
+- [ ] **1. Content-First:** Interface stays quiet; zero decorative borders, noisy patterns, or competing chrome.
+- [ ] **2. Chrome vs. Content Separation:** Navigation bars and toolbars float cleanly above scrollable content inside `Safe Area` bounds.
+- [ ] **3. Right Navigation Archetype:** Max 3-5 bottom tabs on iPhone; `Sidebar (200-260pt)` on Mac/iPad; clear `< Back` on drill-down views.
+- [ ] **4. `Large Title` -> `Inline` Collapse:** Root screens lead with `34pt Bold` titles that collapse cleanly into `17pt Semibold` center titles on scroll.
+- [ ] **5. Ergonomic Hit Targets:** Every interactive control meets `44 x 44 pt` minimum (`60 x 60 pt` on visionOS).
+
+## Block 2: Typography & Numbers (5 pts)
+- [ ] **6. Apple Font Stack & Smoothing:** Uses `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text"` + `-webkit-font-smoothing: antialiased`.
+- [ ] **7. Optical Tracking & Leading:** Display titles (`>= 20pt`) use tight negative tracking (`-0.015em` to `-0.025em`); captions use neutral/positive tracking.
+- [ ] **8. Numeric Stability (`tabular-nums`):** All counters, timers, prices, and table columns enable `font-variant-numeric: tabular-nums` / `.monospacedDigit()`.
+- [ ] **9. Minimum Size Floor:** Nothing below `11pt` on iOS (`10pt` on macOS, `12px` on Web).
+- [ ] **10. Consistent Icon Weight:** `SF Symbols` or round-stroke SVG icons match adjacent font weight (`stroke-linecap="round"`).
+
+## Block 3: Color, Dark Mode & `Liquid Glass` (5 pts)
+- [ ] **11. Single Key Accent:** 90%+ of the screen is neutral; one `Tint Color` signals interactivity and selection.
+- [ ] **12. No Pure `#000` Web Body Text:** Light web UI uses `#1D1D1F` ink on `#F5F5F7` canvas with `#FFFFFF` cards.
+- [ ] **13. True Dark Mode Elevation:** Depth shifts brighter (`#000000` -> `#1C1C1E` -> `#2C2C2E`) with `1px rgba(255,255,255,0.08)` borders and dark-tuned accents (`#0A84FF`).
+- [ ] **14. `Liquid Glass` Chrome-Only Discipline:** Blur/glass is applied **only** to floating bars, pills, sidebars, and ornaments — **never** to list rows or content cards, and never glass-on-glass.
+- [ ] **15. Safari Glass Prefix & Contrast:** Every `backdrop-filter` is paired with `-webkit-backdrop-filter` and meets $\ge 4.5:1$ contrast (`Smart Diffusion`).
+
+## Block 4: Components & Concentricity (5 pts)
+- [ ] **16. Concentric Corner Math:** Nested elements obey $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{padding})$.
+- [ ] **17. Exact List Hairlines:** `0.5pt` separators inset `60pt` from left (aligned with text, not icon) and omitted after the last row.
+- [ ] **18. Button Weight Hierarchy:** At most one `Filled` CTA per screen; secondary actions use `Tinted`, `Gray`, `Plain`, or `Glass`.
+- [ ] **19. Authentic Micro-Specs:** `Switch` is `51x31pt`, `Sheet Grabber` is `36x5pt`, macOS `Traffic Lights` are `12pt` circles with `8pt` gap top-left.
+- [ ] **20. Zero Emoji UI Icons:** All navigation, toolbar, and settings badges use `SF Symbols` or crisp vector SVGs — never raw emojis.
+
+## Block 5: Motion & Accessibility (5 pts)
+- [ ] **21. Spring Physics Only:** All interactive UI transitions use `.smooth`, `.snappy`, or `.bouncy` curves — zero `linear` transitions.
+- [ ] **22. Complete Interactive States:** Every control defines `hover` (pointer), `active` (`scale ~0.96`), `focus-visible`, and `disabled`.
+- [ ] **23. Soft Layered Shadows:** Light mode uses subtle ambient + contact shadows (`alpha <= 0.18`); zero heavy dark blurs.
+- [ ] **24. `prefers-reduced-motion`:** Zoom, parallax, and spring motion degrade to subtle `0.2s` opacity fades.
+- [ ] **25. `prefers-reduced-transparency`:** All `Liquid Glass` surfaces fall back cleanly to opaque high-contrast backgrounds.
+
+## Block 6: UX Copy & Edge States (5 pts)
+- [ ] **26. Calm, Direct Apple Copy:** 1-4 word titles, imperative verb CTAs (`Save`, `Continue`, `Delete`), zero hype or exclamation spam.
+- [ ] **27. Specific Destructive Alerts:** Alerts name the exact object and action (`"Delete Note?"` -> `Cancel` / `Delete`), never `"Are you sure? Yes/No"`.
+- [ ] **28. Designed Empty States:** Empty views follow `ContentUnavailableView` (`48pt` hierarchical icon + `Title 2` + concise explanation + 1 action).
+- [ ] **29. Proper Capitalization:** Title Case for nav titles/buttons/headers; Sentence case for descriptions, footers, and alert bodies.
+- [ ] **30. Automated CLI Audit:** `python3 scripts/audit_apple_design.py <target> --strict` exits `0` with zero `FAIL` findings.
 
 ---
 
-## Карта быстрых исправлений (Топ-10 ошибок ИИ)
+## Scoring Guide
+* **28–30 pts:** 1:1 Native Apple Craftsmanship.
+* **22–27 pts:** Strong foundation — polish concentric radii, separator insets, or copy.
+* **< 22 pts:** Generic template feel — revisit [03-layout-and-navigation.md](./03-layout-and-navigation.md) and [02-foundations-tokens.md](./02-foundations-tokens.md).
 
-| Симптом «не похоже на Apple» | Как починить за 30 секунд |
+---
+
+## Top 12 AI Anti-Slop Quick Fixes
+
+| Generic AI Symptom | 30-Second 1:1 Apple Fix |
 | :--- | :--- |
-| Всё выглядит «мыльным» и тяжёлым | Убери `backdrop-filter` со всех карточек и строк; оставь стекло только на парящем таббаре и навбаре |
-| Карточки выглядят грязно на светлом фоне | Поставь фон страницы `#F5F5F7` (веб) или `#F2F2F7` (iOS), а карточки сделай чисто белыми `#FFFFFF` с тенью `alpha <= 0.08` |
-| Тёмная тема выглядит «плоской» и сливается | Разведи уровни по шкале `#000000` (фон) → `#1C1C1E` (карточка) → `#2C2C2E` (вложенный блок) + `1px rgba(255,255,255,0.08)` |
-| Внутренние кнопки странно торчат в углах карточек | Примени формулу $R_{\text{inner}} = R_{\text{outer}} - \text{padding}$ |
-| Заголовки выглядят дёшево | Поставь `-apple-system`, `font-weight: 700` и отрицательный `letter-spacing: -0.025em` |
-| Цифры в таймере или таблице дрожат | Добавь `font-variant-numeric: tabular-nums` |
-| Полосы-разделители в списке режут глаз | Сделай `height: 1px` (или `0.5px`) с `rgba(60,60,67,0.18)` и `margin-left: 60px` (под началом текста) |
-| Модалка выглядит как поп-ап из 2015 года | Добавь сверху `Grabber` (`36×5px`), скругление сверху `24–38px`, а задний экран сожми до `scale(0.94)` |
-| Переходы кажутся «резиновыми» или дёргаными | Переключи с `linear`/`ease-in-out` на `--ease-apple-snappy` (`cubic-bezier(0.2, 0.8, 0.2, 1)`) |
-| В Safari пропало размытие стекла | Продублируй `-webkit-backdrop-filter` перед `backdrop-filter` |
+| Screen looks muddy / over-blurred | Remove `backdrop-filter` from all cards and rows; keep glass strictly on floating bars and pills |
+| Cards blend into white background | Set page canvas to `#F5F5F7` (Web) or `#F2F2F7` (iOS) and cards to `#FFFFFF` with `alpha <= 0.06` shadow |
+| Dark mode looks flat and unreadable | Separate surfaces `#000000` -> `#1C1C1E` -> `#2C2C2E` + `1px rgba(255,255,255,0.08)` border |
+| Inner buttons look awkward in card corners | Apply `R_inner = max(0, R_outer - padding)` |
+| Headings look generic | Switch to `-apple-system`, `font-weight: 700`, `letter-spacing: -0.025em` |
+| Timers/counters jitter horizontally | Add `font-variant-numeric: tabular-nums` |
+| List dividers cut across icons | Set `left: 60px` on `0.5px` hairline and hide `:last-child` divider |
+| Modal looks like a generic popup | Add top `36x5px` grabber, `38px` top radius, and `scale(0.92)` on root view behind it |
+| UI uses emojis inside buttons/tabs | Replace with `SF Symbols` or uniform `stroke-linecap="round"` monochrome SVGs |
+| Glass blur vanishes in Safari | Prefix every `backdrop-filter` with `-webkit-backdrop-filter` |
+| Transitions feel robotic | Replace `linear` / `ease-in-out` with `--ease-apple-snappy` (`cubic-bezier(0.2, 0.8, 0.2, 1.0)`) |
+| Alerts say `"Are you sure? Yes / No"` | Rename to `"Delete [Item]?"` with `Cancel` and destructive red `Delete` |

@@ -1,95 +1,99 @@
 # Apple Design Skill (`apple-design`)
 
-Полный, интуитивно понятный и актуальный скилл для ИИ-агентов (Antigravity, Claude Code, Cursor и др.), который учит проектировать, верстать и проверять интерфейсы **1 в 1 как нативные приложения Apple и сайт Apple.com** — с учётом классических принципов HIG и новейшей архитектуры **`Liquid Glass` (WWDC 2025–2026)**.
+A complete, structured, production-ready **AI Agent Skill** for designing, engineering, and auditing user interfaces **1:1 with native Apple apps and Apple.com** — covering classic Human Interface Guidelines (`Clarity`, `Deference`, `Depth`), **`Liquid Glass` (WWDC 2025-2026)**, all **7 Apple platforms**, **26 first-party app blueprints**, UX writing, drop-in tokens (CSS, Tailwind v4, JSON, SwiftUI), **4 live offline HTML blueprints**, and a zero-dependency CLI auditor.
 
 ---
 
-## Что внутри
+## What's Inside
 
-* **Все принципы Apple HIG (1984–2026):** `Clarity`, `Deference`, `Depth` + `Hierarchy`, `Harmony`, `Consistency` + правила `Liquid Glass`, `Smart Diffusion` и `Black Glass` (WWDC 2026).
-* **Точные токены 1:1:** все 12 системных цветов и 6 серых оттенков для Light/Dark, семантические поверхности, шкала `SF Pro` для всех ОС, формула концентричности $R_{\text{inner}} = R_{\text{outer}} - \text{padding}$ и `Apple.com` палитра.
-* **Все 7 платформ экосистемы:** `iOS`, `iPadOS`, `macOS`, `watchOS`, `tvOS`, `visionOS` и `Apple.com Web`.
-* **Полный каталог 24 дизайнов Apple 1:1:** `Settings`, `Finder`, `Files`, `Notes`, `Mail`, `Reminders`, `Calendar`, `Freeform`, `Journal`, `App Store`, `Music`, `Photos`, `Podcasts`, `TV/Books`, `Weather`, `Maps`, `Safari`, `Clock/Calculator`, `Voice Memos`, `Health`, `Fitness`, `Wallet`, `Messages/FaceTime`, `iWork/Pro Apps`, `Dynamic Island`, `Control Center`, `Widgets`, `Spotlight`.
-* **Готовые ассеты для копирования:** CSS-переменные (`resources/apple-tokens.css`), JSON-токены (`resources/apple-tokens.json`) и `SwiftUI` стартер (`resources/swiftui-starter.swift`).
-* **3 живых интерактивных 1:1 эталона в браузере:** iOS с коллапсом `Large Title`, парящим `Liquid Glass Tab Bar` и `Modal Sheet`; macOS 3-колоночный `Split View` со «светофором»; и лендинг `Apple.com Bento`.
-* **Автоматический Python-аудитор (`scripts/audit_apple_design.py`):** проверяет HTML/CSS/JS/Swift на соответствие стандартам Apple за секунду.
+* **Core Principles & Evolution (`1984-2026`):** Classic HIG + Dieter Rams alignment + unified `Liquid Glass` (`Smart Diffusion`, `Continuous Transparency`, `Black Glass`, `Icon Composer`).
+* **Exact Design Tokens (`1:1`):** All 12 System Colors & 6 Grays (Light/Dark + Elevated Dark), `SF Pro` / `SF Pro Rounded` / `SF Mono` / `New York` scales across every OS, concentric radius formula $R_{\text{inner}} = \max(0,\ R_{\text{outer}} - \text{padding})$, and `Apple.com` Web tokens.
+* **All 7 Apple Platforms:** `iOS`, `iPadOS`, `macOS`, `watchOS`, `tvOS`, `visionOS`, and `Apple.com Web`.
+* **26 Apple First-Party App & Surface Teardowns:** `Settings`, `Finder`, `Files`, `Notes`, `Mail`, `Reminders`, `Calendar`, `Freeform`, `Journal`, `App Store`, `Music`, `Photos`, `Podcasts`, `Apple TV`, `Books & News`, `Weather`, `Maps`, `Safari`, `Clock & Calculator`, `Voice Memos`, `Health`, `Fitness`, `Wallet`, `Messages`, `Phone & FaceTime`, `iWork / Pro Apps`, `Dynamic Island`, `Control Center`, `Widgets / StandBy`, and `Spotlight`.
+* **UX Writing & Implementation Recipes:** Apple Voice & Tone, `ContentUnavailableView` empty states, destructive alert anatomy, Welcome Onboarding sheets, and copy-paste HTML/CSS/Tailwind v4/SwiftUI patterns.
+* **4 Live Interactive 1:1 HTML Blueprints:** Self-contained offline demos for **iOS**, **macOS**, **Apple.com Bento**, and **visionOS**.
+* **Automated CLI Auditor (`scripts/audit_apple_design.py`):** Checks `.html`, `.css`, `.jsx`, `.tsx`, and `.swift` files with `--strict` and `--json` flags.
 
 ---
 
-## Быстрый старт (Установка за 10 секунд)
+## 10-Second Installation
 
-Корень репозитория содержит `SKILL.md` напрямую, поэтому скилл устанавливается одним `git clone` без лишней вложенности:
+`SKILL.md` sits directly at the repository root so cloning installs the skill cleanly with zero extra nesting:
 
-### Для Antigravity (в проект или глобально)
+### Antigravity
 ```bash
-# В текущий проект:
+# Project-local skill:
 git clone https://github.com/educationhome/Apple-Design-Skill.git .agents/skills/apple-design
 
-# Или глобально для всех проектов на машине:
+# Global skill (available across all projects):
 git clone https://github.com/educationhome/Apple-Design-Skill.git ~/.gemini/config/skills/apple-design
 ```
 
-### Для Claude Code / Cursor
+### Claude Code / Cursor / Codex
 ```bash
-# Claude Code (проект):
+# Claude Code:
 git clone https://github.com/educationhome/Apple-Design-Skill.git .claude/skills/apple-design
 
-# Cursor (проект):
+# Cursor:
 git clone https://github.com/educationhome/Apple-Design-Skill.git .cursor/skills/apple-design
 ```
 
 ---
 
-## Структура репозитория
+## Repository Structure
 
 ```text
 Apple-Design-Skill/
-├── SKILL.md                             # Главная точка входа скилла (алгоритм + шпаргалка)
-├── README.md                            # Документация и быстрая установка
+├── SKILL.md                                  # Core agent entry point (Design Contract, Workflow, 12 Sacred Numbers)
+├── README.md                                 # Overview & installation
 ├── references/
-│   ├── 01-principles-and-evolution.md   # Философия Apple (1984–2026) и правила Liquid Glass
-│   ├── 02-foundations-tokens.md         # Цвета (Light/Dark), SF Pro, сетка, концентричность
-│   ├── 03-layout-and-navigation.md      # Safe Area, Navigation Bar, Tab Bar, Split View, Sheets
-│   ├── 04-components-1to1.md            # Settings-строки, кнопки, тумблеры, Bento, SF Symbols
-│   ├── 05-motion-haptics-sound.md       # Пружинная физика, переходы, Taptic Engine, A11y
-│   ├── 06-platforms-ecosystem.md        # iOS, iPadOS, macOS, watchOS, tvOS, visionOS, Web
-│   ├── 07-apple-apps-catalog.md         # Разбор 24 приложений и системных поверхностей 1:1
-│   └── 08-audit-checklist.md            # Чеклист приёмки из 25 пунктов + быстрые фиксы
+│   ├── 01-principles-and-evolution.md        # Apple HIG (1984-2026), Dieter Rams, & Liquid Glass laws
+│   ├── 02-foundations-tokens.md              # Colors (Light/Dark), SF Pro scales, concentricity & materials
+│   ├── 03-layout-and-navigation.md           # Safe Area, Large Title collapse, Tab Bar, Split View, Modality
+│   ├── 04-components-1to1.md                 # Inset Grouped lists, 5 button styles, controls, SF Symbols
+│   ├── 05-motion-haptics-sound.md            # Spring physics (.smooth/.snappy/.bouncy), haptics & accessibility
+│   ├── 06-platforms-ecosystem.md             # iOS, iPadOS, macOS, watchOS, tvOS, visionOS & Web specs
+│   ├── 07-apple-apps-catalog.md              # 1:1 anatomy of 26 Apple first-party apps & system surfaces
+│   ├── 08-audit-checklist.md                 # 30-point pass/fail gate & top-12 AI anti-slop fixes
+│   ├── 09-ux-writing-empty-states.md         # Apple microcopy, alerts, ContentUnavailableView & onboarding
+│   └── 10-implementation-recipes.md          # Copy-paste HTML/CSS/Tailwind v4 & SwiftUI recipes
 ├── resources/
-│   ├── apple-tokens.css                 # Готовые CSS-токены + Liquid Glass + Dark Mode
-│   ├── apple-tokens.json                # JSON-токены для Tailwind / Figma / React Native
-│   └── swiftui-starter.swift            # Современный эталон SwiftUI (iOS/macOS 26+)
+│   ├── apple-tokens.css                      # Drop-in CSS variables, Light/Dark/High-Contrast & Liquid Glass
+│   ├── apple-tailwind.css                    # Tailwind CSS v4 @theme & @utility Liquid Glass classes
+│   ├── apple-tokens.json                     # Multi-platform JSON design tokens
+│   └── swiftui-starter.swift                 # Modern SwiftUI starter (TabView, SplitView, WelcomeSheet)
 ├── examples/
-│   ├── ios-app-blueprint.html           # Живой iOS 1:1 прототип (Settings + Bento + Music + Sheet)
-│   ├── macos-app-blueprint.html         # Живое 3-колоночное окно macOS со «светофором»
-│   └── apple-web-bento.html             # Живой лендинг в стиле Apple.com с Bento-сеткой
+│   ├── ios-app-blueprint.html                # Live iOS 1:1 prototype (Settings + Rings Bento + Music + Welcome Sheet)
+│   ├── macos-app-blueprint.html              # Live macOS 3-column window (Traffic Lights, Sidebar, Inspector)
+│   ├── apple-web-bento.html                  # Live Apple.com landing page with Bento Grid & sticky glass bar
+│   └── visionos-window-blueprint.html        # Live visionOS spatial glass window with detached Ornaments
 └── scripts/
-    └── audit_apple_design.py            # Авто-аудитор кода по правилам Apple HIG
+    └── audit_apple_design.py                 # Zero-dependency Python auditor (--strict, --json)
 ```
 
 ---
 
-## Как пользоваться с ИИ-агентом (примеры запросов)
+## Quick Usage
 
-* *«Используй скилл `apple-design` и сверстай экран настроек профиля 1 в 1 как `Settings` на iOS с тёмной темой и `Inset Grouped` списками».*
-* *«Спроектируй веб-приложение в стиле `macOS Notes / Finder` по гайдам `apple-design`: полупрозрачный сайдбар, `Unified Toolbar`, `13pt` типографика и инспектор справа».*
-* *«Сделай продуктовый лендинг с `Bento`-сеткой и липкой стеклянной шапкой 1 в 1 как на `Apple.com`».*
-* *«Проверь мои CSS/HTML файлы через `scripts/audit_apple_design.py` и чеклист `08-audit-checklist.md`, исправь всё, что выбивается из стиля Apple».*
-
----
-
-## Проверка живых 1:1 примеров и запуск аудита
-
-Открой любой HTML-эталон прямо в браузере (работают полностью оффлайн без сторонних CDN):
-
+### Open the Live 1:1 Blueprints (Offline)
 ```bash
 open examples/ios-app-blueprint.html
 open examples/macos-app-blueprint.html
 open examples/apple-web-bento.html
+open examples/visionos-window-blueprint.html
 ```
 
-Запусти автоматический аудит на своём проекте или на встроенных примерах:
-
+### Run the Automated Design Auditor
 ```bash
-python3 scripts/audit_apple_design.py examples/ resources/apple-tokens.css
+# Human-readable audit report
+python3 scripts/audit_apple_design.py examples/ resources/apple-tokens.css resources/apple-tailwind.css resources/swiftui-starter.swift --strict
+
+# Machine-readable JSON output for CI
+python3 scripts/audit_apple_design.py examples/ios-app-blueprint.html --json
 ```
+
+### Example AI Prompts
+* *"Use the `apple-design` skill to build a Settings & Account screen 1:1 with iOS, including Inset Grouped lists, 29x29 icon badges, 60pt separator insets, and Dark Mode."*
+* *"Design a desktop knowledge base modeled after macOS Notes and Finder with a 220pt translucent sidebar, 52pt unified toolbar, 13pt typography, and a collapsible trailing inspector."*
+* *"Create a product launch page 1:1 with Apple.com using `#F5F5F7`, `#1D1D1F`, tight `-0.028em` display headers, a sticky frosted bar, and a 28px-radius Bento grid."*
+* *"Audit my `src/` folder with `scripts/audit_apple_design.py` and `references/08-audit-checklist.md`, and fix every non-Apple pattern."*

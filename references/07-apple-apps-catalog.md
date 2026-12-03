@@ -1,188 +1,186 @@
-# 07. Полный каталог дизайнов Apple (24 приложения и системных поверхности 1:1)
+# 07. Complete Catalog of 26 Apple Designs (1:1 Blueprints)
 
-Здесь разобраны **все знаковые приложения и системные экраны Apple**. Когда строишь новый продукт, найди самый близкий аналог и перенеси его архитектуру 1 в 1.
+A comprehensive teardown of **every iconic Apple first-party app and system surface**. Pick the closest blueprint to your product and mirror its exact layout, spacing, color discipline, and micro-interactions.
 
 ---
 
-## Группа 1. Системные списки и файловые менеджеры
+## Group 1: System Lists & File Browsers
 
-### 1. Settings (Настройки iOS / macOS)
-* **Архетип:** Иерархический список с группировкой (`Inset Grouped Form`).
-* **Расположение:**
+### 1. Settings (iOS / macOS)
+* **Archetype:** Hierarchical `Inset Grouped Form`.
+* **1:1 Layout:**
   ```text
-  [ Large Title "Настройки" ]
-  [ 🔍 Поиск                                 ]
+  [ Large Title "Settings" ]
+  [ Q  Search                                ]
   +------------------------------------------+
-  | (👤)  Имя Фамилия                     >  |  <- Account Banner (60pt avatar)
+  | (Avatar)  Full Name                   >  |  <- 58-60pt avatar banner
   +------------------------------------------+
   +------------------------------------------+
-  | [🟦] Авиарежим                     ( ●)  |  <- 29x29 squircle icon + Switch
-  |      ----------------------------------- |  <- 60pt inset separator
-  | [🟦] Wi-Fi               Home_5G      >  |  <- Secondary label + chevron
+  | [Icon] Airplane Mode               (  o) |  <- 29x29pt squircle + 51x31pt Switch
+  |        --------------------------------- |  <- 60pt inset 0.5pt hairline
+  | [Icon] Wi-Fi             Studio_5G    >  |  <- Secondary value + disclosure chevron
   +------------------------------------------+
   ```
-* **Параметры 1:1:** фон `#F2F2F7` / `#000000`; карточки `#FFFFFF` / `#1C1C1E`; радиус секций `12–20pt`; иконки `29×29pt` (радиус `6.5pt`); высота строки `44pt`+.
-* **Для чего копировать:** профили, настройки приложения, анкеты, админки, личные кабинеты.
+* **Specs:** `#F2F2F7` / `#000000` grouped canvas; `#FFFFFF` / `#1C1C1E` cards; `20-22pt` radius; `44pt` min row height.
+* **Clone For:** User profiles, app preferences, account portals, configuration panels, onboarding checklists.
 
 ### 2. Finder (macOS)
-* **Архетип:** Мульти-форматный рабочий браузер файлов (`Split View`).
-* **Расположение:** Слева полупрозрачный `Sidebar` (`Избранное`, `iCloud`, `Места`, `Теги`), сверху `Unified Toolbar` с пилюлей навигации `< >`, переключателем 4 видов (`Иконки / Список / Колонки / Галерея`), поиском и кнопкой действий; снизу — строка пути (`Path Bar`) и статус-бар (`14 объектов, свободно 120 ГБ`).
-* **Фирменные микро-детали:** режим **Колонок (`Miller Columns`)** — клик по папке открывает её содержимое в новой колонке справа; `Quick Look` по пробелу (`Space`).
-* **Для чего копировать:** облачные диски, медиабиблиотеки, DAM-системы, файловые и проектные менеджеры.
+* **Archetype:** Multi-mode desktop `Split View` file manager.
+* **1:1 Layout:** Translucent `Sidebar` (`Favorites`, `iCloud`, `Locations`, `Tags`) + `52pt` `Unified Toolbar` (`< >` nav pill, 4-way view switcher `Icons / List / Columns / Gallery`, Share, Search) + bottom `Path Bar` & status strip (`14 items, 120 GB available`).
+* **Signature Detail:** **Miller Columns** — clicking a folder opens its children in the adjacent right column; `Spacebar` triggers `Quick Look` preview.
+* **Clone For:** Cloud drives, asset managers, DAM systems, developer workspaces.
 
-### 3. Files (Файлы iOS / iPadOS)
-* **Архетип:** Гибрид мобильного `Tab Bar` (`Недавние`, `Общие`, `Обзор`) и сетки/списка папок.
-* **Фирменные микро-детали:** на корневом экране — `Inset Grouped` список источников (`iCloud Drive`, `На iPhone`, `Теги`), внутри папки — сетка миниатюр документов с реальным превью первой страницы и цветными точками тегов.
-* **Для чего копировать:** мобильные хранилища документов, архивы, учебные материалы.
+### 3. Files (iOS / iPadOS)
+* **Archetype:** Mobile hybrid of `Tab Bar` (`Recents`, `Shared`, `Browse`) + folder grid/list.
+* **Signature Detail:** Root `Browse` uses `Inset Grouped` locations and color-coded tag dots; folder view displays crisp first-page document thumbnails.
+* **Clone For:** Document vaults, study portals, mobile asset browsers.
 
 ---
 
-## Группа 2. Продуктивность и документы
+## Group 2: Productivity & Documents
 
-### 4. Notes (Заметки)
-* **Архетип:** 3-колоночное рабочее пространство (`Папки → Список заметок → Редактор`).
-* **Параметры 1:1:** тёплый акцент **`#FF9500` / `#FFB300`** (`System Yellow/Orange`); бумага редактора чистая (`#FFFFFF` / `#1C1C1E`), без лишних рамок; на iOS над клавиатурой парит компактный бар форматирования (`Checklist`, `Aa`, `Table`, `Paperclip`, `Markup`).
-* **Фирменные микро-детали:** закреплённые заметки в отдельной секции сверху; дата всегда в начале текста новой заметки серым `13pt`; мгновенный поиск по тексту и сканам.
-* **Для чего копировать:** базы знаний, текстовые редакторы, Notion-подобные инструменты, дневники.
+### 4. Notes
+* **Archetype:** 3-column workspace (`Folders -> Note List -> Clean Editor`).
+* **Specs:** Warm `#FF9500` / `#FFB300` accent; clean distraction-free `#FFFFFF` / `#1C1C1E` writing surface; floating formatting bar above keyboard on iOS (`Checklist`, `Aa`, `Table`, `Attach`, `Markup`).
+* **Signature Detail:** Pinned notes group at top; centered muted timestamp (`13pt`) at top of every note; instant search across typed text and scans.
+* **Clone For:** Knowledge bases, rich text editors, CRMs, study notes.
 
-### 5. Mail (Почта)
-* **Архетип:** `Master-Detail` (`Ящики → Входящие → Письмо`).
-* **Расположение:** в ячейке письма ровно 4 элемента: синяя точка непрочитанного (`10pt`) слева на поле `16pt`, жирный отправитель (`17pt Semibold`) + время справа (`secondaryLabel` + `>`), строка темы (`15pt Medium`), 2 строки превью текста (`secondaryLabel`). Внизу — тонкий тулбар с фильтром, статусом обновления и круглой кнопкой `Новое письмо` справа.
-* **Фирменные микро-детали:** свайп влево/вправо на строке (архив, флаг, удалить) с пружинным возвратом.
-* **Для чего копировать:** инбоксы, CRM-тикеты, уведомления, почтовые и деловые клиенты.
+### 5. Mail
+* **Archetype:** `Master-Detail` (`Mailboxes -> Message List -> Reading Pane`).
+* **1:1 Cell Anatomy:** Leading `10pt` blue unread dot inside `16pt` gutter, bold sender (`17pt Semibold`) + trailing timestamp & chevron, `15pt Medium` subject, 2-line `secondaryLabel` snippet. Bottom toolbar holds filter toggle, sync status, and trailing compose button.
+* **Signature Detail:** Full-width leading/trailing spring swipe actions (Mark Read, Flag, Archive, Trash).
+* **Clone For:** Inboxes, support ticket queues, notification centers, email clients.
 
-### 6. Reminders (Напоминания)
-* **Архетип:** Дашборд умных списков сверху + линейный список задач.
-* **Расположение:** сверху **2×2 Bento-сетка** скруглённых плиток (`Сегодня`, `Запланировано`, `Все`, `С флажком`), у каждой — крупный цветной круг с иконкой слева сверху и жирная цифра справа сверху (`28pt Bold Rounded tabular-nums`). Ниже — `Мои списки` в `Inset Grouped`. Внутри списка — круглые чекбоксы, цветные теги-пилюли и дата красным, если просрочено.
-* **Для чего копировать:** таск-трекеры, чеклисты, бэклоги, трекеры привычек.
+### 6. Reminders
+* **Archetype:** Smart-summary `2x2 Bento` header + sectioned task list.
+* **1:1 Layout:** Top `2x2` grid (`Today`, `Scheduled`, `All`, `Flagged`), each tile pairing a colored icon circle (top-left) with a bold `tabular-nums` count (top-right). Below: `My Lists` in `Inset Grouped` style. Inside a list: circular checkboxes, inline pill tags, overdue dates in `#FF3B30`.
+* **Clone For:** Task managers, habit trackers, sprint backlogs, to-do apps.
 
-### 7. Calendar (Календарь)
-* **Архетип:** Временная сетка (`День / Неделя / Месяц / Год`) с красным акцентом **`#FF3B30`**.
-* **Фирменные микро-детали:** сегодняшний день выделен красным кружком; линия текущего времени — тонкая красная черта с точкой слева; события — мягкие полупрозрачные плашки цвета календаря с яркой вертикальной полоской `3pt` по левому краю!
-* **Для чего копировать:** расписания, бронирования, тайм-трекеры, планировщики встреч.
+### 7. Calendar
+* **Archetype:** Temporal grid (`Day / Week / Month / Year`) anchored by `#FF3B30`.
+* **Signature Detail:** Today highlighted in a solid red circle; live current-time red hairline with leading dot; event blocks use translucent category fill with a crisp `3pt` solid leading bar.
+* **Clone For:** Schedulers, booking engines, time blockers, shift planners.
 
 ### 8. Freeform
-* **Архетип:** Бесконечный точечный холст (`Infinite Canvas`) с парящими островками инструментов.
-* **Расположение:** 95% экрана — чистый холст; вверху слева/по центру/справа — компактные стеклянные пилюли управления; внизу при выборе объекта всплывает мини-панель контекста (цвет, рамка, слой).
-* **Для чего копировать:** вайтборды, майндмэпы, конструкторы схем и диаграмм.
+* **Archetype:** Infinite dot-grid canvas (`95%` unobstructed workspace).
+* **Signature Detail:** Minimal floating glass pills at top corners; contextual floating pill bar appears directly under selected canvas objects.
+* **Clone For:** Whiteboards, diagramming tools, visual moodboards.
 
-### 9. Journal (Дневник)
-* **Архетип:** Эмоциональная вертикальная лента карточек с мягким фиолетово-индиговым акцентом (`#5856D6`).
-* **Фирменные микро-детали:** коллажи из фото внутри скруглённых карточек (`20pt`), дата вверху карточки с точкой закладки, парящая центральная круглая кнопка `+` снизу в мягком свечении.
-* **Для чего копировать:** блоги, личные ленты, рефлексия, подборки воспоминаний.
+### 9. Journal
+* **Archetype:** Emotional vertical card feed with `#5856D6` indigo accent.
+* **Signature Detail:** Rounded photo collage cards (`20pt` radius), top date header + bookmark indicator, and a glowing centered floating `+` button at bottom.
+* **Clone For:** Personal logs, reflection feeds, curated memory timelines.
 
 ---
 
-## Группа 3. Медиа и витрины
+## Group 3: Media & Storefronts
 
 ### 10. App Store
-* **Архетип:** Редакционная витрина (`Today` / `Games` / `Apps` / `Search`).
-* **Расположение:** крупные вертикальные карточки `Today` (`360–420pt` высотой, радиус `20–24pt`) с заголовком прямо поверх затемнённого низа картинки или стеклянной нижней плашкой + полоса приложения с иконкой (`60×60pt`), названием и пилюлей `ЗАГРУЗИТЬ` (`Tinted` серый/синий фон). На странице приложения — горизонтальная лента ключевых метрик (`ВОЗРАСТ`, `РЕЙТИНГ`, `РАЗРАБОТЧИК`) с тонкими вертикальными разделителями и крупные скриншоты.
-* **Фирменные микро-детали:** при тапе на карточку `Today` она бесшовно разворачивается в статью (`Matched Geometry`).
-* **Для чего копировать:** маркетплейсы, каталоги курсов, витрины плагинов, редакционные медиа.
+* **Archetype:** Editorial magazine storefront (`Today`, `Games`, `Apps`, `Arcade`, `Search`).
+* **1:1 Layout:** Tall `Today` hero cards (`360-420pt`, `24pt` radius) with bold titles over subtle bottom gradient + embedded app install strip (`60pt` icon + `Get` tinted pill). Detail pages feature a scrollable horizontal metadata bar (`AGE`, `CHART`, `DEVELOPER`) separated by thin vertical hairlines.
+* **Signature Detail:** Seamless `Matched Geometry` expansion from `Today` card to full article.
+* **Clone For:** Marketplaces, plugin stores, course catalogs, editorial hubs.
 
 ### 11. Apple Music
-* **Архетип:** Контент-витрина + постоянный парящий **`Mini-Player`** над `Tab Bar`.
-* **Параметры 1:1:** акцент **`#FA243C` / `#FF2D55`**; квадратные обложки альбомов с очень мягким радиусом (`8–12pt`) и деликатной тенью; крупный заголовок, минимум декора.
-* **Фирменные микро-детали:** тап по `Mini-Player` открывает полноэкранный `Now Playing Sheet` с динамическим размытым фоном из цветов самой обложки альбома и построчной синхронизацией текста.
-* **Для чего копировать:** аудио/подкаст плееры, стриминги, обучающие платформы с видео/аудио.
+* **Archetype:** Content showcase + persistent floating **`Mini-Player`** above `Tab Bar`.
+* **Specs:** `#FA243C` / `#FF2D55` accent; square album art (`8-12pt` radius); bold section headers; minimal text clutter.
+* **Signature Detail:** Tapping the `Mini-Player` expands into `Now Playing` with live artwork-sampled ambient blur, time-synced lyrics, and `Black Glass` controls.
+* **Clone For:** Audio/podcast apps, media players, streaming dashboards.
 
-### 12. Photos (Фото)
-* **Архетип:** Полный `Deference` — интерфейс растворяется, чтобы не мешать снимкам.
-* **Расположение:** плотная сетка квадратных фото без лишних зазоров (`2pt` или вообще `0pt` — единое полотно), поверх сверху и снизу парят стеклянные пилюли управления (`Выбрать`, `•••`, переключатель `Годы / Месяцы / Дни / Все`). При тапе на фото фон становится чисто чёрным (или белым до взаимодействия), интерфейс исчезает за 1 тап.
-* **Для чего копировать:** галереи, портфолио, AI-генераторы изображений, архивы медиа.
+### 12. Photos
+* **Archetype:** Maximum `Deference` — chrome disappears around imagery.
+* **1:1 Layout:** Tight edge-to-edge square/aspect photo grid (`2pt` or `0pt` gap) beneath floating glass view-switcher pills (`Years / Months / Days / All`). Single tap hides all controls on pure black/white.
+* **Clone For:** Galleries, portfolios, AI image studios, asset libraries.
 
-### 13. Podcasts (Подкасты)
-* **Архетип:** Почти близнец `Apple Music` с фирменным фиолетовым акцентом **`#AF52DE` / `#8F3CE6`**.
-* **Фирменные микро-детали:** длинные карточки «Следующие» со строкой оставшегося времени (`Осталось 18 мин`) и тонким прогресс-баром прямо под метаданными.
+### 13. Podcasts
+* **Archetype:** Companion to `Apple Music` with `#AF52DE` purple tint.
+* **Signature Detail:** `Up Next` horizontal cards showing remaining duration (`18m left`) and a slim progress bar directly beneath episode metadata.
 
-### 14. Apple TV / Apple Books
-* **Apple TV:** тёмный кинотеатр (`#000000`), широкоформатные постеры `16:9` с огромным названием фильма поверх градиента, `Up Next` карусель, кнопка `Смотреть` белой/стеклянной пилюлей.
-* **Apple Books:** шрифт `New York` для названий, «книжная полка» с реалистичными пропорциями обложек `2:3` и тонким корешком-бликом слева, прогресс чтения в процентах.
+### 14. Apple TV
+* **Archetype:** Dark `#000000` cinema canvas with full-bleed `16:9` hero posters, gradient title overlay, `Up Next` row, and high-contrast `Play` pill.
+
+### 15. Apple Books & Apple News
+* **Apple Books:** Uses `New York` serif headings, `2:3` book cover proportions with subtle spine crease highlight, and clean reading progress percentages.
+* **Apple News:** High-contrast editorial grid with bold condensed display headers, topic pill badges, and `#FA243C` accent.
 
 ---
 
-## Группа 4. Живой канвас и утилиты
+## Group 4: Live Canvas & Utilities
 
-### 15. Weather (Погода)
-* **Архетип:** Вертикальная лента модульных полупрозрачных карточек поверх **живого анимированного неба**.
-* **Расположение:**
+### 16. Weather
+* **Archetype:** Modular translucent bento tiles over an animated live-sky canvas.
+* **1:1 Layout:**
   ```text
-  [        Москва         ]   <- Sticky centered header (collapses to "Москва | 18° Облачно")
-  [          18°          ]   <- Ultra-light/Thin 96pt temperature
-  [   Преимущественно...  ]
-  +-----------------------+
-  | ПОЧАСОВОЙ ПРОГНОЗ     |   <- Translucent tinted module matching sky color
-  | Сейчас 14:00 15:00... |
-  +-----------------------+
-  +-----------------------+   +-----------------------+
-  | УФ-ИНДЕКС             |   | ВЕТЕР                 |  <- 2-column Bento grid squares
-  | 4 Умеренный           |   | 5 м/с СЗ              |
-  +-----------------------+   +-----------------------+
+  [         Cupertino         ]   <- Sticky centered header (collapses to "Cupertino | 72° Clear")
+  [            72°            ]   <- Thin/Light 96pt SF Pro Display temperature
+  [       Mostly Clear        ]
+  +---------------------------+
+  | HOURLY FORECAST           |   <- Translucent sky-tinted module
+  | Now  2PM  3PM  4PM  5PM   |
+  +---------------------------+
+  +------------+ +------------+
+  | UV INDEX   | | WIND       |   <- 2-column square Bento metrics
+  | 4 Moderate | | 6 mph NW   |
+  +------------+ +------------+
   ```
-* **Фирменные микро-детали:** цветной температурный градиент на шкале 10-дневного прогноза (от голубого минимума к оранжевому максимуму с белой точкой текущей температуры).
-* **Для чего копировать:** дашборды телеметрии, погодные/эко виджеты, аналитика с красивым фоном.
+* **Signature Detail:** Multi-stop temperature gradient bars inside the 10-day forecast row with a glowing white dot marking current temperature.
+* **Clone For:** Telemetry dashboards, climate/IoT widgets, atmospheric status screens.
 
-### 16. Maps (Карты)
-* **Архетип:** Полноэкранный интерактивный канвас (`Full-bleed`) + парящие кнопки + 3-позиционный `Sheet`.
-* **Расположение:** 100% экрана — карта; справа вверху вертикальная стеклянная пилюля режимов (`Карта / Транспорт / Спутник` и `Локация`); снизу выдвижной `Sheet` с полем поиска, сохранёнными местами и карточками маршрутов (сворачивается в тонкую полоску, чтобы не закрывать карту).
-* **Для чего копировать:** геолокация, доставка, недвижимость на карте, транспорт, travel-сервисы.
+### 17. Maps
+* **Archetype:** Full-bleed interactive canvas + floating trailing glass pill stack + 3-detent bottom `Sheet`.
+* **Signature Detail:** Floating glass pills top-right (`Map Mode`, `Location`); draggable bottom `Sheet` collapses down to a compact search bar so the map stays visible.
+* **Clone For:** Delivery tracking, travel apps, real-estate maps, mobility platforms.
 
-### 17. Safari
-* **Архетип:** Минималистичный браузер, где веб-страница занимает максимум площади.
-* **Фирменные микро-детали:** на iPhone адресная строка опущена **вниз к большому пальцу** (или парит компактной пилюлей в iOS 26) и свайпается влево/вправо для мгновенного переключения вкладок; при скролле вниз сжимается в крошечную строчку с доменом.
+### 18. Safari
+* **Archetype:** Zero-clutter web frame where content owns 92%+ of pixels.
+* **Signature Detail:** On iPhone, smart address bar rests at bottom thumb reach and swipes horizontally to switch tabs; shrinks to a tiny domain capsule while scrolling down.
 
-### 18. Clock & Calculator (Часы и Калькулятор)
-* **Архетип:** Крупные высококонтрастные цифры (`SF Pro Rounded` / тонкий `Display`) на тёмном фоне `#000000` с ярким оранжевым акцентом **`#FF9F0A`**.
-* **Фирменные микро-детали:** в калькуляторе — идеальная сетка круглых кнопок (`border-radius: 50%`, зазор `12–14pt`), три цветовых уровня (верхние функции `#A5A5A5`, цифры `#333333`, операции справа `#FF9F0A`); в секундомере — идеально выровненные `tabular-nums` и круглые кнопки `Старт` (зелёная полупрозрачная) / `Круг` (серая).
+### 19. Clock & Calculator
+* **Archetype:** High-contrast `#000000` utility canvas with **`#FF9F0A`** orange accent.
+* **Signature Detail:** Circular calculator keys (`50%` radius, `12-14pt` gap) in 3 tonal tiers (`#A5A5A5` functions, `#333333` digits, `#FF9F0A` operators); stopwatch uses `tabular-nums` and opposing translucent green `Start` / gray `Lap` circles.
 
-### 19. Voice Memos (Диктофон)
-* **Архетип:** Чёрно-белый минимализм + 1 яркая красная точка записи **`#FF3B30`**.
-* **Фирменные микро-детали:** живая осциллограмма (тонкие красные вертикальные столбики, бегущие влево); при прослушивании записи раскрывается инлайн-плеер прямо внутри строки списка с перемоткой `±15 сек`.
-
----
-
-## Группа 5. Здоровье, спорт и финансы
-
-### 20. Health (Здоровье)
-* **Архетип:** Структурированный медицинский дашборд (`Сводка`, `Доступ`, `Обзор`).
-* **Параметры 1:1:** фон `#F2F2F7` / `#000000`; белые карточки (`16pt` радиус); цветная категория сверху слева с мелкой иконкой (`Сон`, `Сердце`, `Активность`); крупная цифра с единицей измерения (`72 уд/мин`, где `72` — `28pt Bold`, а `уд/мин` — `15pt Semibold secondaryLabel`).
-* **Фирменные микро-детали:** скраббинг пальцем прямо по столбцам/линиям графика с хаптиком `.selection` на каждой точке.
-* **Для чего копировать:** финтех-аналитика, медтех, трекеры показателей, KPI-дашборды.
-
-### 21. Fitness (Фитнес / Apple Watch Activity)
-* **Архетип:** Тёмный экран `#000000` с неоновыми концентрическими кольцами **Activity Rings**:
-  * Подвижность: ярко-розовый `#FA114F`
-  * Упражнения: ярко-салатовый `#92E82A`
-  * Разминка: ярко-бирюзовый `#00F5EA`
-* **Фирменные микро-детали:** градиентные дуги со скруглёнными концами (`stroke-linecap="round"`) и тенью в месте нахлёста второго витка (>100% цели).
-
-### 22. Wallet (Кошелёк)
-* **Архетип:** Пространственная стопка карт (`Stacked Cards`) на чистом светлом или тёмном фоне.
-* **Расположение:** карты лежат одна за другой с видимыми верхними корешками (`~48pt` высоты); тап по карте выносит её на передний план, остальные сдвигаются вниз, а под картой открывается список последних транзакций и кнопка Face ID / Apple Pay.
-* **Для чего копировать:** банковские карты, билеты, абонементы, программы лояльности, пропуски.
+### 20. Voice Memos
+* **Archetype:** Monochrome list + single `#FF3B30` red record dot and scrolling red waveform bars; tapping any row expands an inline scrubber and `±15s` skip controls.
 
 ---
 
-## Группа 6. Коммуникации
+## Group 5: Health, Fitness & Finance
 
-### 23. Messages & Phone / FaceTime
-* **Messages:** сверху `3–9` круглых закреплённых контактов с аватарами; список чатов с синей точкой непрочитанного; внутри чата — сгруппированные пузыри без лишних хвостиков на промежуточных сообщениях (хвостик только у последнего в серии!), исходящие `#007AFF` (iMessage) / `#34C759` (SMS), входящие `#E9E9EB` (Light) / `#262629` (Dark); поле ввода-капсула внизу с кнопкой `+` слева.
-* **FaceTime / Phone:** полупрозрачные круглые кнопки управления звонком (`Mute`, `Audio`, `End Call #FF3B30`) поверх размытого аватара или видео.
+### 21. Health
+* **Archetype:** Clinical-clarity dashboard (`Summary`, `Sharing`, `Browse`).
+* **Specs:** `#F2F2F7` / `#000000` grouped backdrop; `#FFFFFF` / `#1C1C1E` `16-20pt` cards; category icon header (`Heart`, `Sleep`, `Activity`); bold numeric stat paired with muted unit (`72 bpm`).
+* **Signature Detail:** Horizontal finger scrubbing across charts triggers `.selection` haptics at each data point.
+* **Clone For:** Fintech analytics, medical/wellness trackers, KPI summaries.
+
+### 22. Fitness (`Activity Rings`)
+* **Archetype:** Pure `#000000` canvas anchored by neon concentric progress rings: Move `#FA114F`, Exercise `#92E82A`, Stand `#00F5EA`, with rounded caps (`stroke-linecap="round"`) and subtle overlap shadow beyond 100%.
+
+### 23. Wallet & Apple Pay
+* **Archetype:** Spatial `Stacked Cards` deck showing `~48pt` card headers; tapping a card lifts it forward, pushes others down, reveals recent transactions below, and invokes Face ID / Apple Pay sheet.
+* **Clone For:** Banking cards, transit passes, event tickets, loyalty wallets.
 
 ---
 
-## Группа 7. Профессиональные приложения Apple
+## Group 6: Communications
 
-### 24. iWork (`Keynote / Pages / Numbers`) и Pro Apps (`Final Cut Pro / Logic Pro / Xcode`)
-* **Парадигма iWork:** чистый документ в центре, минимум панелей, и **один умный контекстный `Inspector` справа (`260–300pt`)**, содержимое которого меняется в зависимости от того, что выделено (текст, картинка, график).
-* **Парадигма Pro Apps:** ультра-плотная тёмная нейтральная рабочая среда (`#1E1E1E` / `#262626`, тонкие `1px` границы `#3A3A3A`), чтобы **никакой цвет интерфейса не искажал цветокоррекцию видео или фокус на коде**. Используй этот режим для видеоредакторов, IDE, CAD и сложных B2B-инструментов.
+### 24. Messages & Phone / FaceTime
+* **Messages:** Top grid of `3-9` pinned circular avatars; conversation list with `10pt` blue unread dots; grouped bubbles where **only the final message in a run gets a tail** (`#007AFF` outgoing iMessage / `#34C759` SMS, `#E9E9EB` light / `#262629` dark incoming); capsule composer with leading `+` drawer trigger.
+* **FaceTime / Phone:** Translucent circular action buttons (`Mute`, `Audio`, red `End Call #FF3B30`) floating over blurred contact/video canvas.
 
 ---
 
-## Группа 8. Системные поверхности (`System Surfaces`)
+## Group 7: Pro Productivity & Creative Suites
 
-* **Dynamic Island & Live Activities:** компактная чёрная капсула с иконкой слева и живым таймером/счётом справа (`tabular-nums`); при долгом нажатии пружинно раскрывается в информационную карточку. На Lock Screen — закруглённый баннер с мгновенно считываемой главной цифрой или прогрессом.
-* **Control Center (Пункт управления):** модульная сетка из сквирклов `1×1`, `2×1`, `2×2` поверх сильно размытых обоев; выключенное состояние — тёмное стекло, включённое — яркая сплошная/белая подсветка.
-* **Widgets & StandBy:** 4 жёстких размера (`Small`, `Medium`, `Large`, `ExtraLarge`), минимум текста, 1–2 интерактивных действия максимум; `StandBy` — высококонтрастный тёмный вид с крупными цифрами для чтения с тумбочки.
-* **Spotlight (`Cmd+Space` / свайп вниз на iOS):** парящее в центре/сверху стеклянное поле поиска, которое мгновенно раскрывается списком лучших совпадений, предпросмотром и быстрыми действиями.
+### 25. `iWork` (`Keynote / Pages / Numbers`) & `Pro Apps` (`Final Cut Pro / Logic Pro / Xcode`)
+* **`iWork` Inspector Pattern:** Centered clean document + single trailing contextual **`Inspector` (`260-300pt`)** that dynamically switches tabs based on selected object (Text, Image, Chart).
+* **`Pro Apps` Neutral Dark Chrome:** Ultra-dense neutral gray (`#1E1E1E` / `#262626`, `1px #3A3A3A` dividers) so zero UI hue bleeds into color grading, waveforms, or code syntax.
+
+---
+
+## Group 8: System Surfaces
+
+### 26. `Dynamic Island`, `Control Center`, `Widgets / StandBy` & `Spotlight`
+* **Dynamic Island & Live Activities:** Compact black pill wrapping sensor cutout with leading icon + trailing `tabular-nums` timer/score; long-press springs into expanded card; Lock Screen Live Activity mirrors glanceable hierarchy.
+* **Control Center:** Modular grid of squircles (`1x1`, `2x1`, `2x2`) over heavily blurred wallpaper; off = dark smoked glass, on = crisp lit fill.
+* **Widgets & StandBy:** Rigid families (`Small`, `Medium`, `Large`, `ExtraLarge`), 1-2 interactive controls max; `StandBy` uses high-contrast dark mode oversized numerals for bedside viewing.
+* **Spotlight:** Centered floating glass search capsule expanding instantaneously into top hit, inline preview, and quick actions.

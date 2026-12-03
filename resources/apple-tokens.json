@@ -2,7 +2,7 @@
   "$schema": "https://design-tokens.org/schema.json",
   "meta": {
     "name": "Apple Human Interface Guidelines & Liquid Glass Tokens",
-    "version": "2026.1",
+    "version": "2026.2",
     "platforms": ["iOS", "iPadOS", "macOS", "watchOS", "tvOS", "visionOS", "Web"]
   },
   "color": {
@@ -78,6 +78,17 @@
       "title1": { "sizePt": 22, "lineHeightPt": 26, "weight": 700 },
       "body": { "sizePt": 13, "lineHeightPt": 16, "weight": 400 },
       "minLegible": { "sizePt": 10, "lineHeightPt": 13, "weight": 400 }
+    },
+    "visionos": {
+      "largeTitle": { "sizePt": 29, "lineHeightPt": 36, "weight": 700 },
+      "body": { "sizePt": 17, "lineHeightPt": 22, "weight": 500 },
+      "minLegible": { "sizePt": 12, "lineHeightPt": 16, "weight": 500 }
+    },
+    "tvos": {
+      "title1": { "sizePt": 76, "lineHeightPt": 96, "weight": 700 },
+      "headline": { "sizePt": 38, "lineHeightPt": 46, "weight": 600 },
+      "body": { "sizePt": 29, "lineHeightPt": 36, "weight": 400 },
+      "minLegible": { "sizePt": 23, "lineHeightPt": 28, "weight": 400 }
     }
   },
   "layout": {
@@ -88,6 +99,7 @@
     "hitTargetVisionPt": 60,
     "macosSidebarWidthPt": { "min": 200, "default": 220, "max": 260 },
     "macosToolbarHeightPt": 52,
+    "macosInspectorWidthPt": { "min": 240, "default": 260, "max": 300 },
     "tvosOverscanSafeZonePt": { "horizontal": 90, "vertical": 60 },
     "settingsIconSizePt": 29,
     "settingsSeparatorInsetPt": 60,
