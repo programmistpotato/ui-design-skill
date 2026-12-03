@@ -1,0 +1,112 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "name": "Apple Human Interface Guidelines & Liquid Glass Tokens",
+    "version": "2026.1",
+    "platforms": ["iOS", "iPadOS", "macOS", "watchOS", "tvOS", "visionOS", "Web"]
+  },
+  "color": {
+    "system": {
+      "red": { "light": "#FF3B30", "dark": "#FF453A" },
+      "orange": { "light": "#FF9500", "dark": "#FF9F0A" },
+      "yellow": { "light": "#FFCC00", "dark": "#FFD60A" },
+      "green": { "light": "#34C759", "dark": "#30D158" },
+      "mint": { "light": "#00C7BE", "dark": "#63E6E2" },
+      "teal": { "light": "#30B0C7", "dark": "#40C8E0" },
+      "cyan": { "light": "#32ADE6", "dark": "#64D2FF" },
+      "blue": { "light": "#007AFF", "dark": "#0A84FF" },
+      "indigo": { "light": "#5856D6", "dark": "#5E5CE6" },
+      "purple": { "light": "#AF52DE", "dark": "#BF5AF2" },
+      "pink": { "light": "#FF2D55", "dark": "#FF375F" },
+      "brown": { "light": "#A2845E", "dark": "#AC8E68" }
+    },
+    "gray": {
+      "1": { "light": "#8E8E93", "dark": "#8E8E93" },
+      "2": { "light": "#AEAEB2", "dark": "#636366" },
+      "3": { "light": "#C7C7CC", "dark": "#48484A" },
+      "4": { "light": "#D1D1D6", "dark": "#3A3A3C" },
+      "5": { "light": "#E5E5EA", "dark": "#2C2C2E" },
+      "6": { "light": "#F2F2F7", "dark": "#1C1C1E" }
+    },
+    "semantic": {
+      "systemBackground": { "light": "#FFFFFF", "darkBase": "#000000", "darkElevated": "#1C1C1E" },
+      "secondarySystemBackground": { "light": "#F2F2F7", "darkBase": "#1C1C1E", "darkElevated": "#2C2C2E" },
+      "tertiarySystemBackground": { "light": "#FFFFFF", "darkBase": "#2C2C2E", "darkElevated": "#3A3A3C" },
+      "systemGroupedBackground": { "light": "#F2F2F7", "darkBase": "#000000", "darkElevated": "#1C1C1E" },
+      "secondarySystemGroupedBackground": { "light": "#FFFFFF", "darkBase": "#1C1C1E", "darkElevated": "#2C2C2E" },
+      "label": { "light": "#000000", "dark": "#FFFFFF" },
+      "secondaryLabel": { "light": "rgba(60, 60, 67, 0.60)", "dark": "rgba(235, 235, 245, 0.60)" },
+      "tertiaryLabel": { "light": "rgba(60, 60, 67, 0.30)", "dark": "rgba(235, 235, 245, 0.30)" },
+      "quaternaryLabel": { "light": "rgba(60, 60, 67, 0.18)", "dark": "rgba(235, 235, 245, 0.18)" },
+      "separator": { "light": "rgba(60, 60, 67, 0.29)", "dark": "rgba(84, 84, 88, 0.65)" }
+    },
+    "web": {
+      "canvasLight": "#F5F5F7",
+      "surfaceLight": "#FFFFFF",
+      "inkLight": "#1D1D1F",
+      "mutedLight": "#6E6E73",
+      "ctaLight": "#0071E3",
+      "canvasDark": "#000000",
+      "surfaceDark": "#161617",
+      "inkDark": "#F5F5F7",
+      "mutedDark": "#86868B",
+      "ctaDark": "#2997FF"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", \"Helvetica Neue\", Arial, sans-serif",
+      "rounded": "\"SF Pro Rounded\", ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono": "\"SF Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      "serif": "\"New York\", ui-serif, Georgia, serif"
+    },
+    "ios": {
+      "largeTitle": { "sizePt": 34, "lineHeightPt": 41, "weight": 700, "trackingEm": -0.025 },
+      "title1": { "sizePt": 28, "lineHeightPt": 34, "weight": 700, "trackingEm": -0.020 },
+      "title2": { "sizePt": 22, "lineHeightPt": 28, "weight": 700, "trackingEm": -0.015 },
+      "title3": { "sizePt": 20, "lineHeightPt": 25, "weight": 600, "trackingEm": -0.012 },
+      "headline": { "sizePt": 17, "lineHeightPt": 22, "weight": 600, "trackingEm": -0.024 },
+      "body": { "sizePt": 17, "lineHeightPt": 22, "weight": 400, "trackingEm": -0.024 },
+      "callout": { "sizePt": 16, "lineHeightPt": 21, "weight": 400, "trackingEm": -0.020 },
+      "subheadline": { "sizePt": 15, "lineHeightPt": 20, "weight": 400, "trackingEm": -0.016 },
+      "footnote": { "sizePt": 13, "lineHeightPt": 18, "weight": 400, "trackingEm": -0.006 },
+      "caption1": { "sizePt": 12, "lineHeightPt": 16, "weight": 400, "trackingEm": 0 },
+      "caption2": { "sizePt": 11, "lineHeightPt": 13, "weight": 400, "trackingEm": 0.006 }
+    },
+    "macos": {
+      "largeTitle": { "sizePt": 26, "lineHeightPt": 32, "weight": 700 },
+      "title1": { "sizePt": 22, "lineHeightPt": 26, "weight": 700 },
+      "body": { "sizePt": 13, "lineHeightPt": 16, "weight": 400 },
+      "minLegible": { "sizePt": 10, "lineHeightPt": 13, "weight": 400 }
+    }
+  },
+  "layout": {
+    "gridStepPt": 8,
+    "microStepPt": 4,
+    "iosScreenMarginPt": 16,
+    "hitTargetTouchPt": 44,
+    "hitTargetVisionPt": 60,
+    "macosSidebarWidthPt": { "min": 200, "default": 220, "max": 260 },
+    "macosToolbarHeightPt": 52,
+    "tvosOverscanSafeZonePt": { "horizontal": 90, "vertical": 60 },
+    "settingsIconSizePt": 29,
+    "settingsSeparatorInsetPt": 60,
+    "switchSizePt": { "width": 51, "height": 31, "thumb": 27 },
+    "sheetGrabberPt": { "width": 36, "height": 5 }
+  },
+  "radius": {
+    "settingsIcon": 6.5,
+    "sm": 10,
+    "md": 16,
+    "lg": 22,
+    "bento": 28,
+    "pill": 9999,
+    "concentricRule": "max(0, outerRadius - padding)",
+    "figmaCornerSmoothingPercent": 60
+  },
+  "motion": {
+    "smooth": { "durationSec": 0.42, "bounce": 0.0, "css": "cubic-bezier(0.25, 0.1, 0.25, 1.0)", "stiffness": 300, "damping": 32 },
+    "snappy": { "durationSec": 0.30, "bounce": 0.15, "css": "cubic-bezier(0.2, 0.8, 0.2, 1.0)", "stiffness": 420, "damping": 30 },
+    "bouncy": { "durationSec": 0.48, "bounce": 0.30, "css": "cubic-bezier(0.34, 1.56, 0.64, 1.0)", "stiffness": 380, "damping": 20 }
+  }
+}

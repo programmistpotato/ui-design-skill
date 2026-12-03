@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS 1:1 Blueprint — Settings, Bento, Music &amp; Liquid Glass</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --bg-outer: #E8E8ED;
+      --bg-grouped: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #FFFFFF;
+      --label: #1D1D1F;
+      --label-secondary: rgba(60, 60, 67, 0.60);
+      --label-tertiary: rgba(60, 60, 67, 0.32);
+      --fill-tertiary: rgba(118, 118, 128, 0.12);
+      --separator: rgba(60, 60, 67, 0.18);
+
+      --blue: #007AFF;
+      --green: #34C759;
+      --red: #FF3B30;
+      --orange: #FF9500;
+      --indigo: #5856D6;
+      --pink: #FF2D55;
+      --teal: #30B0C7;
+
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -0.5px 0 rgba(0, 0, 0, 0.06);
+      --glass-shadow: 0 12px 30px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --glass-fallback: rgba(250, 250, 252, 0.97);
+
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --card-border: 0.5px solid rgba(0, 0, 0, 0.04);
+      --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1.0);
+      --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1.0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-outer: #0D0D0F;
+        --bg-grouped: #000000;
+        --bg-card: #1C1C1E;
+        --bg-elevated: #2C2C2E;
+        --label: #FFFFFF;
+        --label-secondary: rgba(235, 235, 245, 0.60);
+        --label-tertiary: rgba(235, 235, 245, 0.30);
+        --fill-tertiary: rgba(118, 118, 128, 0.24);
+        --separator: rgba(84, 84, 88, 0.62);
+        --blue: #0A84FF;
+        --green: #30D158;
+        --red: #FF453A;
+        --orange: #FF9F0A;
+        --indigo: #5E5CE6;
+        --pink: #FF375F;
+        --teal: #40C8E0;
+        --glass-bg: rgba(36, 36, 40, 0.72);
+        --glass-border: rgba(255, 255, 255, 0.16);
+        --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        --glass-fallback: rgba(28, 28, 30, 0.97);
+        --card-shadow: none;
+        --card-border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0D0D0F;
+      --bg-grouped: #000000;
+      --bg-card: #1C1C1E;
+      --bg-elevated: #2C2C2E;
+      --label: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.60);
+      --label-tertiary: rgba(235, 235, 245, 0.30);
+      --fill-tertiary: rgba(118, 118, 128, 0.24);
+      --separator: rgba(84, 84, 88, 0.62);
+      --blue: #0A84FF;
+      --green: #30D158;
+      --red: #FF453A;
+      --orange: #FF9F0A;
+      --indigo: #5E5CE6;
+      --pink: #FF375F;
+      --teal: #40C8E0;
+      --glass-bg: rgba(36, 36, 40, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --glass-fallback: rgba(28, 28, 30, 0.97);
+      --card-shadow: none;
+      --card-border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-outer);
+      color: var(--label);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 16px;
+      transition: background 300ms var(--ease-smooth), color 300ms var(--ease-smooth);
+    }
+
+    /* Controls bar outside the iPhone frame */
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      color: var(--label);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--glass-shadow);
+      transition: transform 220ms var(--ease-snappy);
+    }
+    .stage-pill:active { transform: scale(0.96); }
+
+    /* iPhone 16/17 Pro Hardware Frame */
+    .iphone-shell {
+      width: 393px;
+      height: 852px;
+      border-radius: 54px;
+      background: #141416;
+      padding: 10px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22), inset 0 0 0 1.5px rgba(255, 255, 255, 0.18);
+      position: relative;
+    }
+
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 44px;
+      background: var(--bg-grouped);
+      overflow: hidden;
+      position: relative;
+      transition: background 300ms var(--ease-smooth);
+    }
+
+    /* Root content wrapper (scales down to 0.92 when Sheet opens!) */
+    .app-root {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: center top;
+      transition: transform 420ms var(--ease-smooth), border-radius 420ms var(--ease-smooth), filter 420ms var(--ease-smooth);
+      border-radius: 44px;
+      overflow: hidden;
+      background: var(--bg-grouped);
+    }
+
+    .app-root.sheet-open {
+      transform: scale(0.92) translateY(14px);
+      border-radius: 26px;
+      filter: brightness(0.86);
+    }
+
+    /* Status Bar + Dynamic Island */
+    .status-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 54px;
+      padding: 14px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 11px;
+      transform: translateX(-50%);
+      width: 124px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    }
+
+    .di-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+    }
+    .di-lens {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2b3a67, #090b12 70%);
+    }
+
+    /* Floating Navigation Bar (Collapsing Large Title -> Inline) */
+    .nav-bar {
+      position: absolute;
+      top: 54px;
+      left: 0; right: 0;
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      transition: background 240ms var(--ease-smooth);
+    }
+
+    .nav-bar.scrolled {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .nav-inline-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-smooth), transform 220ms var(--ease-snappy);
+      pointer-events: none;
+    }
+    .nav-bar.scrolled .nav-inline-title {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-glass-pill {
+      height: 36px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: var(--glass-specular), 0 4px 12px rgba(0, 0, 0, 0.08);
+      color: var(--blue);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 220ms var(--ease-snappy);
+    }
+    .nav-glass-pill:active { transform: scale(0.94); }
+
+    /* Scrollable Content Area (Underlaps top & bottom chrome) */
+    .scroll-canvas {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 102px 16px 156px;
+      scrollbar-width: none;
+    }
+    .scroll-canvas::-webkit-scrollbar { display: none; }
+
+    .large-title {
+      font-size: 34px;
+      line-height: 41px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    /* Search Field */
+    .search-field {
+      height: 36px;
+      border-radius: 11px;
+      background: var(--fill-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      margin-bottom: 20px;
+      color: var(--label-secondary);
+      font-size: 16px;
+    }
+    .search-field input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      color: var(--label);
+      font-family: var(--font-sans);
+      font-size: 16px;
+    }
+    .search-field input::placeholder { color: var(--label-secondary); }
+
+    /* Inset Grouped Lists (1:1 Settings) */
+    .section-header {
+      font-size: 13px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.006em;
+      color: var(--label-secondary);
+      padding: 0 16px 7px;
+      margin-top: 22px;
+    }
+    .section-footer {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--label-secondary);
+      padding: 7px 16px 0;
+    }
+
+    .inset-group {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: var(--card-border);
+    }
+
+    .list-row {
+      min-height: 44px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-sans);
+      color: var(--label);
+      transition: background 180ms var(--ease-snappy);
+    }
+    .list-row:active { background: var(--fill-tertiary); }
+    .list-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 60px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .account-row {
+      padding: 12px 16px;
+      gap: 14px;
+    }
+    .account-row::after { left: 88px !important; }
+    .avatar-circle {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0A84FF, #5E5CE6);
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 29x29 Settings Squircle Icon */
+    .icon-badge {
+      width: 29px;
+      height: 29px;
+      border-radius: 6.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .row-main {
+      flex: 1;
+      font-size: 17px;
+      line-height: 22px;
+      letter-spacing: -0.024em;
+    }
+    .row-sub {
+      font-size: 13px;
+      color: var(--label-secondary);
+      margin-top: 1px;
+    }
+    .row-value {
+      font-size: 17px;
+      color: var(--label-secondary);
+      margin-right: -6px;
+    }
+    .chevron {
+      color: var(--label-tertiary);
+      flex-shrink: 0;
+    }
+
+    /* 51x31 iOS Toggle Switch */
+    .ios-switch {
+      width: 51px;
+      height: 31px;
+      border-radius: 9999px;
+      background: rgba(120, 120, 128, 0.24);
+      position: relative;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 260ms var(--ease-snappy);
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), 0 1px 1px rgba(0, 0, 0, 0.08);
+      transition: transform 280ms var(--ease-snappy), width 160ms var(--ease-snappy);
+    }
+    .ios-switch.on { background: var(--green); }
+    .ios-switch.on::after { transform: translateX(20px); }
+
+    /* Bento Summary Tab */
+    .bento-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .bento-tile {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 16px;
+      border: var(--card-border);
+      box-shadow: var(--card-shadow);
+    }
+    .bento-tile.full { grid-column: 1 / -1; }
+    .bento-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .bento-metric {
+      font-family: var(--font-rounded);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .concentric-pill {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px; /* R_outer 24 - padding 12? outer 24, card padding 16 -> 8px..12px */
+      background: var(--fill-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    /* Media Tab + Mini Player */
+    .editorial-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1F2937 0%, #0F172A 100%);
+      color: #FFFFFF;
+      padding: 20px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+    }
+    .editorial-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.04em;
+    }
+    .editorial-title {
+      font-size: 26px;
+      line-height: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 6px 0;
+    }
+    .app-install-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .app-icon-box {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FF2D55, #FF9500);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    .get-btn {
+      min-height: 32px;
+      min-width: 44px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--blue);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Floating Mini Player (Above Liquid Glass Tab Bar) */
+    .mini-player {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 98px;
+      height: 54px;
+      border-radius: 9999px;
+      padding: 6px 14px 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 32;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+      transition: transform 280ms var(--ease-snappy), opacity 220ms var(--ease-smooth);
+    }
+    .mini-cover {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF2D55, #5856D6);
+      flex-shrink: 0;
+    }
+    .mini-meta { flex: 1; min-width: 0; }
+    .mini-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-artist { font-size: 12px; color: var(--label-secondary); }
+    .mini-play-btn {
+      width: 44px; height: 44px;
+      border: none; background: transparent;
+      color: var(--label); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Floating Liquid Glass Tab Bar + Detached Search Pill (iOS 26+) */
+    .tab-dock {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 35;
+    }
+
+    .glass-tabbar {
+      flex: 1;
+      height: 62px;
+      padding: 4px;
+      border-radius: 9999px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+    }
+
+    .tab-item {
+      border: none;
+      background: transparent;
+      border-radius: 9999px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--label-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 240ms var(--ease-snappy), color 200ms var(--ease-snappy), transform 200ms var(--ease-snappy);
+    }
+    .tab-item:active { transform: scale(0.94); }
+    .tab-item.active {
+      background: var(--fill-tertiary);
+      color: var(--blue);
+    }
+
+    .search-role-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow);
+      color: var(--label);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-snappy);
+    }
+    .search-role-btn:active { transform: scale(0.93); }
+
+    /* Home Indicator */
+    .home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--label);
+      opacity: 0.85;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Interactive iOS Modal Sheet */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms var(--ease-smooth);
+      z-index: 44;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .ios-sheet {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 76%;
+      background: var(--bg-card);
+      border-radius: 38px 38px 0 0;
+      z-index: 45;
+      transform: translateY(102%);
+      transition: transform 420ms var(--ease-smooth);
+      display: flex;
+      flex-direction: column;
+      padding: 8px 20px 36px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.16);
+    }
+    .ios-sheet.open { transform: translateY(0); }
+
+    .sheet-grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--label-tertiary);
+      margin: 2px auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .sheet-title { font-size: 17px; font-weight: 600; }
+    .sheet-close {
+      min-width: 44px; min-height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--fill-tertiary);
+      color: var(--label-secondary);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet-cta {
+      margin-top: auto;
+      height: 50px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Reduce Transparency preview mode */
+    .reduce-transparency .nav-bar.scrolled,
+    .reduce-transparency .nav-glass-pill,
+    .reduce-transparency .mini-player,
+    .reduce-transparency .glass-tabbar,
+    .reduce-transparency .search-role-btn,
+    .reduce-transparency .stage-pill {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--glass-fallback);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .nav-bar.scrolled,
+      .nav-glass-pill,
+      .mini-player,
+      .glass-tabbar,
+      .search-role-btn,
+      .stage-pill {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--glass-fallback);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="stage-controls">
+    <button class="stage-pill" id="toggleThemeBtn">Тема: Светлая</button>
+    <button class="stage-pill" id="toggleGlassBtn">Reduce Transparency: Выкл</button>
+    <button class="stage-pill" id="openSheetTopBtn">Открыть Modal Sheet</button>
+  </div>
+
+  <div class="iphone-shell">
+    <div class="iphone-screen">
+      <div class="app-root" id="appRoot">
+        <!-- Status Bar & Dynamic Island -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island">
+            <span class="di-dot"></span>
+            <span class="di-lens"></span>
+          </div>
+          <span>5G 100%</span>
+        </div>
+
+        <!-- Floating Navigation Bar -->
+        <header class="nav-bar" id="navBar">
+          <button class="nav-glass-pill" id="openSheetNavBtn" aria-label="Назад или меню">
+            <span>Профиль</span>
+          </button>
+          <span class="nav-inline-title" id="navInlineTitle">Настройки</span>
+          <button class="nav-glass-pill" id="addActionBtn" aria-label="Добавить">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </header>
+
+        <!-- Scrollable Content Canvas -->
+        <main class="scroll-canvas" id="scrollCanvas">
+          <!-- TAB 1: SETTINGS 1:1 -->
+          <section id="tab-settings">
+            <h1 class="large-title">Настройки</h1>
+
+            <div class="search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="searchInput" placeholder="Поиск настроек" />
+            </div>
+
+            <div class="inset-group">
+              <button class="list-row account-row" id="profileBannerBtn">
+                <div class="avatar-circle">ДМ</div>
+                <div class="row-main">
+                  <div style="font-size: 20px; font-weight: 600;">Даниил</div>
+                  <div class="row-sub">Аккаунт Apple, iCloud+ и сервисы</div>
+                </div>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="section-header">Подключение и экран</div>
+            <div class="inset-group">
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--orange);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+                <div class="row-main">Уведомления</div>
+                <button class="ios-switch on" role="switch" aria-checked="true" aria-label="Уведомления"></button>
+              </div>
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--blue);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                </div>
+                <div class="row-main">Wi-Fi</div>
+                <span class="row-value">Studio_5G</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--indigo);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </div>
+                <div class="row-main">Тёмная тема</div>
+                <button class="ios-switch" id="darkSwitch" role="switch" aria-checked="false" aria-label="Тёмная тема"></button>
+              </div>
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--teal);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+                </div>
+                <div class="row-main">Liquid Glass</div>
+                <span class="row-value">Regular</span>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="section-footer">Обрати внимание на отступ 60pt у тонкого разделителя: линия начинается строго под началом текста.</div>
+
+            <div class="section-header">Система и конфиденциальность</div>
+            <div class="inset-group">
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--green);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </div>
+                <div class="row-main">Face ID и код-пароль</div>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--pink);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+                </div>
+                <div class="row-main">Здоровье и сенсоры</div>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: HEALTH / WEATHER BENTO 1:1 -->
+          <section id="tab-summary" class="hidden">
+            <h1 class="large-title">Сводка</h1>
+            <div class="bento-stack">
+              <div class="bento-tile full">
+                <div class="bento-kicker" style="color: var(--pink);">Активность сегодня</div>
+                <div class="bento-metric">1 480 ккал</div>
+                <div class="concentric-pill">
+                  <span>Дневная цель выполнена на 96%</span>
+                  <span style="color: var(--pink); font-weight: 600;">+12%</span>
+                </div>
+              </div>
+              <div class="bento-tile">
+                <div class="bento-kicker" style="color: var(--blue);">Сон</div>
+                <div class="bento-metric">7ч 42м</div>
+                <div class="row-sub" style="margin-top: 6px;">Регулярный режим</div>
+              </div>
+              <div class="bento-tile">
+                <div class="bento-kicker" style="color: var(--orange);">Пульс</div>
+                <div class="bento-metric">64 уд</div>
+                <div class="row-sub" style="margin-top: 6px;">В покое отлично</div>
+              </div>
+              <div class="bento-tile full">
+                <div class="bento-kicker" style="color: var(--teal);">Правило концентричности</div>
+                <p style="font-size: 15px; line-height: 21px; color: var(--label-secondary);">
+                  Внешний радиус плиток — 24px. Внутренние элементы вычисляются как R_out − padding, поэтому углы выглядят идеально цельно.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: APP STORE / MUSIC 1:1 -->
+          <section id="tab-media" class="hidden">
+            <h1 class="large-title">Сегодня</h1>
+            <div class="editorial-card">
+              <div>
+                <div class="editorial-tag">Выбор редакции</div>
+                <div class="editorial-title">Искусство тихого интерфейса</div>
+              </div>
+              <div class="app-install-bar">
+                <div class="app-icon-box">HIG</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 15px; font-weight: 600;">Apple Design Kit</div>
+                  <div style="font-size: 12px; color: rgba(255,255,255,0.72);">Инструменты дизайна</div>
+                </div>
+                <button class="get-btn" id="getAppBtn">Открыть</button>
+              </div>
+            </div>
+
+            <div class="section-header" style="padding-left: 4px;">Новые релизы</div>
+            <div class="inset-group">
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--pink);">♫</div>
+                <div class="row-main">
+                  <div>Spatial Acoustics</div>
+                  <div class="row-sub">Lossless • Dolby Atmos</div>
+                </div>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+              <div class="list-row">
+                <div class="icon-badge" style="background: var(--indigo);">✦</div>
+                <div class="row-main">
+                  <div>Icon Composer Guide</div>
+                  <div class="row-sub">Многослойное стекло 2026</div>
+                </div>
+                <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Floating Mini-Player (Bottom Accessory above Tab Bar) -->
+        <div class="mini-player" id="miniPlayer">
+          <div class="mini-cover"></div>
+          <div class="mini-meta">
+            <div class="mini-title">Liquid Glass — WWDC Theme</div>
+            <div class="mini-artist">Cupertino Sound Lab</div>
+          </div>
+          <button class="mini-play-btn" id="miniPlayBtn" aria-label="Воспроизвести или пауза">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+
+        <!-- Floating Liquid Glass Tab Bar + Detached Search Role -->
+        <nav class="tab-dock" aria-label="Основная навигация">
+          <div class="glass-tabbar">
+            <button class="tab-item active" data-tab="settings" data-title="Настройки">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+              <span>Настройки</span>
+            </button>
+            <button class="tab-item" data-tab="summary" data-title="Сводка">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>
+              <span>Сводка</span>
+            </button>
+            <button class="tab-item" data-tab="media" data-title="Сегодня">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4V8Z"/></svg>
+              <span>Сегодня</span>
+            </button>
+          </div>
+          <button class="search-role-btn" id="focusSearchBtn" aria-label="Поиск">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Modal Sheet + Backdrop -->
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <div class="ios-sheet" id="iosSheet" role="dialog" aria-modal="true" aria-label="Новый модуль">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Аккаунт Apple</span>
+          <button class="sheet-close" id="closeSheetBtn" aria-label="Закрыть">×</button>
+        </div>
+        <div style="text-align: center; padding: 12px 0;">
+          <div class="avatar-circle" style="width: 76px; height: 76px; margin: 0 auto 14px; font-size: 28px;">ДМ</div>
+          <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">1:1 iOS Sheet Depth</h2>
+          <p style="font-size: 15px; line-height: 21px; color: var(--label-secondary);">
+            Обрати внимание, как корневой экран позади плавно уменьшился до scale(0.92), создавая физическую карту слоёв.
+          </p>
+        </div>
+        <button class="sheet-cta" id="doneSheetBtn">Готово</button>
+      </div>
+
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <script>
+    const rootHtml = document.documentElement;
+    const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+    const toggleGlassBtn = document.getElementById("toggleGlassBtn");
+    const darkSwitch = document.getElementById("darkSwitch");
+    const scrollCanvas = document.getElementById("scrollCanvas");
+    const navBar = document.getElementById("navBar");
+    const navInlineTitle = document.getElementById("navInlineTitle");
+    const appRoot = document.getElementById("appRoot");
+    const iosSheet = document.getElementById("iosSheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+
+    function setTheme(theme) {
+      rootHtml.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      toggleThemeBtn.textContent = isDark ? "Тема: Тёмная" : "Тема: Светлая";
+      darkSwitch.classList.toggle("on", isDark);
+      darkSwitch.setAttribute("aria-checked", String(isDark));
+    }
+
+    toggleThemeBtn.addEventListener("click", () => {
+      const current = rootHtml.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    darkSwitch.addEventListener("click", () => {
+      const next = !darkSwitch.classList.contains("on");
+      setTheme(next ? "dark" : "light");
+    });
+
+    document.querySelectorAll(".ios-switch:not(#darkSwitch)").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        const next = !sw.classList.contains("on");
+        sw.classList.toggle("on", next);
+        sw.setAttribute("aria-checked", String(next));
+      });
+    });
+
+    toggleGlassBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("reduce-transparency");
+      toggleGlassBtn.textContent = active ? "Reduce Transparency: Вкл" : "Reduce Transparency: Выкл";
+    });
+
+    scrollCanvas.addEventListener("scroll", () => {
+      navBar.classList.toggle("scrolled", scrollCanvas.scrollTop > 32);
+    });
+
+    // Tab switching
+    const tabs = document.querySelectorAll(".tab-item");
+    const sections = {
+      settings: document.getElementById("tab-settings"),
+      summary: document.getElementById("tab-summary"),
+      media: document.getElementById("tab-media"),
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        const key = btn.dataset.tab;
+        Object.entries(sections).forEach(([name, el]) => {
+          el.classList.toggle("hidden", name !== key);
+        });
+        navInlineTitle.textContent = btn.dataset.title;
+        scrollCanvas.scrollTop = 0;
+        navBar.classList.remove("scrolled");
+      });
+    });
+
+    document.getElementById("focusSearchBtn").addEventListener("click", () => {
+      tabs[0].click();
+      setTimeout(() => document.getElementById("searchInput").focus(), 60);
+    });
+
+    function openSheet() {
+      appRoot.classList.add("sheet-open");
+      iosSheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+    }
+    function closeSheet() {
+      appRoot.classList.remove("sheet-open");
+      iosSheet.classList.remove("open");
+      sheetBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openSheetTopBtn").addEventListener("click", openSheet);
+    document.getElementById("openSheetNavBtn").addEventListener("click", openSheet);
+    document.getElementById("profileBannerBtn").addEventListener("click", openSheet);
+    document.getElementById("addActionBtn").addEventListener("click", openSheet);
+    document.getElementById("getAppBtn").addEventListener("click", openSheet);
+    document.getElementById("closeSheetBtn").addEventListener("click", closeSheet);
+    document.getElementById("doneSheetBtn").addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+
+    let playing = false;
+    const miniPlayBtn = document.getElementById("miniPlayBtn");
+    miniPlayBtn.addEventListener("click", () => {
+      playing = !playing;
+      miniPlayBtn.innerHTML = playing
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    });
+  </script>
+</body>
+</html>
