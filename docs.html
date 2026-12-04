@@ -46,7 +46,7 @@
     .indicator { position: absolute; left: 0; right: 0; z-index: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px rgba(14,16,20,.06); transition: transform 420ms var(--ease), height 420ms var(--ease), opacity 200ms var(--ease); opacity: 0; }
 
     /* article */
-    .doc { background: var(--surface); border-radius: 32px; padding: clamp(24px, 4vw, 56px); min-height: 70vh; }
+    .doc { background: var(--surface); border-radius: 32px; padding: clamp(24px, 4vw, 56px); min-height: 70vh; overflow-wrap: anywhere; }
     .doc.swap { animation: swap 520ms var(--ease); }
     @keyframes swap { from { opacity: 0; transform: translateY(14px); } }
     .doc-head { padding-bottom: 28px; margin-bottom: 8px; border-bottom: 1px solid var(--rim); }
@@ -103,7 +103,7 @@
     .menu-btn { display: none; }
     @media (max-width: 1100px) { .layout { grid-template-columns: 240px minmax(0, 1fr); } .toc { display: none; } }
     @media (max-width: 800px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
       .side { position: static; max-height: none; display: none; background: var(--surface); border-radius: 24px; padding: 8px; }
       .side.open { display: block; }
       .menu-btn { display: inline-flex; }
@@ -135,7 +135,7 @@
     (function () {
       var REPO = 'https://github.com/programmistpotato/ui-design-skill/blob/main/';
       var GROUPS = [
-        ['Start here', [['overview', 'SKILL.md', 'Overview'], ['read-the-brief'], ['soft-bento', null, 'Soft Bento'], ['quiet-future'], ['design-recipes'], ['craft-patterns'], ['anti-ai-slop']]],
+        ['Start here', [['overview', 'SKILL.md', 'Overview'], ['read-the-brief'], ['reference-research', null, 'Dribbble references'], ['soft-bento', null, 'Soft Bento'], ['quiet-future'], ['design-recipes'], ['craft-patterns'], ['anti-ai-slop']]],
         ['Principles and craft', [['apple-principles'], ['craft-surfaces'], ['craft-typography'], ['craft-color'], ['craft-motion'], ['craft-layout'], ['craft-spatial-3d'], ['craft-3d-web', null, '3D on the web'], ['craft-accessibility-writing']]],
         ['Procedures', [['design-review'], ['stress-test'], ['design-variants'], ['explain-craft']]],
         ['Reference', [['implementation', 'references/implementation.md', 'Implementation and stacks'], ['threejs-react', 'references/threejs-react.md', 'three.js in React'], ['examples', 'examples/README.md', 'Examples'], ['reference-analysis', 'references/reference-analysis.md', 'Reference study'], ['award-patterns', 'references/award-patterns-and-directions.md', 'Directions']]]
@@ -157,12 +157,13 @@
       // ---------- tiny markdown renderer ----------
       function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
       function resolve(href, base) {
-        if (/^(https?:|mailto:|#)/.test(href)) return href;
+        if (/^(https?:|mailto:)/.test(href)) return href;
+        if (href.charAt(0) === '#') return byPath[base] ? '#' + byPath[base].slug + '/' + href.slice(1) : href;
         var suffix = ''; var i = href.search(/[?#]/); if (i >= 0) { suffix = href.slice(i); href = href.slice(0, i); }
         var parts = base.split('/'); parts.pop();
         href.split('/').forEach(function (p) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p); });
         var path = parts.join('/');
-        if (byPath[path]) return '#' + byPath[path].slug;
+        if (byPath[path]) return '#' + byPath[path].slug + (suffix.charAt(0) === '#' ? '/' + suffix.slice(1) : '');
         if (path === 'examples' || /\.html$/.test(path)) return path + (path === 'examples' ? '/compare.html' : '') + suffix;
         return REPO + path + suffix;
       }
@@ -245,8 +246,9 @@
         side.querySelectorAll('a').forEach(function (a) { if (a.dataset.slug === d.slug) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
         moveIndicator(side.querySelector('a[data-slug="' + d.slug + '"]'));
         var p = cache[d.path] ? Promise.resolve(cache[d.path]) : fetch(d.path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
-        p.then(function (md) {
+        return p.then(function (md) {
           cache[d.path] = md;
+          if (show.current !== slug) return;
           var r = render(md, d.path), i = DOCS.indexOf(d), prev = DOCS[i - 1], next = DOCS[i + 1];
           var title = d.slug === 'overview' ? 'UI Design Skill' : d.title;
           var desc = r.meta.description || '';
@@ -261,13 +263,22 @@
           document.getElementById('copyPath').onclick = function () { var b = this; navigator.clipboard.writeText(d.path).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy path'; }, 1200); }); };
           observe();
         }).catch(function () {
+          if (show.current !== slug) return;
           docEl.innerHTML = '<div class="doc-head"><span class="label">' + d.group + ' · ' + d.path + '</span><h1>' + d.title + '</h1><p class="desc">This page reads the skill files over HTTP. Open it on GitHub Pages or run <code>python3 -m http.server</code> in the repo, or read <a href="' + REPO + d.path + '">the source on GitHub</a>.</p></div>';
         });
       }
       function route() {
-        var h = location.hash.slice(1).split('/'), slug = h[0] || 'overview', anchor = h[1];
-        if (show.current !== slug) { show.current = slug; show(slug); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
-        if (anchor) setTimeout(function () { var el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 120);
+        var hash = location.hash, h = hash.slice(1).split('/'), slug = h[0] || 'overview', anchor = h[1];
+        if (show.current !== slug) {
+          show.current = slug;
+          show.pending = show(slug);
+          if (!anchor) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        }
+        if (anchor) show.pending.then(function () {
+          if (hash !== location.hash) return;
+          var el = document.getElementById(anchor);
+          if (el && docEl.contains(el)) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        });
         side.classList.remove('open'); document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
       }
       addEventListener('hashchange', route);

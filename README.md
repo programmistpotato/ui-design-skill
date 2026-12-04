@@ -21,6 +21,12 @@ git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skill
 Give the agent the task, the users, and any constraints that matter. Try one of the [copyable prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
 
 ```text
+Use the UI Design Skill to build an inventory screen for warehouse staff.
+Find Dribbble references for stock filters and row actions. Link the shots
+you used, explain what you adapted, and test the low-stock reorder flow.
+```
+
+```text
 Build a booking page for a ceramics studio. Let visitors choose a day and an
 available time, show the duration and price upfront, and handle a full day.
 Check the flow at a narrow width and with a keyboard.
@@ -49,11 +55,12 @@ Keep the price and "Add to bag" readable without WebGL.
 | Step | What it decides |
 | :--- | :--- |
 | Read the brief | Identify the user, the job, and what the existing project already provides. |
+| Research references | For new layouts and visual redesigns, find and inspect relevant Dribbble shots when browsing is available. Link each useful observation to a design decision and a check. |
 | Set the hierarchy | Decide what leads, what supports it, and how the layout reflows. |
 | Choose components | Reuse the project’s design system and choose native controls or compatible primitives for the interaction. |
 | Verify the result | Exercise the main flow, relevant states, keyboard and touch, narrow widths, and reduced motion. |
 
-The [skill entry point](./SKILL.md) routes to focused guides for each task. [Soft Bento](./skills/soft-bento/SKILL.md) covers clinical sites, patient portals, and healthcare dashboards. [Quiet Future](./skills/quiet-future/SKILL.md) is a starting point for other new interfaces that need a calm, minimal direction. The [implementation reference](./references/implementation.md) covers when to reach for tools such as shadcn/ui, Base UI, React Aria, Motion, Reka UI, Bits UI, and TanStack Table. It also covers keeping a small static project buildless.
+The [reference research guide](./skills/reference-research/SKILL.md) shows how the agent finds shots, inspects previews, and uses the [reference study](./references/reference-analysis.md) when working offline. [Soft Bento](./skills/soft-bento/SKILL.md) covers clinical sites, patient portals, and healthcare dashboards. [Quiet Future](./skills/quiet-future/SKILL.md) is a starting point for other new interfaces that need a calm, minimal direction. See [implementation and stacks](./references/implementation.md) for framework and component choices.
 
 **React by default, 3D when it earns its place.** New projects start on React + TypeScript + Vite (Next.js for routing or SEO). For product pages, configurators and immersive landing pages, [3D on the web](./skills/craft-3d-web/SKILL.md) covers three.js with React Three Fiber and drei: sourcing and compressing glTF models, HDRI lighting, physical materials, composed cameras, scroll stories, performance budgets, fallbacks, and the 3D looks that read as generated. Start from the [React three.js starter](./templates/react-three-starter/); recipes are in [three.js in React](./references/threejs-react.md).
 

@@ -1,8 +1,15 @@
 # Reference Study
 
-Notes behind [craft-patterns](../skills/craft-patterns/SKILL.md), [design-recipes](../skills/design-recipes/SKILL.md), [Quiet Future](../skills/quiet-future/SKILL.md) and [Soft Bento](../skills/soft-bento/SKILL.md).
+Use these prior notes when a design question resembles one of the examples. For current references, follow [reference research](../skills/reference-research/SKILL.md) and inspect the original work before applying a cue.
 
-**Rights.** Every shot and site below belongs to its authors. This suite does not reproduce their layouts, imagery, copy, palettes or branding. Only general design principles, which are not ownable, were noted, in our own words. All tokens, palettes, content and examples in this repository are original.
+## Examples by task
+
+| Design question | Original shot | What to adapt |
+| :--- | :--- | :--- |
+| How should an editorial landing page introduce a place? | [Surf&Repeat Website](https://dribbble.com/shots/23400706-Surf-Repeat-Website) | A location photo establishes the surf school, and the next section takes visitors toward booking. Use original site imagery and keep the first action legible at narrow widths. |
+| Which date are these times available for? | [Appointment Booking Date and Time Selection](https://dribbble.com/shots/10021643-Appointment-Booking-Date-and-time-selection) | The chosen date appears on the calendar and again above the slots. Adopt that connection and include a clear next date when the selected day is full. |
+| Where should operators filter low stock? | [Inventory Management Web App](https://dribbble.com/shots/24035580-Inventory-Management-Web-App) | Stock filters sit above the results. Warnings are close to quantities in each row. Group these controls with the collection they affect and test clearing filters. |
+| What does a video comment attach to? | [Player adding comments](https://dribbble.com/shots/11357933-Player-adding-comments) | The author describes attaching a comment to the current time in the player. Make the timecode visible in your own notes and check that opening a note seeks to it. |
 
 ## Product-design shots (Dribbble)
 
@@ -47,12 +54,10 @@ Observed on the public site, as general principles only:
 * Very large radii and pill buttons everywhere: soft, friendly, technological.
 * Brand illustration owned by the company. Do not imitate it with generic doodles; generated squiggles read as slop.
 
-## What the set has in common
+## Patterns to try
 
-1. A tinted near-black and a tinted off-white, never `#000` on `#fff`.
-2. One or two accents; the rest are tints of one hue family.
-3. Containers nest: shell, canvas, cards, each with a smaller radius.
-4. Cards differ in size. No row of identical boxes.
-5. Numbers are the heroes: large, tight, tabular, with muted units.
-6. Controls are physical: circles and pills at `40–48px`.
-7. Motion is quiet: one expanding tab, one rising bar, one highlighted line.
+1. Use a quiet canvas and make the primary action or current data point easy to distinguish.
+2. Size groups according to their importance. Use even rows when people need to compare equivalent items.
+3. Align tabular figures and keep the unit beside its value.
+4. Give controls room to operate on touch screens and include a visible focus state.
+5. Use motion to communicate a specific change, such as a selected tab or a new point on a chart.
