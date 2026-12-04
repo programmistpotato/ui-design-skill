@@ -18,10 +18,10 @@
     #FF6A4D for actions. Anton for huge uppercase display, Onest for everything you read.
     Composition: full-screen water scene; three lesson cards that stack as you scroll; tide and
     booking on navy; a gradient footer with the school's name at full width.
-    Behavior and stack: one clean atmospheric effect, built lightly: layered illustrated SVG
-    Atlantic waves animated with pure GPU-composited CSS transforms below a crisp dusk sky
-    and headline (pauses off-screen and under reduced motion; zero WebGL or video overhead).
-    Cards stack with sticky positioning. The headline stays real HTML for assistive tech.
+    Behavior and stack: one real effect, built lightly: an analytic WebGL water shader with
+    3D wave shadows, sunlit crests, and a live liquid mirror reflection of the dusk sky and
+    headline (no heavy ray-marching; pauses off-screen, 2D fallback without WebGL, frozen
+    under reduced motion). Cards stack with sticky positioning. The headline stays real HTML.
     </design-lock>
   -->
   <script>
@@ -63,7 +63,6 @@
   <main id="top">
     <section class="hero" aria-labelledby="title">
       <canvas class="sea" id="sea" aria-hidden="true"></canvas>
-      <div class="sea-waves" id="sea-waves" aria-hidden="true"></div>
       <img class="water" src="surf-school/atlantic-wave.webp" width="1600" height="900" alt="A surfer riding the face of a breaking Atlantic wave" fetchpriority="high">
       <div class="shell hero-inner">
         <h1 id="title" class="hero-title">Find your first wave.</h1>
