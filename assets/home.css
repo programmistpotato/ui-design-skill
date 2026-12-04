@@ -314,6 +314,21 @@ section { scroll-margin-top: 90px; }
 .prompt-body p { color: var(--ink-2); }
 .prompt-body .copy { justify-self: start; }
 
+/* Recommended with Claude: a window in the middle of the page */
+.claude-wrap { display: grid; place-items: center; margin-top: 7rem; padding: 0 1.25rem; }
+.claude-pop { width: min(100%, 19rem); border-radius: 22px; overflow: hidden; color: #FFF7F1; background: radial-gradient(120% 90% at 50% 0%, #EC9775 0%, transparent 60%), linear-gradient(160deg, #D97757 0%, #C25E3D 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset, 0 40px 90px rgba(194, 94, 61, .3); }
+.cp-bar { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem; background: rgba(0, 0, 0, .1); font-size: .72rem; font-weight: 600; }
+.cp-bar > span:last-child { margin: 0 auto; transform: translateX(-1.1rem); }
+.cp-dots { display: flex; gap: .35rem; } .cp-dots i { width: .48rem; height: .48rem; border-radius: 50%; background: rgba(255, 247, 241, .5); }
+.cp-body { display: grid; justify-items: center; gap: .55rem; padding: 1.5rem 1.2rem 1.2rem; text-align: center; }
+.claude-pop.in .cp-body h2 { margin-top: .15rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: #fff; }
+.cp-body p { max-width: 15rem; font-size: .8rem; color: rgba(255, 247, 241, .85); }
+.cp-actions { display: flex; gap: .4rem; margin-top: .35rem; }
+.cp-btn { display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0 .9rem; border: 0; border-radius: 999px; background: #FFF7F1; color: #B9552F; font-weight: 600; font-size: .78rem; text-decoration: none; transition: transform 400ms var(--ease); }
+.cp-btn.light { background: rgba(255, 247, 241, .18); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 247, 241, .3); }
+.cp-btn:active { transform: scale(.97); }
+.cp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 /* Install */
 #use { margin-top: 8rem; }
 .use-card { width: var(--wrap); margin: 0 auto; padding: clamp(1.75rem, 4vw, 3.5rem); border-radius: 40px; background: radial-gradient(60% 80% at 90% 0%, rgba(31, 79, 255, .35), transparent 60%), var(--dark); color: #F4F5F7; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; overflow: hidden; }
