@@ -1,8 +1,9 @@
 :root {
-  --canvas: #f3f1ec;
-  --ink: #15140f;
-  --muted: #5d5a52;
-  --accent: #1f3d2e;
+  --canvas: #15120f;
+  --ink: #f4ede3;
+  --muted: #b3a999;
+  --accent: #f0b878;
+  --accent-ink: #1c140b;
   font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--canvas);
@@ -12,10 +13,10 @@ body { margin: 0; }
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; }
 .stage { position: absolute; inset: 0; }
 .canvas, .poster { width: 100%; height: 100%; display: block; object-fit: cover; }
-.copy { position: relative; max-width: 34rem; padding: clamp(1.5rem, 5vw, 4rem); }
+.copy { position: relative; max-width: 34rem; pointer-events: none; padding: clamp(1.5rem, 5vw, 4rem); }
 .kicker { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 h1 { margin: .4rem 0 .8rem; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .92; letter-spacing: -.04em; font-weight: 600; }
 .lead { color: var(--muted); max-width: 40ch; }
-.button { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.25rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.button { pointer-events: auto; display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.25rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

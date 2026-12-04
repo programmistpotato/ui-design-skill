@@ -41,7 +41,7 @@ Check installed versions before writing code (`npm ls three @react-three/fiber @
 - **Environment first.** Light with an HDRI (`<Environment files="/hdr/studio_1k.hdr" />`, self-hosted from Poly Haven) or a studio rig of `Lightformer`s. Add one shadow-casting key light only if the scene needs sharp shadows.
 - **Ground it.** `ContactShadows` or `AccumulativeShadows` under any object that sits on something. Floating objects without shadows read as fake.
 - **Tone mapping.** `AgXToneMapping` or `NeutralToneMapping` keeps brand colours accurate; ACES pushes saturation. Keep the default sRGB output.
-- **Materials.** `meshPhysicalMaterial` with real values: `roughness`, `metalness`, `clearcoat` for paint, `transmission` + `thickness` + `ior` for glass, `sheen` for fabric. Use `MeshTransmissionMaterial` only for hero glass.
+- **Materials.** `meshPhysicalMaterial` with real values: `roughness`, `metalness`, `clearcoat` for paint, `transmission` + `thickness` + `ior` for glass, `sheen` for fabric. Use `MeshTransmissionMaterial` only for hero glass. Transmission refracts what is behind it: on an empty background glass turns grey or black, so give it something to refract. Lit glass (lamps, screens, signs) is an emissive or glow layer under a thin clear shell, with `Bloom` thresholded at 1 so only the light blooms.
 - **Colour.** Background and fog match the page canvas so the scene sits *in* the page, not in a box.
 
 ## 4. Camera, motion, scroll

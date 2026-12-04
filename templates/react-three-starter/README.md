@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-What is already done: HTML headline and actions over the canvas, studio lighting with `Lightformer`s, AgX tone mapping, a grounded contact shadow, a glass-and-metal procedural hero, a pointer-eased camera with no free orbit, `PerformanceMonitor` lowering resolution on slow devices, a code-split scene, a poster fallback without WebGL or on errors, and reduced-motion support.
+What is already done: HTML headline and actions over the canvas, studio lighting with `Lightformer`s, AgX tone mapping, a grounded contact shadow, a procedural lamp (glowing frosted globe, clear glass shell, turned aluminium base) composed on the right third, bloom only from the light, a pointer-eased camera with no free orbit, `PerformanceMonitor` lowering resolution on slow devices, a code-split scene, a poster fallback without WebGL or on errors, and reduced-motion support.
 
 Next steps:
 

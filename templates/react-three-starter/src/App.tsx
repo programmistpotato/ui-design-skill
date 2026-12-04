@@ -24,9 +24,9 @@ export function App() {
           </SceneBoundary>
         </div>
         <div className="copy">
-          <p className="kicker">Model 01 · Glass and anodised aluminium</p>
+          <p className="kicker">Model 01 · Frosted glass, turned aluminium</p>
           <h1>Light you can hold.</h1>
-          <p className="lead">Replace this with the product’s one-sentence promise. Keep the headline as HTML so it is readable, searchable and accessible.</p>
+          <p className="lead">A table lamp with a hand-blown globe and a base turned from one piece of aluminium. Replace this with your product’s promise; keep it in HTML.</p>
           <a className="button" href="#buy">Choose yours</a>
         </div>
       </section>
