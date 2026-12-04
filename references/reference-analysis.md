@@ -1,6 +1,6 @@
 # Reference Study
 
-Use these prior notes when a design question resembles one of the examples. For current references, follow [reference research](../skills/reference-research/SKILL.md) and inspect the original work before applying a cue.
+Use these prior notes when a design question resembles one of the examples. For current references, follow [reference research](../skills/reference-research/SKILL.md) and inspect the original work before applying a cue. The [direction library](./direction-library.md) and [polish](../skills/craft-polish/SKILL.md) turn these notes into reusable looks.
 
 ## Examples by task
 
@@ -25,6 +25,7 @@ Use these prior notes when a design question resembles one of the examples. For 
 | [SaaS Web App, Halo Lab](https://dribbble.com/shots/27858153-SaaS-Web-App-Design-Services-Halo-Lab) | A component set feels unified through type, not colour |
 | [Employee Team Productivity App](https://dribbble.com/shots/27685104-Employee-Team-Productivity-App-Design) | A detached bottom dock can label only the active tab |
 | [Bike Rental Sharing Web App](https://dribbble.com/shots/27793885-Bike-Rental-Sharing-Web-App-Design) | A full-bleed map beside a light panel splits "where" from "what" |
+| [Finance Management and Banking Mobile App](https://dribbble.com/shots/27874976-Finance-Management-Banking-Mobile-App) | One tonal gradient card on the top half carries the balance; a 3D render makes the onboarding memorable; phones on a neutral scene sell the set |
 | [Electric Bike Rental Mobile App](https://dribbble.com/shots/27874871-Electric-Bike-Rental-Mobile-App-Design) | Three short stats under a product name replace a spec table |
 | [3D Creation App, Playful Web](https://dribbble.com/shots/26794473-3D-Creation-App-UI-Playful-Web-App-Design) | A loud backdrop works when content sits on calm white cards |
 | [Your Car's Health, UI app](https://dribbble.com/shots/27265884-Your-Car-s-Health-Always-in-Check-UI-App-Design) | A perforated edge signals "this is a ticket or receipt" |

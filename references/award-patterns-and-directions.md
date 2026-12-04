@@ -1,25 +1,12 @@
-# Award Patterns, AI-Lab Token Engineering & 10 Original Aesthetic Directions (Tier-3 Reference)
+# Award Patterns and Expressive Directions
 
-*Tier-3 On-Demand Reference — `0` tokens loaded at startup; read only when choosing a new aesthetic direction or synthesizing cross-industry craft principles.*
+For everyday product work, start from the ten looks in the [direction library](./direction-library.md) and the [gallery](../examples/directions.html). This page keeps cross-industry principles and ten more expressive directions for award-style, experimental or campaign work.
 
 > **Originality & IP Rule:** Every pattern below is an **abstract structural, optical, or ergonomic principle**. Always cross-pollinate 2–3 principles into a fresh domain, original color tokens, and custom assets — **never copy any existing product or showcase shot 1:1**.
 
 ---
 
-## 1. AI-Lab Skill & Token-Efficiency Spec (How AI Agents Perform Best)
-
-Synthesized from official engineering guides by **Anthropic**, **OpenAI**, **DeepSeek**, and **Higgsfield / ByteDance Seedance**:
-
-| Lab / System | Core Engineering Insight | Applied Directly in This Suite |
-| :--- | :--- | :--- |
-| **Anthropic (`Agent Skills` & `frontend-design`)** | **3-Tier Progressive Disclosure** (`~40-token` YAML metadata -> lean `SKILL.md` -> Tier-3 files) + break **distributional convergence** (models sample safe Inter/purple defaults unless locked first). | Every `skills/*/SKILL.md` is strictly `<= 85` lines; mandatory `<design-lock>` runs before code. |
-| **OpenAI (`Codex Skills` & Prompting)** | **Prescribe, don't just proscribe**; use narrow non-overlapping scopes, XML delimiters (`<design-lock>`), and offload deterministic checks to CLI scripts (`0` LLM tokens during audits). | `Ban -> Replace` tables everywhere; deterministic `scripts/audit_design_craft.py`. |
-| **DeepSeek (`Thinking Mode` Guide)** | Telegraphic, structured imperatives without bloated conversational padding let reasoning models spend thinking tokens on real design trade-offs. | Zero fluff prose; compact tables, exact numbers, crisp triggers (`Use when... Skip when...`). |
-| **Higgsfield & ByteDance Seedance** | Declare **Global Art Direction FIRST** (palette, light quality, texture, mood), commit to **one** clean choreography beat per view, and enforce tail negative constraints. | `<design-lock>` locks direction first; `craft-motion` enforces one focal motion beat. |
-
----
-
-## 2. Cross-Ecosystem Craft Synthesis (Apple × Google M3E × Tactile Consumer × Editorial Awards)
+## 1. Cross-Ecosystem Craft Synthesis (Apple × Google M3E × Tactile Consumer × Editorial Awards)
 
 | Source Ecosystem | Abstract Transferable Principles (IP-Safe) |
 | :--- | :--- |
@@ -32,9 +19,9 @@ Synthesized from official engineering guides by **Anthropic**, **OpenAI**, **Dee
 
 ---
 
-## 3. Ten Battle-Tested Original Aesthetic Directions
+## 2. Ten expressive directions
 
-Pick **one** direction (or cross-pollinate 2 complementary structural traits) inside `<design-lock>` before writing code:
+Use these when the brief asks for something experimental. They are louder and more niche than the direction library; pick one and name it in the `<design-lock>`:
 
 | Direction | Palette (`Canvas / Surface / Rim / Ink / Muted / 1 Accent`) | Type Pairing | Original Layout & Craft Signature |
 | :--- | :--- | :--- | :--- |

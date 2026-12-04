@@ -40,3 +40,5 @@ Read [3D on the web](../craft-3d-web/SKILL.md) when a spatial scene is part of t
 ## Examples and reference cues
 
 The [Calder Bay Hospital comparison](../../examples/compare.html?ex=7) shows an emergency card, a campus model with entrance routes, and a booking preview using the same brief as the baseline. The [healthcare reference study](../../references/reference-analysis.md#healthcare-sites-portals-and-dashboards) links the Dribbble shots and Medlume and describes which decisions transfer to each kind of interface.
+
+Soft Bento is one of ten directions in the [direction library](../../references/direction-library.md). Compare it with the others in [visual directions](../visual-directions/SKILL.md) before defaulting to it, and finish it with [polish](../craft-polish/SKILL.md).

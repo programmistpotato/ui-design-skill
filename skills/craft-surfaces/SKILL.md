@@ -41,10 +41,10 @@ description: >-
 
 * **Optical Nudges:** Shift asymmetric play triangles `+1.5px` right (`translateX(1.5px)`).
 * **Icon Parity:** Match SVG stroke (`1.5–2px`, `stroke-linecap="round"`) to adjacent font weight; zero raw emojis in chrome.
-* **Blur Restraint:** Prefer no blur at all. Never put glass cards over hero photos. If unavoidable, apply `backdrop-filter` **only** to floating nav/command bars (`-webkit-backdrop-filter` paired + `prefers-reduced-transparency` solid fallback). Never blur content cards or stack glass on glass.
+* **Blur Restraint:** Most directions need no blur. Use `backdrop-filter` on floating nav and command bars, and on content cards **only** in Airy Glass, where the glass sits over a soft colour field, never over a busy photo. Pair `-webkit-backdrop-filter`, add a `1px` white rim, provide a `prefers-reduced-transparency` solid fallback, and never stack glass on glass.
 
 | Ban | Replace With |
 | :--- | :--- |
 | Uniform `12px` radius on card and child | `R_inner = max(0, R_outer - padding)` |
 | Heavy `box-shadow: 0 16px 32px rgba(0,0,0,0.4)` | `1px` hairline rim or `0.04–0.08` layered ambient shadow |
-| `backdrop-filter` on list rows / cards | Opaque surface + `1px` rim; blur only on floating chrome |
+| `backdrop-filter` on cards over photos | Opaque surface + `1px` rim; glass cards only over a soft colour field (Airy Glass) |

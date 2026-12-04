@@ -1,22 +1,22 @@
 ---
 name: craft-color
 description: >-
-  Enforces semantic color restraint: neutral/parchment/obsidian canvases + 1
-  surgical accent (90/10), soft light ink, luminance-stepped Dark Mode, and
-  WCAG 2.2 contrast floors. Use when defining palettes or dark mode. Skip for
-  surface shadows or typography.
+  Color craft: a canvas, surface and ink tinted together, one accent object per
+  view, pastel tile sets, luminance-stepped dark mode, and WCAG 2.2 contrast
+  floors. Use when defining palettes or dark mode. Skip for shadows or type.
 ---
 
 # Craft: Color, Luminance & Contrast
 
 * **Owns:** 90/10 neutral discipline, Light/Dark luminance stepping, dark-mode accent tuning, WCAG contrast.
-* **Defer:** Aesthetic direction presets -> [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md); Shadows -> [craft-surfaces](../craft-surfaces/SKILL.md).
+* **Defer:** Ready palettes per direction -> [direction library](../../references/direction-library.md); Shadows -> [craft-surfaces](../craft-surfaces/SKILL.md).
 
 ---
 
 ## 1. 90/10 Discipline & Non-Generic Canvases
 
-* **Keep 90% Neutral:** Use warm parchment (`#F4EFE6`), crisp studio off-white (`#F8F9FA`), or matte obsidian (`#0C0E12`) as your base — then fire **one** surgical accent (e.g., electric cobalt `#1B56FF`, acid lime `#C4FF00` on dark, deep terracotta `#9A3412`, or emerald `#0F766E`).
+* **One accent object per view:** a calm base (cool grey, cream, white, a pale sky, or near-black) plus **one** accent for the primary action or the live value. Pastel tiles (lavender, lime, peach, mint) are allowed as a family of up to four for cards, never for text. A single saturated canvas (Color Pop) counts as the accent; then everything on it is white or black.
+* **Do not reuse one accent everywhere.** Pick the accent from the product (health: cobalt or teal; money: lime or green; food: terracotta; tools: soft blue or mint; events: tomato or sun).
 * **Soft Light Ink:** Never pair stark `#000000` ink on `#FFFFFF`; use `#18181B`, `#1C1917`, or `#101828`.
 * **Semantic Isolation:** Reserve red, amber, and green strictly for error/warning/success status — never decorative backgrounds.
 
@@ -37,7 +37,7 @@ Base Canvas (#09090B - #0C0E12) -> Card (#14171F - #18181B) -> Elevated Popover 
 
 | Ban | Replace With |
 | :--- | :--- |
-| Multi-color rainbow or purple SaaS gradients | Neutral/parchment/obsidian canvas + 1 sharp accent |
+| Multi-color rainbow or purple SaaS gradients | Calm base + 1 accent, or one soft sky field (Airy Glass), or one saturated block (Color Pop) |
 | Pure `#000000` body text on `#FFFFFF` | Deep neutral ink (`#18181B` / `#101828`) on tinted canvas |
 | Pure `#FFFFFF` text on `#000000` or muddy gray shadows | `#F4F4F6` ink + `#0C0E12 -> #14171F -> #1F232D` luminance steps |
 

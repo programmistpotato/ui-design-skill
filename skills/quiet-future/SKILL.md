@@ -1,14 +1,17 @@
 ---
 name: quiet-future
 description: >-
-  A flexible visual direction for clear, calm, contemporary UI. Use as a
-  starting point for a new interface when the brief leaves style open or asks
-  for a minimal, light direction. Adapt the theme to the domain and product.
+  A calm reading-and-tools direction: white sheets on a cool grey canvas, one
+  cobalt accent, content first. Use for transcripts, writing, settings and
+  dense work tools. Not a default for everything; choose directions with
+  visual-directions.
 ---
 
 # Direction: Quiet Future
 
 Set a clear priority with type, space, and calm surfaces. Let the product’s content and interactions supply its character.
+
+This is one of ten directions in the [direction library](../../references/direction-library.md). It suits reading and dense tools; for dashboards, apps and sites, compare it with the others in [visual directions](../visual-directions/SKILL.md) first. Uppercase mono micro-labels and hand-drawn doodles are not part of it.
 
 ## Starting tokens
 

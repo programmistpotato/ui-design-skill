@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction gallery · UI Design Skill</title>
+<meta name="description" content="Ten visual directions from the UI Design Skill, each shown as a small product shot with its palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Inter+Tight:wght@300;400;500;600&family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F4F4F2;color:#121314;font:400 16px/1.5 "Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.page{width:min(100% - 2rem,1240px);margin:0 auto;padding:3.5rem 0 5rem}
+.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:#6A6C70;margin-bottom:3rem}
+.top a{text-decoration:none}.top a:hover{color:#121314}
+.intro h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.intro h1 span{display:block;color:#9A9CA0;font-weight:400}
+.intro p{max-width:44rem;margin-top:1.25rem;font-size:1.1rem;color:#5D5F64}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 1.5rem;margin-top:3.5rem}
+.dir{display:grid;gap:1rem;align-content:start}
+.shot{position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06)}
+.art{position:absolute;left:0;top:0;width:720px;height:480px;transform:scale(var(--s,1));transform-origin:0 0}
+.meta{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.meta h2{font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.meta p{color:#6A6C70;font-size:.95rem;margin-top:.15rem}
+.sw{display:flex;flex:none;padding-top:.25rem}
+.sw i{width:22px;height:22px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px #F4F4F2}
+.sw i:first-child{margin-left:0}
+.note{margin-top:4rem;color:#6A6C70;font-size:.9rem;max-width:44rem}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.page{padding-top:2rem}}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 1 Soft Bento */
+.sb{background:#E9EBEF;padding:16px;font-family:"Onest";color:#0B0C0F}
+.sb-top{display:flex;align-items:center;gap:12px;padding:2px 4px 14px}
+.sb-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.sb-brand b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0B0C0F;color:#fff;font-size:15px}
+.sb-nav{display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:99px;background:#fff;font-size:12.5px;color:#5E6370}
+.sb-nav span{padding:6px 12px;border-radius:99px}.sb-nav .on{background:#0B0C0F;color:#fff}
+.sb-av{width:32px;height:32px;border-radius:50%;background:#D9DDF7;display:grid;place-items:center;font-size:11px;font-weight:600}
+.sb-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:404px}
+.sb-c{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;position:relative}
+.sb-hero{grid-row:1/3}
+.lab{font-size:12px;font-weight:500;color:#9AA0AB}
+.sb-num{font-size:60px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px}
+.sb-num small{font-size:16px;color:#9AA0AB;font-weight:500;letter-spacing:0;margin-left:4px}
+.dp{display:inline-flex;align-self:flex-start;padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#E4F2EC;color:#127047;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:auto}
+.bars i{flex:1;border-radius:6px;background:#ECEEF2}
+.sb .bars .on{background:#1F4FFF}
+.tip{position:absolute;right:14px;bottom:110px;padding:5px 10px;border-radius:99px;background:#0B0C0F;color:#fff;font-size:11.5px;font-weight:600}
+.sb-head{display:flex;justify-content:space-between;align-items:center}
+.circ{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #E6E8ED}
+.sb-dark{grid-column:2/4;background:#0B0C0F;color:#fff}
+.sb-dark .lab{color:rgba(255,255,255,.5)}
+.sb-dark h3{font-size:30px;font-weight:600;letter-spacing:-.035em;margin-top:8px}
+.sb-dark p{font-size:13px;color:rgba(255,255,255,.66);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:600;font-size:13px;padding:5px 5px 5px 16px}
+.pill b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.sb-dark .pill{background:#fff;color:#0B0C0F;margin-top:auto;align-self:flex-start}
+.sb-dark .pill b{background:#1F4FFF;color:#fff}
+.sb-rail{justify-content:space-between}
+.rail{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 8px;margin-top:8px}
+.rail span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#5E6370}
+.rail b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#F3F4F6;color:#0B0C0F}
+.rail .on b{background:#1F4FFF;color:#fff}.rail .on{color:#0B0C0F}
+.sb-kpi{background:#ECEBFB}
+.sb-kpi .lab{color:#6B6890}
+.sb-kpi .k{font-size:38px;font-weight:600;letter-spacing:-.04em;margin-top:auto;line-height:1}
+.sb-kpi .k small{font-size:13px;color:#6B6890;margin-left:2px;letter-spacing:0;font-weight:500}
+
+/* 10 Dark Pop, shown as tilted phones */
+.dp-scene{background:radial-gradient(90% 100% at 50% 0%,#5A2410 0%,#2A0F08 55%,#140806 100%);font-family:"Inter Tight";overflow:hidden}
+.ph{position:absolute;width:390px;height:844px;padding:12px;border-radius:56px;background:#0B0B0D;box-shadow:inset 0 0 0 2px #2A2A2E,0 40px 80px rgba(10,3,0,.55);transform-origin:top left}
+.ph::before{content:"";position:absolute;top:24px;left:50%;z-index:3;width:110px;height:32px;margin-left:-55px;border-radius:20px;background:#0B0B0D}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#0E0F12;color:#F6F6F4}
+.p1{left:22px;top:70px;transform:rotate(-9deg) scale(.5)}
+.p2{left:262px;top:34px;transform:scale(.52);z-index:2}
+.p3{left:500px;top:46px;transform:rotate(10deg) scale(.5)}
+.sb2{display:flex;justify-content:space-between;padding:22px 30px 0;font-size:15px;font-weight:600}
+.ember{position:absolute;inset:0 0 auto 0;height:470px;background:linear-gradient(180deg,#7A1E06 0%,#B8481B 55%,#E0965F 100%);border-radius:0 0 36px 36px;padding:70px 26px 0}
+.ember .lb{font-size:15px;color:rgba(255,255,255,.72)}
+.bal{font-size:60px;font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:10px}
+.bal small{font-size:60px;color:rgba(255,255,255,.5)}
+.up{display:inline-flex;margin-top:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:14px;font-weight:600}
+.ember svg{position:absolute;left:0;right:0;bottom:24px;width:100%;height:170px}
+.ttp{position:absolute;left:150px;bottom:150px;padding:8px 12px;border-radius:14px;background:#0E0F12;font-size:15px;font-weight:600}
+.ttp small{display:block;font-size:11px;color:#A6A9B1;font-weight:500}
+.sheet2{position:absolute;left:0;right:0;top:486px;bottom:0;padding:0 18px}
+.sheet2 h4{margin:0 8px 12px;font-size:20px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between}
+.sheet2 h4 span{font-size:14px;color:#A6A9B1;font-weight:500}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats div{background:#17181C;border-radius:24px;padding:16px}
+.cats p{font-size:13px;color:#A6A9B1}
+.cats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-top:8px}
+.cats em{font-style:normal;font-size:12px;color:#FF8A5B}
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:99px;background:#212328;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dock i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#A6A9B1}
+.dock i.on{background:#F6F6F4;color:#0E0F12}
+.onb{position:absolute;inset:0;background:linear-gradient(180deg,#E0965F 0%,#B8481B 42%,#5A1A06 72%,#1E0904 100%)}
+.card3d{position:absolute;left:70px;top:150px;width:250px;height:160px;border-radius:22px;background:linear-gradient(135deg,#2A2A2E,#0B0B0D 70%);transform:rotate(-14deg);box-shadow:0 40px 60px rgba(60,15,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.card3d::before{content:"";position:absolute;left:24px;top:52px;width:42px;height:32px;border-radius:8px;background:linear-gradient(135deg,#E9C58C,#A8772F)}
+.card3d::after{content:"•••• 4410";position:absolute;left:24px;bottom:22px;color:#9A9AA0;font-size:15px;letter-spacing:.08em}
+.card3b{position:absolute;left:110px;top:240px;width:250px;height:160px;border-radius:22px;background:linear-gradient(135deg,#F6F6F4,#D9D4CF);transform:rotate(-4deg);box-shadow:0 30px 50px rgba(60,15,0,.35)}
+.scr>h4{z-index:2;position:absolute;left:28px;right:28px;bottom:150px;margin:0;font-size:44px;line-height:1.02;letter-spacing:-.045em;font-weight:600;color:#fff}
+.scr>h4 span{display:block;font-weight:300;color:rgba(255,255,255,.78)}
+.gs2{position:absolute;left:24px;right:24px;bottom:50px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 24px;border-radius:99px;background:#fff;color:#0E0F12;font-weight:600;font-size:17px}
+.gs2 b{width:52px;height:52px;border-radius:50%;background:#0E0F12;color:#fff;display:grid;place-items:center}
+.violet{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#3B1696 0%,#160A3A 60%,#0E0F12 100%)}
+.avs{position:absolute;left:0;right:0;top:90px;height:220px}
+.avs span{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;background:#2B2D33}
+.score{position:absolute;left:28px;top:330px}
+.score p{font-size:16px;color:#A6A9B1}
+.score b{display:block;font-size:110px;font-weight:500;letter-spacing:-.06em;line-height:1}
+.ticks{position:absolute;left:28px;right:28px;top:520px;height:60px;display:flex;gap:4px;align-items:flex-end}
+.ticks i{flex:1;border-radius:2px;background:#3A3D45}
+.eff{position:absolute;left:28px;right:28px;top:600px;display:flex;justify-content:space-between;font-size:15px;color:#A6A9B1}
+.eff b{color:#F6F6F4;font-size:22px}
+
+/* 2 Pastel Tiles */
+.pt{background:#F6F5F2;padding:28px;font-family:"Manrope";color:#141414}
+.pt-top{display:flex;align-items:center;gap:10px}
+.pt-top h3{font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-right:auto}
+.pt-top h3 span{display:block;font-weight:500;color:#9B9A95;font-size:15px;letter-spacing:0;margin-top:4px}
+.blk{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#141414;color:#fff}
+.pt-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:352px;margin-top:20px}
+.t{border-radius:26px;padding:18px;display:flex;flex-direction:column}
+.t .lab{color:rgba(20,20,20,.55);font-weight:600}
+.t-lav{background:#DCD6FF;grid-row:1/3}
+.big{font-size:92px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:auto}
+.big small{font-size:34px;color:rgba(20,20,20,.4);letter-spacing:-.03em}
+.caps{display:flex;gap:4px;margin-top:16px}.caps i{flex:1;height:26px;border-radius:99px;background:rgba(20,20,20,.12)}.caps .on{background:#141414}
+.t-lime{background:#D8F26B}
+.t-peach{background:#FFD8C2}
+.t-mint{background:#CDEBE0}
+.t-white{background:#fff;grid-column:2/4}
+.mid{font-size:34px;font-weight:800;letter-spacing:-.045em;margin-top:auto;line-height:1}
+.mid small{font-size:14px;font-weight:600;color:rgba(20,20,20,.5);letter-spacing:0;margin-left:3px}
+.av{display:flex;margin-top:auto}.av i{width:30px;height:30px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 2px #FFD8C2;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.av i:first-child{margin-left:0}
+.task{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:7px 0;border-bottom:1px solid #F0EFEA}
+.task:last-child{border:0}
+.task em{font-style:normal;margin-left:auto;font-size:12px;color:#9B9A95;font-weight:600}
+.ck{width:22px;height:22px;border-radius:50%;border:1.75px solid #CFCDC6;display:grid;place-items:center}
+.ck.on{background:#141414;border-color:#141414;color:#D8F26B}
+.task.done span{color:#9B9A95;text-decoration:line-through}
+
+/* 3 Ink and Lime */
+.il{background:#F1F1EC;padding:18px;font-family:"Inter Tight";color:#111312;display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.il-dark{background:#111312;color:#F4F5F1;border-radius:28px;padding:24px;display:flex;flex-direction:column}
+.il-dark .lab{color:#9CA39E}
+.money{font-size:64px;font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:12px}
+.money small{color:#6F7772;font-size:64px}
+.lime-dp{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:99px;background:rgba(212,255,63,.14);color:#D4FF3F;font-size:12px;font-weight:600;margin-top:12px}
+.il .bars{height:110px;gap:6px}.il .bars i{background:#262A27}.il .bars .on{background:#D4FF3F}
+.il-act{display:flex;gap:8px;margin-top:18px;align-items:center}
+.il-act .pill{background:#D4FF3F;color:#111312}.il-act .pill b{background:#111312;color:#D4FF3F}
+.dc{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1C1F1D;color:#F4F5F1}
+.il-side{display:grid;grid-template-rows:1fr auto;gap:10px}
+.wc{background:#fff;border-radius:28px;padding:20px}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0}
+.row b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:12px;font-weight:600}
+.row span{font-size:14px;font-weight:500;line-height:1.2}
+.row span small{display:block;color:#9EA39F;font-size:12px;font-weight:400}
+.row em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.goal .gt{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.goal .gt b{font-size:26px;letter-spacing:-.04em;font-weight:600}
+.track{height:12px;border-radius:99px;background:#EDEDE8;margin-top:12px;overflow:hidden}.track i{display:block;height:100%;width:68%;border-radius:99px;background:#111312}
+
+/* 4 Airy Glass */
+.ag{font-family:"Onest";color:#0F1B2D;padding:30px;background:radial-gradient(110% 80% at 15% 0%,#D3E5FF,transparent 60%),radial-gradient(80% 70% at 100% 20%,#FFE9DA,transparent 62%),#F1F5FD;display:grid;grid-template-columns:1fr 1.05fr;gap:16px}
+.sun{position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFE3C4,rgba(255,227,196,0) 68%)}
+.ag-l{display:flex;flex-direction:column;position:relative}
+.place{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#4A5A72}
+.deg{font-size:168px;font-weight:300;letter-spacing:-.07em;line-height:.85;margin-top:28px;font-family:"Inter Tight"}
+.ag-l h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:18px}
+.ag-l p{color:#4A5A72;font-size:14px}
+.ag-l .seg{display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);margin-top:auto;align-self:flex-start;font-size:12.5px;font-weight:500;color:#4A5A72}
+.ag-l .seg span{padding:6px 13px;border-radius:99px}.ag-l .seg .on{background:#fff;color:#0F1B2D;box-shadow:0 1px 3px rgba(15,27,45,.08)}
+.ag-r{display:grid;gap:12px;align-content:start;position:relative}
+.gl{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px}
+.hrs{display:flex;justify-content:space-between;margin-top:12px}
+.hrs span{display:grid;justify-items:center;gap:6px;padding:10px 7px;border-radius:99px;font-size:12px;color:#4A5A72;font-weight:500}
+.hrs b{font-size:15px;color:#0F1B2D;font-weight:600}
+.hrs .on{background:#2F7BFF;color:rgba(255,255,255,.8)}.hrs .on b{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gv{font-size:34px;font-weight:600;letter-spacing:-.04em;margin-top:8px;line-height:1}
+.gv small{font-size:13px;font-weight:500;color:#8796AD;letter-spacing:0;margin-left:3px}
+.uv{height:8px;border-radius:99px;background:rgba(15,27,45,.08);margin-top:14px;position:relative}.uv i{position:absolute;left:36%;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #2F7BFF}
+.gs{margin-top:10px;font-size:12px;color:#4A5A72}
+
+/* 5 Product Stage */
+.ps{background:#fff;font-family:"Inter Tight";color:#111113;text-align:center}
+.ps-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;font-size:12.5px;color:#6E6E73}
+.ps-nav b{color:#111113;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.ps-nav span{display:flex;gap:20px}
+.buy{padding:6px 14px;border-radius:99px;background:#0071E3;color:#fff;font-weight:500}
+.ps h3{font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:8px}
+.ps h3 span{display:block;color:#A1A1A6}
+.ps .acts{display:flex;justify-content:center;gap:14px;margin-top:16px;align-items:center;font-size:13.5px;font-weight:500}
+.ps .acts .b1{padding:10px 18px;border-radius:99px;background:#0071E3;color:#fff}
+.ps .acts .b2{color:#0071E3}
+.stage{position:absolute;left:22px;right:22px;bottom:18px;height:190px;border-radius:32px;background:linear-gradient(#F5F5F7,#ECECEF)}
+.orb{position:absolute;left:50%;top:-30px;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFFFF 0,#F0ECE6 18%,#D9D2C7 52%,#A79E91 86%,#8E8579 100%)}
+.orb::after{content:"";position:absolute;left:50%;bottom:22px;width:46px;height:5px;margin-left:-23px;border-radius:99px;background:rgba(255,255,255,.75)}
+.shadow{position:absolute;left:50%;top:136px;width:200px;height:24px;margin-left:-100px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0))}
+.specs{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 36px;text-align:left}
+.specs>div{display:grid;gap:14px}
+.dots{display:flex;gap:6px;margin-top:4px}.dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.specs div{font-size:12px;color:#6E6E73}
+.specs b{display:block;font-size:26px;font-weight:600;letter-spacing:-.04em;color:#111113}
+
+/* 6 Warm Studio */
+.ws{background:#F3EEE6;padding:22px;font-family:"Golos Text";color:#1E1A16;display:grid;grid-template-columns:.95fr 1.05fr;gap:14px}
+.ws-l{display:flex;flex-direction:column;padding:10px 6px}
+.ws-brand{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.ws-brand i{width:22px;height:22px;border-radius:50%;background:#E2572B}
+.ws h3{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1.02;margin-top:auto}
+.ws h3 span{display:block;color:#A39A8E;font-weight:400}
+.ws-l p{font-size:13.5px;color:#6A6157;margin-top:12px;max-width:26ch}
+.chips{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.chips span{padding:7px 12px;border-radius:99px;background:#FBF8F3;font-size:12.5px;font-weight:500;border:1px solid rgba(40,30,20,.08)}
+.ws .pill{background:#E2572B;color:#fff;margin-top:12px;align-self:flex-start}.ws .pill b{background:#fff;color:#E2572B}
+.photo{position:relative;border-radius:28px;overflow:hidden;background:#cdbfae}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.on-photo{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:#FBF8F3;font-size:12.5px;font-weight:600;box-shadow:0 6px 18px rgba(30,26,22,.16)}
+.p1{left:14px;bottom:14px;font-size:14px}.p1 small{color:#6A6157;font-weight:500}
+.p2{right:14px;top:14px}
+.rate{position:absolute;left:-26px;top:52%;background:#1E1A16;color:#FBF8F3;border-radius:20px;padding:12px 14px;font-size:12px;line-height:1.3;box-shadow:0 10px 26px rgba(30,26,22,.25)}
+.rate b{display:block;font-size:24px;letter-spacing:-.03em}
+
+/* 7 Night Console */
+.nc{background:#0B0C0F;color:#F2F3F5;font-family:"Inter Tight";display:grid;grid-template-columns:56px 1fr 210px;gap:10px;padding:12px}
+.nc-rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px;color:#6B717D}
+.nc-rail span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+.nc-rail .on{background:#1D2026;color:#F2F3F5}
+.nc-rail .logo{background:#5B8CFF;color:#0B0C0F;border-radius:12px;margin-bottom:8px}
+.nc-main{display:flex;flex-direction:column;gap:10px}
+.cmd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#15171C;border:1px solid rgba(255,255,255,.07);color:#6B717D;font-size:13px}
+.cmd kbd{margin-left:auto;font:500 11px "Inter Tight";padding:3px 6px;border-radius:6px;background:#1D2026;color:#A3A8B3;border:1px solid rgba(255,255,255,.08)}
+.nc-card{background:#15171C;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:18px;flex:1;display:flex;flex-direction:column;position:relative}
+.nc-card .lab{color:#6B717D}
+.nc-v{font-size:48px;font-weight:500;letter-spacing:-.045em;line-height:1;margin-top:8px}
+.nc-v small{font-size:14px;color:#6B717D;letter-spacing:0;margin-left:4px}
+.mint{display:inline-flex;padding:3px 9px;border-radius:99px;background:rgba(61,220,151,.12);color:#3DDC97;font-size:11.5px;font-weight:600;margin-left:10px;vertical-align:middle;letter-spacing:0}
+.nc-card svg.ch{width:100%;height:150px;margin-top:auto}
+.nc-side{display:flex;flex-direction:column;gap:10px}
+.nc-side .nc-card{flex:none}
+.svc{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.svc:last-child{border:0}
+.st{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(61,220,151,.12);color:#3DDC97}
+.st.warn{background:rgba(255,176,61,.12);color:#FFB03D}
+
+/* 8 Color Pop */
+.cp{background:#fff;font-family:"Onest";color:#141210}
+.cp-block{position:absolute;inset:0 0 180px 0;background:#FF5A36;color:#fff;padding:20px 28px}
+.cp-nav{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500}
+.cp-nav b{font-family:"Unbounded";font-size:15px}
+.cp h3{font-family:"Unbounded";font-weight:700;font-size:50px;line-height:.98;letter-spacing:-.03em;margin-top:30px;max-width:430px}
+.cp-block p{margin-top:14px;font-size:14px;opacity:.9}
+.cp .pill{position:absolute;left:28px;bottom:26px;background:#fff;color:#141210}.cp .pill b{background:#141210;color:#fff}
+.ticket{position:absolute;right:48px;top:88px;z-index:2;width:200px;height:240px;border-radius:30px;background:#fff;color:#141210;padding:20px;transform:rotate(-5deg);box-shadow:0 24px 50px rgba(80,20,0,.28);display:flex;flex-direction:column}
+.ticket .d{font-family:"Unbounded";font-weight:700;font-size:86px;line-height:.9;letter-spacing:-.05em;margin-top:6px}
+.ticket .m{font-family:"Unbounded";font-weight:600;font-size:18px;color:#FF5A36}
+.ticket .cut{margin:auto -20px 12px;border-top:2px dashed #EEE7E3}
+.ticket small{font-size:12px;color:#5A5550;line-height:1.4}
+.cp-tiles{position:absolute;left:22px;right:22px;bottom:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cp-tiles div{border-radius:24px;background:#F6F3F1;padding:16px 18px;display:flex;align-items:flex-end;justify-content:space-between;height:128px}
+.cp-tiles b{font-family:"Unbounded";font-size:40px;line-height:1;letter-spacing:-.04em}
+.cp-tiles span{font-size:13px;font-weight:600;color:#5A5550;align-self:flex-start}
+
+/* 9 Quiet Future */
+.qf{background:#F3F5F9;padding:22px;font-family:"Onest";color:#0E1014}
+.sheet{background:#fff;border-radius:24px;height:100%;padding:24px 30px;display:flex;flex-direction:column}
+.qf-h{display:flex;align-items:center;gap:12px}
+.qf-h h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-right:auto}
+.qf-h h3 span{display:block;font-size:12.5px;color:#5D6472;font-weight:400;letter-spacing:0}
+.play{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2B50FF;color:#fff}
+.scrub{height:4px;border-radius:99px;background:#E3E7EE;margin:16px 0 22px;position:relative}.scrub i{position:absolute;inset:0 62% 0 0;background:#0E1014;border-radius:99px}
+.say{font-size:21px;line-height:1.45;letter-spacing:-.015em;color:#B4BAC6}
+.say b{color:#0E1014;font-weight:500}
+.say .hl{background:#E9EEFF;color:#0E1014;border-radius:6px;padding:1px 4px}
+.qf-f{display:flex;gap:8px;margin-top:auto}
+.qf-f span{padding:6px 11px;border-radius:99px;background:#F3F5F9;font-size:12px;color:#5D6472;font-weight:500}
+@media (prefers-reduced-transparency:reduce){.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="brain" viewBox="0 0 24 24"><path d="M12 5v14M9.2 4.5A3 3 0 0 0 6 7.3a3.2 3.2 0 0 0-1.3 5.3A3.2 3.2 0 0 0 8.5 18a2.4 2.4 0 0 0 3.5 1M14.8 4.5A3 3 0 0 1 18 7.3a3.2 3.2 0 0 1 1.3 5.3 3.2 3.2 0 0 1-3.8 5.4A2.4 2.4 0 0 1 12 19"/></symbol>
+  <symbol id="bone" viewBox="0 0 24 24"><path d="M8 5.2a2.2 2.2 0 1 0-3 2.9 2.2 2.2 0 1 0 2.9 2.9l6 6a2.2 2.2 0 1 0 2.9 2.9 2.2 2.2 0 1 0 2.9-2.9 2.2 2.2 0 1 0-2.9-2.9l-6-6A2.2 2.2 0 0 0 8 5.2z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 18.5z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m19.5 19.5-4.2-4.2"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="top" aria-label="Breadcrumb">
+    <a href="../index.html">UI Design Skill</a>
+    <span><a href="../docs.html#visual-directions">How directions are chosen</a> · <a href="../references/direction-library.md">Full tokens</a></span>
+  </nav>
+
+  <header class="intro">
+    <h1>Ten directions. <span>Pick one on purpose.</span></h1>
+    <p>Each direction is a complete look: palette, type, radii, components and one signature. The skill picks one from the product’s domain and the brief’s mood, and rotates so two projects never come out the same. Every shot below is plain HTML and CSS with fictional content.</p>
+  </header>
+
+  <main class="grid">
+    <!-- 1 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Soft Bento: a clinic dashboard with a heart-rate card, a black next-visit card, department icons and a lavender sleep card.">
+        <div class="art sb">
+          <div class="sb-top">
+            <span class="sb-brand"><b>+</b>Calder Bay</span>
+            <span class="sb-nav"><span class="on">Overview</span><span>Visits</span><span>Results</span><span>Messages</span></span>
+            <span class="circ" style="background:#fff;border:0"><svg class="i" style="width:16px;height:16px"><use href="#bell"/></svg></span>
+            <span class="sb-av">NR</span>
+          </div>
+          <div class="sb-grid">
+            <div class="sb-c sb-hero">
+              <div class="sb-head"><span class="lab">Resting heart rate</span><span class="circ"><svg class="i" style="width:16px;height:16px"><use href="#arrow"/></svg></span></div>
+              <div class="sb-num">68<small>bpm</small></div>
+              <span class="dp">−4 vs last week</span>
+              <span class="tip">68 today</span>
+              <div class="bars"><i style="height:62%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:55%"></i><i class="on" style="height:48%"></i></div>
+            </div>
+            <div class="sb-c sb-dark">
+              <span class="lab">Next visit · Cardiology</span>
+              <h3>Tue 8 Dec, 09:10</h3>
+              <p>Main Hospital, Floor 3 · Dr Amira Vance</p>
+              <span class="pill">Directions<b><svg class="i" style="width:15px;height:15px"><use href="#arrow"/></svg></b></span>
+            </div>
+            <div class="sb-c sb-rail">
+              <span class="lab">Departments</span>
+              <div class="rail">
+                <span class="on"><b><svg class="i"><use href="#heart"/></svg></b>Heart</span>
+                <span><b><svg class="i"><use href="#eye"/></svg></b>Eyes</span>
+                <span><b><svg class="i"><use href="#brain"/></svg></b>Neuro</span>
+                <span><b><svg class="i"><use href="#bone"/></svg></b>Ortho</span>
+              </div>
+            </div>
+            <div class="sb-c sb-kpi">
+              <span class="lab">Sleep last night</span>
+              <div class="k">7<small>h</small> 24<small>m</small></div>
+              <span class="dp" style="background:#fff">+18 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Soft Bento</h2><p>Healthcare, SaaS dashboards, B2B. White cards, one cobalt object, black pills.</p></div><div class="sw"><i style="background:#E9EBEF"></i><i style="background:#fff"></i><i style="background:#0B0C0F"></i><i style="background:#1F4FFF"></i><i style="background:#ECEBFB"></i></div></div>
+    </article>
+
+    <!-- 10 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Dark Pop shown as three tilted phones on an ember scene: an onboarding screen with a 3D card, a balance screen with an ember gradient card and categories, and a team score of 61 percent with a tick meter.">
+        <div class="art dp-scene">
+          <div class="ph p1"><div class="scr">
+            <div class="onb"></div><span class="card3b"></span><span class="card3d"></span>
+            <h4>Money, sorted <span>before breakfast.</span></h4>
+            <div class="gs2">Get started<b><svg class="i"><use href="#arrow"/></svg></b></div>
+          </div></div>
+          <div class="ph p2"><div class="scr">
+            <div class="ember">
+              <span class="lb">Total balance</span>
+              <div class="bal">$1,842<small>.56</small></div>
+              <span class="up">↗ 2.46% this month</span>
+              <span class="ttp">$648.24<small>3 March</small></span>
+              <svg viewBox="0 0 390 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L30 110 L55 128 L85 96 L110 104 L140 70 L165 84 L190 58 L215 76 L245 40 L270 62 L300 36 L330 50 L360 22 L390 34" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="190" cy="58" r="6" fill="#0E0F12" stroke="#fff" stroke-width="3"/></svg>
+            </div>
+            <div class="sheet2">
+              <h4>Categories <span>View all</span></h4>
+              <div class="cats">
+                <div><p>Groceries</p><b>$604.36</b><em>↗ 4.1% vs Feb</em></div>
+                <div><p>Transport</p><b>$296.65</b><em>↘ 1.2% vs Feb</em></div>
+                <div><p>Cafés</p><b>$142.80</b><em>↗ 0.8% vs Feb</em></div>
+                <div><p>Sport</p><b>$88.00</b><em>Same as Feb</em></div>
+              </div>
+            </div>
+            <div class="dock"><i><svg class="i"><use href="#home"/></svg></i><i class="on"><svg class="i"><use href="#chart"/></svg></i><i><svg class="i"><use href="#layers"/></svg></i><i><svg class="i"><use href="#cog"/></svg></i></div>
+          </div></div>
+          <div class="ph p3"><div class="scr">
+            <div class="violet"></div>
+            <div class="avs">
+              <span style="left:140px;top:40px;width:110px;height:110px;font-size:30px;box-shadow:0 0 0 5px #FF5B22">MO</span>
+              <span style="left:44px;top:20px;width:64px;height:64px;font-size:18px;box-shadow:0 0 0 4px #D4FF3F">KS</span>
+              <span style="left:286px;top:16px;width:60px;height:60px;font-size:17px;box-shadow:0 0 0 4px #FFD43B">JR</span>
+              <span style="left:290px;top:120px;width:48px;height:48px;font-size:14px;box-shadow:0 0 0 3px #4FA3FF">AL</span>
+              <span style="left:60px;top:136px;width:52px;height:52px;font-size:15px;box-shadow:0 0 0 3px #8A5BFF">TN</span>
+            </div>
+            <div class="score"><p>Product team · sprint 14</p><b>61%</b></div>
+            <div class="ticks"><i style="height:30px;background:#8A5BFF;opacity:0.35"></i><i style="height:37px;background:#8A5BFF;opacity:0.38"></i><i style="height:44px;background:#8A5BFF;opacity:0.40"></i><i style="height:51px;background:#8A5BFF;opacity:0.42"></i><i style="height:58px;background:#8A5BFF;opacity:0.45"></i><i style="height:35px;background:#8A5BFF;opacity:0.47"></i><i style="height:42px;background:#8A5BFF;opacity:0.50"></i><i style="height:49px;background:#8A5BFF;opacity:0.52"></i><i style="height:56px;background:#8A5BFF;opacity:0.55"></i><i style="height:33px;background:#8A5BFF;opacity:0.57"></i><i style="height:40px;background:#8A5BFF;opacity:0.60"></i><i style="height:47px;background:#8A5BFF;opacity:0.62"></i><i style="height:54px;background:#8A5BFF;opacity:0.65"></i><i style="height:31px;background:#8A5BFF;opacity:0.68"></i><i style="height:38px;background:#8A5BFF;opacity:0.70"></i><i style="height:45px;background:#8A5BFF;opacity:0.72"></i><i style="height:52px;background:#8A5BFF;opacity:0.75"></i><i style="height:59px;background:#8A5BFF;opacity:0.77"></i><i style="height:36px;background:#8A5BFF;opacity:0.80"></i><i style="height:43px;background:#8A5BFF;opacity:0.82"></i><i style="height:50px;background:#8A5BFF;opacity:0.85"></i><i style="height:57px;background:#8A5BFF;opacity:0.88"></i><i style="height:34px;background:#8A5BFF;opacity:0.90"></i><i style="height:41px;background:#8A5BFF;opacity:0.92"></i><i style="height:48px;background:#8A5BFF;opacity:0.95"></i><i style="height:55px;background:#8A5BFF;opacity:0.97"></i><i style="height:32px;background:#3A3D45;opacity:1.00"></i><i style="height:39px;background:#3A3D45;opacity:1.00"></i><i style="height:46px;background:#3A3D45;opacity:1.00"></i><i style="height:53px;background:#3A3D45;opacity:1.00"></i><i style="height:30px;background:#3A3D45;opacity:1.00"></i><i style="height:37px;background:#3A3D45;opacity:1.00"></i><i style="height:44px;background:#3A3D45;opacity:1.00"></i><i style="height:51px;background:#3A3D45;opacity:1.00"></i><i style="height:58px;background:#3A3D45;opacity:1.00"></i><i style="height:35px;background:#3A3D45;opacity:1.00"></i><i style="height:42px;background:#3A3D45;opacity:1.00"></i><i style="height:49px;background:#3A3D45;opacity:1.00"></i><i style="height:56px;background:#3A3D45;opacity:1.00"></i><i style="height:33px;background:#3A3D45;opacity:1.00"></i></div>
+            <div class="eff"><span>Time on goals</span><span>Efficiency <b>97%</b></span></div>
+            <div class="dock"><i class="on"><svg class="i"><use href="#home"/></svg></i><i><svg class="i"><use href="#chart"/></svg></i><i><svg class="i"><use href="#bell"/></svg></i></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Dark Pop</h2><p>Mobile banking, team analytics, fitness, music. Dark screens, one tonal gradient, huge numbers. Shown in devices.</p></div><div class="sw"><i style="background:#0E0F12"></i><i style="background:#7A1E06"></i><i style="background:#E0965F"></i><i style="background:#8A5BFF"></i><i style="background:#F6F6F4"></i></div></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Pastel Tiles: a task app with a lavender progress tile showing 7 of 12, a lime focus tile, a peach meeting tile and a task list.">
+        <div class="art pt">
+          <div class="pt-top">
+            <h3>Good morning, Nadia<span>Tuesday, 8 December</span></h3>
+            <span class="blk"><svg class="i"><use href="#plus"/></svg></span>
+            <span class="blk" style="background:#DCD6FF;color:#141414;font-weight:700;font-size:13px">NR</span>
+          </div>
+          <div class="pt-grid">
+            <div class="t t-lav">
+              <span class="lab">Today</span>
+              <div class="big">7<small>/12</small></div>
+              <span style="font-weight:600;font-size:14px;margin-top:6px">tasks done</span>
+              <div class="caps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="t t-lime"><span class="lab">Focus time</span><div class="mid">2<small>h</small> 40<small>m</small></div></div>
+            <div class="t t-peach"><span class="lab">Design review · 14:00</span><div class="av"><i style="background:#141414;color:#fff">NR</i><i style="background:#fff">JO</i><i style="background:#DCD6FF">KS</i><i style="background:#CDEBE0">+3</i></div></div>
+            <div class="t t-white">
+              <div class="task done"><span class="ck on"><svg class="i" style="width:13px;height:13px"><use href="#check"/></svg></span><span>Send invoice to Cinder Coffee</span><em>09:30</em></div>
+              <div class="task"><span class="ck"></span><span>Draft onboarding copy</span><em>11:00</em></div>
+              <div class="task"><span class="ck"></span><span>Review Kofi’s prototype</span><em>16:15</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Pastel Tiles</h2><p>Tasks, habits, education, team apps. Coloured tiles, black type, chunky numbers.</p></div><div class="sw"><i style="background:#F6F5F2"></i><i style="background:#DCD6FF"></i><i style="background:#D8F26B"></i><i style="background:#FFD8C2"></i><i style="background:#141414"></i></div></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Ink and Lime: a black balance card with a lime highlight, recent transactions and a savings goal.">
+        <div class="art il">
+          <div class="il-dark">
+            <span class="lab">Total balance</span>
+            <div class="money">€12,480<small>.36</small></div>
+            <span class="lime-dp">+3.7% vs October</span>
+            <div class="bars" style="margin-top:auto"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:76%"></i><i style="height:61%"></i><i class="on" style="height:88%"></i></div>
+            <div class="il-act"><span class="pill">Move money<b><svg class="i" style="width:15px;height:15px"><use href="#arrow"/></svg></b></span><span class="dc"><svg class="i"><use href="#plus"/></svg></span><span class="dc"><svg class="i"><use href="#down"/></svg></span></div>
+          </div>
+          <div class="il-side">
+            <div class="wc">
+              <span class="lab">Recent</span>
+              <div class="row"><b style="background:#F3E6D8">CC</b><span>Cinder Coffee<small>Today, 08:40</small></span><em>−€4.60</em></div>
+              <div class="row"><b style="background:#E3ECF7">NR</b><span>Northline Rail<small>Yesterday</small></span><em>−€38.20</em></div>
+              <div class="row"><b style="background:#111312;color:#D4FF3F">S</b><span>Salary<small>Marlow Studio · 1 Dec</small></span><em>+€3,240.00</em></div>
+            </div>
+            <div class="wc goal">
+              <span class="lab">Lisbon trip</span>
+              <div class="gt"><b>€1,086.40</b><span class="lab">of €1,600</span></div>
+              <div class="track"><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Ink and Lime</h2><p>Banking, budgeting, fitness, sport. One black hero card, lime for now.</p></div><div class="sw"><i style="background:#F1F1EC"></i><i style="background:#fff"></i><i style="background:#111312"></i><i style="background:#D4FF3F"></i><i style="background:#9EA39F"></i></div></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Airy Glass: weather for Lisbon, 19 degrees, with translucent cards for hourly forecast, UV and sunset over a pale sky.">
+        <div class="art ag">
+          <span class="sun"></span>
+          <div class="ag-l">
+            <span class="place"><svg class="i" style="width:16px;height:16px"><use href="#pin"/></svg>Lisbon, Alfama</span>
+            <div class="deg">19°</div>
+            <h3>Light breeze, clear by noon</h3>
+            <p>Feels like 18° · wind 12 km/h from the river</p>
+            <span class="seg"><span class="on">Today</span><span>Tomorrow</span><span>10 days</span></span>
+          </div>
+          <div class="ag-r">
+            <div class="gl">
+              <span class="lab" style="color:#4A5A72">Next hours</span>
+              <div class="hrs">
+                <span class="on">Now<svg class="i" style="width:18px;height:18px"><use href="#sun"/></svg><b>19°</b></span>
+                <span>11<svg class="i" style="width:18px;height:18px"><use href="#sun"/></svg><b>20°</b></span>
+                <span>12<svg class="i" style="width:18px;height:18px"><use href="#cloud"/></svg><b>21°</b></span>
+                <span>13<svg class="i" style="width:18px;height:18px"><use href="#cloud"/></svg><b>21°</b></span>
+                <span>14<svg class="i" style="width:18px;height:18px"><use href="#sun"/></svg><b>22°</b></span>
+              </div>
+            </div>
+            <div class="two">
+              <div class="gl"><span class="lab" style="color:#4A5A72">UV index</span><div class="gv">4<small>moderate</small></div><div class="uv"><i></i></div></div>
+              <div class="gl"><span class="lab" style="color:#4A5A72">Sunset</span><div class="gv">17:18</div><p class="gs">Golden hour from 16:41</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Airy Glass</h2><p>Weather, travel, wellness, smart home, AI. A pale sky with milky glass.</p></div><div class="sw"><i style="background:#D3E5FF"></i><i style="background:#FFE9DA"></i><i style="background:rgba(255,255,255,.8)"></i><i style="background:#2F7BFF"></i><i style="background:#0F1B2D"></i></div></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Product Stage: a launch page for a home speaker with a centred headline, two actions and the speaker on a grey stage with three specs.">
+        <div class="art ps">
+          <div class="ps-nav"><b>Halden</b><span><em style="font-style:normal">Speakers</em><em style="font-style:normal">Headphones</em><em style="font-style:normal">Support</em></span><span class="buy">Buy</span></div>
+          <p style="font-size:13px;color:#BF4800;font-weight:500;margin-top:6px">New · Orb One</p>
+          <h3>Sound that fills <span>the whole room.</span></h3>
+          <div class="acts"><span class="b1">Buy from €249</span><span class="b2">Watch the film ›</span></div>
+          <div class="stage">
+            <span class="shadow"></span>
+            <span class="orb"></span>
+            <div class="specs"><div><div><b>28 h</b>battery</div><div><b>410 g</b>to carry</div></div><div><div><b>360°</b>sound field</div><div>Sand, graphite, sage<span class="dots"><i style="background:#D9D2C7"></i><i style="background:#4A4B4F"></i><i style="background:#B7C2B0"></i></span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Product Stage</h2><p>Launch pages, devices, apps. Huge type, one product, a clean stage.</p></div><div class="sw"><i style="background:#fff;box-shadow:0 0 0 2px #F4F4F2,inset 0 0 0 1px #ddd"></i><i style="background:#F5F5F7"></i><i style="background:#111113"></i><i style="background:#0071E3"></i><i style="background:#D9D2C7"></i></div></div>
+    </article>
+
+    <!-- 6 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Warm Studio: a guesthouse page on a cream canvas with a large surf photograph, a price chip and a rating card.">
+        <div class="art ws">
+          <div class="ws-l">
+            <span class="ws-brand"><i></i>Cove House</span>
+            <h3>Rooms by the water, <span>boards by the door.</span></h3>
+            <p>Six rooms above the cove, breakfast from 07:30 and lessons on the beach below.</p>
+            <div class="chips"><span>6–9 March</span><span>2 guests</span><span>Sea view</span></div>
+            <span class="pill">Check dates<b><svg class="i" style="width:15px;height:15px"><use href="#arrow"/></svg></b></span>
+          </div>
+          <div class="photo">
+            <img src="surf-school/shore-lesson.webp" alt="" loading="lazy">
+            <span class="on-photo p2"><svg class="i" style="width:15px;height:15px"><use href="#pin"/></svg>3 min to the beach</span>
+            <span class="on-photo p1">€142 <small>/ night</small></span>
+          </div>
+          <div class="rate" style="left:auto;right:300px;top:56%"><b>4.9</b>212 stays</div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Warm Studio</h2><p>Food, hotels, real estate, interiors. Cream canvas, photography first.</p></div><div class="sw"><i style="background:#F3EEE6"></i><i style="background:#FBF8F3"></i><i style="background:#1E1A16"></i><i style="background:#E2572B"></i><i style="background:#A39A8E"></i></div></div>
+    </article>
+
+    <!-- 7 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Night Console: a dark analytics console with requests per second, a line chart and a list of services with status.">
+        <div class="art nc">
+          <div class="nc-rail">
+            <span class="logo"><svg class="i"><use href="#layers"/></svg></span>
+            <span class="on"><svg class="i"><use href="#chart"/></svg></span>
+            <span><svg class="i"><use href="#home"/></svg></span>
+            <span><svg class="i"><use href="#bell"/></svg></span>
+            <span><svg class="i"><use href="#cog"/></svg></span>
+          </div>
+          <div class="nc-main">
+            <div class="cmd"><svg class="i" style="width:16px;height:16px"><use href="#search"/></svg>Search services, logs or runbooks<kbd>⌘ K</kbd></div>
+            <div class="nc-card">
+              <span class="lab">Requests per second · eu-west</span>
+              <div class="nc-v">18,204<small>req/s</small><span class="mint">+6.2%</span></div>
+              <svg class="ch" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8CFF" stop-opacity=".28"/><stop offset="1" stop-color="#5B8CFF" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 110 C30 104 50 92 80 96 S130 70 160 78 S210 98 240 72 S300 40 330 52 S370 30 400 26 V150 H0Z" fill="url(#fill)"/>
+                <path d="M0 110 C30 104 50 92 80 96 S130 70 160 78 S210 98 240 72 S300 40 330 52 S370 30 400 26" fill="none" stroke="#5B8CFF" stroke-width="2.5"/>
+                <line x1="330" y1="0" x2="330" y2="150" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4"/>
+                <circle cx="330" cy="52" r="5" fill="#0B0C0F" stroke="#5B8CFF" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="nc-side">
+            <div class="nc-card">
+              <span class="lab">p95 latency</span>
+              <div class="nc-v" style="font-size:36px">182<small>ms</small></div>
+            </div>
+            <div class="nc-card" style="flex:1">
+              <span class="lab">Services</span>
+              <div class="svc" style="margin-top:6px"><span>api-gateway</span><span class="st">Healthy</span></div>
+              <div class="svc"><span>billing</span><span class="st warn">Slow</span></div>
+              <div class="svc"><span>search</span><span class="st">Healthy</span></div>
+              <div class="svc"><span>auth</span><span class="st">Healthy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Night Console</h2><p>Developer tools, analytics, audio, security. Dark steps, one luminous accent.</p></div><div class="sw"><i style="background:#0B0C0F"></i><i style="background:#15171C"></i><i style="background:#F2F3F5"></i><i style="background:#5B8CFF"></i><i style="background:#3DDC97"></i></div></div>
+    </article>
+
+    <!-- 8 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Color Pop: an event page on a tomato-red block with a huge headline, a ticket crossing into the white area and three category tiles.">
+        <div class="art cp">
+          <div class="cp-block">
+            <div class="cp-nav"><b>harbour nights</b><span>Programme · Map · Tickets</span></div>
+            <h3>Night market is back.</h3>
+            <p>Fri 12 Dec · 18:00 till late · Harbour Square</p>
+            <span class="pill">Get tickets<b><svg class="i" style="width:15px;height:15px"><use href="#arrow"/></svg></b></span>
+          </div>
+          <div class="ticket">
+            <span class="m">DEC</span>
+            <span class="d">12</span>
+            <span class="cut"></span>
+            <small><b style="color:#141210">€6 entry</b><br>Kids under 12 free</small>
+          </div>
+          <div class="cp-tiles">
+            <div><span>Street food</span><b>34</b></div>
+            <div><span>Live music</span><b>9</b></div>
+            <div><span>Makers</span><b>19</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Color Pop</h2><p>Consumer apps, kids, events, delivery. One saturated block, white cards.</p></div><div class="sw"><i style="background:#FF5A36"></i><i style="background:#fff;box-shadow:0 0 0 2px #F4F4F2,inset 0 0 0 1px #ddd"></i><i style="background:#141210"></i><i style="background:#F6F3F1"></i><i style="background:#2D5BFF"></i></div></div>
+    </article>
+
+    <!-- 9 -->
+    <article class="dir">
+      <div class="shot" role="img" aria-label="Quiet Future: an interview transcript on a white sheet where the current sentence is dark and the rest is grey.">
+        <div class="art qf">
+          <div class="sheet">
+            <div class="qf-h"><h3>Interview with Mara Okafor<span>Episode 14 · 32:14</span></h3><span class="play"><svg class="i" style="width:16px;height:16px;margin-left:2px"><use href="#play"/></svg></span></div>
+            <div class="scrub"><i></i></div>
+            <p class="say">We rebuilt the night shift around one rule. <b>Nobody should have to remember where a patient is, the board should tell them.</b> That sounds small, but it changed <span class="hl">how handovers work</span> within a month.</p>
+            <p class="say" style="margin-top:16px">Next we moved the board from the office to the nurses’ station, where people actually stand.</p>
+            <div class="qf-f"><span>12:21</span><span>3 highlights</span><span>1.25×</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><div><h2>Quiet Future</h2><p>Reading, writing, transcripts, dense tools. Content leads, no decoration.</p></div><div class="sw"><i style="background:#F3F5F9"></i><i style="background:#fff;box-shadow:0 0 0 2px #F4F4F2,inset 0 0 0 1px #ddd"></i><i style="background:#0E1014"></i><i style="background:#2B50FF"></i><i style="background:#E9EEFF"></i></div></div>
+    </article>
+  </main>
+
+  <p class="note">Brands, people and figures are fictional. The photograph is the one generated for the surf school example. Palettes are original to this skill; the references behind them are listed in the <a href="../references/reference-analysis.md">reference study</a>.</p>
+</div>
+<script>
+  const fit = (shot) => shot.style.setProperty('--s', shot.clientWidth / 720);
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
+  document.querySelectorAll('.shot').forEach((s) => { fit(s); ro.observe(s); });
+</script>
+</body>
+</html>

@@ -51,4 +51,4 @@ description: >-
 * **Mobile:** safe-area insets, `44×44` targets, primary action in the thumb zone, swipe back.
 * **Desktop:** `13–14px` density, keyboard shortcuts for every frequent action, resizable panes, hover reveals secondary actions.
 
-Defer: what it looks like → [quiet-future](../quiet-future/SKILL.md); how it avoids looking generated → [anti-ai-slop](../anti-ai-slop/SKILL.md).
+Defer: what it looks like → [visual-directions](../visual-directions/SKILL.md); how it avoids looking generated → [anti-ai-slop](../anti-ai-slop/SKILL.md).

@@ -1,41 +1,47 @@
 ---
 name: design-recipes
 description: >-
-  Starting points by product type: finance, health, productivity, AI assistant,
-  mobility, food and drink, logistics, education, kids, creative tools,
-  automotive. Each recipe gives a palette, type approach, signature element and
-  the patterns to combine. Use at the start of a new screen or product.
+  Starting points by product type: healthcare, dashboards, banking, fitness,
+  tasks, education, weather and travel, AI assistants, product launches, food,
+  hotels, mobility, developer tools, events, reading. Each recipe names a
+  visual direction, accent, hero composition and signature. Use at the start of
+  a new screen or product.
 ---
 
 # Design Recipes (pick one, then write the `<design-lock>`)
 
-A recipe is a starting point for a new layout. Adapt structure and styling to the user’s primary task and any existing brand. [Quiet Future](../quiet-future/SKILL.md) is available when the brief leaves the direction open. Palettes below are original to this suite. Patterns are in [craft-patterns](../craft-patterns/SKILL.md).
+A recipe pairs a product type with a [visual direction](../visual-directions/SKILL.md), an accent and a signature. Adapt it to the user’s task and any existing brand. Full tokens are in the [direction library](../../references/direction-library.md); patterns are in [craft-patterns](../craft-patterns/SKILL.md). Finish every recipe with [polish](../craft-polish/SKILL.md).
 
-| Product type | Canvas / ink / accent | Type | Signature | Patterns |
+| Product type | Direction · accent | Hero | Signature | Patterns |
 | :--- | :--- | :--- | :--- | :--- |
-| **Default: Quiet Future** | `#F3F5F9` / `#0E1014` / `#2B50FF` | Medium-weight display, `-0.045em` | One accent object, one domain-specific detail | P1 P3 P5 P8 P11 |
-| **Finance, banking** | `#F3F5F9` / `#0E1014` / `#2B50FF` hero card | Big tabular balance, dimmed cents | Accent balance card over a calm grid | P1 P3 P4 P5 P6 |
-| **Healthcare, clinics, patient portals** | [Soft Bento](../soft-bento/SKILL.md) with white surfaces, graphite text, one action color and restrained status tints | Mixed-weight headline, tabular numbers with units | Emergency and booking paths for a clinic, next visit for a portal, action queue for a dashboard | P1 P2 P4 P11 |
-| **Health, wellness** | `#EEF2EE` / `#121512` / `#3FAE6B` + `#C9E86B` | Medium grotesque, mono vitals | Unequal bento, rings or circles as data | P1 P2 P4 P6 |
-| **Productivity, automation** | `#F2F4F1` / `#151A17` / tints `#DDEFE4` `#E7E3FA` `#FBE3EA` | Mixed-weight headlines | Quota capsules, round black buttons | P2 P5 P8 P10 P11 |
-| **AI assistant, notes** | `#F3F5F9` / `#0E1014` / `#2B50FF` | `24–28px` reading size, mono times | Text that sharpens as it becomes current | P11 P12 |
-| **Mobility, rentals** | `#E6E6E1` / `#111211` / `#F2762E` | Large product name, plain sans | Map or product photo beside a light panel | P1 P10 P11 |
-| **Food and drink** | `#F7F6F2` / `#151410` / one brand hue | Expressive display for product names | Photography first, controls as pills | P10 P11 |
-| **Logistics, tracking** | `#FAF5F2` / `#17100D` / `#C4532F` | Route codes in mono | Ticket-edge cards, dock with one action | P2 P10 |
-| **Education** | `#EEEDF5` / `#141418` / tints `#D9D0F0` `#CFE7E2` `#F5ECC8` | Rounded sans | Tonal cards, circular gauge | P2 P5 P11 |
-| **Kids, playful** | `#F6E9DF` / `#1C120C` / `#FF4A1C` + `#A6F03A` | Heavy condensed caps | Flat stickers, one big character | P8 |
-| **Creative tools** | `#0D0D0C` / `#FAFAF8` / `#F2C230` | Rounded sans `700` | Colour-blocked stage, white cards | P1 P11 |
-| **Automotive, devices** | `#0B0B0C` / `#F6F6F7` / `#5B3CF0` + `#FF9A1F` | Mono IDs | Perforated ticket cards, gradient meters | P4 P5 |
+| **Healthcare, clinics, patient portals** | Soft Bento · cobalt `#1F4FFF` or teal `#0E7C66` | H2 Bento | 3D subject or photo with anchored chips; black alert card | P1 P2 P4 P11 |
+| **B2B dashboards, admin, CRM** | Soft Bento · coral `#FF5B2E` or cobalt | D1 rail + KPI row | One cobalt bar in a muted chart; KPI cards with delta pills | P1 P3 P4 P5 |
+| **Banking, budgeting (mobile)** | Dark Pop · ember gradient `#7A1E06 → #E0965F` | M1 tonal hero + M3 onboarding | Balance with grey cents on the gradient card; 3D card render on onboarding; tooltip pill on the chart | P1 P3 P4 P5 P6 |
+| **Banking, budgeting (web)** | Ink and Lime · lime `#D4FF3F` | D2 dark hero card | Balance at `64–88px` with grey cents; lime only for now | P1 P3 P4 P5 P6 |
+| **Team analytics, HR, performance** | Dark Pop · violet `#2A0E7A → #8A5BFF` | M2 score | Huge score, tick-bar meter, people in coloured rings | P4 P5 P11 |
+| **POS, café or restaurant till** | Soft Bento, light · orange `#FF5A1F` | D4 POS | Item photo grid, order ticket with one big pay button, then D5 floor plan with table status | P1 P10 P11 |
+| **Fitness, sport, energy** | Ink and Lime · amber `#FFB443` or mint | D2 | Ring or capsules for today’s goal | P4 P5 P6 |
+| **Tasks, habits, team apps** | Pastel Tiles · black actions | H3 Mosaic | Oversized `7/12` tile with capsule progress | P2 P5 P8 P10 P11 |
+| **Education, kids learning** | Pastel Tiles or Color Pop `#2D5BFF` | H3 / H5 | Lesson tiles in tints, one big progress ring | P2 P5 P11 |
+| **Weather, travel, wellness, smart home** | Airy Glass · azure `#2F7BFF` or sunset `#FF7A45` | H6 Sky | Huge condition or place word; hourly strip in glass | P10 P11 |
+| **AI assistant, notes** | Airy Glass or Quiet Future | H6 / reading sheet | Text that sharpens as it becomes current | P11 P12 |
+| **Product or app launch, devices** | Product Stage · product colour | H4 Stage | Product on a stage, spec trio, colour swatches | P1 P10 |
+| **Food and drink, cafés** | Warm Studio · terracotta `#E2572B` | H1 Split | Photography first; price chip on the photo | P10 P11 |
+| **Hotels, real estate, interiors** | Warm Studio · olive `#5B6B2F` or pine `#2F5D50` | H1 Split | Large photo with a rating card overlapping its edge | P1 P10 |
+| **Mobility, rentals, logistics** | Soft Bento or Warm Studio · orange `#F2762E` | D3 map + panel | Map or vehicle beside a light panel; one coloured action in a dark dock | P1 P2 P10 |
+| **Developer tools, analytics, audio** | Night Console · `#5B8CFF` or mint `#3DDC97` | D1 | One live element (stream, waveform) in the accent | P1 P11 |
+| **Events, delivery, campaigns** | Color Pop · tomato `#FF5A36` or sun `#FFC82E` | H5 Block | One object crossing the colour block’s edge | P8 P10 |
+| **Reading, transcripts, settings** | Quiet Future · cobalt `#2B50FF` | Reading sheet | Current sentence in full ink, the rest grey | P11 P12 |
 
 ## How to use
 
-1. Match the product to a row. If none fits, use Quiet Future.
-2. Write the `<design-lock>` (see [SKILL.md](../../SKILL.md)) with the row's palette, type and signature.
-3. Choose a clear accent for the main action and keep semantic status colors distinct.
-4. Check the real content, interaction states, and responsive hierarchy. Use the [template pitfalls](../anti-ai-slop/SKILL.md) when the screen feels generic.
+1. Match the product to a row; if two fit, pick the one that differs from the last project.
+2. Write the `<design-lock>` (see [SKILL.md](../../SKILL.md)) with the direction, accent, font, hero and signature.
+3. Build with [polish](../craft-polish/SKILL.md) and run its screenshot test.
+4. If the result feels generic, check the [template pitfalls](../anti-ai-slop/SKILL.md) and switch composition before changing colours.
 
 ## Holds in every recipe
 
 * Check foreground contrast on each surface in each supported theme.
-* One focal moment per view: one big number, or one photo, or one gradient.
+* One focal moment per view: one big number, or one photo, or one 3D subject, or one coloured card.
 * Money benefits from aligned or tabular digits. Aim for 44 CSS px touch targets where feasible and check smaller controls against the applicable accessibility requirements.

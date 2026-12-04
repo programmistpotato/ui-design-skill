@@ -1,10 +1,10 @@
 ---
 name: design-variants
 description: >-
-  Explores 2-3 genuinely distinct UI architectural directions selected from the
-  6 non-AI aesthetic poles (never trivial color swaps), obeying Apple's 8
-  principles and accessibility floors. Invoke when exploring layout or product
-  directions. Skip when auditing an existing PR.
+  Explores 2-3 genuinely distinct directions for one product, picked from the
+  ten visual directions and different hero compositions (never trivial color
+  swaps), obeying Apple's principles and accessibility floors. Invoke when
+  exploring layout or product directions. Skip when auditing an existing PR.
 ---
 
 # Procedure: Divergent Design Variants
@@ -12,8 +12,8 @@ description: >-
 Never produce trivial color swaps. Generate **2–3 structurally distinct directions** faithful to the user's brand while breaking AI-template convergence.
 
 ## Rules
-1. **Pick Divergent Aesthetic Poles:** Select distinct directions from [award-patterns-and-directions.md](../../references/award-patterns-and-directions.md) (*Hairline Swiss*, *Matte Obsidian*, *Warm Editorial*, *Mono+Acid*, *Technical Brutalist*, *Tactile Spatial*).
-2. **Vary Structure, Not Just Paint:** Change hierarchy, section rhythm, disclosure depth, or typography pairing across variants.
+1. **Pick Divergent Directions:** Select 2–3 from [visual directions](../visual-directions/SKILL.md) that all fit the domain but feel different (for a bank: Ink and Lime, Pastel Tiles, Soft Bento). Show them next to the [gallery](../../examples/directions.html).
+2. **Vary Structure, Not Just Paint:** Use a different hero or dashboard composition from [polish](../craft-polish/SKILL.md) for each variant, and change hierarchy, rhythm or density.
 3. **Pass All Principles & Floors:** Every variant must honor the 8 Apple principles ([apple-principles](../apple-principles/SKILL.md)) and blocking WCAG 2.2 checks.
 
 ## Required Output Per Variant

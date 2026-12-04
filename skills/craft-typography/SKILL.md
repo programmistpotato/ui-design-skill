@@ -1,10 +1,10 @@
 ---
 name: craft-typography
 description: >-
-  Enforces typographic craft for any typeface: editorial serif + tight sans
-  pairings, monospace live telemetry, optical tracking, tabular-nums, 55-72ch
-  measure, and text-wrap balance/pretty. Use when styling headings, metrics,
-  or copy. Skip for palette or layout grid rules.
+  Typographic craft for modern product UI: one well-chosen family, mixed-weight
+  headlines, big numbers with small units, optical tracking, tabular-nums,
+  55-72ch measure, text-wrap balance/pretty, and fonts that support Cyrillic.
+  Use when styling headings, metrics, or copy. Skip for palette or layout.
 ---
 
 # Craft: Typography & Numeric Discipline
@@ -16,7 +16,7 @@ description: >-
 
 ## 1. Award-Winning Type Pairings & Metrics (Any Brand Font)
 
-* **Pairing pattern:** Contrast an **editorial serif** or **tight grotesque display** (`-0.025em`) against crisp **sans UI** (`14–16px`) and **monospace micro-telemetry** (`INC-2042`, `NYC • 09:41`, `⌘K`).
+* **Default pattern:** one grotesque family for everything. Contrast comes from **size** (a `64px` headline over `16px` body), **weight** (`600` key phrase, `400` grey continuation) and **grey tiers**, not from a second typeface. Mono is only for code, IDs and timecodes in tools that need them; uppercase mono micro-labels on every card read as generated. See [polish](../craft-polish/SKILL.md) for the full scale.
 
 | Role | Size | Weight | Line Height | Tracking |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,14 +49,19 @@ System stacks look right on a Mac and wrong elsewhere: `-apple-system` becomes S
 | Role | Free pick (OFL) | Why | Cyrillic |
 | :--- | :--- | :--- | :--- |
 | UI + display grotesque | **Onest** | Neutral, slightly rounded, holds tight tracking at 500 | Yes |
-| UI + display, more neutral | **Golos Text**, **Inter Tight** | Calm, dense; Inter Tight only for display sizes | Yes |
-| Mono labels and numbers | **JetBrains Mono**, **Geist Mono** | Clear `0`/`O`, good at 11–13px | JetBrains: yes |
-| Ultra-condensed display for expressive, immersive pages | **Anton**, **Oswald**, **Big Shoulders Display** | Huge uppercase headlines with real presence; pair with a calm grotesque for body text | Oswald: yes; Anton, Big Shoulders: Latin only |
+| Friendly geometric, chunky numbers | **Manrope** | Wide, warm, great at `700–800` for big numbers (Pastel Tiles) | Yes |
+| Crisp tech grotesque | **Inter Tight**, **Geologica** | Tight and precise for money and data (Ink and Lime, Night Console, Product Stage) | Yes |
+| Soft rounded | **Rubik** | Friendly for kids, consumer and education | Yes |
+| Chunky display for campaigns | **Unbounded** | Wide and loud for one headline (Color Pop); never for body text | Yes |
+| UI + display, more neutral | **Golos Text** | Calm, warm, readable (Warm Studio) | Yes |
+| Mono for code and IDs only | **JetBrains Mono**, **Geist Mono** | Clear `0`/`O`, good at 11–13px | JetBrains: yes |
+| Huge condensed bold for posters, sport, events, giant numbers | **Oswald**, **Anton**, **Big Shoulders Display** | Huge uppercase headlines with real presence; pair with a calm grotesque for body text | Oswald: yes; Anton, Big Shoulders: Latin only |
 | A serif for editorial brands | **Instrument Serif**, **Newsreader** | Only when the whole brand is editorial and the serif is used consistently; never as a single italic accent word inside a sans headline (a generated tell) | Check per font; Instrument Serif is Latin only |
 
 Rules:
 
-* **One family is usually enough.** Add a second only for a real role (mono for code or IDs). Mixing in an italic serif accent word reads as generated.
+* **One family is usually enough.** Add a second only for a real role (a display face for one campaign headline, mono for code). Mixing in an italic serif accent word reads as generated.
+* **Vary the family between projects.** The direction suggests one; do not put Onest on everything.
 * **Check the language first.** If the product has Russian, Ukrainian or Greek text, every family that renders it must support that script; otherwise the browser mixes fallback glyphs mid-word.
 * **Load properly:** `preconnect` to the font host, request only used weights (`400;500;600`), `display=swap`, and keep a matched fallback stack after the web font.
 * **Re-tune tracking per font.** `-0.045em` suits SF Pro and Onest at 500; wide faces need `-0.02em`; never tighten text under `16px`.

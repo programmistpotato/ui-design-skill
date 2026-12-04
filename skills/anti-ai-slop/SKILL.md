@@ -12,16 +12,28 @@ Use the [design lock](../../SKILL.md) to decide what leads, what the product sou
 
 ## Visual directions
 
-See the [direction study](../../references/award-patterns-and-directions.md) for visual starting points. Test the structure and content before bringing over the palette or typography.
+Choose one of the ten looks in [visual directions](../visual-directions/SKILL.md) and finish it with [polish](../craft-polish/SKILL.md). Test the structure and content before bringing over the palette or typography.
+
+## 1. Sameness is the biggest tell
+
+A person who sees three of your designs should not be able to tell they came from the same generator.
+
+| Same every time (Kill) | Varied on purpose (Replace) |
+| :--- | :--- |
+| Grey `#F3F5F9` canvas, `#2B50FF` blue, Onest, on every product | The direction, accent and font chosen from the domain and mood ([visual directions](../visual-directions/SKILL.md)) |
+| Uppercase tracked mono micro-labels on every card | Sentence-case `12–13px` labels in the third grey |
+| A hand-drawn underline, sprout or squiggle as the "signature" | A signature from the domain: a tide curve, an anchored chip on the 3D subject, a ticket crossing the colour block |
+| Same hero: headline left, card right | Compositions H1–H6 and D1–D3 from [polish](../craft-polish/SKILL.md), varied between projects |
+| Flat white boxes with small text | Big numbers with small units, a tinted or dark card for the focal item, real imagery with one overlap |
 
 ## 2. The 12 AI-Slop Tells (`Kill -> Replace`)
 
 | # | AI-Slop Tell (Kill) | Award-Caliber Replacement (Prescribe) |
 | :--- | :--- | :--- |
-| 1 | Purple/indigo-to-pink/cyan SaaS gradients | Neutral `#F4EFE6`/`#F8F9FA`/`#0C0E12` canvas + 1 crisp accent (`#1B56FF`, `#C4FF00`, `#9A3412`) |
+| 1 | Purple/indigo-to-pink/cyan SaaS gradients | A direction's own canvas + one accent object; a single-hue tonal gradient on one hero card (Dark Pop) or a soft sky field (Airy Glass) |
 | 2 | 3 identical `rounded-xl` cards under hero | Asymmetric `7/5` split, open-stage negative space, or hairline ledger rows |
-| 3 | Unstyled `Inter` / Arial at `0em` tracking | One well-set family chosen for the product, tracking tuned per size; mono only for real identifiers |
-| 4 | `backdrop-filter: blur()` on content cards | `1px #EAECF0` / `#1F222A` hairline rims on opaque cards; blur strictly on floating chrome |
+| 3 | Unstyled `Inter` / Arial at `0em` tracking | One well-set family chosen for the product (Onest, Manrope, Inter Tight, Golos, Rubik…), tracking tuned per size; mono only for code |
+| 4 | `backdrop-filter: blur()` on cards over photos | Opaque cards over photos; glass only over a soft colour field (Airy Glass) |
 | 5 | Buzzwords (*"Supercharge"*, *"Next-Gen"*, *"Seamless"*) | Concrete domain outcomes and `tabular-nums` numbers (`18 ms`, `240 KM`, `$67,289`) |
 | 6 | Decorative `animate-pulse` on live badges | Static crisp status pill or single intentional hover/scroll micro-beat |
 | 7 | Raw emojis inside `<button>` / `<nav>` | Monochrome vector icons (`1.5–2px` round stroke) matching adjacent font weight |
@@ -64,7 +76,7 @@ Water, glass, 3D, big motion and bold colour are not the problem. Sites like fes
 | Ken Burns zoom and parallax on a stock photo | A scene that reacts: the headline reflected in the water, the camera tilting with the pointer |
 | Headline words fading up one by one, every section fading in on scroll | One choreographed transition per section that carries meaning: cards stacking over each other, a scene changing time of day |
 | One italic serif word inside a sans headline | A display face with real character used at full scale (ultra-condensed, wide, or a custom wordmark) |
-| Hand-drawn squiggles, stickers, sparkles | Domain detail: tide times, coordinates, coach names, a real map |
+| Hand-drawn squiggles, stickers, sparkles | Domain detail: tide times, coordinates, coach names, a real map; or a custom illustration set used consistently across the product |
 | Decorative sine lines and sparklines | Charts drawn only from real data |
 | "Today at …" widget with uppercase micro-labels and a glowing status pill | A sentence with units, or the data built into the scene |
 | Status dots, cursor spotlights, gradient borders | Plain labelled state |
