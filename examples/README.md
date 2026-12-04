@@ -6,8 +6,8 @@ Open [both layouts](./compare.html?ex=6) or try the [site with the skill](./surf
 
 1. Choose **First wave** and check **Sunday** to see a full day.
 2. Switch to **Saturday**, choose **08:30**, and preview your booking.
-3. Compare how each version connects its first screen to the booking task. The tailored layout leads with the headline and the photograph as a photograph, then shows the day’s tide and a timetable you can book from.
-4. Look for the signature. With the skill, the page has no glass, overlays, wave dividers or load animations. Its identity comes from the one thing that decides a surf lesson: the tide. Every start time sits on the day’s tide curve, and the timetable says how far each time is from low water. Click a dot on the chart to pick that time.
+3. Compare how each version connects its first screen to the booking task. The tailored layout opens on the sea at dusk, then answers which lesson, which time, and how to book, in that order.
+4. Look for the signature. With the skill, the first screen is one effect built properly: a WebGL sea that reflects the headline and ripples under your pointer (a still 2D version without WebGL, frozen with reduced motion). The lesson cards stack as you scroll, every start time sits on the day’s tide curve, and the timetable says how far each time is from low water.
 
 The photos were created with ImageGen. The briefs called for a rider on an Atlantic wave at blue hour and an instructor and learner walking into the same surf with their boards. [Wave](./surf-school/atlantic-wave.webp) · [Lesson](./surf-school/shore-lesson.webp)
 

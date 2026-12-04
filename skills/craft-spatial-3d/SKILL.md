@@ -11,7 +11,7 @@ description: >-
 
 # Craft: Futuristic 3D, Optical Glass & Expressive Spatial Depth
 
-> **Opt-in only.** Glass, 3D stages and translucent HUDs are among the most recognisable generated looks. Use this skill only when the brief explicitly asks for spatial or glass UI. For everything else see [anti-ai-slop](../anti-ai-slop/SKILL.md) §4.
+> **Build it properly or not at all.** Cheap glass (a frosted card over a photo) is one of the most recognisable generated looks. When the brief wants an immersive page, render glass, water or 3D for real (WebGL or canvas) and tie it to the content; see [anti-ai-slop](../anti-ai-slop/SKILL.md) §4.
 
 Synthesize **physical light, polarized contrast, and tactile ergonomics** into original product compositions — **extract principles, never clone a reference 1:1**.
 

@@ -52,28 +52,24 @@ Generators average; people decide. Add evidence of decisions.
 
 ---
 
-## 4. Generated Materials and Effects (`Kill -> Replace`)
+## 4. Cheap Imitations of Expressive Effects (`Kill -> Replace`)
 
-These read as "made by a model" even on a tasteful palette. They are decoration that could be pasted onto any product. Do not use them unless the user asks for that exact effect.
+Water, glass, 3D, big motion and bold colour are not the problem. Sites like festival and launch pages use all of them and look extraordinary. What reads as generated is the **cheap stand-in**: a CSS trick that imitates an effect without the craft, pasted onto any product. Decide first whether the brief wants a **calm** page or an **immersive** one, then either leave effects out or build them properly.
 
-| Generated material (Kill) | Authored replacement |
+| Cheap stand-in (Kill) | Crafted version (Replace) |
 | :--- | :--- |
-| Glassmorphism cards floating over a hero photo | Put the information on a solid surface beside or below the photo |
-| Liquid-glass pills, specular rims, layered `backdrop-filter` | Solid header; if it must float, an opaque surface with a hairline |
-| Animated SVG wave, blob or curve section dividers | Straight edges; let a photo crop or a rule line end the section |
-| Noise, grain, glints, shimmer or aurora overlays | The photo as shot, cropped so text has a calm area, or text off the photo |
-| Dark gradient scrims over photos so white text fits | Text on paper next to the image; or choose a frame with natural dark space |
-| Parallax, scroll-linked zoom, Ken Burns drift on hero images | A still image; motion only when state changes |
-| Headline split into words or lines that rise on load | Text present on first paint |
-| Staggered fade-up of every section on scroll | Content visible; animate only what the user just changed |
-| Hand-drawn squiggles, doodles, stickers as "human touch" | Specific content: real place names, times, captions, consequences |
-| One italic serif word inside a grotesque headline | One family, emphasis by size, weight or placement |
-| Decorative sine lines, sparklines or charts not drawn from data | Draw a chart only from real values the user needs |
-| "Today at …" stat widgets with uppercase micro-labels and a status pill | A sentence with units, or a real table |
-| Status dots, glowing pills, gradient borders, cursor spotlights | Plain labelled text; colour only for state |
-| Selection that morphs, fills with liquid or bounces | A clear selected state: filled, checked, labelled |
-| Marquees of testimonials or prompts | A short, still list |
+| Noise, grain or "glint" overlays animated with `background-position` | A real shader (WebGL/canvas) where light, ripples and reflections respond to the scene and the pointer |
+| SVG sine-wave dividers sliding sideways between sections | Water that is an actual surface in the scene, or a straight edge |
+| A frosted card dropped over a hero photo with `backdrop-filter` | Glass or chrome as real 3D material with refraction and highlights, or information on a solid surface |
+| Ken Burns zoom and parallax on a stock photo | A scene that reacts: the headline reflected in the water, the camera tilting with the pointer |
+| Headline words fading up one by one, every section fading in on scroll | One choreographed transition per section that carries meaning: cards stacking over each other, a scene changing time of day |
+| One italic serif word inside a sans headline | A display face with real character used at full scale (ultra-condensed, wide, or a custom wordmark) |
+| Hand-drawn squiggles, stickers, sparkles | Domain detail: tide times, coordinates, coach names, a real map |
+| Decorative sine lines and sparklines | Charts drawn only from real data |
+| "Today at …" widget with uppercase micro-labels and a glowing status pill | A sentence with units, or the data built into the scene |
+| Status dots, cursor spotlights, gradient borders | Plain labelled state |
+| Selection that fills with liquid or bounces | A clear selected state |
 
-**Swap test.** Imagine the same page for a dentist, a bank and a surf school. Any effect that would survive the swap unchanged is decoration; remove it. Keep what only makes sense for this product, such as the tide chart that decides when a surf lesson runs.
+**Swap test.** If an effect would fit a dentist, a bank and a surf school unchanged, it is decoration. A crafted effect only makes sense for this product: the surf school's own headline reflected in its own sea.
 
-**Signature from content.** Find the one piece of domain information that decides the user's choice and give it the best design on the page. That is the product's identity, not an effect layered on top.
+**Immersive checklist.** Real rendering (WebGL, canvas or video, not CSS overlays); one idea that ties the effect to the content; a static fallback without WebGL; `prefers-reduced-motion` freezes the scene; text stays real HTML for accessibility; the booking or main task is still one scroll away and works without the effect.

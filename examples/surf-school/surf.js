@@ -200,3 +200,39 @@ form.addEventListener('submit', event => {
 });
 
 renderSchedule();
+
+// ---- Lesson cards: "See times" picks the lesson and goes to the timetable ----
+document.querySelectorAll('[data-pick]').forEach(button => {
+  button.addEventListener('click', () => {
+    lessonInput.value = button.dataset.pick;
+    renderSchedule();
+    document.querySelector('#sessions').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => lessonInput.focus({ preventScroll: true }), 500);
+  });
+});
+
+if (document.documentElement.dataset.layout !== 'baseline') {
+  // Header: transparent over the sea, solid navy after it.
+  const header = document.querySelector('#header');
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver(([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+
+  // Stacked lesson cards: each card settles back a little as the next slides over it.
+  const cards = [...document.querySelectorAll('.lesson-card')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && cards.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        const top = card.getBoundingClientRect().top;
+        const nextTop = next.getBoundingClientRect().top;
+        const progress = Math.min(1, Math.max(0, 1 - (nextTop - top) / card.offsetHeight));
+        card.style.setProperty('--behind', progress.toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+}

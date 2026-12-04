@@ -51,6 +51,7 @@ System stacks look right on a Mac and wrong elsewhere: `-apple-system` becomes S
 | UI + display grotesque | **Onest** | Neutral, slightly rounded, holds tight tracking at 500 | Yes |
 | UI + display, more neutral | **Golos Text**, **Inter Tight** | Calm, dense; Inter Tight only for display sizes | Yes |
 | Mono labels and numbers | **JetBrains Mono**, **Geist Mono** | Clear `0`/`O`, good at 11–13px | JetBrains: yes |
+| Ultra-condensed display for expressive, immersive pages | **Anton**, **Oswald**, **Big Shoulders Display** | Huge uppercase headlines with real presence; pair with a calm grotesque for body text | Oswald: yes; Anton, Big Shoulders: Latin only |
 | A serif for editorial brands | **Instrument Serif**, **Newsreader** | Only when the whole brand is editorial and the serif is used consistently; never as a single italic accent word inside a sans headline (a generated tell) | Check per font; Instrument Serif is Latin only |
 
 Rules:
