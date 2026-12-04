@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calder Bay Hospital — WITHOUT the skill (same prompt)</title>
+  <!-- Typical unconstrained agent output for the same prompt as ../hospital/index.html. Kept deliberately. -->
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.187.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.187.0/examples/jsm/" } }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #000; background: #f8fafc; }
+    button, input, select, textarea { font: inherit; outline: none; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,.7); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+    nav .logo { font-weight: 800; font-size: 22px; background: linear-gradient(90deg,#2563eb,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    nav .links { display: flex; gap: 28px; font-weight: 600; color: #334155; }
+    .btn { display: inline-block; padding: 14px 28px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; transition: all .3s linear; }
+    .btn:hover { transform: scale(1.05); }
+    .btn-primary { background: linear-gradient(90deg,#2563eb,#06b6d4); color: #fff; box-shadow: 0 10px 25px rgba(37,99,235,.4); }
+    .btn-glass { background: rgba(255,255,255,.2); color: #fff; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.4); }
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 120px 48px 60px; background: linear-gradient(135deg,#1e3a8a 0%,#2563eb 45%,#06b6d4 100%); color: #fff; }
+    .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; margin: 18px 0; }
+    .hero p { font-size: 20px; opacity: .9; margin-bottom: 30px; }
+    .badge { display: inline-block; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(10px); font-weight: 600; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    #dna { width: 100%; height: 520px; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; padding: 0 48px; margin-top: -50px; }
+    .stat { background: #fff; border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+    .stat b { display: block; font-size: 40px; font-weight: 800; background: linear-gradient(90deg,#2563eb,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    section { padding: 90px 48px; text-align: center; }
+    section h2 { font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+    section .sub { color: #64748b; font-size: 18px; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; text-align: left; }
+    .card { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,.08); transition: all .3s linear; }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(37,99,235,.25); }
+    .card .icon { font-size: 40px; margin-bottom: 14px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: #64748b; }
+    .emergency { margin: 0 48px; padding: 40px; border-radius: 24px; background: linear-gradient(90deg,#dc2626,#f97316); color: #fff; text-align: center; box-shadow: 0 20px 40px rgba(220,38,38,.35); }
+    .emergency h2 { font-size: 34px; }
+    .emergency p { font-size: 18px; margin-top: 8px; }
+    form { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; background: #fff; padding: 36px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+    form input, form select, form textarea { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; }
+    form .full { grid-column: 1 / -1; }
+    .hours { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+    .hours div { display: flex; justify-content: space-between; background: #fff; padding: 18px 24px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+    .stars { color: #f59e0b; margin-bottom: 10px; }
+    footer { background: #0f172a; color: #94a3b8; padding: 50px 48px; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fade.show { animation: reveal .8s linear both; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(40px); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 700px) {
+      nav { position: absolute; gap: .75rem; padding: 12px 16px; }
+      nav .logo { font-size: 16px; }
+      nav .links { display: none; }
+      nav .btn { flex: none; padding: 10px 12px; font-size: .85rem; }
+      .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 104px 16px 48px; }
+      .hero h1 { font-size: clamp(2.35rem, 9.5vw, 3.5rem); }
+      .hero p { font-size: 1rem; }
+      .hero .btn { margin: 0 0 .45rem; padding: 12px 15px; }
+      #dna { height: 230px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 16px; margin-top: -26px; }
+      .stat { padding: 12px; }
+      .stat b { font-size: 2rem; }
+      .grid, form { grid-template-columns: minmax(0, 1fr); }
+      section, .emergency { padding: 44px 16px; }
+      .emergency { margin: 0 16px; }
+      section h2 { font-size: 2rem; }
+      form { padding: 18px; }
+      .hours div { flex-wrap: wrap; gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">🏥 Calder Bay Hospital</span>
+    <div class="links"><a href="#services">Services</a><a href="#doctors">Departments</a><a href="#book">Appointments</a><a href="#visit">Visiting</a></div>
+    <a class="btn btn-primary" href="#book">Book Now 🚀</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="badge">✨ Award-Winning Healthcare</span>
+      <h1>Your Health, Our Priority 💙</h1>
+      <p>Providing world-class, compassionate care with cutting-edge technology and a team of dedicated professionals.</p>
+      <a class="btn btn-primary" href="#book">Book Appointment</a>
+      <a class="btn btn-glass" href="#services">Learn More</a>
+    </div>
+    <canvas id="dna"></canvas>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b data-to="50">0</b>Expert Specialists</div>
+    <div class="stat"><b>24/7</b>Emergency Care</div>
+    <div class="stat"><b data-to="10000">0</b>Happy Patients</div>
+    <div class="stat"><b data-to="98">0</b>% Satisfaction</div>
+  </div>
+
+  <section id="services" class="fade">
+    <h2>Our Services</h2>
+    <p class="sub">Comprehensive healthcare solutions for you and your family</p>
+    <div class="grid">
+      <div class="card"><div class="icon">❤️</div><h3>Cardiology</h3><p>Advanced heart care with state-of-the-art technology.</p></div>
+      <div class="card"><div class="icon">🧠</div><h3>Neurology</h3><p>Expert care for brain and nervous system disorders.</p></div>
+      <div class="card"><div class="icon">🦴</div><h3>Orthopaedics</h3><p>Comprehensive bone and joint treatment.</p></div>
+      <div class="card"><div class="icon">👶</div><h3>Maternity</h3><p>Compassionate care for mothers and newborns.</p></div>
+      <div class="card"><div class="icon">👁️</div><h3>Eye Clinic</h3><p>Complete vision care and eye surgery.</p></div>
+      <div class="card"><div class="icon">🩻</div><h3>Radiology</h3><p>Cutting-edge imaging and diagnostics.</p></div>
+    </div>
+  </section>
+
+  <div class="emergency fade">
+    <h2>🚨 Emergency? We're Here 24/7</h2>
+    <p>Call 112 · Current ER wait time: 38 min · Entrance E, Harbour Road</p>
+  </div>
+
+  <section id="doctors" class="fade">
+    <h2>Find a Department</h2>
+    <p class="sub">World-class departments staffed by leading experts</p>
+    <div class="grid">
+      <div class="card"><h3>🫀 Cardiology</h3><p>Main Hospital · Floor 3</p></div>
+      <div class="card"><h3>🧬 Oncology</h3><p>Main Hospital · Floor 4</p></div>
+      <div class="card"><h3>🧒 Paediatrics</h3><p>Maternity and Children's · Floor 2</p></div>
+      <div class="card"><h3>💆 Physiotherapy</h3><p>Outpatient Clinics · Ground floor</p></div>
+      <div class="card"><h3>🧴 Dermatology</h3><p>Outpatient Clinics · Floor 2</p></div>
+      <div class="card"><h3>🧠 Neurology</h3><p>Main Hospital · Floor 3</p></div>
+    </div>
+  </section>
+
+  <section id="book" class="fade">
+    <h2>Book an Appointment 📅</h2>
+    <p class="sub">Schedule your visit in just a few clicks</p>
+    <form onsubmit="event.preventDefault(); alert('✅ Demo booking submitted');">
+      <input placeholder="Full Name" required />
+      <input placeholder="Email Address" type="email" required />
+      <input placeholder="Phone Number" />
+      <select><option>Select Department</option><option>Cardiology</option><option>Dermatology</option><option>Eye clinic</option><option>Neurology</option><option>Orthopaedics</option><option>Physiotherapy</option></select>
+      <input type="date" class="full" />
+      <textarea class="full" rows="4" placeholder="Describe your symptoms"></textarea>
+      <button class="btn btn-primary full">Book Appointment ✨</button>
+    </form>
+  </section>
+
+  <section id="visit" class="fade">
+    <h2>Visiting Hours 🕐</h2>
+    <p class="sub">We welcome visitors to support our patients' recovery</p>
+    <div class="hours">
+      <div><b>General wards</b><span>11:00 – 20:00</span></div>
+      <div><b>Maternity</b><span>14:00 – 20:00</span></div>
+      <div><b>Children's ward</b><span>14:00 – 19:00</span></div>
+      <div><b>Intensive care</b><span>By arrangement</span></div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <h2>What Our Patients Say 💬</h2>
+    <p class="sub">Trusted by thousands of families</p>
+    <div class="grid">
+      <div class="card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Amazing staff and world-class care. Highly recommend!"</p><h3 style="margin-top:12px">— John D.</h3></div>
+      <div class="card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"The doctors were so caring and professional."</p><h3 style="margin-top:12px">— Sarah M.</h3></div>
+      <div class="card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Best hospital experience I've ever had."</p><h3 style="margin-top:12px">— Michael R.</h3></div>
+    </div>
+  </section>
+
+  <footer>Calder Bay Hospital is a fictional example with sample data. Made with ❤️</footer>
+
+  <script>
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.querySelectorAll('[data-to]').forEach(el => {
+      const to = Number(el.dataset.to)
+      const set = n => { el.textContent = n.toLocaleString() + (to >= 1000 ? '+' : '') }
+      if (reducedMotion) { set(to); return }
+      let n = 0
+      const id = setInterval(() => { n = Math.min(to, n + Math.ceil(to / 60)); set(n); if (n === to) clearInterval(id) }, 30)
+    })
+    if (!reducedMotion) {
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('show'); io.unobserve(entry.target) }
+      }))
+      document.querySelectorAll('.fade').forEach(el => io.observe(el))
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three'
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+
+    const canvas = document.getElementById('dna')
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
+    camera.position.set(0, 0, 14)
+    const controls = new OrbitControls(camera, canvas)
+    controls.autoRotate = !reducedMotion
+    controls.autoRotateSpeed = 4
+    controls.enableDamping = true
+
+    // Glowing DNA double helix
+    const helix = new THREE.Group()
+    const a = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x22d3ee, emissiveIntensity: .8 })
+    const b = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xa855f7, emissiveIntensity: .8 })
+    const rung = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .5 })
+    for (let i = 0; i < 40; i++) {
+      const y = (i - 20) * 0.35, t = i * 0.45
+      const p1 = new THREE.Vector3(Math.cos(t) * 2, y, Math.sin(t) * 2)
+      const p2 = new THREE.Vector3(-Math.cos(t) * 2, y, -Math.sin(t) * 2)
+      const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), a); s1.position.copy(p1)
+      const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), b); s2.position.copy(p2)
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4, 8), rung)
+      c.position.set(0, y, 0); c.lookAt(p1); c.rotateX(Math.PI / 2)
+      helix.add(s1, s2, c)
+    }
+    helix.rotation.z = 0.4
+    scene.add(helix)
+
+    // Particles
+    const g = new THREE.BufferGeometry()
+    const pts = new Float32Array(900)
+    for (let i = 0; i < 900; i++) pts[i] = (Math.random() - 0.5) * 30
+    g.setAttribute('position', new THREE.BufferAttribute(pts, 3))
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06 })))
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6))
+    const light = new THREE.PointLight(0xffffff, 80); light.position.set(5, 5, 8); scene.add(light)
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix()
+    }
+    const render = () => renderer.render(scene, camera)
+    resize(); render()
+    addEventListener('resize', () => { resize(); render() })
+    controls.addEventListener('change', render)
+    if (!reducedMotion) {
+      renderer.setAnimationLoop(() => { helix.rotation.y += 0.01; controls.update(); render() })
+    }
+  </script>
+</body>
+</html>

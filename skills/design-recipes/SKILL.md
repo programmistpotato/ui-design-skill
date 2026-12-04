@@ -15,6 +15,7 @@ A recipe is a starting point for a new layout. Adapt structure and styling to th
 | :--- | :--- | :--- | :--- | :--- |
 | **Default: Quiet Future** | `#F3F5F9` / `#0E1014` / `#2B50FF` | Medium-weight display, `-0.045em` | One accent object, one domain-specific detail | P1 P3 P5 P8 P11 |
 | **Finance, banking** | `#F3F5F9` / `#0E1014` / `#2B50FF` hero card | Big tabular balance, dimmed cents | Accent balance card over a calm grid | P1 P3 P4 P5 P6 |
+| **Healthcare, clinics, patient portals** | [Soft Bento](../soft-bento/SKILL.md) with white surfaces, graphite text, one action color and restrained status tints | Mixed-weight headline, tabular numbers with units | Emergency and booking paths for a clinic, next visit for a portal, action queue for a dashboard | P1 P2 P4 P11 |
 | **Health, wellness** | `#EEF2EE` / `#121512` / `#3FAE6B` + `#C9E86B` | Medium grotesque, mono vitals | Unequal bento, rings or circles as data | P1 P2 P4 P6 |
 | **Productivity, automation** | `#F2F4F1` / `#151A17` / tints `#DDEFE4` `#E7E3FA` `#FBE3EA` | Mixed-weight headlines | Quota capsules, round black buttons | P2 P5 P8 P10 P11 |
 | **AI assistant, notes** | `#F3F5F9` / `#0E1014` / `#2B50FF` | `24–28px` reading size, mono times | Text that sharpens as it becomes current | P11 P12 |

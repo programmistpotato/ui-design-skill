@@ -1,5 +1,17 @@
 # Examples
 
+## Calder Bay Hospital
+
+Open [both layouts](./compare.html?ex=7), or try the [site with the skill](./hospital/index.html) and the [version without it](./without-skill/hospital.html). Both were built from the same prompt:
+
+> Build a website for Calder Bay Hospital. Visitors must see straight away how to get emergency care and the current waiting time, find a department, book an outpatient appointment and check visiting hours. Include a high-quality interactive 3D element. Make it professional, beautiful and smooth, and check keyboard use, narrow screens and reduced motion.
+
+1. Choose **Maternity** under the campus model. The camera glides to the building, a path connects it to the gate, and the panel names the entrance.
+2. Pick **Cardiology** in the department rail and press **Book**. Select **Tue 8 Dec** at **09:10** and preview the request.
+3. Compare where the sample emergency wait appears on each version. The [Soft Bento](../skills/soft-bento/SKILL.md) version gives it a prominent card and turns the 3D scene into a wayfinding tool.
+
+The [React source](./hospital-src/) uses TypeScript, Vite, and React Three Fiber. From that directory, run `npm ci`, `npm run typecheck`, and `npm run build` to regenerate the static demo. The hospital and data are fictional. Appointment previews stay in the browser.
+
 ## Southline Surf School
 
 Open [both layouts](./compare.html?ex=6) or try the [site with the skill](./surf-school.html) and the [template baseline](./surf-school.html?style=baseline) separately. Both versions use the same headline, photos, tide data, lesson prices, schedule, and booking preview.

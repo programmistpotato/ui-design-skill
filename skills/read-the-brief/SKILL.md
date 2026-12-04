@@ -14,7 +14,9 @@ Translate vague requests into decisions you can verify. Identify the user, their
 
 ## 1. Default when the brief is thin
 
-For an existing product, start with its components, tokens and conventions. For a new product without a visual direction, use [Quiet Future](../quiet-future/SKILL.md) and adapt its density, palette and type to the task.
+For an existing product, start with its components, tokens and conventions. For a new healthcare website, patient portal, or clinical dashboard, start with [Soft Bento](../soft-bento/SKILL.md). For other new products without a direction, start with [Quiet Future](../quiet-future/SKILL.md).
+
+When references are supplied, take two or three concrete decisions from them, such as the heading hierarchy, card grouping, or use of accent. State which decision solves which task in the new design. Give those cues priority over the default recipe.
 
 ## 2. Word → decision
 
@@ -30,7 +32,8 @@ For an existing product, start with its components, tokens and conventions. For 
 | playful · весело | Personality with structure | Give one visual detail or interaction a distinct character and keep important controls familiar |
 | 3D · три-д · immersive · wow · как у Apple на странице продукта · three.js | The object or place should be felt, not just seen | [craft-3d-web](../craft-3d-web/SKILL.md): one composed scene with a real model, HDRI light, a grounded shadow, HTML text over it, React + R3F |
 | React · на реакте | The stack, not a look | React + TypeScript + Vite (Next.js for routing or SEO), as in [implementation](../../references/implementation.md) |
-| modern · современно · как на Dribbble | Current patterns | Use current components in the project, clear states, and responsive layout; add only [patterns](../craft-patterns/SKILL.md) that solve a problem |
+| like Dribbble · как на Dribbble | A clear visual reference | Use the supplied shots to decide composition and detail. For light clinical or product interfaces with rounded cards and restrained color, use [Soft Bento](../soft-bento/SKILL.md) |
+| modern · современно | Current patterns | Use current components in the project, clear states, and responsive layout. Choose [patterns](../craft-patterns/SKILL.md) that solve a problem |
 | keep the old look · как раньше | Preserve familiar visual identity | Open the preferred screen or revision, identify the details that define it, and verify those details after the requested changes |
 | authored · живо | Specific to this product | Use the product’s vocabulary and show the job it helps people do. See [common template pitfalls](../anti-ai-slop/SKILL.md) |
 | make it pop · ярче | More emphasis | Increase the contrast, scale, or spacing of the element that should lead |

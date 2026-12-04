@@ -18,7 +18,7 @@ git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skill
 
 ## Use
 
-Give the agent the task, the users, and any constraints that matter. Try one of the [twelve prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
+Give the agent the task, the users, and any constraints that matter. Try one of the [copyable prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
 
 ```text
 Build a booking page for a ceramics studio. Let visitors choose a day and an
@@ -53,7 +53,7 @@ Keep the price and "Add to bag" readable without WebGL.
 | Choose components | Reuse the project’s design system and choose native controls or compatible primitives for the interaction. |
 | Verify the result | Exercise the main flow, relevant states, keyboard and touch, narrow widths, and reduced motion. |
 
-The [skill entry point](./SKILL.md) routes to focused guides for each task. [Quiet Future](./skills/quiet-future/SKILL.md) is a starting point for new interfaces that need a calm, minimal direction. The [implementation reference](./references/implementation.md) covers when to reach for tools such as shadcn/ui, Base UI, React Aria, Motion, Reka UI, Bits UI, and TanStack Table. It also covers keeping a small static project buildless.
+The [skill entry point](./SKILL.md) routes to focused guides for each task. [Soft Bento](./skills/soft-bento/SKILL.md) covers clinical sites, patient portals, and healthcare dashboards. [Quiet Future](./skills/quiet-future/SKILL.md) is a starting point for other new interfaces that need a calm, minimal direction. The [implementation reference](./references/implementation.md) covers when to reach for tools such as shadcn/ui, Base UI, React Aria, Motion, Reka UI, Bits UI, and TanStack Table. It also covers keeping a small static project buildless.
 
 **React by default, 3D when it earns its place.** New projects start on React + TypeScript + Vite (Next.js for routing or SEO). For product pages, configurators and immersive landing pages, [3D on the web](./skills/craft-3d-web/SKILL.md) covers three.js with React Three Fiber and drei: sourcing and compressing glTF models, HDRI lighting, physical materials, composed cameras, scroll stories, performance budgets, fallbacks, and the 3D looks that read as generated. Start from the [React three.js starter](./templates/react-three-starter/); recipes are in [three.js in React](./references/threejs-react.md).
 
@@ -61,6 +61,7 @@ The [skill entry point](./SKILL.md) routes to focused guides for each task. [Qui
 
 | Demo | Try it |
 | :--- | :--- |
+| [Calder Bay Hospital](./examples/hospital/index.html) | Check the sample emergency wait, find an entrance on the 3D campus, and preview an appointment. Try both [layouts](./examples/compare.html?ex=7). |
 | [Southline Surf School](./examples/surf-school.html) | Choose a lesson, check a full day, and preview a booking. Try both [layouts](./examples/compare.html?ex=6). |
 | [Cut Desk](./examples/review-desk.html) | Jump to a timed note, clear feedback, and approve a cut. Try both [layouts](./examples/compare.html?ex=5). |
 | [Studio booking](./examples/studio-booking.html) | Choose a time, view a day without availability, and preview a reservation. |
@@ -70,7 +71,7 @@ The [skill entry point](./SKILL.md) routes to focused guides for each task. [Qui
 | [Coffee ordering](./examples/coffee-order-mobile.html) | Customize a drink and watch the price change. |
 | [Clinic scheduling](./examples/landing-page.html) | Watch a cancellation fill from the waitlist. |
 
-The [comparison](./examples/compare.html) has seven paired examples. Southline shares its photography, schedule, and booking logic across both layouts. See the [examples guide](./examples/README.md) for what each demo illustrates.
+The [comparison](./examples/compare.html) has eight paired examples. Southline shares its photography, schedule, and booking logic across both layouts. See the [examples guide](./examples/README.md) for what each demo illustrates.
 
 ## Static audit and local preview
 

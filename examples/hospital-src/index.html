@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calder Bay Hospital (fictional): emergency care, wait times, a 3D map of the campus, departments, appointments and visiting hours." />
+    <title>Calder Bay Hospital · Emergency, appointments and visiting</title>
+    <!--
+      Read the brief
+      Who: patients, relatives and visitors, often worried and short of time, many on a phone.
+      Job: know where to go in an emergency, find the right building and entrance, book a clinic
+      appointment, check visiting hours.
+      Hardest decision: "where exactly do I go?" A hospital campus has several buildings and entrances.
+
+      <design-lock>
+      Task and hierarchy: emergency first (call 112, Entrance E, current wait), then wayfinding,
+      then appointments, then visiting.
+      Direction and tokens: Soft Bento. Canvas #F1F2F5 inside a #E7E9EE frame, white cards with
+      32px radius, ink #0B0C0F, a single cobalt #1F4FFF accent (primary action, selected
+      department, the "now" bar, the route), black pills for selection, pastel tints only for the
+      visiting cards, red #C62824 reserved for emergency. Onest, mixed-weight headlines (600 + grey 400),
+      tabular figures for waits and times. One custom line-icon set, no emoji.
+      Composition: header with pill nav and Emergency 112; hero bento (intro, black emergency card with
+      the wait, trend card with one cobalt bar, 3D campus with floating chips); departments as a rail
+      of circle icons with a detail strip; booking as date circles and time pills; tinted visiting cards.
+      Behavior and stack: React + TypeScript + Vite; the campus is React Three Fiber with drei.
+      3D earns its place as a wayfinding model: choosing a place glides the camera to it, tints the
+      building, and draws the route from the gate to the right entrance. Every place is also an
+      HTML button; the map has a text fallback; reduced motion jumps instead of gliding.
+      </design-lock>
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

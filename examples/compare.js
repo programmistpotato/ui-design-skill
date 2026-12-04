@@ -21,7 +21,11 @@ const examples = [
   { prompt: '“Design a surf school landing page with ocean photography, a clear way to find a lesson, and a working booking preview with price, times, and sold-out states.”',
     before: 'surf-school.html?style=baseline&embed=1', after: 'surf-school.html?embed=1',
     openBefore: 'surf-school.html?style=baseline', openAfter: 'surf-school.html', w: 1280, h: 800, mobileHeight: 740,
-    lock: ['Task: find a class, compare available times, then preview a booking', 'Hierarchy: lead with a full-width ocean photo and one clear way to reach the booking form', 'Composition: frame the page with Atlantic teal and warm paper, then pair lesson context with the form', 'Behavior: both versions share photos, lesson prices, availability and confirmation', 'Try it: pick First wave on Sunday, switch to Saturday at 08:30, and preview the booking'] }
+    lock: ['Task: find a class, compare available times, then preview a booking', 'Hierarchy: lead with a full-width ocean photo and one clear way to reach the booking form', 'Composition: frame the page with Atlantic teal and warm paper, then pair lesson context with the form', 'Behavior: both versions share photos, lesson prices, availability and confirmation', 'Try it: pick First wave on Sunday, switch to Saturday at 08:30, and preview the booking'] },
+  { prompt: '“Build a website for Calder Bay Hospital. Visitors must see straight away how to get emergency care and the current waiting time, find a department, book an outpatient appointment and check visiting hours. Include a high-quality interactive 3D element. Make it professional, beautiful and smooth, and check keyboard use, narrow screens and reduced motion.”',
+    before: 'without-skill/hospital.html', after: 'hospital/index.html?embed=1',
+    openBefore: 'without-skill/hospital.html', openAfter: 'hospital/index.html', w: 1280, h: 800, mobileHeight: 740,
+    lock: ['Direction: Soft Bento with cool grey surfaces, a cobalt accent, dark pills and red for emergencies', 'Type: Onest with mixed-weight headings and tabular wait times', 'Composition: emergency wait and trend visible alongside an interactive campus, with departments and appointments immediately below', 'Behavior: choose a place to frame its building, see the route from the gate, and read the entrance instructions. All places also work as keyboard-accessible buttons', 'Try it: choose Maternity, then preview a Cardiology appointment for Tue 8 Dec at 09:10'] }
 ];
 
 const stage = document.querySelector('#stage');
@@ -38,7 +42,7 @@ const withoutScore = document.querySelector('#sB');
 const withScore = document.querySelector('#sA');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = parent !== window;
-const defaultExample = 6;
+const defaultExample = 7;
 let activeExample = defaultExample;
 let viewFrame;
 let request = 0;

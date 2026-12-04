@@ -56,9 +56,9 @@
       </div>
 
       <dl class="stats" aria-label="At a glance">
-        <div class="stat"><dt>Working demos</dt><dd>8</dd></div>
-        <div class="stat"><dt>Paired comparisons</dt><dd>7</dd></div>
-        <div class="stat"><dt>Copyable prompts</dt><dd>12</dd></div>
+        <div class="stat"><dt>Working demos</dt><dd>9</dd></div>
+        <div class="stat"><dt>Paired comparisons</dt><dd>8</dd></div>
+        <div class="stat"><dt>Copyable prompts</dt><dd>13</dd></div>
       </dl>
     </div>
 
@@ -99,6 +99,20 @@
           <p>Open any project to try it, or copy its brief to use with your own agent.</p>
         </div>
         <div class="example-grid" data-reveal>
+          <article class="example-card">
+            <a class="example-main" href="examples/hospital/index.html">
+              <div class="example-image"><img src="assets/examples/hospital.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+              <div class="example-copy">
+                <p class="kind">Website · 3D</p>
+                <h3>Calder Bay Hospital</h3>
+                <p>Check the sample emergency wait, find an entrance on a 3D campus, and preview an appointment.</p>
+              </div>
+            </a>
+            <div class="example-links">
+              <a class="example-prompt" href="#prompt-hospital" aria-label="View prompt for Calder Bay Hospital">View prompt</a>
+              <a class="example-prompt" href="examples/compare.html?ex=7" aria-label="Compare Calder Bay Hospital layouts">Compare</a>
+            </div>
+          </article>
           <article class="example-card">
             <a class="example-main" href="examples/surf-school.html">
               <div class="example-image"><img src="assets/examples/surf-school.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
@@ -210,7 +224,14 @@
           <p class="prompt-count label" id="prompt-count" role="status" hidden></p>
         </div>
         <div class="prompt-list">
-          <details class="prompt" id="prompt-surf-school" data-kind="build" open>
+          <details class="prompt" id="prompt-hospital" data-kind="build" open>
+            <summary><span>Hospital website with 3D</span><span class="prompt-kind">Build</span></summary>
+            <div class="prompt-body">
+              <p id="copy-hospital">Build a website for Calder Bay Hospital. Visitors must see straight away how to get emergency care and the current waiting time, find a department, book an outpatient appointment and check visiting hours. Include a high-quality interactive 3D element. Make it professional, beautiful and smooth, and check keyboard use, narrow screens and reduced motion.</p>
+              <button type="button" class="copy" data-copy="copy-hospital" aria-label="Copy prompt for Calder Bay Hospital" hidden>Copy prompt</button>
+            </div>
+          </details>
+          <details class="prompt" id="prompt-surf-school" data-kind="build">
             <summary><span>Surf school landing page</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p id="copy-surf-school">Design a landing page for a small surf school on the Atlantic coast. Use ocean photography to establish the place, and give new surfers a clear path to book a lesson. Show the lesson level, duration, price, and available times before confirmation. Offer a useful next step when a day is full. Check the flow with touch, keyboard, and reduced motion.</p>

@@ -1,6 +1,6 @@
 # Reference Study
 
-Notes behind [craft-patterns](../skills/craft-patterns/SKILL.md), [design-recipes](../skills/design-recipes/SKILL.md) and [quiet-future](../skills/quiet-future/SKILL.md).
+Notes behind [craft-patterns](../skills/craft-patterns/SKILL.md), [design-recipes](../skills/design-recipes/SKILL.md), [Quiet Future](../skills/quiet-future/SKILL.md) and [Soft Bento](../skills/soft-bento/SKILL.md).
 
 **Rights.** Every shot and site below belongs to its authors. This suite does not reproduce their layouts, imagery, copy, palettes or branding. Only general design principles, which are not ownable, were noted, in our own words. All tokens, palettes, content and examples in this repository are original.
 
@@ -25,6 +25,18 @@ Notes behind [craft-patterns](../skills/craft-patterns/SKILL.md), [design-recipe
 | [Coffee App UI](https://dribbble.com/shots/27677745-Coffee-App-UI-UX-Mobile-Coffee-Ordering-Cafe-App-Design) | In food, photography is the interface and controls get out of the way |
 | [Logistics App, Shipment Tracking](https://dribbble.com/shots/27940757-Logistics-App-Design-Shipment-Tracking-App-UI) | One coloured action in a dark dock is unmissable |
 | [Learning Progress App, EdTech](https://dribbble.com/shots/26777686-Learning-Progress-App-UI-Modern-EdTech-Mobile-App-Design) | Tints of one family keep many cards calm |
+
+## Healthcare sites, portals and dashboards
+
+| Reference | Transferable decision |
+| :--- | :--- |
+| [Patient Portal Design, Fulcrum Rocks](https://dribbble.com/shots/24582907-Hospital-logo-and-branding-Patient-Portal-Design) | Use soft blue against a quiet canvas to carry the clinical identity through patient-facing screens. |
+| [Hospital Management Dashboard, Md Foysal](https://dribbble.com/shots/27927556-Hospital-Management-Dashboard-Healthcare-UI-UX-Design) | A cobalt highlight among grey surfaces can emphasize a selected control or the current data point. |
+| [Hospital Management Dashboard, Pixelean](https://dribbble.com/shots/26917973-Hospital-Management-Dashboard) | Put the overview, trend, and schedule in separate groups with soft, restrained color. |
+| [Medical Dashboard, Sayedur](https://dribbble.com/shots/26930480-Medical-Dashboard-Hospital-Management) | Pair large overview figures with the operational queues and records staff use to act on them. |
+| [Medlume, Webflow](https://webflow.com/templates/html/medlume-website-template) | Link the booking path to the doctor, department, and location people used to find it. |
+
+[Dental Hospital Website](https://dribbble.com/shots/27804524-Dental-Hospital-Website) was supplied as another reference. Its preview was unavailable during the review.
 
 ## Brand: Drinkit (digital coffee chain)
 

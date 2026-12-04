@@ -9,7 +9,7 @@ description: >-
 
 # UI Design Skill
 
-Make the next useful action easy to find, understand, and complete. Keep the product’s voice and established design system. Use [Quiet Future](./skills/quiet-future/SKILL.md) as a starting point for new screens with no direction.
+Make the next useful action easy to find, understand, and complete. Keep the product’s voice and established design system. For new clinical websites, patient portals, and healthcare dashboards, start with [Soft Bento](./skills/soft-bento/SKILL.md). Use [Quiet Future](./skills/quiet-future/SKILL.md) for other new screens without a direction. When the user supplies references, identify the specific choices they like and adapt those to the product.
 
 ## Workflow
 
@@ -68,7 +68,7 @@ Apply these checks before finishing, regardless of model or framework. If any ch
 | Task | Read |
 | :--- | :--- |
 | Turn a vague brief into choices | [Read the brief](./skills/read-the-brief/SKILL.md) |
-| Select a direction or pattern | [Quiet Future](./skills/quiet-future/SKILL.md), [design recipes](./skills/design-recipes/SKILL.md), [craft patterns](./skills/craft-patterns/SKILL.md) |
+| Select a direction or pattern | [Soft Bento](./skills/soft-bento/SKILL.md) for bright, calm healthcare and product UI, [Quiet Future](./skills/quiet-future/SKILL.md), [design recipes](./skills/design-recipes/SKILL.md), [craft patterns](./skills/craft-patterns/SKILL.md) |
 | Choose components, styling, or libraries | [Implementation and stacks](./references/implementation.md) |
 | Build a 3D or immersive site with three.js | [3D on the web](./skills/craft-3d-web/SKILL.md), [three.js in React recipes](./references/threejs-react.md), [starter project](./templates/react-three-starter/) |
 | Refine visual details | [Typography](./skills/craft-typography/SKILL.md), [layout](./skills/craft-layout/SKILL.md), [color](./skills/craft-color/SKILL.md), [surfaces](./skills/craft-surfaces/SKILL.md), [spatial UI](./skills/craft-spatial-3d/SKILL.md) |
