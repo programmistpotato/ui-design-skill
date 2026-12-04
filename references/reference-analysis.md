@@ -33,7 +33,7 @@ Observed on the public site, as general principles only:
 * One saturated cool accent against white and cool-tinted surfaces.
 * Display type at medium weight with very tight tracking and leading below `1.0`: confident without shouting.
 * Very large radii and pill buttons everywhere: soft, friendly, technological.
-* One or two hand-drawn doodles as the brand's human voice.
+* Brand illustration owned by the company. Do not imitate it with generic doodles; generated squiggles read as slop.
 
 ## What the set has in common
 

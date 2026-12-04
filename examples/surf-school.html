@@ -6,11 +6,22 @@
   <meta name="description" content="Southline Surf School, an interactive example of a surf school landing and lesson booking flow.">
   <title>Southline Surf School · Find your first wave</title>
   <!--
+    Read the brief
+    Who: adults trying surfing for the first time, a little nervous, planning a weekend morning.
+    Job: choose a lesson and a start time, know the price, know what will happen.
+    Hardest decision: which time. For surfing that depends on the tide: first lessons run
+    around low tide, when waves break softly over the sandbar.
+
     <design-lock>
-    Task: discover a lesson, check its duration and price, then choose a bookable time.
-    Direction: Atlantic field journal. Deep teal water, warm paper, one sea-glass accent, serif display.
-    Composition: a wide ocean frame leads to an adjacent booking form and a field-note section.
-    Behavior: shared lesson schedule, capacity, and booking confirmation in both designs.
+    Task and hierarchy: the start time leads. The tide chart explains why some times are
+    better, and every lesson time sits on it. Booking follows directly below.
+    Direction and tokens: printed tide table. Warm paper #F3F0E8, ink #141918, one sea green
+    #1D5C55 for the primary action, the first-lesson window and the selected time. One family
+    (Onest) at large sizes; tabular figures for times, heights and prices. 6px radii, thin rules.
+    Composition: headline and photo first, the photo shown as a photograph with a caption.
+    Then the day's water as a full-width chart, the booking form as a timetable, practical notes.
+    Behavior and stack: native selects and radios. Choosing a time, on the list or on the chart,
+    marks it on the tide curve. Nothing moves on load; no parallax, glass or overlays.
     </design-lock>
   -->
   <script>
@@ -20,7 +31,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="surf-school/surf.css">
   <script src="surf-school/surf.js" defer></script>
 </head>
@@ -36,41 +47,54 @@
     </div>
   </nav>
 
-  <main>
-    <div class="opening" id="top">
-      <img class="water" src="surf-school/atlantic-wave.webp" width="1600" height="900" alt="A surfer riding the face of a breaking Atlantic wave" fetchpriority="high">
-      <header class="surf-header">
-        <div class="shell surf-header-inner">
-          <a class="wordmark" href="#top">Southline <span>Surf School</span></a>
-          <nav class="surf-nav" aria-label="Surf school">
-            <a href="#sessions">Lessons</a>
-            <a href="#details">What to expect</a>
-          </nav>
-        </div>
-      </header>
-      <section class="hero shell" aria-labelledby="title">
-        <div class="hero-copy">
-          <p class="eyebrow">Surf lessons · Maréu Cove</p>
-          <h1 id="title">Find your<br> <em>first wave.</em></h1>
-          <p class="lead">Small groups, patient coaching, and time to get comfortable in the Atlantic. All equipment is included.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#sessions">Find a session</a>
-            <a class="hero-link" href="#details">What to expect</a>
-          </div>
-        </div>
-      </section>
+  <header class="surf-header">
+    <div class="shell surf-header-inner">
+      <a class="wordmark" href="#top">Southline <span>Surf School · Praia de Maréu</span></a>
+      <nav class="surf-nav" aria-label="Surf school">
+        <a href="#sessions">Lessons</a>
+        <a href="#tides">Tides</a>
+        <a href="#details">First session</a>
+        <a class="phone" href="tel:+351912480117">+351 912 480 117</a>
+      </nav>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="title">
+      <h1 id="title">Find your first wave.</h1>
+      <div class="hero-side">
+        <p class="lead">Small groups, patient coaching, and time to get comfortable in the Atlantic. Board and wetsuit included.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#sessions">Find a session</a>
+          <a class="text-link" href="#details">What to expect</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img class="water" src="surf-school/atlantic-wave.webp" width="1600" height="900" alt="A surfer riding the face of a breaking Atlantic wave" fetchpriority="high">
+        <figcaption>Maréu Cove on a winter morning. First lessons stay on the inside, where the waves have already broken and the water is waist-deep.</figcaption>
+      </figure>
+    </section>
+
+    <section class="tides shell" id="tides" aria-labelledby="tides-title">
+      <div class="tides-head">
+        <h2 id="tides-title">Saturday’s water</h2>
+        <p>We teach first lessons around low tide, when waves break softly over the sandbar. <span id="tide-summary">Swell 1.2 m every 9 seconds from the west, light offshore wind, water 17 °C.</span></p>
+      </div>
+      <figure class="tide-figure">
+        <svg class="tide-chart" id="tide-chart" viewBox="0 0 1200 260" role="img" aria-labelledby="tide-desc"></svg>
+        <figcaption id="tide-desc" class="tide-caption">Tide height in metres, 07:00 to 19:00. Dots mark the start times of the selected lesson.</figcaption>
+      </figure>
+    </section>
 
     <section class="booking-section" id="sessions" aria-labelledby="sessions-title">
       <div class="shell booking-layout">
         <div class="booking-copy">
-          <p class="eyebrow">Lessons at the cove</p>
-          <h2 class="display" id="sessions-title">Make a morning<br> of it.</h2>
-          <p>Start on the sand, get comfortable with the board, then take what you practiced into the water with your coach.</p>
+          <h2 id="sessions-title">Book a lesson</h2>
+          <p>Start on the sand, get comfortable with the board, then take what you practised into the water with your coach.</p>
           <dl class="facts">
             <div><dt>Group size</dt><dd>Up to five</dd></div>
             <div><dt>Included</dt><dd>Board and wetsuit</dd></div>
-            <div><dt>Meet at</dt><dd>Southline beach hut</dd></div>
+            <div><dt>Meet at</dt><dd>Beach hut 3, 20 minutes before</dd></div>
           </dl>
         </div>
 
@@ -119,18 +143,22 @@
     <section class="details-section shell" id="details" aria-labelledby="details-title">
       <img class="shore" src="surf-school/shore-lesson.webp" width="1440" height="960" loading="lazy" decoding="async" alt="An instructor and learner carrying surfboards toward the water">
       <div class="details-copy">
-        <p class="eyebrow">Your first session</p>
-        <h2 class="display" id="details-title">Meet you<br> at the shore.</h2>
-        <p>Your coach meets you at the beach hut 20 minutes before the lesson to fit a wetsuit and board.</p>
-        <p>First wave is built around the basics. Progression gives returning surfers more time on turns and positioning. Private sessions follow your goals.</p>
+        <h2 id="details-title">Meet you at the shore.</h2>
+        <p>Your coach meets you at beach hut 3, twenty minutes before the lesson, to fit a wetsuit and board. First wave covers the basics on the sand and in the shallows. Progression gives returning surfers more time on turns and positioning. Private sessions follow your goals.</p>
+        <dl class="notes">
+          <div><dt>Bring</dt><dd>A towel, sunscreen and something warm for afterwards. We have the rest.</dd></div>
+          <div><dt>Parking</dt><dd>Free at the top of the beach road, three minutes on foot.</dd></div>
+          <div><dt>If the sea is too big</dt><dd>We call you the evening before and move you to another day, or refund you in full.</dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="surf-footer">
     <div class="shell surf-footer-inner">
-      <strong>Southline Surf School</strong>
-      <span>Fictional school · Sample bookings</span>
+      <div><strong>Southline Surf School</strong><span>Beach hut 3, Praia de Maréu</span></div>
+      <div><strong>Open</strong><span>Daily April to November, weekends in winter</span></div>
+      <div><strong>Example</strong><span>Fictional school · Sample bookings</span></div>
     </div>
   </footer>
 </body>

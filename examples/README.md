@@ -2,11 +2,12 @@
 
 ## Southline Surf School
 
-Open [both layouts](./compare.html?ex=6) or try the [site with the skill](./surf-school.html) and the [template baseline](./surf-school.html?style=baseline) separately. Both versions use the same headline, photos, lesson prices, schedule, and booking preview.
+Open [both layouts](./compare.html?ex=6) or try the [site with the skill](./surf-school.html) and the [template baseline](./surf-school.html?style=baseline) separately. Both versions use the same headline, photos, tide data, lesson prices, schedule, and booking preview.
 
 1. Choose **First wave** and check **Sunday** to see a full day.
 2. Switch to **Saturday**, choose **08:30**, and preview your booking.
-3. Compare how each version connects its first screen to the booking task. The tailored layout uses the wave itself as the first screen’s focal point and groups lesson details, availability, and price around the form.
+3. Compare how each version connects its first screen to the booking task. The tailored layout leads with the headline and the photograph as a photograph, then shows the day’s tide and a timetable you can book from.
+4. Look for the signature. With the skill, the page has no glass, overlays, wave dividers or load animations. Its identity comes from the one thing that decides a surf lesson: the tide. Every start time sits on the day’s tide curve, and the timetable says how far each time is from low water. Click a dot on the chart to pick that time.
 
 The photos were created with ImageGen. The briefs called for a rider on an Atlantic wave at blue hour and an instructor and learner walking into the same surf with their boards. [Wave](./surf-school/atlantic-wave.webp) · [Lesson](./surf-school/shore-lesson.webp)
 

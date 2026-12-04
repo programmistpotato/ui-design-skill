@@ -41,7 +41,7 @@ description: >-
 
 * **Optical Nudges:** Shift asymmetric play triangles `+1.5px` right (`translateX(1.5px)`).
 * **Icon Parity:** Match SVG stroke (`1.5–2px`, `stroke-linecap="round"`) to adjacent font weight; zero raw emojis in chrome.
-* **Blur Restraint:** Apply `backdrop-filter` **only** to floating nav/command bars (`-webkit-backdrop-filter` paired + `prefers-reduced-transparency` solid fallback). Never blur content cards or stack glass on glass.
+* **Blur Restraint:** Prefer no blur at all. Never put glass cards over hero photos. If unavoidable, apply `backdrop-filter` **only** to floating nav/command bars (`-webkit-backdrop-filter` paired + `prefers-reduced-transparency` solid fallback). Never blur content cards or stack glass on glass.
 
 | Ban | Replace With |
 | :--- | :--- |

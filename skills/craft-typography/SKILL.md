@@ -51,11 +51,11 @@ System stacks look right on a Mac and wrong elsewhere: `-apple-system` becomes S
 | UI + display grotesque | **Onest** | Neutral, slightly rounded, holds tight tracking at 500 | Yes |
 | UI + display, more neutral | **Golos Text**, **Inter Tight** | Calm, dense; Inter Tight only for display sizes | Yes |
 | Mono labels and numbers | **JetBrains Mono**, **Geist Mono** | Clear `0`/`O`, good at 11–13px | JetBrains: yes |
-| One expressive accent word | **Instrument Serif** italic | Human contrast against a grotesque; one word per page, never body | No (Latin only) |
+| A serif for editorial brands | **Instrument Serif**, **Newsreader** | Only when the whole brand is editorial and the serif is used consistently; never as a single italic accent word inside a sans headline (a generated tell) | Check per font; Instrument Serif is Latin only |
 
 Rules:
 
-* **Two families, three at most.** A grotesque for everything, a mono for labels. A serif italic only for one accent word.
+* **One family is usually enough.** Add a second only for a real role (mono for code or IDs). Mixing in an italic serif accent word reads as generated.
 * **Check the language first.** If the product has Russian, Ukrainian or Greek text, every family that renders it must support that script; otherwise the browser mixes fallback glyphs mid-word.
 * **Load properly:** `preconnect` to the font host, request only used weights (`400;500;600`), `display=swap`, and keep a matched fallback stack after the web font.
 * **Re-tune tracking per font.** `-0.045em` suits SF Pro and Onest at 500; wide faces need `-0.02em`; never tighten text under `16px`.
@@ -64,13 +64,12 @@ Rules:
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
 ```
 
 ```css
 :root {
   --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --serif: "Instrument Serif", Georgia, serif;   /* one accent word only */
 }
 ```

@@ -5,10 +5,13 @@ description: >-
   shape morphing, polarized light/dark splits, tactile chromatic customizers,
   editorial AI canvases, and hardware-inspired controls without copying any
   reference 1:1 or falling into purple glassmorphism slop. Use when building
-  spatial, 3D, or next-gen translucent interfaces. Skip for plain text forms.
+  spatial, 3D, or translucent interfaces only when the user explicitly asks
+  for them. Skip for ordinary sites, landing pages and forms.
 ---
 
 # Craft: Futuristic 3D, Optical Glass & Expressive Spatial Depth
+
+> **Opt-in only.** Glass, 3D stages and translucent HUDs are among the most recognisable generated looks. Use this skill only when the brief explicitly asks for spatial or glass UI. For everything else see [anti-ai-slop](../anti-ai-slop/SKILL.md) §4.
 
 Synthesize **physical light, polarized contrast, and tactile ergonomics** into original product compositions — **extract principles, never clone a reference 1:1**.
 
