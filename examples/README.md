@@ -1,5 +1,15 @@
 # Examples
 
+## Apogee
+
+Open the [space mission atlas](./apogee/index.html) or copy its [build prompt](../index.html#prompt-apogee). The Russian-language demo uses sample distances and times. The flight stages describe illustrative mission scenarios.
+
+1. Choose **Марс** and open the final flight stage. Then switch to **Европа** and check that its stage returns to **Старт**.
+2. Compare **Луна** and **Европа**. The table shows both routes using the same parameters.
+3. Open **Как сделан этот пример** for the design notes. The dark editorial hero was informed by [Star Website](https://dribbble.com/shots/19667619-Star-Website). The destination control beside the mission information was informed by [AETHER](https://dribbble.com/shots/26037194-Space-Travel-Web-Design).
+
+The [source](./apogee-src/) uses React, TypeScript, and Vite. Run `npm ci`, `npm run typecheck`, and `npm run build` from that directory to regenerate the static demo. The atlas illustrations were created with ImageGen.
+
 ## Calder Bay Hospital
 
 Open [both layouts](./compare.html?ex=7), or try the [site with the skill](./hospital/index.html) and the [version without it](./without-skill/hospital.html). Both were built from the same prompt:

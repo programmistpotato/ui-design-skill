@@ -56,9 +56,9 @@
       </div>
 
       <dl class="stats" aria-label="At a glance">
-        <div class="stat"><dt>Working demos</dt><dd>9</dd></div>
+        <div class="stat"><dt>Working demos</dt><dd>10</dd></div>
         <div class="stat"><dt>Paired comparisons</dt><dd>8</dd></div>
-        <div class="stat"><dt>Copyable prompts</dt><dd>14</dd></div>
+        <div class="stat"><dt>Copyable prompts</dt><dd>15</dd></div>
       </dl>
     </div>
 
@@ -99,6 +99,17 @@
           <p>Open any project to try it, or copy its brief to use with your own agent.</p>
         </div>
         <div class="example-grid" data-reveal>
+          <article class="example-card">
+            <a class="example-main" href="examples/apogee/">
+              <div class="example-image"><img src="assets/examples/apogee.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+              <div class="example-copy">
+                <p class="kind">Interactive atlas</p>
+                <h3 lang="ru">Апогей</h3>
+                <p>Explore the Moon, Mars, and Europa, follow the flight stages, and compare routes.</p>
+              </div>
+            </a>
+            <a class="example-prompt" href="#prompt-apogee" aria-label="View prompt for Apogee">View prompt</a>
+          </article>
           <article class="example-card">
             <a class="example-main" href="examples/hospital/index.html">
               <div class="example-image"><img src="assets/examples/hospital.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
@@ -224,7 +235,14 @@
           <p class="prompt-count label" id="prompt-count" role="status" hidden></p>
         </div>
         <div class="prompt-list">
-          <details class="prompt" id="prompt-hospital" data-kind="build" open>
+          <details class="prompt" id="prompt-apogee" data-kind="build" open>
+            <summary><span lang="ru">Апогей · Атлас космических миссий</span><span class="prompt-kind">Build</span></summary>
+            <div class="prompt-body">
+              <p lang="ru" id="copy-apogee">Сделай адаптивный сайт «Апогей», атлас космических миссий на русском. Посетитель выбирает Луну, Марс или Европу, просматривает этапы полёта и сравнивает два маршрута по дистанции, времени и способу прибытия. Найди на Dribbble референсы для первого экрана и переключателя целей. Используй собственные иллюстрации и отметь условные данные. Проверь мобильный экран, клавиатуру и режим уменьшенного движения.</p>
+              <button type="button" class="copy" data-copy="copy-apogee" aria-label="Copy prompt for Apogee" hidden>Copy prompt</button>
+            </div>
+          </details>
+          <details class="prompt" id="prompt-hospital" data-kind="build">
             <summary><span>Hospital website with 3D</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
               <p id="copy-hospital">Build a website for Calder Bay Hospital. Visitors must see straight away how to get emergency care and the current waiting time, find a department, book an outpatient appointment and check visiting hours. Include a high-quality interactive 3D element. Make it professional, beautiful and smooth, and check keyboard use, narrow screens and reduced motion.</p>
