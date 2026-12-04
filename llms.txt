@@ -12,6 +12,9 @@ Install: `npx skills add programmistpotato/ui-design-skill`
 - [Reference research](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/reference-research/SKILL.md): using Dribbble shots without copying
 - [3D on the web](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/craft-3d-web/SKILL.md): three.js and React Three Fiber
 
+- [UI kit](https://github.com/programmistpotato/ui-design-skill/blob/main/templates/ui-kit/README.md): finished components on tokens for all ten directions
+- [Compositions](https://github.com/programmistpotato/ui-design-skill/blob/main/references/compositions.md): ready hero and dashboard layouts
+
 ## Examples
 - [Before and after comparison](https://programmistpotato.github.io/ui-design-skill/examples/compare.html): eight pairs built from the same prompt with and without the skill
 - [Direction gallery](https://programmistpotato.github.io/ui-design-skill/examples/directions.html)

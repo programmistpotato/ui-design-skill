@@ -102,3 +102,14 @@ Show finished screens the way designers do: inside devices on a scene. Two or th
 5. **Nothing is empty or fake.** Real names, prices, times; no lorem, no `$99`, no emoji.
 6. **Rhythm.** Gaps inside cards < between cards < between sections.
 7. **Side by side.** Compare with the user's reference or the [direction gallery](../../examples/directions.html). If ours looks flatter, add the missing piece: bigger type contrast, an overlap, real imagery, a tinted tile.
+
+## 8. Critique, then a second pass
+
+Score the rendered page from 1 to 5 on each line, honestly, as a picky senior designer would:
+
+| Focus | Hierarchy | Type | Colour | Space | Imagery and depth | Detail | States | Motion | Distinct |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| One thing leads | Reading order is obvious | Two weights, big contrast in size | One accent, calm rest | Rhythm, alignment | Real image or 3D, one overlap | Deltas, units, icons, avatars | Empty, error, disabled look designed | Smooth, purposeful | Would not be mistaken for the last project |
+
+Anything below 4: fix the two lowest scores, take a new screenshot, and score again. Stop after the second pass and report the final scores in one line. Start from the [UI kit](../../templates/ui-kit/README.md) and the [compositions](../../references/compositions.md) so the first pass already starts high.
+
