@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ringside: an interactive guide to Saturn. Turn the planet, light up each ring, meet seven moons to scale, find your age in Saturn years and follow Cassini’s mission." />
+    <meta name="theme-color" content="#06070A" />
+    <title>Ringside · An interactive guide to Saturn</title>
+    <!--
+      Read the brief
+      Who: curious visitors, students and space fans, on a laptop or a phone.
+      Job: get a feel for Saturn's scale, understand the rings and moons, and leave with one personal fact.
+      Hardest decision: what to look at first. The planet leads; every section changes the camera.
+
+      <design-lock>
+      Direction and tokens: Dark Pop, space edition (visual-directions). Sky #06070A, glass panels
+      rgba(16,17,22,.66-.82) only over empty sky, ink #F4F1EA / #B9B3A8 / #807C75, one butterscotch
+      accent #E9B86A for actions and selections, one tonal gradient card (Saturn age). Inter Tight for UI
+      (600 + 300 two-weight headlines, tabular numbers), Big Shoulders Display 800 for the SATURN wordmark.
+      Hero and signature: H4 Stage on a fixed 3D planet; the wordmark sits behind the planet, chips are
+      anchored to the hexagon, the clouds and the A ring. Signature: real ring radii, ring shadows on the
+      clouds and the planet's shadow on the rings, all procedural.
+      Composition: hero → five numbers → rings panel (left) → moons panel (right) → Saturn age (left)
+      → Cassini timeline along the bottom. Every section moves the camera to its own shot.
+      Behavior and stack: React + TypeScript + Vite, React Three Fiber with custom shaders. Smooth wheel,
+      count-up numbers, blur-in reveals, camera glides between shots; drag to turn the planet.
+      Reduced motion: no spin, no glide, final states. Every fact is HTML; the canvas is decorative.
+      </design-lock>
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter+Tight:wght@300;400;500;600&display=swap" />
+    <script type="module" crossorigin src="./assets/index-DCHsrLeR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVVfHfqa.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,14 +1,16 @@
 # Examples
 
-## Apogee
+## Ringside, a guide to Saturn
 
-Open the [space mission atlas](./apogee/index.html) or copy its [build prompt](../index.html#prompt-apogee). The Russian-language demo uses sample distances and times. The flight stages describe illustrative mission scenarios.
+Open [the site](./saturn/index.html). It was built from one English prompt, in the [Dark Pop](../references/direction-library.md) direction:
 
-1. Choose **Марс** and open the final flight stage. Then switch to **Европа** and check that its stage returns to **Старт**.
-2. Compare **Луна** and **Европа**. The table shows both routes using the same parameters.
-3. Open **Как сделан этот пример** for the design notes. The dark editorial hero was informed by [Star Website](https://dribbble.com/shots/19667619-Star-Website). The destination control beside the mission information was informed by [AETHER](https://dribbble.com/shots/26037194-Space-Travel-Web-Design).
+> Build an interactive English website about Saturn for curious visitors. Lead with a high-quality 3D planet and its rings, show the key numbers, let people explore each ring and the major moons, work out their age in Saturn years, and tell the story of the Cassini mission. Use real figures, make every section smooth, and check narrow screens, keyboard use and reduced motion.
 
-The [source](./apogee-src/) uses React, TypeScript, and Vite. Run `npm ci`, `npm run typecheck`, and `npm run build` from that directory to regenerate the static demo. The atlas illustrations were created with ImageGen.
+1. Drag the sky to turn the planet. The chips stay pinned to the hexagon, the clouds and the rings.
+2. Choose **Cassini Division** under the rings. The camera moves in and the gap lights up on the planet and on the scale bar.
+3. Enter your birthday under **Your age** to see how many Saturn years and Saturn days you have lived.
+
+Saturn, its cloud bands, the north polar hexagon and the rings are drawn by custom shaders with real ring radii, the rings' shadow on the clouds and the planet's shadow on the rings; nothing is downloaded. Figures are rounded from NASA fact sheets. The [source](./saturn-src/) uses React, TypeScript, Vite and React Three Fiber: run `npm install`, `npm run typecheck` and `npm run build` there to regenerate the static site.
 
 ## Calder Bay Hospital
 

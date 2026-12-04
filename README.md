@@ -70,8 +70,8 @@ The [reference research guide](./skills/reference-research/SKILL.md) shows how t
 
 | Demo | Try it |
 | :--- | :--- |
-| [Apogee](./examples/apogee/index.html) | Choose a destination, explore its flight stages, and compare routes to the Moon, Mars, or Europa. |
 | [Direction gallery](./examples/directions.html) | Compare the ten visual directions as small product shots with their palettes. |
+| [Ringside, a guide to Saturn](./examples/saturn/index.html) | Turn a procedural 3D Saturn, light up each ring, meet seven moons to scale, and find your age in Saturn years. |
 | [Calder Bay Hospital](./examples/hospital/index.html) | Check the sample emergency wait, find an entrance on the 3D campus, and preview an appointment. Try both [layouts](./examples/compare.html?ex=7). |
 | [Southline Surf School](./examples/surf-school.html) | Choose a lesson, check a full day, and preview a booking. Try both [layouts](./examples/compare.html?ex=6). |
 | [Cut Desk](./examples/review-desk.html) | Jump to a timed note, clear feedback, and approve a cut. Try both [layouts](./examples/compare.html?ex=5). |
