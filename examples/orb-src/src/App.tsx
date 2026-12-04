@@ -92,9 +92,10 @@ export function App() {
       const inside = insideRef.current!
       const r = inside.getBoundingClientRect()
       const progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
-      live.current.scene = current
-      live.current.explode = Math.min(1, progress * 1.6)
-      setScene(current)
+      const pinned = new URLSearchParams(location.search).get('view') as SceneId | null
+      live.current.scene = pinned ?? current
+      live.current.explode = pinned === 'inside' ? 1 : Math.min(1, progress * 1.6)
+      setScene(pinned ?? current)
       setPart(Math.min(parts.length - 1, Math.floor(Math.max(0, progress - 0.35) / 0.65 * parts.length)))
       setBar(scrollY > innerHeight * 0.8)
     }
@@ -164,7 +165,7 @@ export function App() {
           <div className="inside-pin">
             <div className="panel" data-reveal>
               <p className="eyebrow">Inside</p>
-              <h2 id="inside-title">Six parts. <span>One quiet sphere.</span></h2>
+              <h2 id="inside-title">Seven parts. <span>One quiet sphere.</span></h2>
               <ol className="parts">
                 {parts.map((p, i) => (
                   <li key={p.id} className={i === part ? 'on' : undefined}>
