@@ -1,12 +1,15 @@
 // Southline hero: the sky and the headline are painted into a texture, and a WebGL
 // shader turns the lower part of the screen into water that reflects them.
-// Falls back to a still 2D reflection without WebGL; freezes under reduced motion.
+// Fallback chain, so the first screen is never empty:
+//   WebGL water -> still 2D reflection on a fresh canvas -> the plain photo with real HTML text.
+// Freezes under reduced motion. Add ?gl=0 to force the 2D version, ?gl=off to force the photo.
 (() => {
   const root = document.documentElement;
   if (root.dataset.layout === 'baseline') return;
-  const canvas = document.getElementById('sea');
+  let canvas = document.getElementById('sea');
   if (!canvas) return;
   const hero = canvas.parentElement;
+  const forced = new URLSearchParams(location.search).get('gl');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scene = document.createElement('canvas');
   const sctx = scene.getContext('2d');
@@ -69,11 +72,14 @@
   }
 
   // ---------- WebGL ----------
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
-  let program, texture, u = {};
+  let gl = null, program, texture, u = {};
   const VERT = 'attribute vec2 a; varying vec2 v; void main(){ v = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }';
   const FRAG = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
     'precision highp float;',
+    '#else',
+    'precision mediump float;',
+    '#endif',
     'varying vec2 v;',
     'uniform sampler2D u_scene; uniform float u_time; uniform float u_h; uniform vec2 u_mouse; uniform float u_aspect;',
     'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
@@ -142,6 +148,7 @@
   }
   const t0 = performance.now();
   function frame(now) {
+    if (!gl || gl.isContextLost()) throw new Error('no GL');
     mouse[0] += (target[0] - mouse[0]) * 0.08;
     mouse[1] += (target[1] - mouse[1]) * 0.08;
     gl.viewport(0, 0, W, H);
@@ -155,6 +162,7 @@
   // ---------- 2D fallback: a still, softened mirror image ----------
   function paint2D() {
     const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('no 2D');
     const hy = Math.round(H * horizon);
     ctx.drawImage(scene, 0, 0);
     ctx.save();
@@ -170,29 +178,101 @@
     ctx.fillRect(0, hy, W, H - hy);
   }
 
-  let useGL = !!gl, running = false, visible = true;
-  if (useGL) { try { setupGL(); } catch (e) { useGL = false; } }
+  let useGL = false, running = false, visible = true, mode = 'none';
+  let quality = 1, last = 0, slowFrames = 0, sampled = 0; // quality drops on weak GPUs
+
+  function freshCanvas() {
+    const next = canvas.cloneNode(false);
+    canvas.replaceWith(next);
+    canvas = next;
+    canvas.width = W; canvas.height = H;
+  }
+  function usePhoto() {
+    running = false; mode = 'photo';
+    root.classList.remove('has-sea');
+    canvas.hidden = true;
+  }
+  function use2D() {
+    running = false; useGL = false;
+    try {
+      freshCanvas();
+      paintScene();
+      paint2D();
+      mode = '2d';
+      root.classList.add('has-sea');
+    } catch (error) { usePhoto(); }
+  }
+  function tryGL() {
+    if (forced === '0' || forced === 'off') return false;
+    try {
+      gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
+      if (!gl) return false;
+      setupGL();
+      return true;
+    } catch (error) {
+      gl = null;
+      return false;
+    }
+  }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    if (mode === 'photo') return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
     W = Math.max(2, Math.round(hero.clientWidth * dpr));
     H = Math.max(2, Math.round(hero.clientHeight * dpr));
     horizon = hero.clientWidth / hero.clientHeight < 0.9 ? 0.44 : 0.62;
-    canvas.width = W; canvas.height = H;
-    paintScene();
-    if (useGL) { upload(); frame(performance.now()); } else paint2D();
+    try {
+      if (mode === 'gl') {
+        canvas.width = W; canvas.height = H;
+        paintScene(); upload(); frame(performance.now());
+      } else if (mode === '2d') {
+        canvas.width = W; canvas.height = H;
+        paintScene(); paint2D();
+      }
+    } catch (error) {
+      if (mode === 'gl') use2D(); else usePhoto();
+    }
   }
 
   function loop(now) {
     if (!running) return;
-    frame(now);
+    try { frame(now); } catch (error) { use2D(); return; }
+    // Weak GPU? Render fewer pixels first, then give up on motion and keep a still sea.
+    if (last && now - last < 1000) {
+      sampled++; if (now - last > 55) slowFrames++;
+      if (sampled === 24) {
+        if (slowFrames > 12) {
+          if (quality > 0.55) { quality = 0.5; resize(); } else { use2D(); return; }
+        }
+        sampled = 0; slowFrames = 0;
+      }
+    }
+    last = now;
     requestAnimationFrame(loop);
   }
   function setRunning(on) {
-    const next = on && useGL && !reduce && visible && !document.hidden;
+    const next = on && mode === 'gl' && !reduce && visible && !document.hidden;
     if (next === running) return;
     running = next;
-    if (running) requestAnimationFrame(loop);
+    if (running) { last = 0; requestAnimationFrame(loop); }
+  }
+
+  // Start: measure, then try WebGL; any failure drops one step down the chain.
+  const dpr0 = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
+  W = Math.max(2, Math.round(hero.clientWidth * dpr0));
+  H = Math.max(2, Math.round(hero.clientHeight * dpr0));
+  canvas.width = W; canvas.height = H;
+  horizon = hero.clientWidth / hero.clientHeight < 0.9 ? 0.44 : 0.62;
+  if (forced === 'off') {
+    usePhoto();
+  } else {
+    paintScene();
+    if (tryGL()) {
+      try { upload(); frame(performance.now()); mode = 'gl'; useGL = true; root.classList.add('has-sea'); }
+      catch (error) { gl = null; use2D(); }
+    } else {
+      use2D();
+    }
   }
 
   hero.addEventListener('pointermove', event => {
@@ -202,11 +282,10 @@
   });
   hero.addEventListener('pointerleave', () => { target[0] = 0.5; target[1] = 0.95; });
 
+  canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); use2D(); });
   new ResizeObserver(resize).observe(hero);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setRunning(true); }).observe(hero);
   document.addEventListener('visibilitychange', () => setRunning(true));
-  root.classList.add('has-sea');
-  resize();
   setRunning(true);
   // Repaint once the display face has loaded so the headline is set in Anton.
   if (document.fonts && document.fonts.load) document.fonts.load('400 120px Anton').then(resize, () => {});
