@@ -1,8 +1,81 @@
+<div align="center">
+
 # UI Design Skill
 
-Design, build, and review interfaces with an obvious next step, useful states, and a visual direction that suits the product. The skill works with coding agents that read Agent Skills, including Codex, Claude Code, and Cursor.
+**The agent skill that makes AI-built interfaces look designed, not generated.**
+For Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
 
-[Live site and prompt library](https://programmistpotato.github.io/ui-design-skill/) · [Before and after](https://programmistpotato.github.io/ui-design-skill/examples/compare.html) · [Documentation](https://programmistpotato.github.io/ui-design-skill/docs.html)
+[Live site](https://programmistpotato.github.io/ui-design-skill/) ·
+[Before and after](https://programmistpotato.github.io/ui-design-skill/examples/compare.html) ·
+[Ten directions](https://programmistpotato.github.io/ui-design-skill/examples/directions.html) ·
+[Docs](https://programmistpotato.github.io/ui-design-skill/docs.html) ·
+[skills.sh](https://skills.sh/programmistpotato/ui-design-skill)
+
+```bash
+npx skills add programmistpotato/ui-design-skill
+```
+
+<img src="./assets/readme/homepage.webp" alt="The UI Design Skill homepage: a headline reading Interfaces that look designed, not generated, above a MacBook and three iPhones showing examples built with the skill." width="900">
+
+</div>
+
+## Before and after
+
+Same prompt, same agent. The left side is what the agent built on its own; the right side is the same brief with this skill installed. Open any pair live in the [comparison](https://programmistpotato.github.io/ui-design-skill/examples/compare.html) and drag the divider.
+
+**Hospital website with 3D**: the emergency wait comes first and a 3D campus shows the right entrance, instead of a gradient hero and a spinning DNA helix.
+
+![Calder Bay Hospital without and with the skill](./assets/readme/compare-hospital.webp)
+
+**Surf school landing page**: the sea at dusk with the headline reflected in live water, instead of a purple gradient and a framed photo.
+
+![Southline Surf School without and with the skill](./assets/readme/compare-surf-school.webp)
+
+**Film review workspace**: footage, a filmstrip timeline with note pins and an approval that unlocks only when notes are resolved.
+
+![Cut Desk without and with the skill](./assets/readme/compare-review-desk.webp)
+
+<details>
+<summary><b>Five more pairs</b>: finance dashboard, coffee app, clinic landing page, plant care, transcript player</summary>
+
+![Personal finance dashboard without and with the skill](./assets/readme/compare-finance-dashboard.webp)
+![Coffee ordering app without and with the skill](./assets/readme/compare-coffee.webp)
+![Clinic scheduling landing page without and with the skill](./assets/readme/compare-landing-page.webp)
+![Plant care app without and with the skill](./assets/readme/compare-plant-care.webp)
+![Interview transcript player without and with the skill](./assets/readme/compare-transcript.webp)
+
+</details>
+
+## What makes it different
+
+Most design prompts give an agent one safe look, so every result comes out the same: grey cards, a blue button, a gradient hero. This skill replaces that default with decisions.
+
+- **Ten visual directions, picked per product.** Soft Bento for a clinic, Dark Pop for a bank, Product Stage for a launch, Color Pop for a night market, and six more. The agent rotates accents, compositions and fonts so the next project looks like itself. [How it chooses](./skills/visual-directions/SKILL.md)
+- **A house taste.** Light bento cards, dark screens with one tonal gradient, big numbers with small units, real photos or 3D with anchored chips, smooth motion. [Direction library](./references/direction-library.md)
+- **Polish rules and a screenshot test.** Two-weight headlines, one job per card, one accent per view, an overlapping detail for depth, then a check on the rendered page before anything is shown. [Polish](./skills/craft-polish/SKILL.md)
+- **Dribbble references, done properly.** Share shots or let the agent find them; it writes a spec sheet from each and combines the strongest traits without copying. [Reference research](./skills/reference-research/SKILL.md)
+- **Real 3D when it earns its place.** three.js with React Three Fiber: models, lighting, materials, scroll stories, fallbacks. [3D on the web](./skills/craft-3d-web/SKILL.md) · [starter](./templates/react-three-starter/)
+- **Working states, not mockups.** Empty, loading, error and recovery states, keyboard and touch, narrow screens and reduced motion are checked on the real page.
+
+<img src="./assets/readme/directions.webp" alt="The direction gallery: small product shots, one per visual direction, from Soft Bento to Quiet Future." width="900">
+
+## Examples
+
+| Demo | Direction | Try it |
+| :--- | :--- | :--- |
+| [Orb One by Halden](https://programmistpotato.github.io/ui-design-skill/examples/orb/) | Product Stage · 3D | Switch colours, watch the speaker come apart, add it to the bag |
+| [Ringside, a guide to Saturn](https://programmistpotato.github.io/ui-design-skill/examples/saturn/) | Dark Pop · 3D | Turn Saturn, light up each ring, find your age in Saturn years |
+| [Calder Bay Hospital](https://programmistpotato.github.io/ui-design-skill/examples/hospital/) | Soft Bento · 3D | See the emergency wait, find an entrance, book a clinic |
+| [Southline Surf School](https://programmistpotato.github.io/ui-design-skill/examples/surf-school.html) | Photographic · WebGL | Find a lesson, check a full day, preview a booking |
+| [Cut Desk](https://programmistpotato.github.io/ui-design-skill/examples/review-desk.html) | Screening-room dark | Jump to a timed note, resolve feedback, approve a cut |
+| [Personal finance](https://programmistpotato.github.io/ui-design-skill/examples/finance-dashboard.html) | Dashboard | Switch the period and explore the chart |
+| [Coffee ordering](https://programmistpotato.github.io/ui-design-skill/examples/coffee-order-mobile.html) | Mobile app | Customise a drink and watch the price |
+| [Plant care](https://programmistpotato.github.io/ui-design-skill/examples/plant-care-mobile.html) | Mobile app | Complete a task and switch views |
+| [Interview transcript](https://programmistpotato.github.io/ui-design-skill/examples/interview-transcript.html) | Quiet Future | Play, seek and use highlights |
+| [Studio booking](https://programmistpotato.github.io/ui-design-skill/examples/studio-booking.html) | Booking | Pick a time and handle a full day |
+| [Clinic scheduling](https://programmistpotato.github.io/ui-design-skill/examples/landing-page.html) | Landing page | Watch a cancellation fill from the waitlist |
+
+Every prompt is on the [site](https://programmistpotato.github.io/ui-design-skill/#prompts), ready to copy. All content is fictional. Notes on each demo are in the [examples guide](./examples/README.md).
 
 ## Install
 
@@ -10,89 +83,60 @@ Design, build, and review interfaces with an obvious next step, useful states, a
 npx skills add programmistpotato/ui-design-skill
 ```
 
-You can also clone it into your project’s skills folder:
+Or clone it into your project's skills folder:
 
 ```bash
 git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skills/ui-design
 ```
 
+Built and tested in Claude Code. Works in Cursor, Codex and other agents that load Agent Skills.
+
 ## Use
 
-Give the agent the task, the users, and any constraints that matter. Try one of the [copyable prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
+Describe the user, the job and one constraint. Links to Dribbble shots help.
 
 ```text
-Use the UI Design Skill to build an inventory screen for warehouse staff.
-Find Dribbble references for stock filters and row actions. Link the shots
-you used, explain what you adapted, and test the low-stock reorder flow.
+Build a product page for a wireless speaker with a 3D model. Let people switch
+colours, show what is inside as it comes apart on scroll, and end with a buy
+card. Make it premium and very smooth.
 ```
 
 ```text
-Build a booking page for a ceramics studio. Let visitors choose a day and an
-available time, show the duration and price upfront, and handle a full day.
-Check the flow at a narrow width and with a keyboard.
+Make a website for a hospital. Emergency care and the current wait come first,
+then departments and appointments. Make it beautiful, like Dribbble.
 ```
 
 ```text
-Упрости онбординг приложения для заметок. Сохрани текущий сценарий регистрации
-и компоненты дизайн-системы. Проверь первый шаг, длинные русские подписи
-и узкий экран.
+It looks the same as last time. Pick a different direction and redo the hero.
 ```
 
 ```text
-Review the account settings at 320 CSS pixels and at 200% zoom. Test keyboard
-order, visible focus, labels, and how validation errors are announced.
-Suggest the smallest fixes in the current components.
+Review this dashboard at 390 px and 200% zoom. Check keyboard order, focus,
+empty and error states, and suggest the smallest fixes.
 ```
 
-```text
-Build a product page for a wireless speaker with a 3D model in three.js and
-React. The speaker turns as you scroll to show the controls and the fabric.
-Keep the price and "Add to bag" readable without WebGL.
-```
+It understands briefs in other languages too: «сделай красиво, как на Dribbble» maps to the same decisions.
 
-## What the skill does
+## How it works
 
-| Step | What it decides |
+| Step | What the agent decides |
 | :--- | :--- |
-| Read the brief | Identify the user, the job, and what the existing project already provides. |
-| Research references | For new layouts and visual redesigns, find and inspect relevant Dribbble shots when browsing is available. Link each useful observation to a design decision and a check. |
-| Set the hierarchy | Decide what leads, what supports it, and how the layout reflows. |
-| Choose components | Reuse the project’s design system and choose native controls or compatible primitives for the interaction. |
-| Verify the result | Exercise the main flow, relevant states, keyboard and touch, narrow widths, and reduced motion. |
+| Read the brief | Who the user is, the job, the hardest decision on the screen |
+| Choose the look | A named direction from the domain and mood, varied from the last project |
+| Set the hierarchy | What leads, what supports it, how it reflows on a phone |
+| Build | React + TypeScript + Vite by default, the project's own stack when there is one |
+| Polish and verify | Screenshot test, working states, keyboard, touch, narrow screens, reduced motion |
 
-**Ten directions, never the same look twice.** [Visual directions](./skills/visual-directions/SKILL.md) picks a complete look for each product from its domain and the brief’s mood: Soft Bento, Dark Pop, Pastel Tiles, Color Pop, Ink and Lime, Airy Glass, Product Stage, Warm Studio, Night Console or Quiet Future. It has a house taste: light bento, dark screens with colour blocks or a tonal gradient, pastel and colourful backgrounds, 3D objects with chips, photos, big numbers, smooth motion, and finished screens shown inside devices ([device mockups](./references/device-mockups.md)). When you share Dribbble shots or screenshots, it extracts a spec sheet from them first. [Polish](./skills/craft-polish/SKILL.md) then adds the details that make a screen look like a finished shot: mixed-weight headlines, big numbers with small units, one job per card, real imagery with an overlapping chip, and a screenshot test. See all ten in the [direction gallery](./examples/directions.html); tokens are in the [direction library](./references/direction-library.md).
+Start with [SKILL.md](./SKILL.md). Every guide is also readable on the [docs site](https://programmistpotato.github.io/ui-design-skill/docs.html).
 
-The [reference research guide](./skills/reference-research/SKILL.md) shows how the agent finds shots, inspects previews, and uses the [reference study](./references/reference-analysis.md) when working offline. See [implementation and stacks](./references/implementation.md) for framework and component choices.
-
-**React by default, 3D when it earns its place.** New projects start on React + TypeScript + Vite (Next.js for routing or SEO). For product pages, configurators and immersive landing pages, [3D on the web](./skills/craft-3d-web/SKILL.md) covers three.js with React Three Fiber and drei: sourcing and compressing glTF models, HDRI lighting, physical materials, composed cameras, scroll stories, performance budgets, fallbacks, and the 3D looks that read as generated. Start from the [React three.js starter](./templates/react-three-starter/); recipes are in [three.js in React](./references/threejs-react.md).
-
-## Examples
-
-| Demo | Try it |
-| :--- | :--- |
-| [Direction gallery](./examples/directions.html) | Compare the ten visual directions as small product shots with their palettes. |
-| [Orb One by Halden](./examples/orb/index.html) | A product page with a real-time 3D speaker: switch colours, watch it come apart on scroll, set the light ring and add it to the bag. |
-| [Ringside, a guide to Saturn](./examples/saturn/index.html) | Turn a procedural 3D Saturn, light up each ring, meet seven moons to scale, and find your age in Saturn years. |
-| [Calder Bay Hospital](./examples/hospital/index.html) | Check the sample emergency wait, find an entrance on the 3D campus, and preview an appointment. Try both [layouts](./examples/compare.html?ex=7). |
-| [Southline Surf School](./examples/surf-school.html) | Choose a lesson, check a full day, and preview a booking. Try both [layouts](./examples/compare.html?ex=6). |
-| [Cut Desk](./examples/review-desk.html) | Jump to a timed note, clear feedback, and approve a cut. Try both [layouts](./examples/compare.html?ex=5). |
-| [Studio booking](./examples/studio-booking.html) | Choose a time, view a day without availability, and preview a reservation. |
-| [Personal finance](./examples/finance-dashboard.html) | Switch the spending period and explore the chart. |
-| [Plant care](./examples/plant-care-mobile.html) | Complete a task, switch views, and choose a day. |
-| [Interview transcript](./examples/interview-transcript.html) | Play, seek, change speed, and use highlights. |
-| [Coffee ordering](./examples/coffee-order-mobile.html) | Customize a drink and watch the price change. |
-| [Clinic scheduling](./examples/landing-page.html) | Watch a cancellation fill from the waitlist. |
-
-The [comparison](./examples/compare.html) has eight paired examples. Southline shares its photography, schedule, and booking logic across both layouts. See the [examples guide](./examples/README.md) for what each demo illustrates.
-
-## Static audit and local preview
+## Static audit
 
 ```bash
-python3 scripts/audit_design_craft.py src/
 python3 scripts/audit_design_craft.py src/ --strict
-python3 -m http.server 8000
 ```
 
-The optional auditor flags static patterns in HTML, CSS, JSX, TSX, Vue, Svelte, and Swift. Verify usability in a rendered view and treat the score as a static signal. Visit [localhost:8000](http://localhost:8000) to open the homepage, docs, and comparison through HTTP.
+The optional auditor flags common template patterns in HTML, CSS, JSX, TSX, Vue, Svelte and Swift. Treat the score as a signal and check the rendered page.
 
-All example content is fictional and original. [Reference study](./references/reference-analysis.md)
+## Credits
+
+Example content, palettes and code are original and fictional. Dribbble shots that informed the directions are linked with credit in the [reference study](./references/reference-analysis.md).

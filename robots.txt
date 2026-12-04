@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /examples/without-skill/
+
+Sitemap: https://programmistpotato.github.io/ui-design-skill/sitemap.xml

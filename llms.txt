@@ -1,0 +1,21 @@
+# UI Design Skill
+
+> An agent skill (SKILL.md) for Claude Code, Cursor and Codex that makes AI-built interfaces look designed, not generated. It picks one of ten visual directions per product, applies polish rules and a screenshot test, uses real 3D with three.js and React when it helps, and checks working states, keyboard, touch, narrow screens and reduced motion.
+
+Install: `npx skills add programmistpotato/ui-design-skill`
+
+## Start here
+- [SKILL.md](https://github.com/programmistpotato/ui-design-skill/blob/main/SKILL.md): the entry point and workflow
+- [Visual directions](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/visual-directions/SKILL.md): ten looks, how one is chosen and varied
+- [Polish](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/craft-polish/SKILL.md): type scale, card anatomy, compositions, screenshot test
+- [Direction library](https://github.com/programmistpotato/ui-design-skill/blob/main/references/direction-library.md): tokens and components for each direction
+- [Reference research](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/reference-research/SKILL.md): using Dribbble shots without copying
+- [3D on the web](https://github.com/programmistpotato/ui-design-skill/blob/main/skills/craft-3d-web/SKILL.md): three.js and React Three Fiber
+
+## Examples
+- [Before and after comparison](https://programmistpotato.github.io/ui-design-skill/examples/compare.html): eight pairs built from the same prompt with and without the skill
+- [Direction gallery](https://programmistpotato.github.io/ui-design-skill/examples/directions.html)
+- [Orb One product page](https://programmistpotato.github.io/ui-design-skill/examples/orb/), [Saturn guide](https://programmistpotato.github.io/ui-design-skill/examples/saturn/), [Calder Bay Hospital](https://programmistpotato.github.io/ui-design-skill/examples/hospital/)
+
+## Docs
+- [All guides](https://programmistpotato.github.io/ui-design-skill/docs.html)

@@ -1,12 +1,14 @@
 ---
 name: ui-design
 description: >-
-  Design, build, improve, or review web, mobile, and desktop interfaces. Find
-  and adapt visual references, including Dribbble shots, into clear, modern
-  UI with a deliberately chosen visual direction (never the same look every
-  time), polished details, useful states and a stack that fits the project.
-  Apply to screens, sites, apps, dashboards, flows, components, and design
-  systems. Skip backend-only work.
+  Make AI-built interfaces look designed, not generated. Design, build,
+  improve or review websites, landing pages, product pages, dashboards, mobile
+  and desktop apps, components and design systems. Picks one of ten visual
+  directions per product and varies it, adapts Dribbble references without
+  copying, adds polish and real 3D (three.js, React) when it helps, and checks
+  working states, keyboard, narrow screens and reduced motion. Use for any UI
+  request, including "make it beautiful", "like Dribbble", "modern", "it looks
+  generic" or "красиво". Skip backend-only work.
 ---
 
 # UI Design Skill
