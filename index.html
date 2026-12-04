@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" />
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/home.css?v=8">
-  <script src="assets/home.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v=10">
+  <script src="assets/home.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,31 +49,50 @@
         <div class="inst"><span aria-hidden="true">$</span><code id="install-code">npx skills add programmistpotato/ui-design-skill</code><button class="copy" type="button" data-copy="install-code" aria-label="Copy install command" hidden>Copy</button></div>
       </div>
 
-      <div class="devices" id="devices" role="img" aria-label="Three examples built with the skill: a Saturn guide on a laptop in the Dark Pop direction, a hospital site on a phone in Soft Bento, and a surf school on a phone with a photographic hero.">
-        <div class="device laptop">
-          <div class="lid"><img src="assets/examples/saturn.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
-          <div class="base"></div>
+      <div class="devices" id="devices" role="img" aria-label="Examples built with the skill, shown on a MacBook and three iPhones: a product page for a speaker in Product Stage, a Saturn guide in Dark Pop, a hospital site in Soft Bento and a surf school with a photographic hero.">
+        <div class="macbook">
+          <div class="mb-lid"><span class="mb-notch"></span><img src="assets/examples/orb.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
+          <div class="mb-base"></div>
         </div>
-        <div class="device phone p-left"><div class="screen"><img src="assets/examples/hospital-mobile.webp" width="780" height="1688" alt=""></div></div>
-        <div class="device phone p-right"><div class="screen"><img src="assets/examples/surf-mobile.webp" width="780" height="1688" alt=""></div></div>
-        <span class="tag t1"><i style="background:#E9B86A"></i>Dark Pop</span>
-        <span class="tag t2"><i style="background:#1F4FFF"></i>Soft Bento</span>
-        <span class="tag t3"><i style="background:#FF6A3D"></i>Photographic</span>
+        <div class="iphone p-back">
+          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
+          <div class="iphone-screen" style="--bar:#0E1626">
+            <div class="status dark"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
+            <img src="assets/examples/surf-mobile.webp" width="780" height="1688" alt="">
+          </div>
+        </div>
+        <div class="iphone p-left">
+          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
+          <div class="iphone-screen" style="--bar:#06070A">
+            <div class="status dark"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
+            <img src="assets/examples/saturn-mobile.webp" width="780" height="1688" alt="">
+          </div>
+        </div>
+        <div class="iphone p-right">
+          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
+          <div class="iphone-screen" style="--bar:#E9EBEF">
+            <div class="status light"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
+            <img src="assets/examples/hospital-mobile.webp" width="780" height="1688" alt="">
+          </div>
+        </div>
+        <span class="tag t1"><i style="background:#D8C4A6"></i>Product Stage</span>
+        <span class="tag t2"><i style="background:#E9B86A"></i>Dark Pop</span>
+        <span class="tag t3"><i style="background:#1F4FFF"></i>Soft Bento</span>
       </div>
     </section>
 
     <section class="numbers" aria-label="At a glance">
       <dl>
         <div data-reveal><dt>Visual directions</dt><dd><span data-count="10">10</span></dd></div>
-        <div data-reveal><dt>Working demos</dt><dd><span data-count="10">10</span></dd></div>
+        <div data-reveal><dt>Working demos</dt><dd><span data-count="11">11</span></dd></div>
         <div data-reveal><dt>Before and after pairs</dt><dd><span data-count="8">8</span></dd></div>
-        <div data-reveal><dt>Copyable prompts</dt><dd><span data-count="15">15</span></dd></div>
+        <div data-reveal><dt>Copyable prompts</dt><dd><span data-count="16">16</span></dd></div>
       </dl>
     </section>
 
     <section id="examples" aria-labelledby="ex-title">
       <div class="head" data-reveal>
-        <h2 id="ex-title">Ten projects. <span>None of them alike.</span></h2>
+        <h2 id="ex-title">Eleven projects. <span>None of them alike.</span></h2>
         <p>Each one started from a plain brief. Open any project to try it, compare it with the version made without the skill, or copy its prompt.</p>
       </div>
 
@@ -89,6 +108,19 @@
             <div class="feature-shot"><img src="assets/examples/saturn.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
           </a>
           <div class="card-links"><a href="#prompt-saturn">View prompt</a></div>
+        </article>
+
+        <article class="card feature light" data-reveal>
+          <a class="card-link" href="examples/orb/index.html">
+            <div class="feature-shot"><img src="assets/examples/orb.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+            <div class="feature-copy">
+              <p class="kind"><i style="background:#D8C4A6"></i>Product page · 3D · Product Stage</p>
+              <h3>Orb One, <span>a speaker you can take apart</span></h3>
+              <p>A real-time 3D speaker in knitted fabric. Pick a colour and the stage follows, scroll to watch it come apart, set the light ring, add it to your bag.</p>
+              <span class="go">Open the product page<span class="ic" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <div class="card-links"><a href="#prompt-orb">View prompt</a></div>
         </article>
 
         <article class="card" data-reveal>
@@ -277,6 +309,13 @@
             <div class="prompt-body">
               <p id="copy-saturn">Build an interactive English website about Saturn for curious visitors. Lead with a high-quality 3D planet and its rings, show the key numbers, let people explore each ring and the major moons, work out their age in Saturn years, and tell the story of the Cassini mission. Use real figures, make every section smooth, and check narrow screens, keyboard use and reduced motion.</p>
               <button type="button" class="copy" data-copy="copy-saturn" aria-label="Copy prompt for the Saturn guide" hidden>Copy prompt</button>
+            </div>
+          </details>
+          <details class="prompt" id="prompt-orb" data-kind="build">
+            <summary><span>Product page with a 3D product</span><span class="prompt-kind">Build</span></summary>
+            <div class="prompt-body">
+              <p id="copy-orb">Build a product page for Orb One, a fictional 360° wireless speaker by Halden. Show the product in high-quality 3D from the first screen, let people switch between four fabric colours, explain what is inside as the speaker comes apart on scroll, show the key specs and finish with a buy card with quantity, delivery date and price. Make it feel premium and very smooth, and check narrow screens, keyboard use and reduced motion.</p>
+              <button type="button" class="copy" data-copy="copy-orb" aria-label="Copy prompt for the Orb One product page" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-hospital" data-kind="build">

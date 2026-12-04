@@ -1,5 +1,17 @@
 # Examples
 
+## Orb One by Halden
+
+Open [the product page](./orb/index.html). Built from one prompt in the [Product Stage](../references/direction-library.md) direction:
+
+> Build a product page for Orb One, a fictional 360° wireless speaker by Halden. Show the product in high-quality 3D from the first screen, let people switch between four fabric colours, explain what is inside as the speaker comes apart on scroll, show the key specs and finish with a buy card with quantity, delivery date and price. Make it feel premium and very smooth, and check narrow screens, keyboard use and reduced motion.
+
+1. Switch the fabric to **Graphite** or **Clay**. The speaker and the stage behind it change together.
+2. Scroll into **Inside**. The sphere comes apart part by part and the list follows.
+3. In **Light**, set the ring to **Beat**, then add two speakers to the bag.
+
+The speaker is modelled in code: a knitted fabric with sheen, an aluminium top, a light ring, five tweeters, a battery and a woofer, lit by a studio environment with soft contact shadows. Halden and Orb One are fictional and the specifications are sample values. The [source](./orb-src/) uses React, TypeScript, Vite and React Three Fiber with drei: run `npm install`, `npm run typecheck` and `npm run build` there.
+
 ## Ringside, a guide to Saturn
 
 Open [the site](./saturn/index.html). It was built from one English prompt, in the [Dark Pop](../references/direction-library.md) direction:

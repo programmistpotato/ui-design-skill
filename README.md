@@ -71,6 +71,7 @@ The [reference research guide](./skills/reference-research/SKILL.md) shows how t
 | Demo | Try it |
 | :--- | :--- |
 | [Direction gallery](./examples/directions.html) | Compare the ten visual directions as small product shots with their palettes. |
+| [Orb One by Halden](./examples/orb/index.html) | A product page with a real-time 3D speaker: switch colours, watch it come apart on scroll, set the light ring and add it to the bag. |
 | [Ringside, a guide to Saturn](./examples/saturn/index.html) | Turn a procedural 3D Saturn, light up each ring, meet seven moons to scale, and find your age in Saturn years. |
 | [Calder Bay Hospital](./examples/hospital/index.html) | Check the sample emergency wait, find an entrance on the 3D campus, and preview an appointment. Try both [layouts](./examples/compare.html?ex=7). |
 | [Southline Surf School](./examples/surf-school.html) | Choose a lesson, check a full day, and preview a booking. Try both [layouts](./examples/compare.html?ex=6). |
