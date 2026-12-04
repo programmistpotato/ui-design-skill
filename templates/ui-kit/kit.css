@@ -6,7 +6,7 @@
   --font: "Onest", system-ui, sans-serif;
   --display: var(--font);
   --canvas: #F3F4F6; --frame: #E9EBEF; --surface: #FFFFFF; --raised: #FFFFFF;
-  --ink: #0B0C0F; --ink-2: #5E6370; --ink-3: #9AA0AB; --on-accent: #FFFFFF;
+  --ink: #0B0C0F; --ink-2: #4C505B; --ink-3: #656971; --on-accent: #FFFFFF;
   --rim: rgba(10, 12, 16, .07);
   --accent: #1F4FFF; --accent-soft: #E6ECFF; --action: #0B0C0F; --on-action: #FFFFFF;
   --good: #11A36A; --good-soft: #E4F2EC; --bad: #E5484D; --bad-soft: #FDE8E8;
@@ -22,24 +22,25 @@
 }
 
 /* Type */
-.k-display { font: var(--head-weight) clamp(2.6rem, 6vw, 5.6rem)/0.98 var(--display); letter-spacing: var(--head-track); text-wrap: balance; margin: 0; }
+.k-display { font: var(--head-weight) clamp(2.4rem, min(6vw, var(--display-fit, 100cqi)), 5.6rem)/0.98 var(--display); letter-spacing: var(--head-track); text-wrap: balance; margin: 0; }
 .k-title { font: var(--head-weight) clamp(1.9rem, 3.6vw, 3rem)/1 var(--display); letter-spacing: calc(var(--head-track) * .8); text-wrap: balance; margin: 0; }
 .k-display .soft, .k-title .soft { display: block; font-weight: 300; color: var(--ink-3); }
 .k-lead { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.55; color: var(--ink-2); max-width: 36rem; margin: 0; }
 .k-label { font-size: .8rem; font-weight: 500; color: var(--ink-3); margin: 0; }
-.k-num { font: var(--num-weight) clamp(2.6rem, 5vw, 4.4rem)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin: 0; }
-.k-num small { margin-left: .25em; font-size: .32em; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+/* sized by the card, so a wide display face or a long figure never spills out of it */
+.k-num { font: var(--num-weight) clamp(2rem, min(5vw, var(--num-fit, 20cqi)), 4.4rem)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin: 0; }
+.k-num small { margin-left: .25em; font-size: max(.32em, .8rem); font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
 
 /* Surfaces */
 .k-frame { padding: .75rem; border-radius: var(--r-frame); background: var(--frame); }
-.k-card { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: var(--pad); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); }
-.k-card.dark { background: var(--ink); color: var(--canvas); }
-.k-card.dark .k-label, .k-card.dark .k-num small { color: color-mix(in srgb, var(--canvas) 55%, transparent); }
+.k-card { container-type: inline-size; position: relative; display: flex; flex-direction: column; gap: .9rem; padding: var(--pad); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); }
+.k-card.dark { background: var(--ink); color: var(--surface); }
+.k-card.dark .k-label, .k-card.dark .k-num small { color: color-mix(in srgb, var(--surface) 72%, transparent); }
 .k-card.accent { background: var(--accent); color: var(--on-accent); }
 .k-card.accent .k-label, .k-card.accent .k-num small { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
 .k-card.t1 { background: var(--tint-1); } .k-card.t2 { background: var(--tint-2); } .k-card.t3 { background: var(--tint-3); } .k-card.t4 { background: var(--tint-4); }
 .k-card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.k-card-head h3 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.k-card-head :is(h2, h3) { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
 .k-bento { display: grid; gap: var(--gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .k-bento > .span-2 { grid-column: span 2; } .k-bento > .tall { grid-row: span 2; }
 @media (max-width: 760px) { .k-bento { grid-template-columns: minmax(0, 1fr); } .k-bento > .span-2 { grid-column: auto; } .k-bento > .tall { grid-row: auto; } }
@@ -62,10 +63,12 @@
 /* Chips, deltas, tabs */
 .k-chip { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rim); font-size: .82rem; color: var(--ink-2); }
 .k-chip .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--good); }
-.k-delta { display: inline-flex; padding: .22rem .6rem; border-radius: var(--r-pill); font-size: .75rem; font-weight: 600; background: var(--good-soft); color: var(--good); }
-.k-delta.down { background: var(--bad-soft); color: var(--bad); }
+.k-delta { display: inline-flex; align-self: flex-start; white-space: nowrap; padding: .22rem .6rem; border-radius: var(--r-pill); font-size: .75rem; font-weight: 600; background: var(--good-soft); color: color-mix(in oklab, var(--good) 45%, var(--ink)); }
+.k-card.dark .k-delta { background: color-mix(in srgb, var(--good) 22%, var(--ink)); color: color-mix(in oklab, var(--good) 45%, var(--surface)); }
+.k-card.dark .k-delta.down { background: color-mix(in srgb, var(--bad) 22%, var(--ink)); color: color-mix(in oklab, var(--bad) 45%, var(--surface)); }
+.k-delta.down { background: var(--bad-soft); color: color-mix(in oklab, var(--bad) 50%, var(--ink)); }
 .k-tabs { display: inline-flex; gap: .2rem; padding: .3rem; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rim); }
-.k-tabs button, .k-tabs a { padding: .55rem 1rem; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); font: 500 .9rem var(--font); text-decoration: none; cursor: pointer; transition: background 400ms var(--ease), color 400ms var(--ease); }
+.k-tabs button, .k-tabs a { min-height: 2.75rem; padding: .55rem 1rem; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); font: 500 .9rem var(--font); text-decoration: none; cursor: pointer; transition: background 400ms var(--ease), color 400ms var(--ease); }
 .k-tabs [aria-pressed="true"], .k-tabs [aria-current] { background: var(--action); color: var(--on-action); }
 
 /* Layout helpers */

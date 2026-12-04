@@ -136,13 +136,14 @@ It understands briefs in other languages too: «сделай красиво, к�
 | In Claude Code | What it does |
 | :--- | :--- |
 | `/ui-design:build <brief>` | Picks a direction, starts from the UI kit, builds, screenshots, critiques and fixes |
-| `/ui-design:critique <url>` | Scores a page on ten points like a senior designer and fixes the two weakest |
+| `/ui-design:critique <url>` | Measures the rendered page, scores it on ten anchored points, fixes every FAIL and the two weakest points, then measures again |
 | `/ui-design:directions <product>` | Proposes three directions and can render each one |
-| `design-critic` agent | An outside, read-only review of screenshots |
+| `design-critic` agent | An outside, read-only review that measures the page before scoring it |
 
 | Script | What it does |
 | :--- | :--- |
 | `scripts/new_page.py` | A finished starting page or React `App.tsx` in any direction and layout |
+| `scripts/audit_page.mjs` | Rendered audit: contrast, focus, targets, overflow, type scale, template tells; a scored report and annotated screenshots |
 | `scripts/screenshot.sh` | Desktop and phone screenshots with the Chrome you already have |
 | `scripts/export_tokens.py` | Directions as design tokens, Tailwind v4 theme and shadcn/ui variables |
 | `scripts/audit_design_craft.py` | Static check for template patterns |
@@ -159,13 +160,25 @@ It understands briefs in other languages too: «сделай красиво, к�
 
 Start with [SKILL.md](./SKILL.md). Every guide is also readable on the [docs site](https://programmistpotato.github.io/ui-design-skill/docs.html).
 
-## Static audit
+## Measured critique
 
 ```bash
-python3 scripts/audit_design_craft.py src/ --strict
+node scripts/audit_page.mjs http://localhost:5173/ shots
+node scripts/audit_page.mjs http://localhost:5173/ shots --baseline shots/audit.json   # after fixing
 ```
 
-The optional auditor flags common template patterns in HTML, CSS, JSX, TSX, Vue, Svelte and Swift. Treat the score as a signal and check the rendered page.
+The audit opens the page in the Chrome you already have, at 1440 and at a 390px phone width, and scrolls through it so reveals fire. Then it measures:
+
+- **Contrast** of every line of text against what is really painted behind it: stacked layers, overlays, and gradients sampled under the text.
+- **Interaction:** keyboard focus on every Tab stop, tap target sizes and accessible names.
+- **Layout:** sideways scroll, and text that runs out of its card, is clipped or overlaps other text.
+- **Type and colour:** the type scale, lead-to-body ratio and line length, plus how many accent colours compete.
+- **Template tells:** purple gradients, gradient text, emoji icons, rows of identical cards and hype words.
+- **Motion and errors:** endless loops, motion without `prefers-reduced-motion`, console errors, failed requests and layout shift.
+
+It writes a scored report and screenshots with every finding numbered on the page. The [critique guide](./references/critique.md) turns the measurements into caps on a ten-point design score, so a page cannot be called finished while it fails AA contrast or hides keyboard focus. The UI kit passes the audit in all ten directions. Node 22+ and Chrome, Chromium or Edge; nothing is downloaded.
+
+`python3 scripts/audit_design_craft.py src/ --strict` adds a static check of the source for template patterns in HTML, CSS, JSX, TSX, Vue, Svelte and Swift.
 
 ## Credits
 

@@ -24,7 +24,7 @@ For anything new without a brand, **choose a direction on purpose** with [visual
 3. **Research references before choosing a visual direction.** Open supplied shots first. When web access is available, search Dribbble for new interfaces and substantial visual redesigns, even when the brief has no links. Select a few examples by task and platform, then turn specific observations into design choices and checks. Follow [reference research](./skills/reference-research/SKILL.md) for search, source verification, and offline fallback. For a focused edit, the existing interface is usually the reference. Then **choose the look** with [visual directions](./skills/visual-directions/SKILL.md): extract a spec sheet from the references, pick a direction from the domain and mood, and vary its accent, composition and font so it differs from the last project.
 4. **Set the hierarchy.** Pick the main action or piece of information. Group related content and label functions with the product’s own words. Use the [design lock](#design-lock) to describe the direction at a scale that fits the change. Name the direction in the lock; [design recipes](./skills/design-recipes/SKILL.md) map product types to directions, accents and compositions.
 5. **Build with the project’s stack.** Reuse components, tokens, and native controls. For a new project, start from the [UI kit](./templates/ui-kit/README.md) (finished components for all ten directions) and a [composition](./references/compositions.md), then make the signature detail your own. For a new project without a specified stack, follow the React + TypeScript + Vite default in [implementation and stacks](./references/implementation.md). Choose compatible primitives when controls need complex behavior. For three.js or WebGL, follow [3D on the web](./skills/craft-3d-web/SKILL.md) and use the [React three.js starter](./templates/react-three-starter/) when it fits.
-6. **Polish, critique, verify.** Run the [polish](./skills/craft-polish/SKILL.md) screenshot test on the rendered page, score it with the critique table, fix the two weakest points and score again. Open the real route. Exercise the main task and the states it reaches, then check the design decisions from the references at the target sizes. Use the [review](./skills/design-review/SKILL.md) and [stress test](./skills/stress-test/SKILL.md) as needed. Report the sources that shaped the result, what changed, and what you actually verified.
+6. **Polish, critique, verify.** Measure the rendered page with `node scripts/audit_page.mjs <url> shots`, look at the screenshots, and score it with the anchored [critique](./references/critique.md). Measured problems cap the matching scores. Fix every FAIL and the two weakest points, then measure again with `--baseline`. Done means no FAIL, nothing below 4, and at least 40 of 50. Open the real route. Exercise the main task and the states it reaches, then check the design decisions from the references at the target sizes. Use the [review](./skills/design-review/SKILL.md) and [stress test](./skills/stress-test/SKILL.md) as needed. Report the sources that shaped the result, what changed, and what you actually verified.
 
 ## Improve an existing design
 
@@ -80,6 +80,7 @@ Example for a film review workspace ([demo](./examples/review-desk.html)):
 | Start from finished parts | [UI kit](./templates/ui-kit/README.md) ([live demo](./templates/ui-kit/index.html)), [compositions](./references/compositions.md), tokens for [Tailwind](./tokens/tailwind.css) and [shadcn/ui](./tokens/shadcn.css) |
 | Use current platform features | [Modern web](./references/modern-web.md): view transitions, scroll-driven animation, container queries, anchor positioning, OKLCH |
 | Make it look finished | [Polish](./skills/craft-polish/SKILL.md): type scale, card anatomy, components, depth, compositions, smooth motion, screenshot test; [device mockups](./references/device-mockups.md) for presenting |
+| Judge whether it is good enough | [Critique](./references/critique.md): measure the rendered page, anchored ten-point scores, caps from measurements, fix and re-measure |
 | Choose components, styling, or libraries | [Implementation and stacks](./references/implementation.md) |
 | Build a 3D or immersive site with three.js | [3D on the web](./skills/craft-3d-web/SKILL.md), [three.js in React recipes](./references/threejs-react.md), [starter project](./templates/react-three-starter/) |
 | Refine visual details | [Typography](./skills/craft-typography/SKILL.md), [layout](./skills/craft-layout/SKILL.md), [color](./skills/craft-color/SKILL.md), [surfaces](./skills/craft-surfaces/SKILL.md), [spatial UI](./skills/craft-spatial-3d/SKILL.md) |
@@ -93,9 +94,10 @@ Use the [working examples](./examples/README.md) to study implementation choices
 | Command | What it gives you |
 | :--- | :--- |
 | `python3 scripts/new_page.py <dir> --direction <id> --layout <split\|bento\|stage\|mosaic\|dashboard> [--react]` | A finished starting page (or `App.tsx`) on the [UI kit](./templates/ui-kit/README.md) in any of the ten directions |
-| `scripts/screenshot.sh <url> [dir]` | Desktop 1440 and phone 390 screenshots for the critique pass (`STILL=1` for final states) |
+| `node scripts/audit_page.mjs <url-or-file> [dir] [--baseline dir/audit.json]` | Renders the page at desktop and phone sizes. Measures contrast against what is really behind the text, focus, tap targets, overflow, text spilling out of cards, the type scale, accents, template tells, motion hygiene and console errors. Writes a scored report and annotated screenshots ([critique](./references/critique.md)). |
+| `scripts/screenshot.sh <url> [dir]` | Desktop 1440 and phone 390 screenshots only (`STILL=1` for final states) |
 | `python3 scripts/export_tokens.py` | The directions as [design tokens](./tokens/directions.json), [Tailwind v4](./tokens/tailwind.css) and [shadcn/ui](./tokens/shadcn.css) variables |
-| `python3 scripts/audit_design_craft.py <path> --strict` | A static check for common template patterns |
+| `python3 scripts/audit_design_craft.py <path> --strict` | A static check of source files for common template patterns |
 
 In Claude Code the plugin also adds `/ui-design:build`, `/ui-design:critique`, `/ui-design:directions` and a `design-critic` agent. Prefer platform features from [modern web](./references/modern-web.md) (view transitions, scroll-driven animation, container queries, `@starting-style`, OKLCH) before adding libraries.
 
@@ -105,4 +107,4 @@ In Claude Code the plugin also adds `/ui-design:build`, `/ui-design:critique`, `
 python3 scripts/audit_design_craft.py <changed-file-or-directory> --strict
 ```
 
-Use the auditor when it supports the changed files. Findings are signals to inspect. Verify the main flow in a rendered view where possible. A passing score alone cannot verify contrast, keyboard behavior, or usability.
+Use the auditor when it supports the changed files. Findings are signals to inspect. Verify the main flow in a rendered view where possible. A passing static score cannot verify contrast or keyboard behaviour; the rendered audit can, and neither verifies usability on its own.

@@ -4,7 +4,7 @@
 
 Install: `npx skills add programmistpotato/ui-design-skill`, or in Claude Code `/plugin marketplace add programmistpotato/ui-design-skill` then `/plugin install ui-design@ui-design-skill` (adds /ui-design:build, /ui-design:critique, /ui-design:directions and a design-critic agent).
 
-Agent tools: `scripts/new_page.py` (finished starting page in any direction), `scripts/screenshot.sh` (desktop and phone screenshots), `scripts/export_tokens.py` (design tokens, Tailwind v4, shadcn/ui).
+Agent tools: `scripts/new_page.py` (finished starting page in any direction), `scripts/audit_page.mjs` (rendered audit: contrast against real backgrounds, focus, tap targets, overflow, type scale, template tells; scored report with annotated screenshots), `scripts/screenshot.sh` (desktop and phone screenshots), `scripts/export_tokens.py` (design tokens, Tailwind v4, shadcn/ui).
 
 ## Start here
 - [SKILL.md](https://github.com/programmistpotato/ui-design-skill/blob/main/SKILL.md): the entry point and workflow

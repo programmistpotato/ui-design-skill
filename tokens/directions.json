@@ -29,11 +29,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#5E6370",
+      "$value": "#4C505B",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#9AA0AB",
+      "$value": "#656971",
       "$type": "color"
     },
     "on-accent": {
@@ -171,11 +171,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#A6A9B1",
+      "$value": "#B4B6BC",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#6C7079",
+      "$value": "#93969B",
       "$type": "color"
     },
     "on-accent": {
@@ -313,11 +313,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#5F5E5A",
+      "$value": "#464643",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#9B9A95",
+      "$value": "#5E5E5B",
       "$type": "color"
     },
     "on-accent": {
@@ -455,11 +455,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#5A5550",
+      "$value": "#4B4642",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#8F8A85",
+      "$value": "#635F5B",
       "$type": "color"
     },
     "on-accent": {
@@ -565,6 +565,14 @@
     "num-weight": {
       "$value": "500",
       "$type": "string"
+    },
+    "num-fit": {
+      "$value": "13cqi",
+      "$type": "string"
+    },
+    "display-fit": {
+      "$value": "14.5cqi",
+      "$type": "string"
     }
   },
   "ink-lime": {
@@ -597,11 +605,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#5C615E",
+      "$value": "#484D4A",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#9EA39F",
+      "$value": "#616562",
       "$type": "color"
     },
     "on-accent": {
@@ -739,11 +747,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#4A5A72",
+      "$value": "#3E4C63",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#8796AD",
+      "$value": "#525F75",
       "$type": "color"
     },
     "on-accent": {
@@ -755,7 +763,7 @@
       "$type": "color"
     },
     "accent": {
-      "$value": "#2F7BFF",
+      "$value": "#1F6AF0",
       "$type": "color"
     },
     "accent-soft": {
@@ -881,11 +889,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#6E6E73",
+      "$value": "#505054",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#A1A1A6",
+      "$value": "#6A6A6E",
       "$type": "color"
     },
     "on-accent": {
@@ -1023,11 +1031,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#6A6157",
+      "$value": "#524B43",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#A39A8E",
+      "$value": "#6B645C",
       "$type": "color"
     },
     "on-accent": {
@@ -1039,7 +1047,7 @@
       "$type": "color"
     },
     "accent": {
-      "$value": "#E2572B",
+      "$value": "#C8461C",
       "$type": "color"
     },
     "accent-soft": {
@@ -1169,11 +1177,11 @@
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#6B717D",
+      "$value": "#858A94",
       "$type": "color"
     },
     "on-accent": {
-      "$value": "#FFFFFF",
+      "$value": "#0B0C0F",
       "$type": "color"
     },
     "rim": {
@@ -1307,11 +1315,11 @@
       "$type": "color"
     },
     "ink-2": {
-      "$value": "#5D6472",
+      "$value": "#4B515C",
       "$type": "color"
     },
     "ink-3": {
-      "$value": "#9AA2B1",
+      "$value": "#656B75",
       "$type": "color"
     },
     "on-accent": {

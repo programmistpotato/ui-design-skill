@@ -14,13 +14,13 @@
     body { margin: 0; min-height: 100vh; transition: background 700ms var(--ease), color 700ms var(--ease); }
     .page { width: min(100% - 1.5rem, 76rem); margin: 0 auto; padding: 1.5rem 0 4rem; display: grid; gap: 1.25rem; }
     .switch { position: sticky; top: .75rem; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; padding: .35rem; border-radius: 999px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 10px 30px rgba(0, 0, 0, .08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-family: "Onest", sans-serif; justify-self: center; }
-    .switch button { padding: .5rem .85rem; border: 0; border-radius: 999px; background: none; font: 500 .85rem "Onest", sans-serif; color: #5E6370; cursor: pointer; }
+    .switch button { min-height: 2.75rem; padding: .5rem .85rem; border: 0; border-radius: 999px; background: none; font: 500 .85rem "Onest", sans-serif; color: #4C505B; cursor: pointer; }
     .switch button[aria-pressed="true"] { background: #0B0C0F; color: #fff; }
     .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); }
     .hero .k-card:first-child { justify-content: space-between; min-height: 24rem; }
     .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
     .between { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
-    .back { justify-self: start; font: 500 .85rem "Onest", sans-serif; color: inherit; opacity: .7; }
+    .back { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; font: 500 .9rem "Onest", sans-serif; color: inherit; }
     @media (prefers-reduced-motion: reduce) { body { transition: none; } }
     @media (prefers-reduced-transparency: reduce) { .switch { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
     @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } }
@@ -61,7 +61,7 @@
 
     <section class="k-bento">
       <div class="k-card span-2 k-rise" style="--d:100ms">
-        <div class="k-card-head"><h3>Recent</h3><div class="k-tabs"><button aria-pressed="true">All</button><button aria-pressed="false">In</button><button aria-pressed="false">Out</button></div></div>
+        <div class="k-card-head"><h2>Recent</h2><div class="k-tabs"><button aria-pressed="true">All</button><button aria-pressed="false">In</button><button aria-pressed="false">Out</button></div></div>
         <div>
           <div class="k-row"><span class="k-avatar">CC</span><div class="grow"><b>Cinder Coffee</b><span>Today, 08:40</span></div><b>−€4.60</b></div>
           <div class="k-row"><span class="k-avatar" style="background:var(--tint-2)">NR</span><div class="grow"><b>Northline Rail</b><span>Yesterday</span></div><b>−€38.20</b></div>

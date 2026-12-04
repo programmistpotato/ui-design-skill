@@ -105,11 +105,12 @@ Show finished screens the way designers do: inside devices on a scene. Two or th
 
 ## 8. Critique, then a second pass
 
-Score the rendered page from 1 to 5 on each line, honestly, as a picky senior designer would:
+Measure first: `node scripts/audit_page.mjs <url> shots` renders the page at desktop and phone sizes and checks contrast against what is really behind each line of text, focus visibility, tap targets, overflow, text that spills out of cards, the type scale, accent count, template tells, motion hygiene and console errors. It writes screenshots with every finding numbered.
+
+Then look at the screenshots and score the page from 1 to 5 on each line, as a picky senior designer would:
 
 | Focus | Hierarchy | Type | Colour | Space | Imagery and depth | Detail | States | Motion | Distinct |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | One thing leads | Reading order is obvious | Two weights, big contrast in size | One accent, calm rest | Rhythm, alignment | Real image or 3D, one overlap | Deltas, units, icons, avatars | Empty, error, disabled look designed | Smooth, purposeful | Would not be mistaken for the last project |
 
-Anything below 4: fix the two lowest scores, take a new screenshot, and score again. Stop after the second pass and report the final scores in one line. Start from the [UI kit](../../templates/ui-kit/README.md) and the [compositions](../../references/compositions.md) so the first pass already starts high.
-
+Use the anchors and caps in [critique](../../references/critique.md): a contrast FAIL caps Colour at 3, a template tell caps Distinct at 3, and so on. Fix every FAIL, then the two lowest scores, and run the audit again with `--baseline shots/audit.json` to see before and after. The work is done when there is no FAIL, no score is below 4, and the total is at least 40 of 50. Start from the [UI kit](../../templates/ui-kit/README.md) and the [compositions](../../references/compositions.md) so the first pass already starts high; the kit passes the audit in all ten directions.

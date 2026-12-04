@@ -1,8 +1,8 @@
 {
   "name": "ui-design",
   "displayName": "UI Design Skill",
-  "version": "2.0.0",
-  "description": "Make AI-built interfaces look designed, not generated: ten visual directions, a UI kit on tokens, polish rules with a critique pass, real 3D, screenshots and a design critic agent.",
+  "version": "2.1.0",
+  "description": "Make AI-built interfaces look designed, not generated: ten visual directions, a UI kit on tokens, polish rules with a measured critique (rendered contrast, focus, overflow and template-tell audit), real 3D, screenshots and a design critic agent.",
   "author": {
     "name": "programmistpotato",
     "url": "https://github.com/programmistpotato"
