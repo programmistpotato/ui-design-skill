@@ -158,13 +158,13 @@
       function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
       function resolve(href, base) {
         if (/^(https?:|mailto:|#)/.test(href)) return href;
-        var hash = ''; var i = href.indexOf('#'); if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
+        var suffix = ''; var i = href.search(/[?#]/); if (i >= 0) { suffix = href.slice(i); href = href.slice(0, i); }
         var parts = base.split('/'); parts.pop();
         href.split('/').forEach(function (p) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p); });
         var path = parts.join('/');
         if (byPath[path]) return '#' + byPath[path].slug;
-        if (path === 'examples' || /\.html$/.test(path)) return path + (path === 'examples' ? '/compare.html' : '') + hash;
-        return REPO + path + hash;
+        if (path === 'examples' || /\.html$/.test(path)) return path + (path === 'examples' ? '/compare.html' : '') + suffix;
+        return REPO + path + suffix;
       }
       function inline(s, base) {
         var codes = [];

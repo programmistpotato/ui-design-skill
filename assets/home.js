@@ -18,18 +18,15 @@ function stopIntro() {
 
 function playIntro() {
   if (introCanceled || motionPreference.matches || document.hidden) return;
-  const bounds = comparison.getBoundingClientRect();
-  if (bounds.top >= innerHeight || bounds.bottom <= 0) return;
-
   const start = performance.now();
   function frame(now) {
     const elapsed = now - start;
     if (elapsed < 220) {
       const progress = elapsed / 220;
-      displaySplit(44 + 36 * (1 - (1 - progress) ** 2));
+      displaySplit(44 + 24 * (1 - (1 - progress) ** 2));
     } else {
       const progress = Math.min(1, (elapsed - 220) / 650);
-      displaySplit(80 - 36 * (1 - (1 - progress) ** 3));
+      displaySplit(68 - 24 * (1 - (1 - progress) ** 3));
     }
     if (elapsed < 870) comparisonFrame = requestAnimationFrame(frame);
   }
@@ -55,7 +52,15 @@ document.addEventListener('visibilitychange', () => {
   displaySplit(44);
 });
 const comparisonImages = [...comparison.querySelectorAll('img')];
-Promise.all(comparisonImages.map(image => image.decode())).then(playIntro, () => {});
+Promise.all(comparisonImages.map(image => image.decode())).then(() => {
+  if (introCanceled || motionPreference.matches) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    playIntro();
+  }, { threshold: .35 });
+  observer.observe(comparison);
+}, () => {});
 
 const filters = document.querySelector('.prompt-filters');
 const filterButtons = [...filters.querySelectorAll('[data-filter]')];
@@ -81,24 +86,24 @@ for (const button of filterButtons) {
   button.addEventListener('click', () => filterPrompts(button.dataset.filter));
 }
 
-function openLinkedPrompt() {
+function openLinkedPrompt(animate = false) {
   const prompt = prompts.find(item => '#' + item.id === location.hash);
   if (!prompt) return;
   if (prompt.hidden) filterPrompts('all');
   prompt.open = true;
   prompt.querySelector('summary').focus({ preventScroll: true });
-  prompt.scrollIntoView();
+  prompt.scrollIntoView({ block: 'start', behavior: animate && !motionPreference.matches ? 'smooth' : 'instant' });
 }
-addEventListener('hashchange', openLinkedPrompt);
+addEventListener('hashchange', () => openLinkedPrompt(true));
 for (const link of document.querySelectorAll('a[href^="#prompt-"]')) {
   link.addEventListener('click', event => {
     if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    openLinkedPrompt();
+    openLinkedPrompt(true);
   });
 }
 if (location.hash.startsWith('#prompt-')) {
-  addEventListener('load', openLinkedPrompt, { once: true });
+  openLinkedPrompt();
 }
 
 const copyStatus = document.querySelector('#copy-status');
@@ -148,21 +153,40 @@ briefButton.addEventListener('click', () => {
   briefText.textContent = active.dataset.brief;
 });
 
+const inlineComparison = document.querySelector('#inline-comparison');
 const frame = document.querySelector('#frame');
+
+inlineComparison.hidden = false;
+inlineComparison.addEventListener('toggle', () => {
+  if (!inlineComparison.open || frame.hasAttribute('src')) return;
+  frame.src = frame.dataset.src;
+  frame.hidden = false;
+});
 addEventListener('message', event => {
-  if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  if (!inlineComparison.open || event.origin !== location.origin || event.source !== frame.contentWindow) return;
   const height = event.data?.compareHeight;
   if (Number.isFinite(height) && height > 0) frame.style.height = height + 'px';
 });
-frame.hidden = false;
 
 const header = document.querySelector('#bar');
 const progress = document.querySelector('#prog');
+const sections = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
+  link,
+  target: document.querySelector(link.hash),
+}));
+let activeSection;
 let scrollFrame;
 
 function updateScroll() {
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   const scrollProgress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+  const headerBottom = header.getBoundingClientRect().bottom + 28;
+  const current = sections.findLast(section => section.target.getBoundingClientRect().top <= headerBottom);
+  if (current !== activeSection) {
+    activeSection?.link.removeAttribute('aria-current');
+    current?.link.setAttribute('aria-current', 'location');
+    activeSection = current;
+  }
   progress.style.transform = 'scaleX(' + scrollProgress + ')';
   header.classList.toggle('scrolled', scrollY > 24);
   scrollFrame = undefined;
@@ -176,3 +200,14 @@ addEventListener('scroll', scheduleScroll, { passive: true });
 addEventListener('resize', scheduleScroll);
 new ResizeObserver(scheduleScroll).observe(document.querySelector('main'));
 updateScroll();
+
+if (!motionPreference.matches) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+  for (const item of document.querySelectorAll('[data-reveal]')) reveal.observe(item);
+}

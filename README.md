@@ -18,7 +18,7 @@ git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skill
 
 ## Use
 
-Give the agent the task, the users, and any constraints that matter. Try one of the [eleven prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
+Give the agent the task, the users, and any constraints that matter. Try one of the [twelve prompts](https://programmistpotato.github.io/ui-design-skill/#prompts) on the site or adapt one here.
 
 ```text
 Build a booking page for a ceramics studio. Let visitors choose a day and an
@@ -53,6 +53,7 @@ The [skill entry point](./SKILL.md) routes to focused guides for each task. [Qui
 
 | Demo | Try it |
 | :--- | :--- |
+| [Southline Surf School](./examples/surf-school.html) | Choose a lesson, check a full day, and preview a booking. Try both [layouts](./examples/compare.html?ex=6). |
 | [Cut Desk](./examples/review-desk.html) | Jump to a timed note, clear feedback, and approve a cut. Try both [layouts](./examples/compare.html?ex=5). |
 | [Studio booking](./examples/studio-booking.html) | Choose a time, view a day without availability, and preview a reservation. |
 | [Personal finance](./examples/finance-dashboard.html) | Switch the spending period and explore the chart. |
@@ -61,7 +62,7 @@ The [skill entry point](./SKILL.md) routes to focused guides for each task. [Qui
 | [Coffee ordering](./examples/coffee-order-mobile.html) | Customize a drink and watch the price change. |
 | [Clinic scheduling](./examples/landing-page.html) | Watch a cancellation fill from the waitlist. |
 
-The [comparison](./examples/compare.html) has six paired examples. Cut Desk shares one implementation of the media and review workflow across both layouts. See the [examples guide](./examples/README.md) for what each demo illustrates.
+The [comparison](./examples/compare.html) has seven paired examples. Southline shares its photography, schedule, and booking logic across both layouts. See the [examples guide](./examples/README.md) for what each demo illustrates.
 
 ## Static audit and local preview
 

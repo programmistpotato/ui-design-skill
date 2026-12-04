@@ -1,12 +1,18 @@
 # Examples
 
-**Start with [Cut Desk](./compare.html?ex=5).** Both layouts use the same footage, cut versions, notes, and review actions. Drag the divider or use the arrow keys to compare the screens. Open each layout to run the full workflow yourself.
+## Southline Surf School
 
-1. Jump to the note at **0:11**.
-2. Resolve both open notes and approve **V03**.
-3. Switch to **V02** and check its independent notes and revision status.
+Open [both layouts](./compare.html?ex=6) or try the [site with the skill](./surf-school.html) and the [template baseline](./surf-school.html?style=baseline) separately. Both versions use the same headline, photos, lesson prices, schedule, and booking preview.
 
-In the focused layout, the decision is beside the title and notes stay alongside a larger preview. In the baseline, the banner and equal-weight cards introduce the workspace and push the decision below it. The comparison illustrates visual and workflow differences with the same underlying logic. The silent sample videos were assembled from four ImageGen frames of a single Atlantic coastal walk.
+1. Choose **First wave** and check **Sunday** to see a full day.
+2. Switch to **Saturday**, choose **08:30**, and preview your booking.
+3. Compare how each version connects its first screen to the booking task. The tailored layout uses the wave itself as the first screen’s focal point and groups lesson details, availability, and price around the form.
+
+The photos were created with ImageGen. The briefs called for a rider on an Atlantic wave at blue hour and an instructor and learner walking into the same surf with their boards. [Wave](./surf-school/atlantic-wave.webp) · [Lesson](./surf-school/shore-lesson.webp)
+
+## Cut Desk
+
+Open the [film review comparison](./compare.html?ex=5), or try the [review workspace](./review-desk.html). Open the note at **0:11**, resolve the open notes on **V03**, then inspect the filmstrip and switch to another cut. The earlier baseline illustrates a template-heavy layout with the same project and footage. The focused version includes the full review workflow.
 
 ## Earlier comparisons
 

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Southline Surf School, an interactive example of a surf school landing and lesson booking flow.">
+  <title>Southline Surf School · Find your first wave</title>
+  <!--
+    <design-lock>
+    Task: discover a lesson, check its duration and price, then choose a bookable time.
+    Direction: Atlantic field journal. Deep teal water, warm paper, one sea-glass accent, serif display.
+    Composition: a wide ocean frame leads to an adjacent booking form and a field-note section.
+    Behavior: shared lesson schedule, capacity, and booking confirmation in both designs.
+    </design-lock>
+  -->
+  <script>
+    const surfView = new URLSearchParams(location.search);
+    if (surfView.get('style') === 'baseline') document.documentElement.dataset.layout = 'baseline';
+    if (surfView.get('embed') === '1') document.documentElement.dataset.embed = 'true';
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="surf-school/surf.css">
+  <script src="surf-school/surf.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#sessions">Skip to booking</a>
+  <nav class="demo-strip" aria-label="Demo versions">
+    <div class="shell demo-strip-inner">
+      <a href="../index.html#examples">UI Design Skill</a>
+      <div>
+        <a id="alternate" href="surf-school.html?style=baseline">Open without skill</a>
+        <a href="compare.html?ex=6">Compare layouts</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="opening" id="top">
+      <img class="water" src="surf-school/atlantic-wave.webp" width="1600" height="900" alt="A surfer riding the face of a breaking Atlantic wave" fetchpriority="high">
+      <header class="surf-header">
+        <div class="shell surf-header-inner">
+          <a class="wordmark" href="#top">Southline <span>Surf School</span></a>
+          <nav class="surf-nav" aria-label="Surf school">
+            <a href="#sessions">Lessons</a>
+            <a href="#details">What to expect</a>
+          </nav>
+        </div>
+      </header>
+      <section class="hero shell" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Surf lessons · Maréu Cove</p>
+          <h1 id="title">Find your<br> <em>first wave.</em></h1>
+          <p class="lead">Small groups, patient coaching, and time to get comfortable in the Atlantic. All equipment is included.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#sessions">Find a session</a>
+            <a class="hero-link" href="#details">What to expect</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="booking-section" id="sessions" aria-labelledby="sessions-title">
+      <div class="shell booking-layout">
+        <div class="booking-copy">
+          <p class="eyebrow">Lessons at the cove</p>
+          <h2 class="display" id="sessions-title">Make a morning<br> of it.</h2>
+          <p>Start on the sand, get comfortable with the board, then take what you practiced into the water with your coach.</p>
+          <dl class="facts">
+            <div><dt>Group size</dt><dd>Up to five</dd></div>
+            <div><dt>Included</dt><dd>Board and wetsuit</dd></div>
+            <div><dt>Meet at</dt><dd>Southline beach hut</dd></div>
+          </dl>
+        </div>
+
+        <form class="booking" id="booking" aria-labelledby="booking-title">
+          <div class="booking-head">
+            <h3 id="booking-title">Choose a lesson</h3>
+            <p>Sample schedule</p>
+          </div>
+          <div class="fields">
+            <div>
+              <label for="lesson">Lesson</label>
+              <select id="lesson" name="lesson" aria-describedby="lesson-notes">
+                <option value="first">First wave</option>
+                <option value="progression">Progression</option>
+                <option value="private">Private session</option>
+              </select>
+            </div>
+            <div>
+              <label for="day">Day</label>
+              <select id="day" name="day">
+                <option value="friday">Friday</option>
+                <option value="saturday" selected>Saturday</option>
+                <option value="sunday">Sunday</option>
+              </select>
+            </div>
+          </div>
+          <p class="lesson-notes" id="lesson-notes">2 hours · First-time surfers</p>
+          <fieldset id="times">
+            <legend>Start times</legend>
+            <div class="slots" id="slots"></div>
+            <p class="empty" id="empty" role="status" hidden></p>
+          </fieldset>
+          <div class="booking-action">
+            <p class="price"><strong id="price">€48</strong><span>per person</span></p>
+            <button type="submit" class="button primary" id="reserve" disabled>Preview booking</button>
+          </div>
+          <div class="confirmation" id="confirmation" role="region" aria-labelledby="confirmation-title" tabindex="-1" hidden>
+            <strong id="confirmation-title">Booking preview</strong>
+            <p id="booking-summary"></p>
+          </div>
+          <noscript><p class="empty">Enable JavaScript to try the sample schedule.</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="details-section shell" id="details" aria-labelledby="details-title">
+      <img class="shore" src="surf-school/shore-lesson.webp" width="1440" height="960" loading="lazy" decoding="async" alt="An instructor and learner carrying surfboards toward the water">
+      <div class="details-copy">
+        <p class="eyebrow">Your first session</p>
+        <h2 class="display" id="details-title">Meet you<br> at the shore.</h2>
+        <p>Your coach meets you at the beach hut 20 minutes before the lesson to fit a wetsuit and board.</p>
+        <p>First wave is built around the basics. Progression gives returning surfers more time on turns and positioning. Private sessions follow your goals.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="surf-footer">
+    <div class="shell surf-footer-inner">
+      <strong>Southline Surf School</strong>
+      <span>Fictional school · Sample bookings</span>
+    </div>
+  </footer>
+</body>
+</html>
