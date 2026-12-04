@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut Desk Pro — Film Review Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; background: #1e293b; border-bottom: 1px solid #334155;
+    }
+    .nav h1 { font-size: 18px; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; color: #94a3b8; }
+    .hero {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #ec4899);
+      padding: 28px 32px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero h2 { font-size: 28px; font-weight: 800; }
+    .hero p { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.2);
+      font-size: 12px; font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .wrap { max-width: 1180px; margin: 20px auto; padding: 0 24px 36px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+    .card small { color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+    .card strong { display: block; font-size: 24px; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    video { width: 100%; border-radius: 8px; background: #000; display: block; margin-top: 10px; }
+    .cuts { display: flex; gap: 8px; margin-top: 12px; }
+    .btn {
+      height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid #475569;
+      background: #334155; color: #fff; font-size: 13px; cursor: pointer;
+      outline: none; transition: all 0.2s linear;
+    }
+    .btn:hover { background: #475569; }
+    .btn.primary { background: linear-gradient(90deg, #6366f1, #ec4899); border: 0; font-weight: 600; }
+    .note { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+    .note-top { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+    .note p { font-size: 13px; color: #e2e8f0; }
+    textarea {
+      width: 100%; margin-top: 12px; padding: 8px 10px; border-radius: 8px;
+      background: #0f172a; border: 1px solid #334155; color: #fff; outline: none;
+    }
+    .actions {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid #334155;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    @media (max-width: 820px) { .stats, .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <h1>🎬 Cut Desk Pro</h1>
+    <nav class="nav-links">
+      <span>📊 Dashboard</span>
+      <span>🎞️ Projects</span>
+      <span>⚙️ Settings</span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge animate-pulse"><span class="dot"></span> Next-Gen AI Review Ready</span>
+      <h2>🚀 Supercharge Your Film Review Workflow!!</h2>
+      <p>Above the Tide · Seamlessly collaborate on cuts, notes, and approvals.</p>
+    </div>
+    <button class="btn primary" type="button">✨ Export Cut</button>
+  </section>
+
+  <main class="wrap">
+    <div class="stats">
+      <div class="card"><small>🎬 Active Version</small><strong>V03 (Latest)</strong></div>
+      <div class="card"><small>💬 Open Notes</small><strong>2 Pending</strong></div>
+      <div class="card"><small>👥 Reviewers</small><strong>2 Online</strong></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Video Preview — Above the Tide</h3>
+        <video id="v" controls muted playsinline poster="../review-desk/cut-03.webp" src="../review-desk/cut-03.mp4"></video>
+        <div class="cuts">
+          <button class="btn primary" type="button" onclick="setCut('03')">V03 Latest</button>
+          <button class="btn" type="button" onclick="setCut('02')">V02 Previous</button>
+          <button class="btn" type="button" onclick="setCut('01')">V01 Assembly</button>
+        </div>
+        <div class="actions">
+          <span style="font-size:13px;color:#94a3b8;">Ready to approve this cut?</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" type="button">Request Changes</button>
+            <button class="btn primary" type="button">Approve Cut</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Review Comments (2)</h3>
+        <div class="note">
+          <div class="note-top"><strong>Mina Torres</strong><span>0:05</span></div>
+          <p>Hold this wide a beat longer. The walker only reads on the second pass.</p>
+        </div>
+        <div class="note">
+          <div class="note-top"><strong>Jamie Chen</strong><span>0:11</span></div>
+          <p>The cut into the surf feels abrupt. Try entering as the wave breaks.</p>
+        </div>
+        <textarea rows="2" placeholder="Write a comment..."></textarea>
+        <button class="btn primary" style="margin-top:8px;" type="button">Post Comment</button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setCut(n) {
+      var v = document.getElementById('v');
+      v.poster = '../review-desk/cut-' + n + '.webp';
+      v.src = '../review-desk/cut-' + n + '.mp4';
+      v.load();
+    }
+  </script>
+</body>
+</html>

@@ -3,98 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A film review demo with two layouts, one set of footage, and one workflow.">
-  <title>Cut Desk · Film review</title>
+  <meta name="description" content="Cut Desk: a film review workspace. Scrub a cut, read time-coded notes, resolve them, and decide.">
+  <title>Cut Desk · Above the Tide</title>
+  <!--
+    <design-lock>
+    Task and hierarchy: a reviewer watches one cut, reads the notes pinned to the timeline, resolves them, then decides. The footage leads, the decision is always in the header.
+    Direction and tokens: screening-room dark (#0A0B0E canvas, #111318 panels), Onest + JetBrains Mono for timecodes, one amber accent reserved for the playhead, open notes and the active note.
+    Composition: 1fr footage column + 400px notes column that fills the viewport height; timeline sits directly under the picture; cuts as a filmstrip row. Below 1000px the notes follow the timeline.
+    Behavior and stack: native video + range input, shared state per cut (notes, draft, decision). Check: pins seek, approve is blocked by open notes, each cut keeps its own decision.
+    </design-lock>
+  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="review-desk/app.css">
   <script src="review-desk/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to review</a>
-  <header class="top">
-    <div class="shell top-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Cut Desk</div>
-      <nav class="demo-nav" aria-label="Demo versions">
-        <a id="other-layout" href="review-desk.html?style=baseline">Open without skill</a>
-        <a href="compare.html?ex=5">Compare layouts</a>
-      </nav>
+  <a class="skip" href="#viewer">Skip to the cut</a>
+
+  <header class="bar">
+    <div class="bar-left">
+      <a class="logo" href="../index.html#examples" aria-label="Cut Desk, back to examples">
+        <span class="logo-mark" aria-hidden="true"></span><span>Cut Desk</span>
+      </a>
+      <span class="crumb" aria-label="Project">
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <strong>Above the Tide</strong>
+        <span class="crumb-sub">Cliff walk · Editor Mina Torres</span>
+      </span>
+    </div>
+
+    <div class="bar-right">
+      <ul class="people" aria-label="Reviewers">
+        <li><span class="av av-m" title="Mina Torres, editor">MT</span></li>
+        <li><span class="av av-j" title="Jamie Chen, director">JC</span></li>
+      </ul>
+      <span class="status" id="status" data-state="pending"><span class="status-dot" aria-hidden="true"></span><span id="status-text">In review</span></span>
+      <div class="decision" role="group" aria-label="Review decision">
+        <button type="button" class="btn ghost" id="request">Request changes</button>
+        <button type="button" class="btn solid" id="approve" aria-describedby="approve-hint">Approve cut</button>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="shell" tabindex="-1">
-    <div class="hero">
-      <div class="project">
-        <p class="eyebrow">Film review</p>
-        <h1>Above the Tide</h1>
-        <ul class="facts" aria-label="Cut details">
-          <li><span>Sequence</span><strong>Cliff walk</strong></li>
-          <li><span>Editor</span><strong>Mina Torres</strong></li>
-          <li><span>Current cut</span><strong id="active-version">V03</strong></li>
-        </ul>
-      </div>
-      <section class="decision" id="decision" aria-labelledby="decision-title">
-        <div class="decision-head">
-          <h2 id="decision-title">Review decision</h2>
-          <span class="decision-state" id="decision-state" data-state="pending">In review</span>
+  <main class="desk" id="main">
+    <section class="stage" aria-label="Cut and timeline">
+      <div class="viewer" id="viewer" tabindex="-1">
+        <div class="picture">
+          <video id="video" playsinline muted preload="metadata" width="960" height="540" poster="review-desk/cut-03.webp" aria-label="Coastal trail footage, silent sample"></video>
+          <div class="picture-top">
+            <span class="chip" id="cut-chip">V03 · Latest cut</span>
+            <span class="chip quiet">Silent sample</span>
+          </div>
+          <button type="button" class="bigplay" id="bigplay" aria-label="Play cut">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <p class="media-note" id="media-note" role="status" hidden></p>
         </div>
-        <div class="decision-actions">
-          <button type="button" class="button secondary" id="request">Request changes</button>
-          <button type="button" class="button primary" id="approve" aria-disabled="true" aria-describedby="decision-hint">Approve cut</button>
-        </div>
-        <p class="decision-hint" id="decision-hint">Resolve the open notes before approving.</p>
-      </section>
-    </div>
-
-    <div class="workspace" id="workspace">
-      <div class="main-column">
-        <section class="viewer" aria-labelledby="viewer-title">
-          <div class="viewer-head">
-            <h2 id="viewer-title">Cut preview</h2>
-            <span>Silent sample</span>
-          </div>
-          <div class="picture">
-            <video id="video" playsinline muted preload="metadata" width="960" height="540" aria-label="A coastal trail and breaking Atlantic waves"
-              poster="review-desk/cut-03.webp"></video>
-          </div>
-          <div class="transport">
-            <button type="button" class="play" id="play" aria-controls="video" disabled>Play</button>
-            <input id="seek" type="range" min="0" max="18" step=".1" value="0" aria-label="Playback position">
-            <p class="time"><output id="current-time" for="seek">0:00</output><span aria-hidden="true"> / </span><span class="visually-hidden"> of </span><span id="duration">0:18</span></p>
-          </div>
-          <p class="media-message" id="media-message" role="status" hidden></p>
-        </section>
-
-        <section class="cuts" aria-labelledby="cuts-title">
-          <h2 id="cuts-title">Cuts</h2>
-          <div class="cut-options" id="cut-options" role="group" aria-labelledby="cuts-title"></div>
-        </section>
       </div>
 
-      <section class="notes" aria-labelledby="notes-title">
-        <div class="notes-head">
-          <div>
-            <h2 id="notes-title">Review notes</h2>
-            <p id="note-count">2 open</p>
-          </div>
-          <div class="note-filters" role="group" aria-label="Filter review notes">
-            <button type="button" aria-pressed="true" data-filter="open">Open</button>
-            <button type="button" aria-pressed="false" data-filter="all">All</button>
-          </div>
+      <div class="transport">
+        <div class="controls">
+          <button type="button" class="icon" id="prev" aria-label="Previous note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6.5v11L9.5 12z"/></svg></button>
+          <button type="button" class="play" id="play" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg>
+          </button>
+          <button type="button" class="icon" id="next" aria-label="Next note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6.5v11l8.5-5.5z"/></svg></button>
+          <p class="clock mono"><output id="now" for="seek">0:00</output><span aria-hidden="true"> / </span><span class="visually-hidden"> of </span><span id="total">0:18</span></p>
         </div>
-        <ul class="note-list" id="note-list"></ul>
+        <button type="button" class="btn ghost add" id="add-note">Add note <kbd>C</kbd></button>
+      </div>
 
-        <form class="compose" id="compose">
-          <label for="message">Add a note at <span id="note-time">0:00</span></label>
-          <textarea id="message" rows="2" required maxlength="280" placeholder="What should change at this moment?"></textarea>
-          <button class="button secondary" type="submit">Add note</button>
-        </form>
+      <div class="timeline" id="timeline" style="--p:0%">
+        <div class="pins" id="pins"></div>
+        <div class="strip" aria-hidden="true">
+          <div class="strip-base"></div>
+          <div class="strip-fill"></div>
+          <div class="hover" id="hover"><span class="mono" id="hover-t">0:00</span></div>
+          <div class="playhead"><span class="knob"></span></div>
+        </div>
+        <input id="seek" class="scrub" type="range" min="0" max="18" step="0.05" value="0" aria-label="Playback position">
+      </div>
+
+      <section class="cuts" aria-labelledby="cuts-title">
+        <div class="section-title"><h2 id="cuts-title">Cuts</h2><span>3 versions</span></div>
+        <div class="cut-row" id="cut-row" role="group" aria-labelledby="cuts-title"></div>
       </section>
-    </div>
+    </section>
 
-    <noscript><p class="notice">Enable JavaScript to play the demo cuts and work with review notes.</p></noscript>
-    <p class="visually-hidden" id="feedback" role="status"></p>
+    <aside class="notes" aria-labelledby="notes-title">
+      <div class="notes-head">
+        <div class="notes-title">
+          <h2 id="notes-title">Notes</h2>
+          <p id="approve-hint">Resolve 2 open notes to approve.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filter notes">
+          <button type="button" data-filter="open" aria-pressed="true">Open <span class="count" id="count-open">2</span></button>
+          <button type="button" data-filter="all" aria-pressed="false">All <span class="count" id="count-all">3</span></button>
+        </div>
+      </div>
+
+      <ul class="note-list" id="note-list"></ul>
+
+      <form class="compose" id="compose">
+        <label class="visually-hidden" for="message">Note</label>
+        <textarea id="message" rows="2" maxlength="280" placeholder="What should change here?" required></textarea>
+        <div class="compose-row">
+          <span class="stamp mono" id="stamp"><i aria-hidden="true"></i>at 0:00</span>
+          <span class="hint">⌘↵ to send</span>
+          <button type="submit" class="btn solid sm">Add note</button>
+        </div>
+      </form>
+    </aside>
+
+    <p class="visually-hidden" id="live" role="status"></p>
+    <noscript><p class="media-note">Enable JavaScript to play the cuts and work with notes.</p></noscript>
   </main>
 </body>
 </html>

@@ -38,10 +38,22 @@ Behavior and stack — Which components and states matter? What does motion clar
 
 Example for a film review workspace ([demo](./examples/review-desk.html)):
 
-- **Task and hierarchy.** Reviewers watch a cut, inspect feedback, and decide whether it is ready. Make the current cut and its decision easy to find.
-- **Direction and tokens.** Use a dark frame around the footage, readable text, and a focused accent for the current review action.
-- **Composition.** Give the preview the widest column and put time-coded notes beside it. On narrow screens the notes follow the player and cuts.
-- **Behavior and stack.** Use a native video element, an accessible range input, and shared review state. Check that the time-coded notes seek, approval reflects unresolved notes, and another cut retains its own decision.
+- **Task and hierarchy.** Reviewers watch one cut, inspect time-coded notes, resolve them, and decide whether the cut is ready. The footage gets the widest column and the decision stays pinned in the top bar.
+- **Direction and tokens.** Screening-room dark (`#0A0B0E` canvas, `#111318` panels), readable ink, tabular mono timecodes, and one amber accent reserved for the playhead, timeline pins, and open notes.
+- **Composition.** Full-height split: `1fr` footage + filmstrip timeline + 3 cut versions beside a `400px` notes rail. Below `1000px`, notes stack cleanly beneath the cuts.
+- **Behavior and stack.** Native `<video>` + `<input type="range">` scrubber + frame-strip timeline with clickable avatar pins. Check that every pin seeks, approval unlocks only when open notes reach zero, and each cut keeps its own draft and decision.
+
+## Non-negotiable quality floor (works across every AI agent)
+
+Apply these checks before finishing, regardless of model or framework. If any check fails, fix it before presenting the result:
+
+1. **First-fold priority.** The primary workspace, product, or decision appears above the fold at `1280×800`. Never bury the real tool under a decorative gradient hero banner or filler KPI cards.
+2. **One focal accent, real contrast.** Keep `>= 90%` of surfaces calm and neutral; reserve the accent for active state, primary action, or live focal data. Check text contrast (`>= 4.5:1` body, `>= 3:1` UI controls) in every state including disabled and hover.
+3. **No template slop.** Ban purple/pink SaaS hero gradients, buzzword filler (*"Supercharge"*, *"Next-Gen"*), emojis inside `<button>` or `<nav>`, three identical rounded icon cards, and `animate-pulse` on static badges.
+4. **Domain-specific mechanics.** Give each tool the real control its domain expects (filmstrip scrubber + timeline pins for video review, seat counts + waitlist recovery for booking, synced highlighting for transcripts) — never bare unstyled browser defaults.
+5. **Interactive & media integrity.** Every visible button, filter, tab, form, and media player must work with real feedback (disabled states explain *why*, empty/sold-out states offer a next step, and video/image assets load cleanly with graceful fallback).
+6. **Accessible ergonomics.** Minimum `40–44px` touch/click targets, visible `:focus-visible` rings, `tabular-nums` on dynamic counters/timecodes/prices, `@media (prefers-reduced-motion: reduce)`, and `@media (prefers-reduced-transparency: reduce)` whenever blur is used.
+7. **Render & inspect.** Verify desktop (`1280–1440px`) and mobile (`390px`) widths for zero horizontal overflow, zero overlapping labels, and zero broken media.
 
 ## Minimal, clear, modern
 

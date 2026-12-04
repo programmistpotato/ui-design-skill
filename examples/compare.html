@@ -118,7 +118,7 @@
         <button type="button" data-to="0" aria-pressed="false">With skill</button>
       </div>
       <p class="hint">Drag the handle, or use ← → on it.
-        <a id="openB" href="review-desk.html?style=baseline">Open without skill</a> ·
+        <a id="openB" href="without-skill/review-desk.html">Open without skill</a> ·
         <a id="openA" href="review-desk.html">Open with skill</a>
       </p>
     </div>
@@ -147,10 +147,10 @@
         { prompt: '“Make a landing page for Northbeam, scheduling software for small clinics: hero, product preview, three features, pricing.”',
           before: 'without-skill/landing-page.html', after: 'landing-page.html', sb: 8, sa: 100, w: 1280, h: 2240,
           lock: ['Direction: Quiet Future', 'Type: display 500 at −0.055em, leading 0.94 × body 18px × mono labels', 'Palette: #F3F5F9 / #FFFFFF / #E3E7EE / #0E1014 / #2B50FF', 'Rhythm: 7/5 hero with a live product card → 7/5 feature bento → two-tier pricing', 'Signature: a cancelled slot fills from the waitlist once; one hand-drawn underline'] },
-        { prompt: '“Build a film review workspace with two playable cuts, time-coded notes, and a way to resolve feedback and approve the current cut.”',
-          before: 'review-desk.html?style=baseline&embed=1', after: 'review-desk.html?embed=1',
-          openBefore: 'review-desk.html?style=baseline', openAfter: 'review-desk.html', w: 1280, h: 850,
-          lock: ['Task: review V03 and decide whether it is ready', 'Hierarchy: place the decision at the top and give the frame most of the workspace', 'Composition: keep time-coded notes beside the player and versions just below it', 'Behavior: both layouts share media, seek, notes, approval rules, and per-cut state', 'Try it: jump to 0:11, resolve both open notes, and approve V03'] }
+        { prompt: '“Build a film review workspace with playable cuts, time-coded notes, and a way to resolve feedback and approve the current cut.”',
+          before: 'without-skill/review-desk.html', after: 'review-desk.html?embed=1',
+          openBefore: 'without-skill/review-desk.html', openAfter: 'review-desk.html', sb: 0, sa: 100, w: 1280, h: 850,
+          lock: ['Direction: Screening-room dark (#0A0B0E canvas, #111318 panels) + one amber playhead/note accent', 'Type: Onest UI × JetBrains Mono tabular timecodes', 'Composition: 1fr footage + filmstrip timeline + 3 cut versions beside a 400px notes rail; decision pinned in header', 'Behavior: frame-strip scrubbing, avatar pins on the timeline, per-cut drafts & decisions, approve unlocked only when notes are resolved', 'Try it: click a timeline pin, resolve both open notes on V03, and approve — or switch to V02 / V01'] }
       ];
       var stage = document.getElementById('stage'), handle = document.getElementById('handle');
       var lA = document.getElementById('lAfter'), lB = document.getElementById('lBefore');

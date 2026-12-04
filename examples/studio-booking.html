@@ -3,102 +3,563 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kiln Room · Book a session</title>
-  <link rel="stylesheet" href="product-demos.css">
-</head>
-<body class="booking">
-  <!-- Design lock: time choice leads; clay palette and editorial type; native slot groups, inline confirmation. -->
-  <header class="demo-shell demo-bar">
-    <strong class="demo-brand">Kiln Room</strong>
-    <a href="../index.html#examples">All examples</a>
-  </header>
-  <main class="demo-shell demo-main">
-    <div class="demo-intro">
-      <h1>Find time for clay.</h1>
-      <p>Book a beginner wheel session at the studio in Plagwitz.</p>
-    </div>
-    <div class="split">
-      <form class="panel" id="booking">
-        <fieldset>
-          <legend>Choose a day</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="day" value="Fri 18 Sep" checked> Fri 18 Sep</label>
-            <label class="choice"><input type="radio" name="day" value="Sat 19 Sep"> Sat 19 Sep</label>
-            <label class="choice"><input type="radio" name="day" value="Sun 20 Sep"> Sun 20 Sep</label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Available start times</legend>
-          <div class="choices" id="slots"></div>
-          <p class="notice" id="empty" hidden>No times left on this day. Choose another day to check availability.</p>
-        </fieldset>
-        <div class="actions"><button class="btn" type="submit" disabled>Reserve a seat</button></div>
-      </form>
-      <aside class="panel summary" aria-labelledby="class-title">
-        <span class="eyebrow">Studio workshop</span>
-        <h2 id="class-title">Wheel basics</h2>
-        <p>90 minutes with Mina. Clay, tools, and firing included.</p>
-        <strong class="mono">€42 per seat</strong>
-        <div class="booked" id="booked" hidden>
-          <h3 id="booked-title" tabindex="-1">Reservation preview</h3>
-          <p id="confirmation"></p>
-          <div class="actions"><button class="btn secondary" type="button" id="edit">Choose another time</button></div>
-        </div>
-      </aside>
-    </div>
-  </main>
-  <script>
-    const availability = {
-      'Fri 18 Sep': ['16:00', '18:30'],
-      'Sat 19 Sep': ['10:30', '14:15', '16:00'],
-      'Sun 20 Sep': []
-    };
-    const booking = document.querySelector('#booking');
-    const slots = document.querySelector('#slots');
-    const empty = document.querySelector('#empty');
-    const reserve = booking.querySelector('button');
-    const booked = document.querySelector('#booked');
-    const title = document.querySelector('#booked-title');
-    const confirmation = document.querySelector('#confirmation');
-
-    function showSlots() {
-      const times = availability[booking.elements.day.value];
-      slots.replaceChildren(...times.map(time => {
-        const label = document.createElement('label');
-        const input = document.createElement('input');
-        label.className = 'choice';
-        input.type = 'radio';
-        input.name = 'time';
-        input.value = time;
-        label.append(input, time);
-        return label;
-      }));
-      empty.hidden = Boolean(times.length);
-      reserve.disabled = true;
-      booked.hidden = true;
+  <meta name="description" content="Kiln Room: book a beginner ceramics wheel session in Plagwitz. Pick a day, view live seat availability, handle sold-out days cleanly, and reserve.">
+  <title>Kiln Room · Book a wheel session</title>
+  <!--
+    <design-lock>
+    Task and hierarchy: a visitor wants to pick an open beginner wheel slot and reserve seats in under 30 seconds, with price, duration, and sold-out recovery always visible.
+    Direction and tokens: warm stoneware editorial (#F6F1EA canvas, #FFFDF9 surface, #E6DDD1 rim, #1E1915 ink, #A3422B kiln terracotta accent), Instrument Serif display x Onest UI x JetBrains Mono times/prices.
+    Composition: 1.35fr day + time + guest picker beside a sticky 1fr booking ticket summary; single column below 860px.
+    Behavior and stack: native radiogroup semantics, live price math, sold-out Sunday waitlist + one-click jump to next open slot, and in-place confirmation pass.
+    </design-lock>
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #F6F1EA;
+      --surface: #FFFDF9;
+      --warm: #EFE7DC;
+      --rim: #E4DACD;
+      --rim-2: #D4C5B3;
+      --ink: #1E1915;
+      --ink-2: #5D5349;
+      --ink-3: #85786B;
+      --accent: #A3422B;
+      --accent-hover: #883420;
+      --accent-tint: #F9EAE5;
+      --ok: #1E6B47;
+      --ok-tint: #E4F3EB;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Onest", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
-    booking.addEventListener('change', event => {
-      if (event.target.name === 'day') showSlots();
-      else {
-        reserve.disabled = false;
-        booked.hidden = true;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font: 400 15px/1.5 var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(760px 380px at 85% -80px, rgba(163, 66, 43, 0.08), transparent 70%),
+        var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--accent); text-underline-offset: 0.22em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .shell { width: min(100% - 32px, 1080px); margin-inline: auto; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 0; border-bottom: 1px solid var(--rim);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .brand-clay {
+      width: 24px; height: 24px; border-radius: 8px 12px 10px 10px;
+      background: var(--accent); display: inline-block; position: relative;
+    }
+    .brand-clay::after {
+      content: ""; position: absolute; inset: 7px; border-radius: 50%;
+      border: 1.8px solid rgba(255, 253, 249, 0.85);
+    }
+    .top-meta { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--ink-2); }
+    .top-meta a { min-height: 36px; display: inline-flex; align-items: center; font-weight: 500; }
+
+    /* Main */
+    main { padding: clamp(28px, 4.5vw, 52px) 0 64px; }
+    .intro { margin-bottom: clamp(24px, 3.5vw, 38px); display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .eyebrow { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px; }
+    h1 { font: 400 clamp(44px, 6vw, 68px)/0.96 var(--serif); letter-spacing: -0.02em; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .intro-sub { color: var(--ink-2); margin-top: 10px; max-width: 48ch; font-size: 15.5px; }
+    .studio-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--rim); font-size: 13px; color: var(--ink-2);
+    }
+    .studio-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Picker Card */
+    .picker {
+      background: var(--surface);
+      border: 1px solid var(--rim);
+      border-radius: 24px;
+      padding: clamp(20px, 3vw, 28px);
+      display: flex; flex-direction: column; gap: 26px;
+      box-shadow: 0 14px 36px -22px rgba(30, 25, 21, 0.14);
+    }
+
+    .step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .step-head h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--warm); color: var(--ink-2);
+      font: 500 11.5px/22px var(--mono); text-align: center;
+    }
+    .step-note { font-size: 12.5px; color: var(--ink-3); }
+
+    /* Day Grid */
+    .day-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .day-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 14px 15px; min-height: 82px; text-align: left;
+      border-radius: 16px; border: 1px solid var(--rim); background: var(--surface);
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+    .day-btn:hover { border-color: var(--rim-2); background: #FBF8F3; }
+    .day-btn:active { transform: scale(0.98); }
+    .day-btn[aria-pressed="true"] {
+      border-color: var(--accent); background: var(--accent-tint);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .day-wk { font: 500 11.5px/1 var(--mono); text-transform: uppercase; color: var(--ink-3); }
+    .day-date { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .day-avail { font-size: 12px; color: var(--ok); font-weight: 500; margin-top: auto; }
+    .day-btn[data-full="true"] .day-avail { color: var(--ink-3); }
+    .day-btn[aria-pressed="true"] .day-wk { color: var(--accent); }
+
+    /* Slot Grid */
+    .slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .slot-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 54px; padding: 12px 15px;
+      border-radius: 14px; border: 1px solid var(--rim); background: var(--surface);
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+    .slot-btn:hover { border-color: var(--rim-2); background: #FBF8F3; }
+    .slot-btn:active { transform: scale(0.98); }
+    .slot-btn[aria-pressed="true"] {
+      border-color: var(--accent); background: var(--ink); color: #FFFDF9;
+    }
+    .slot-time { font: 500 15px/1 var(--mono); }
+    .slot-left { font-size: 12.5px; color: var(--ink-2); }
+    .slot-btn[aria-pressed="true"] .slot-left { color: rgba(255, 253, 249, 0.76); }
+
+    /* Sold-Out Recovery Panel */
+    .waitlist {
+      border-radius: 16px; padding: 16px 18px;
+      background: var(--warm); border: 1px solid var(--rim-2);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .waitlist h3 { font-size: 14.5px; font-weight: 600; }
+    .waitlist p { font-size: 13.5px; color: var(--ink-2); }
+    .waitlist-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .waitlist-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .waitlist-form input {
+      flex: 1 1 200px; min-height: 40px; padding: 0 12px;
+      border-radius: 10px; border: 1px solid var(--rim-2); background: var(--surface);
+    }
+
+    /* Seats & Clay Row */
+    .extras { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; padding-top: 6px; border-top: 1px solid var(--rim); }
+    .stepper {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 4px; border-radius: 12px; border: 1px solid var(--rim); background: var(--canvas);
+    }
+    .step-btn {
+      width: 36px; height: 36px; border-radius: 9px; border: 0;
+      background: var(--surface); font-size: 17px; font-weight: 600;
+      box-shadow: 0 1px 2px rgba(30, 25, 21, 0.08);
+      transition: transform 140ms var(--ease);
+    }
+    .step-btn:active:not(:disabled) { transform: scale(0.95); }
+    .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .step-val { min-width: 68px; text-align: center; font-weight: 600; font-size: 14px; }
+
+    .clay-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .clay-btn {
+      min-height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--rim); background: var(--surface);
+      font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .clay-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #FFFDF9; }
+    .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.16); }
+
+    /* Right Ticket Summary Card */
+    .ticket {
+      position: sticky; top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--rim);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px -24px rgba(30, 25, 21, 0.18);
+    }
+    .ticket-top {
+      padding: 22px 24px 18px;
+      background: linear-gradient(160deg, #FBF2EA 0%, #F4E4D7 100%);
+      border-bottom: 1px dashed var(--rim-2);
+    }
+    .ticket-top h2 { font: 400 32px/1.02 var(--serif); margin-top: 6px; }
+    .ticket-top p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+    .includes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .inc-chip {
+      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 253, 249, 0.8); border: 1px solid rgba(163, 66, 43, 0.16); color: var(--ink-2);
+    }
+
+    .ticket-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
+    .line span { color: var(--ink-2); }
+    .line strong { font-weight: 600; text-align: right; }
+    .line.total { padding-top: 14px; border-top: 1px solid var(--rim); font-size: 16px; }
+    .line.total strong { font: 600 22px/1 var(--mono); color: var(--ink); }
+
+    .btn-primary {
+      width: 100%; min-height: 48px; border-radius: 14px; border: 0;
+      background: var(--accent); color: #FFFDF9;
+      font-size: 15px; font-weight: 600;
+      transition: background-color 180ms var(--ease), transform 140ms var(--ease), opacity 180ms var(--ease);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-ghost {
+      min-height: 40px; padding: 0 14px; border-radius: 10px;
+      border: 1px solid var(--rim-2); background: var(--surface);
+      font-size: 13.5px; font-weight: 600; color: var(--ink);
+      transition: background-color 160ms var(--ease);
+    }
+    .btn-ghost:hover { background: var(--canvas); }
+
+    .fine { font-size: 12.5px; color: var(--ink-3); text-align: center; }
+
+    /* Confirmed Pass State */
+    .confirmed {
+      padding: 22px 24px 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .pass-badge {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--ok-tint); color: var(--ok);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .pass-code {
+      padding: 14px 16px; border-radius: 14px;
+      background: var(--canvas); border: 1px dashed var(--rim-2);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pass-code strong { font: 600 17px/1 var(--mono); letter-spacing: 0.04em; }
+    .pass-code span { font-size: 12.5px; color: var(--ink-2); }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .ticket { position: static; }
+      .extras { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .day-grid, .slot-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      /* Preserve warm editorial daylight studio unless explicitly dark-themed */
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html#examples">
+        <span class="brand-clay" aria-hidden="true"></span>
+        <span>Kiln Room</span>
+      </a>
+      <div class="top-meta">
+        <span>Karl-Heine-Str. 42, Plagwitz</span>
+        <a href="../index.html#examples">All examples</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Beginner ceramics · Plagwitz</p>
+          <h1>Find time for <em>clay.</em></h1>
+          <p class="intro-sub">Small-group wheel throwing with six wheels per room. Everything is prepared before you arrive — clay, tools, apron, and kiln firing.</p>
+        </div>
+        <span class="studio-tag"><span class="studio-dot" aria-hidden="true"></span>Next kiln firing Thu 24 Sep</span>
+      </div>
+
+      <div class="layout">
+        <section class="picker" aria-label="Session options">
+          <div>
+            <div class="step-head">
+              <h2><span class="step-num">1</span>Choose a day</h2>
+              <span class="step-note">Max 6 wheels per session</span>
+            </div>
+            <div class="day-grid" id="day-grid" role="group" aria-label="Workshop day"></div>
+          </div>
+
+          <div>
+            <div class="step-head">
+              <h2><span class="step-num">2</span>Available start times</h2>
+              <span class="step-note" id="slot-note">90 minutes · €42 per seat</span>
+            </div>
+            <div class="slot-grid" id="slot-grid" role="group" aria-label="Start time"></div>
+            <div class="waitlist" id="waitlist" hidden>
+              <h3>Sunday 20 Sep is fully booked</h3>
+              <p>All 6 wheels are reserved for both sessions. Jump to Saturday’s next open wheel or leave your email for a cancellation alert.</p>
+              <div class="waitlist-actions">
+                <button type="button" class="btn-ghost" id="jump-open">Jump to Sat 19 Sep · 14:00</button>
+              </div>
+              <form class="waitlist-form" id="wait-form">
+                <label class="visually-hidden" for="wait-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email for waitlist</label>
+                <input id="wait-email" type="email" required placeholder="you@example.com">
+                <button type="submit" class="btn-ghost">Notify me</button>
+              </form>
+              <p id="wait-status" role="status" style="font-size:13px;color:var(--ok);font-weight:500;" hidden></p>
+            </div>
+          </div>
+
+          <div class="extras">
+            <div>
+              <div class="step-head">
+                <h2><span class="step-num">3</span>Seats</h2>
+                <span class="step-note" id="max-note">Up to 3</span>
+              </div>
+              <div class="stepper" role="group" aria-label="Number of seats">
+                <button type="button" class="step-btn" id="dec-seat" aria-label="Decrease seats">−</button>
+                <span class="step-val num" id="seat-val">1 seat</span>
+                <button type="button" class="step-btn" id="inc-seat" aria-label="Increase seats">+</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-head">
+                <h2>Clay body</h2>
+                <span class="step-note">Included</span>
+              </div>
+              <div class="clay-pills" id="clay-pills" role="group" aria-label="Clay body">
+                <button type="button" class="clay-btn" data-clay="Warm stoneware" aria-pressed="true">
+                  <span class="swatch" style="background:#D8BFA6"></span>Warm stoneware
+                </button>
+                <button type="button" class="clay-btn" data-clay="Speckled buff" aria-pressed="false">
+                  <span class="swatch" style="background:#C2AE96"></span>Speckled buff
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="ticket" aria-label="Booking summary">
+          <div class="ticket-top">
+            <p class="eyebrow" style="margin-bottom:0;">Studio workshop</p>
+            <h2>Wheel basics</h2>
+            <p>90 minutes with Mina K. · Keep your two best pieces glazed and fired.</p>
+            <div class="includes">
+              <span class="inc-chip">Clay &amp; tools</span>
+              <span class="inc-chip">Glaze firing</span>
+              <span class="inc-chip">Free reschedule 24h</span>
+            </div>
+          </div>
+
+          <div class="ticket-body" id="summary-view">
+            <div class="line"><span>Date</span><strong id="sum-day">Fri 18 Sep</strong></div>
+            <div class="line"><span>Time</span><strong class="mono" id="sum-time">16:00 – 17:30</strong></div>
+            <div class="line"><span>Clay body</span><strong id="sum-clay">Warm stoneware</strong></div>
+            <div class="line"><span>Seats</span><strong class="num" id="sum-seats">1 × €42</strong></div>
+            <div class="line total"><span>Total</span><strong id="sum-total">€42</strong></div>
+            <button type="button" class="btn-primary num" id="reserve-btn">Reserve 1 seat · €42</button>
+            <p class="fine">Pay at the studio or cancel up to 24 hours ahead.</p>
+          </div>
+
+          <div class="confirmed" id="confirmed-view" hidden>
+            <span class="pass-badge">Reservation held</span>
+            <p style="font-size:14.5px;color:var(--ink-2);" id="conf-copy"></p>
+            <div class="pass-code">
+              <span>Pass code</span>
+              <strong id="conf-code">KR-1816</strong>
+            </div>
+            <button type="button" class="btn-ghost" id="edit-btn">Change time or seats</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        id: 'fri', wk: 'Fri', date: '18 Sep', label: 'Fri 18 Sep',
+        slots: [
+          { start: '16:00', end: '17:30', left: 3 },
+          { start: '18:30', end: '20:00', left: 2 }
+        ]
+      },
+      {
+        id: 'sat', wk: 'Sat', date: '19 Sep', label: 'Sat 19 Sep',
+        slots: [
+          { start: '11:00', end: '12:30', left: 1 },
+          { start: '14:00', end: '15:30', left: 4 },
+          { start: '17:00', end: '18:30', left: 2 }
+        ]
+      },
+      {
+        id: 'sun', wk: 'Sun', date: '20 Sep', label: 'Sun 20 Sep',
+        slots: []
       }
+    ];
+
+    const PRICE = 42;
+    let day = DAYS[0];
+    let slot = day.slots[0];
+    let seats = 1;
+    let clay = 'Warm stoneware';
+
+    const dayGrid = document.getElementById('day-grid');
+    const slotGrid = document.getElementById('slot-grid');
+    const waitlist = document.getElementById('waitlist');
+    const waitStatus = document.getElementById('wait-status');
+    const summaryView = document.getElementById('summary-view');
+    const confirmedView = document.getElementById('confirmed-view');
+
+    function renderDays() {
+      dayGrid.innerHTML = '';
+      DAYS.forEach(d => {
+        const totalLeft = d.slots.reduce((a, s) => a + s.left, 0);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-btn';
+        btn.dataset.full = String(totalLeft === 0);
+        btn.setAttribute('aria-pressed', String(d === day));
+        btn.innerHTML =
+          '<span class="day-wk">' + d.wk + '</span>' +
+          '<span class="day-date">' + d.date + '</span>' +
+          '<span class="day-avail num">' + (totalLeft ? totalLeft + ' seats open' : 'Full · Waitlist') + '</span>';
+        btn.addEventListener('click', () => {
+          day = d;
+          slot = d.slots[0] || null;
+          if (slot && seats > slot.left) seats = slot.left;
+          confirmedView.hidden = true;
+          summaryView.hidden = false;
+          render();
+        });
+        dayGrid.appendChild(btn);
+      });
+    }
+
+    function renderSlots() {
+      slotGrid.innerHTML = '';
+      if (!day.slots.length) {
+        slotGrid.hidden = true;
+        waitlist.hidden = false;
+        return;
+      }
+      slotGrid.hidden = false;
+      waitlist.hidden = true;
+      day.slots.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-btn';
+        btn.setAttribute('aria-pressed', String(s === slot));
+        btn.innerHTML =
+          '<span class="slot-time">' + s.start + '</span>' +
+          '<span class="slot-left num">' + s.left + (s.left === 1 ? ' seat left' : ' seats left') + '</span>';
+        btn.addEventListener('click', () => {
+          slot = s;
+          if (seats > s.left) seats = s.left;
+          confirmedView.hidden = true;
+          summaryView.hidden = false;
+          render();
+        });
+        slotGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      const maxSeats = slot ? Math.min(3, slot.left) : 1;
+      document.getElementById('max-note').textContent = slot ? 'Up to ' + maxSeats : 'Unavailable';
+      document.getElementById('seat-val').textContent = seats + (seats === 1 ? ' seat' : ' seats');
+      document.getElementById('dec-seat').disabled = !slot || seats <= 1;
+      document.getElementById('inc-seat').disabled = !slot || seats >= maxSeats;
+
+      document.getElementById('sum-day').textContent = day.label;
+      document.getElementById('sum-time').textContent = slot ? slot.start + ' – ' + slot.end : 'No open slots';
+      document.getElementById('sum-clay').textContent = clay;
+      document.getElementById('sum-seats').textContent = seats + ' × €' + PRICE;
+      const total = seats * PRICE;
+      document.getElementById('sum-total').textContent = slot ? '€' + total : '—';
+
+      const btn = document.getElementById('reserve-btn');
+      btn.disabled = !slot;
+      btn.textContent = slot
+        ? 'Reserve ' + seats + (seats === 1 ? ' seat' : ' seats') + ' · €' + total
+        : 'Choose an open day';
+    }
+
+    function render() {
+      renderDays();
+      renderSlots();
+      renderSummary();
+    }
+
+    document.getElementById('dec-seat').addEventListener('click', () => { if (seats > 1) { seats--; renderSummary(); } });
+    document.getElementById('inc-seat').addEventListener('click', () => {
+      if (slot && seats < Math.min(3, slot.left)) { seats++; renderSummary(); }
     });
-    booking.addEventListener('submit', event => {
-      event.preventDefault();
-      const values = new FormData(booking);
-      const time = values.get('time');
-      if (!availability[values.get('day')].includes(time)) return;
-      confirmation.textContent = values.get('day') + ' at ' + time + ' (studio local time). This demo does not create a booking.';
-      booked.hidden = false;
-      title.focus();
+
+    document.querySelectorAll('.clay-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clay = btn.dataset.clay;
+        document.querySelectorAll('.clay-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderSummary();
+      });
     });
-    document.querySelector('#edit').addEventListener('click', () => {
-      booked.hidden = true;
-      slots.querySelector(':checked').focus();
+
+    document.getElementById('jump-open').addEventListener('click', () => {
+      day = DAYS[1];
+      slot = day.slots[1];
+      render();
     });
-    showSlots();
+
+    document.getElementById('wait-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('wait-email').value.trim();
+      if (!email) return;
+      waitStatus.textContent = 'Added ' + email + ' — we will email if a Sunday wheel opens.';
+      waitStatus.hidden = false;
+      document.getElementById('wait-email').value = '';
+    });
+
+    document.getElementById('reserve-btn').addEventListener('click', () => {
+      if (!slot) return;
+      document.getElementById('conf-copy').textContent =
+        seats + (seats === 1 ? ' wheel' : ' wheels') + ' held for ' + day.label + ' at ' + slot.start + ' (' + clay + ').';
+      document.getElementById('conf-code').textContent =
+        'KR-' + day.date.slice(0, 2) + slot.start.replace(':', '').slice(0, 2);
+      summaryView.hidden = true;
+      confirmedView.hidden = false;
+    });
+
+    document.getElementById('edit-btn').addEventListener('click', () => {
+      confirmedView.hidden = true;
+      summaryView.hidden = false;
+    });
+
+    render();
   </script>
 </body>
 </html>
