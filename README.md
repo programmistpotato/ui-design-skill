@@ -38,6 +38,12 @@ order, visible focus, labels, and how validation errors are announced.
 Suggest the smallest fixes in the current components.
 ```
 
+```text
+Build a product page for a wireless speaker with a 3D model in three.js and
+React. The speaker turns as you scroll to show the controls and the fabric.
+Keep the price and "Add to bag" readable without WebGL.
+```
+
 ## What the skill does
 
 | Step | What it decides |
@@ -48,6 +54,8 @@ Suggest the smallest fixes in the current components.
 | Verify the result | Exercise the main flow, relevant states, keyboard and touch, narrow widths, and reduced motion. |
 
 The [skill entry point](./SKILL.md) routes to focused guides for each task. [Quiet Future](./skills/quiet-future/SKILL.md) is a starting point for new interfaces that need a calm, minimal direction. The [implementation reference](./references/implementation.md) covers when to reach for tools such as shadcn/ui, Base UI, React Aria, Motion, Reka UI, Bits UI, and TanStack Table. It also covers keeping a small static project buildless.
+
+**React by default, 3D when it earns its place.** New projects start on React + TypeScript + Vite (Next.js for routing or SEO). For product pages, configurators and immersive landing pages, [3D on the web](./skills/craft-3d-web/SKILL.md) covers three.js with React Three Fiber and drei: sourcing and compressing glTF models, HDRI lighting, physical materials, composed cameras, scroll stories, performance budgets, fallbacks, and the 3D looks that read as generated. Start from the [React three.js starter](./templates/react-three-starter/); recipes are in [three.js in React](./references/threejs-react.md).
 
 ## Examples
 

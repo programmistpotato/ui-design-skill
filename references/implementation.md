@@ -15,6 +15,12 @@ For a searchable selector over remote data, reuse the existing combobox primitiv
 
 For a form with unsaved edits, compare current values to the saved state. Keep keyboard focus stable when Save changes state and give confirmation in text. Preview changes locally when the user can still discard them.
 
+## New projects
+
+When the user names no stack, build with **React + TypeScript + Vite** (`npm create vite@latest app -- --template react-ts`). Choose **Next.js** when the site needs routing, server rendering or SEO. Use a single HTML file only when asked for one or for a throwaway prototype. Use the CSS approach the user prefers; for a new Tailwind project, follow the installed Tailwind version's setup.
+
+For 3D, WebGL or three.js, use React Three Fiber with drei, following [craft-3d-web](../skills/craft-3d-web/SKILL.md) and the [starter project](../templates/react-three-starter/).
+
 ## Options by ecosystem
 
 | Context | Starting point | Add when the interaction warrants it |
@@ -23,6 +29,7 @@ For a form with unsaved edits, compare current values to the saved state. Keep k
 | React, Next.js, Vite | Existing component system. For a new Tailwind project, [shadcn/ui](https://ui.shadcn.com/docs) can supply editable component source. | [Base UI](https://base-ui.com/react/overview/quick-start) or [React Aria](https://react-aria.adobe.com/) for accessible primitives. [Motion](https://motion.dev/docs/react) for coordinated layout, gestures, or exit transitions. |
 | Vue or Nuxt | Existing components and native Vue transitions | [Reka UI](https://www.reka-ui.com/) for headless interaction primitives |
 | Svelte or SvelteKit | Existing components and native Svelte transitions | [Bits UI](https://bits-ui.com/docs/introduction) for headless interaction primitives |
+| 3D, WebGL, product viewers | `three` through [React Three Fiber](https://r3f.docs.pmnd.rs/) and [drei](https://drei.docs.pmnd.rs/) | [@react-three/postprocessing](https://react-postprocessing.docs.pmnd.rs/) for SMAA or AO; `maath` easing; glTF via [glTF Transform](https://gltf-transform.dev/) and [gltfjsx](https://github.com/pmndrs/gltfjsx) |
 | React Native or Expo | Platform controls, native navigation, and the project theme | [Reanimated](https://docs.expo.dev/versions/latest/sdk/reanimated/) for gesture-driven or coordinated cross-screen motion |
 | SwiftUI, Jetpack Compose, Flutter | Native controls, platform navigation, semantics, and theme | Framework animation and accessibility APIs for the interaction at hand |
 

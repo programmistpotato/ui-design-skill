@@ -28,6 +28,8 @@ For an existing product, start with its components, tokens and conventions. For 
 | like Apple · как у Apple | Clarity, familiarity, and care | Apply [Apple’s design principles](../apple-principles/SKILL.md) within the product’s own identity |
 | premium · дорого | Restraint and precision | Refine alignment, type hierarchy, and control feedback. Use consistent spacing across related screens |
 | playful · весело | Personality with structure | Give one visual detail or interaction a distinct character and keep important controls familiar |
+| 3D · три-д · immersive · wow · как у Apple на странице продукта · three.js | The object or place should be felt, not just seen | [craft-3d-web](../craft-3d-web/SKILL.md): one composed scene with a real model, HDRI light, a grounded shadow, HTML text over it, React + R3F |
+| React · на реакте | The stack, not a look | React + TypeScript + Vite (Next.js for routing or SEO), as in [implementation](../../references/implementation.md) |
 | modern · современно · как на Dribbble | Current patterns | Use current components in the project, clear states, and responsive layout; add only [patterns](../craft-patterns/SKILL.md) that solve a problem |
 | keep the old look · как раньше | Preserve familiar visual identity | Open the preferred screen or revision, identify the details that define it, and verify those details after the requested changes |
 | authored · живо | Specific to this product | Use the product’s vocabulary and show the job it helps people do. See [common template pitfalls](../anti-ai-slop/SKILL.md) |

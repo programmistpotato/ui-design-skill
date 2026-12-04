@@ -11,6 +11,8 @@ description: >-
 
 # Craft: Futuristic 3D, Optical Glass & Expressive Spatial Depth
 
+> **For real 3D scenes, models and three.js, use [craft-3d-web](../craft-3d-web/SKILL.md).** This skill covers CSS-level depth and glass in 2D UI.
+>
 > **Build it properly or not at all.** Cheap glass (a frosted card over a photo) is one of the most recognisable generated looks. When the brief wants an immersive page, render glass, water or 3D for real (WebGL or canvas) and tie it to the content; see [anti-ai-slop](../anti-ai-slop/SKILL.md) §4.
 
 Synthesize **physical light, polarized contrast, and tactile ergonomics** into original product compositions — **extract principles, never clone a reference 1:1**.
