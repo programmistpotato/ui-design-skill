@@ -56,6 +56,8 @@ Most design prompts give an agent one safe look, so every result comes out the s
 - **Polish rules, a screenshot test and a critique pass.** Two-weight headlines, one job per card, one accent per view; then the agent scores its own page on ten points and fixes the two weakest before showing it. [Polish](./skills/craft-polish/SKILL.md)
 - **Dribbble references, done properly.** Share shots or let the agent find them; it writes a spec sheet from each and combines the strongest traits without copying. [Reference research](./skills/reference-research/SKILL.md)
 - **Real 3D when it earns its place.** three.js with React Three Fiber: models, lighting, materials, scroll stories, fallbacks. [3D on the web](./skills/craft-3d-web/SKILL.md) · [starter](./templates/react-three-starter/)
+- **Modern platform first.** View transitions, scroll-driven animation, container queries, `@starting-style`, anchor positioning and OKLCH colour, with fallbacks. [Modern web](./references/modern-web.md)
+- **Works with your stack.** Tokens for [Tailwind v4](./tokens/tailwind.css), [shadcn/ui](./tokens/shadcn.css) and [W3C design tokens](./tokens/directions.json).
 - **Working states, not mockups.** Empty, loading, error and recovery states, keyboard and touch, narrow screens and reduced motion are checked on the real page.
 
 <img src="./assets/readme/directions.webp" alt="The direction gallery: small product shots, one per visual direction, from Soft Bento to Quiet Future." width="900">
@@ -79,6 +81,17 @@ Most design prompts give an agent one safe look, so every result comes out the s
 Every prompt is on the [site](https://programmistpotato.github.io/ui-design-skill/#prompts), ready to copy. All content is fictional. Notes on each demo are in the [examples guide](./examples/README.md).
 
 ## Install
+
+**Claude Code plugin** (skills, slash commands and a design critic agent):
+
+```text
+/plugin marketplace add programmistpotato/ui-design-skill
+/plugin install ui-design@ui-design-skill
+```
+
+On Claude Code 2.1.275 or later, in one step: `/plugin install ui-design --marketplace programmistpotato/ui-design-skill`
+
+**Any agent that reads Agent Skills** (Claude Code, Cursor, Codex and others):
 
 ```bash
 npx skills add programmistpotato/ui-design-skill
@@ -117,6 +130,22 @@ empty and error states, and suggest the smallest fixes.
 ```
 
 It understands briefs in other languages too: «сделай красиво, как на Dribbble» maps to the same decisions.
+
+## Commands and tools
+
+| In Claude Code | What it does |
+| :--- | :--- |
+| `/ui-design:build <brief>` | Picks a direction, starts from the UI kit, builds, screenshots, critiques and fixes |
+| `/ui-design:critique <url>` | Scores a page on ten points like a senior designer and fixes the two weakest |
+| `/ui-design:directions <product>` | Proposes three directions and can render each one |
+| `design-critic` agent | An outside, read-only review of screenshots |
+
+| Script | What it does |
+| :--- | :--- |
+| `scripts/new_page.py` | A finished starting page or React `App.tsx` in any direction and layout |
+| `scripts/screenshot.sh` | Desktop and phone screenshots with the Chrome you already have |
+| `scripts/export_tokens.py` | Directions as design tokens, Tailwind v4 theme and shadcn/ui variables |
+| `scripts/audit_design_craft.py` | Static check for template patterns |
 
 ## How it works
 

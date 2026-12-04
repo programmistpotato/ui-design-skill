@@ -2,7 +2,9 @@
 
 > An agent skill (SKILL.md) for Claude Code, Cursor and Codex that makes AI-built interfaces look designed, not generated. It picks one of ten visual directions per product, applies polish rules and a screenshot test, uses real 3D with three.js and React when it helps, and checks working states, keyboard, touch, narrow screens and reduced motion.
 
-Install: `npx skills add programmistpotato/ui-design-skill`
+Install: `npx skills add programmistpotato/ui-design-skill`, or in Claude Code `/plugin marketplace add programmistpotato/ui-design-skill` then `/plugin install ui-design@ui-design-skill` (adds /ui-design:build, /ui-design:critique, /ui-design:directions and a design-critic agent).
+
+Agent tools: `scripts/new_page.py` (finished starting page in any direction), `scripts/screenshot.sh` (desktop and phone screenshots), `scripts/export_tokens.py` (design tokens, Tailwind v4, shadcn/ui).
 
 ## Start here
 - [SKILL.md](https://github.com/programmistpotato/ui-design-skill/blob/main/SKILL.md): the entry point and workflow
@@ -14,6 +16,8 @@ Install: `npx skills add programmistpotato/ui-design-skill`
 
 - [UI kit](https://github.com/programmistpotato/ui-design-skill/blob/main/templates/ui-kit/README.md): finished components on tokens for all ten directions
 - [Compositions](https://github.com/programmistpotato/ui-design-skill/blob/main/references/compositions.md): ready hero and dashboard layouts
+
+- [Modern web](https://github.com/programmistpotato/ui-design-skill/blob/main/references/modern-web.md): view transitions, scroll-driven animation, container queries, OKLCH
 
 ## Examples
 - [Before and after comparison](https://programmistpotato.github.io/ui-design-skill/examples/compare.html): eight pairs built from the same prompt with and without the skill

@@ -77,7 +77,8 @@ Example for a film review workspace ([demo](./examples/review-desk.html)):
 | Turn a vague brief into choices | [Read the brief](./skills/read-the-brief/SKILL.md) |
 | Find and apply Dribbble references | [Reference research](./skills/reference-research/SKILL.md), [reference study](./references/reference-analysis.md) |
 | Choose the look | [Visual directions](./skills/visual-directions/SKILL.md), [direction library](./references/direction-library.md), [gallery](./examples/directions.html), [design recipes](./skills/design-recipes/SKILL.md), [craft patterns](./skills/craft-patterns/SKILL.md) |
-| Start from finished parts | [UI kit](./templates/ui-kit/README.md) ([live demo](./templates/ui-kit/index.html)), [compositions](./references/compositions.md) |
+| Start from finished parts | [UI kit](./templates/ui-kit/README.md) ([live demo](./templates/ui-kit/index.html)), [compositions](./references/compositions.md), tokens for [Tailwind](./tokens/tailwind.css) and [shadcn/ui](./tokens/shadcn.css) |
+| Use current platform features | [Modern web](./references/modern-web.md): view transitions, scroll-driven animation, container queries, anchor positioning, OKLCH |
 | Make it look finished | [Polish](./skills/craft-polish/SKILL.md): type scale, card anatomy, components, depth, compositions, smooth motion, screenshot test; [device mockups](./references/device-mockups.md) for presenting |
 | Choose components, styling, or libraries | [Implementation and stacks](./references/implementation.md) |
 | Build a 3D or immersive site with three.js | [3D on the web](./skills/craft-3d-web/SKILL.md), [three.js in React recipes](./references/threejs-react.md), [starter project](./templates/react-three-starter/) |
@@ -86,6 +87,17 @@ Example for a film review workspace ([demo](./examples/review-desk.html)):
 | Explore or explain directions | [Design variants](./skills/design-variants/SKILL.md), [explain craft](./skills/explain-craft/SKILL.md), [Apple principles](./skills/apple-principles/SKILL.md), [common template pitfalls](./skills/anti-ai-slop/SKILL.md) |
 
 Use the [working examples](./examples/README.md) to study implementation choices. Draw on design references for principles and create original content and layouts.
+
+## Tools you can run
+
+| Command | What it gives you |
+| :--- | :--- |
+| `python3 scripts/new_page.py <dir> --direction <id> --layout <split\|bento\|stage\|mosaic\|dashboard> [--react]` | A finished starting page (or `App.tsx`) on the [UI kit](./templates/ui-kit/README.md) in any of the ten directions |
+| `scripts/screenshot.sh <url> [dir]` | Desktop 1440 and phone 390 screenshots for the critique pass (`STILL=1` for final states) |
+| `python3 scripts/export_tokens.py` | The directions as [design tokens](./tokens/directions.json), [Tailwind v4](./tokens/tailwind.css) and [shadcn/ui](./tokens/shadcn.css) variables |
+| `python3 scripts/audit_design_craft.py <path> --strict` | A static check for common template patterns |
+
+In Claude Code the plugin also adds `/ui-design:build`, `/ui-design:critique`, `/ui-design:directions` and a `design-critic` agent. Prefer platform features from [modern web](./references/modern-web.md) (view transitions, scroll-driven animation, container queries, `@starting-style`, OKLCH) before adding libraries.
 
 ## Optional static audit
 

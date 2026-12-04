@@ -1,0 +1,30 @@
+{
+  "name": "ui-design",
+  "displayName": "UI Design Skill",
+  "version": "2.0.0",
+  "description": "Make AI-built interfaces look designed, not generated: ten visual directions, a UI kit on tokens, polish rules with a critique pass, real 3D, screenshots and a design critic agent.",
+  "author": {
+    "name": "programmistpotato",
+    "url": "https://github.com/programmistpotato"
+  },
+  "homepage": "https://programmistpotato.github.io/ui-design-skill/",
+  "repository": "https://github.com/programmistpotato/ui-design-skill",
+  "keywords": [
+    "ui",
+    "design",
+    "frontend",
+    "ui-kit",
+    "design-system",
+    "dribbble",
+    "react",
+    "threejs",
+    "tailwind",
+    "shadcn",
+    "landing-page",
+    "dashboard"
+  ],
+  "skills": [
+    ".",
+    "./skills/"
+  ]
+}

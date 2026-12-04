@@ -1,0 +1,14 @@
+{
+  "name": "ui-design-skill",
+  "owner": { "name": "programmistpotato", "url": "https://github.com/programmistpotato" },
+  "description": "UI Design Skill: interfaces that look designed, not generated.",
+  "plugins": [
+    {
+      "name": "ui-design",
+      "source": "./",
+      "description": "Ten visual directions, a UI kit on tokens, polish rules with a critique pass, real 3D, screenshot tooling and a design critic agent.",
+      "category": "design",
+      "tags": ["ui", "design", "frontend", "react", "threejs", "tailwind"]
+    }
+  ]
+}

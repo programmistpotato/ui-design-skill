@@ -1,0 +1,1422 @@
+{
+  "soft-bento": {
+    "font": {
+      "$value": "\"Onest\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F3F4F6",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#E9EBEF",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#0B0C0F",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#5E6370",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#9AA0AB",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#1F4FFF",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#E6ECFF",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#0B0C0F",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#ECEBFB",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#F2F4DA",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#E4EEF6",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 1px 2px rgba(10, 12, 16, .04), 0 10px 30px rgba(10, 12, 16, .05)",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "dark-pop": {
+    "font": {
+      "$value": "\"Inter Tight\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#0E0F12",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#0A0B0D",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#17181C",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#212328",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#F6F6F4",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#A6A9B1",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#6C7079",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#1B0E06",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(255, 255, 255, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#E0965F",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "rgba(224, 150, 95, .16)",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#F6F6F4",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#0E0F12",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#3DDC97",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "rgba(61, 220, 151, .14)",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#FF6B6B",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "rgba(255, 107, 107, .14)",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "linear-gradient(180deg, #7A1E06, #E0965F)",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#212328",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#2A2D33",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#1D2026",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "pastel-tiles": {
+    "font": {
+      "$value": "\"Manrope\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F6F5F2",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#ECEAE4",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#141414",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#5F5E5A",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#9B9A95",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#141414",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#DCD6FF",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#141414",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#DCD6FF",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#D8F26B",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#FFD8C2",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#CDEBE0",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "700",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "800",
+      "$type": "string"
+    }
+  },
+  "color-pop": {
+    "font": {
+      "$value": "\"Onest\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "\"Unbounded\", \"Onest\", sans-serif",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#FF5A36",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#F04A26",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#141210",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#5A5550",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#8F8A85",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#141210",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#FFE1D8",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#141210",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#FFF1EC",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#FFE07A",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#F6F3F1",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#FFD3C5",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 20px 40px rgba(80, 20, 0, .18)",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "700",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.035em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "ink-lime": {
+    "font": {
+      "$value": "\"Inter Tight\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F1F1EC",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#E6E6DF",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#111312",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#5C615E",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#9EA39F",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#111312",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#D4FF3F",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "rgba(212, 255, 63, .2)",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#111312",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#111312",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#E9F7C2",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#EDEDE8",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#DDE8E2",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "airy-glass": {
+    "font": {
+      "$value": "\"Onest\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F1F5FD",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "transparent",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "rgba(255, 255, 255, .62)",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#0F1B2D",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#4A5A72",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#8796AD",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(255, 255, 255, .9)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#2F7BFF",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#DCEBFF",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#0F1B2D",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "rgba(220, 235, 255, .7)",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "rgba(255, 239, 227, .7)",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "rgba(255, 255, 255, .5)",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "rgba(207, 232, 255, .7)",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, .9) inset",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "blur(24px) saturate(160%)",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "product-stage": {
+    "font": {
+      "$value": "\"Inter Tight\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#F5F5F7",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#F5F5F7",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#111113",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#6E6E73",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#A1A1A6",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#0071E3",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#E8F1FC",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#111113",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#F5F5F7",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#F3EFE9",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#EEF1EC",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#ECEDF0",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "40px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "warm-studio": {
+    "font": {
+      "$value": "\"Golos Text\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F3EEE6",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#EAE3D8",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FBF8F3",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#1E1A16",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#6A6157",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#A39A8E",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(40, 30, 20, .08)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#E2572B",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#FBE3D9",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#1E1A16",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FBF8F3",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#F6E3D6",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#E6EBDA",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#F2E9D8",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#E3E9E6",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 1px 2px rgba(10, 12, 16, .04), 0 10px 30px rgba(10, 12, 16, .05)",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "night-console": {
+    "font": {
+      "$value": "\"Inter Tight\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#0B0C0F",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#08090B",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#15171C",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#1D2026",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#F2F3F5",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#A3A8B3",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#6B717D",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(255, 255, 255, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#5B8CFF",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "rgba(91, 140, 255, .14)",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#F2F3F5",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#0B0C0F",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#3DDC97",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "rgba(61, 220, 151, .12)",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#FF8A5B",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "rgba(255, 138, 91, .12)",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#1D2026",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#191C22",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#1A1D23",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#1C1F26",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, .07) inset",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "600",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  },
+  "quiet-future": {
+    "font": {
+      "$value": "\"Onest\", system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "$value": "var(--font)",
+      "$type": "fontFamily"
+    },
+    "canvas": {
+      "$value": "#F3F5F9",
+      "$type": "color"
+    },
+    "frame": {
+      "$value": "#E9ECF2",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "raised": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#0E1014",
+      "$type": "color"
+    },
+    "ink-2": {
+      "$value": "#5D6472",
+      "$type": "color"
+    },
+    "ink-3": {
+      "$value": "#9AA2B1",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "rim": {
+      "$value": "rgba(10, 12, 16, .07)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#2B50FF",
+      "$type": "color"
+    },
+    "accent-soft": {
+      "$value": "#E9EEFF",
+      "$type": "color"
+    },
+    "action": {
+      "$value": "#0E1014",
+      "$type": "color"
+    },
+    "on-action": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "good": {
+      "$value": "#11A36A",
+      "$type": "color"
+    },
+    "good-soft": {
+      "$value": "#E4F2EC",
+      "$type": "color"
+    },
+    "bad": {
+      "$value": "#E5484D",
+      "$type": "color"
+    },
+    "bad-soft": {
+      "$value": "#FDE8E8",
+      "$type": "color"
+    },
+    "tint-1": {
+      "$value": "#E9EEFF",
+      "$type": "color"
+    },
+    "tint-2": {
+      "$value": "#EEF2F6",
+      "$type": "color"
+    },
+    "tint-3": {
+      "$value": "#F5F6F8",
+      "$type": "color"
+    },
+    "tint-4": {
+      "$value": "#EAF2F0",
+      "$type": "color"
+    },
+    "r-frame": {
+      "$value": "36px",
+      "$type": "dimension"
+    },
+    "r-card": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "r-inner": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "r-pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    },
+    "pad": {
+      "$value": "clamp(1.25rem, 2.2vw, 1.75rem)",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": ".75rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "0 1px 2px rgba(10, 12, 16, .04), 0 10px 30px rgba(10, 12, 16, .05)",
+      "$type": "string"
+    },
+    "glass": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "ease": {
+      "$value": "cubic-bezier(.22, .8, .2, 1)",
+      "$type": "cubicBezier"
+    },
+    "head-weight": {
+      "$value": "500",
+      "$type": "string"
+    },
+    "head-track": {
+      "$value": "-0.045em",
+      "$type": "string"
+    },
+    "num-weight": {
+      "$value": "500",
+      "$type": "string"
+    }
+  }
+}
