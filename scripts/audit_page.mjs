@@ -282,7 +282,7 @@ async function pageAudit(opts) {
           if (rgba(c.backgroundColor)[3] > 0.05 || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none') break
         }
         if (card && card !== document.body && card !== el) {
-          const cb = card.getBoundingClientRect(), lines = [...range.getClientRects()]
+          const cb = card.getBoundingClientRect(), clip = clipBox(el), lines = [...range.getClientRects()].map((q) => clipTo(q, clip)).filter((q) => q.width > 1 && q.height > 1)
           const out = lines.some((q) => q.right > cb.right + 2 || q.left < cb.left - 2 || q.bottom > cb.bottom + 4)
           if (out && cb.width < vw - 4) add('WARN', 'Robustness', 'text-spill', `"${txt.slice(0, 32)}" runs outside its card (${sel(card)})`, el)
         }
