@@ -18,7 +18,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-SUPPORTED_EXTENSIONS = {".html", ".htm", ".css", ".jsx", ".tsx", ".vue", ".svelte", ".swift"}
+SUPPORTED_EXTENSIONS = {".html", ".htm", ".css", ".js", ".ts", ".jsx", ".tsx", ".vue", ".svelte", ".swift"}
 
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF]")
 
@@ -269,7 +269,50 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 )
                 break
 
-    # 11. Positive craft signals
+    # 11. Real-time WebGL / Shader hygiene checks
+    if re.search(r"getContext\s*\(\s*['\"]webgl2?['\"]", text, re.IGNORECASE):
+        if re.search(r"webglcontextlost", text, re.IGNORECASE):
+            findings.append(Finding("PASS", "webgl-context-lost", "WebGL context-loss handler present."))
+        else:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "webgl-context-lost",
+                    "WebGL canvas missing `webglcontextlost` recovery/fallback listener.",
+                )
+            )
+        if re.search(r"prefers-reduced-motion", text, re.IGNORECASE):
+            findings.append(Finding("PASS", "webgl-reduced-motion", "WebGL checks `prefers-reduced-motion` to freeze motion."))
+        else:
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "webgl-reduced-motion",
+                    "WebGL loop must check `prefers-reduced-motion` and render a composed static frame.",
+                )
+            )
+        if re.search(r"IntersectionObserver|visibilitychange", text, re.IGNORECASE):
+            findings.append(Finding("PASS", "webgl-offscreen-pause", "WebGL pauses off-screen or hidden tabs."))
+        else:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "webgl-offscreen-pause",
+                    "WebGL loop lacks `IntersectionObserver` or `visibilitychange` pause (wastes GPU off-screen).",
+                )
+            )
+        if re.search(r"Math\.min\s*\([^)]*devicePixelRatio", text, re.IGNORECASE):
+            findings.append(Finding("PASS", "webgl-dpr-cap", "WebGL caps `devicePixelRatio` to protect GPU frame budget."))
+        else:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "webgl-dpr-cap",
+                    "WebGL canvas should cap `devicePixelRatio` (e.g. `Math.min(devicePixelRatio || 1, 1.75)`).",
+                )
+            )
+
+    # 12. Positive craft signals
     if re.search(r"tabular-nums", text, re.IGNORECASE):
         findings.append(Finding("PASS", "typography-tabular-nums", "`tabular-nums` enabled for numeric stability."))
     if re.search(r"text-wrap\s*:\s*balance", text, re.IGNORECASE):

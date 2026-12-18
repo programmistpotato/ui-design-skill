@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!--
+  <design-lock>
+  Task and hierarchy — Visitors evaluate a design-engineering studio's craft and launch either an interactive WebGL2 sculpture inquiry, a full case overview, or a keyboard-driven presentation deck.
+  Direction and tokens — Direction 11 (Dark Editorial Monograph + WebGL2): #0B0D12 canvas, #12151D cards, #F4F3F0 ink, #527BFF focal accent, plus paper mode (#F6F5F3). Geist sans + Azeret Mono / Geist Mono ultra-light 250 display.
+  Composition — Fixed 272px editorial sidebar rail (P13) beside a 100svh real-time WebGL2 shader hero (P15), asymmetric 16:9 + 7/5 case showcase, expandable hairline archive ledger (P14), dark #16181E lab shelf, and ultra-light mono essays.
+  Behavior and stack — Zero-dependency WebGL2 GLSL ES 3.00 ferrofluid + emergent 3D sculpture (3-step fallback: WebGL2 -> 2D -> CSS), Spacebar wake, adaptive GPU scaling, reduced-motion static frame, and fullscreen deck overlay.
+  </design-lock>
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Systems — Editorial Monograph & WebGL2 Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@200..600&family=Geist:wght@300..700&family=Geist+Mono:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="./editorial-webgl/app.css" />
+</head>
+<body>
+  <!-- Fixed 272px Desktop Editorial Rail (P13) -->
+  <aside class="rail" aria-label="Studio navigation">
+    <div class="rail-head">
+      <p class="rail-eyebrow">Practice</p>
+      <a class="rail-brand" href="#hero">Kestrel Systems</a>
+      <p class="rail-bio">Product design and real-time engineering for autonomous fleets, clinical workflows, and AI instruments.</p>
+      <div class="rail-loc">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Zurich, CH</span>
+      </div>
+    </div>
+
+    <div class="rail-partners">
+      <p class="rail-eyebrow">Selected partners</p>
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span class="partner-word">Veldt</span>
+          <span class="partner-word">Helio</span>
+          <span class="partner-word">Orbis</span>
+          <span class="partner-word">NordicGrid</span>
+          <span class="partner-word">Kova</span>
+          <span class="partner-word">Auralis</span>
+          <span class="partner-word">Veldt</span>
+          <span class="partner-word">Helio</span>
+          <span class="partner-word">Orbis</span>
+          <span class="partner-word">NordicGrid</span>
+          <span class="partner-word">Kova</span>
+          <span class="partner-word">Auralis</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rail-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#work" aria-current="page"><span class="n">01</span><span class="slash">/</span><span>WORK</span></a></li>
+        <li><a href="#labs"><span class="n">02</span><span class="slash">/</span><span>LABS</span></a></li>
+        <li><a href="#notes"><span class="n">03</span><span class="slash">/</span><span>NOTES</span></a></li>
+        <li><a href="#contact"><span class="n">04</span><span class="slash">/</span><span>CONTACT</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="rail-foot">
+      <button type="button" class="deck-btn" data-open-deck>
+        <span>View deck</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </button>
+      <div class="theme-row">
+        <span>Theme</span>
+        <button type="button" id="themeSwitch" class="switch" role="switch" aria-checked="true" aria-label="Toggle dark and paper theme">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="mob-bar">
+    <a class="brand" href="#hero">Kestrel Systems</a>
+    <div class="mob-right">
+      <span>ZRH</span>
+      <button type="button" id="mobMenuBtn" class="mob-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="mob-drawer" id="mobDrawer" aria-label="Mobile navigation">
+    <a href="#work" aria-current="page">01 / Work</a>
+    <a href="#labs">02 / Labs</a>
+    <a href="#notes">03 / Notes</a>
+    <a href="#contact">04 / Contact</a>
+    <button type="button" class="deck-btn" data-open-deck style="margin-top:10px;">
+      <span>View deck</span>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    </button>
+  </nav>
+
+  <main>
+    <!-- Live WebGL2 Ferrofluid Hero Stage (P15) -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-canvas-host" id="stageHost"></div>
+      <div class="hero-scrim-top" aria-hidden="true"></div>
+      <div class="hero-scrim-bot" aria-hidden="true"></div>
+
+      <div class="hero-ui">
+        <div class="hero-top">
+          <span class="hero-chip" id="modeChip">[ WebGL2 · 60 FPS ]</span>
+          <div class="hero-actions">
+            <a class="hero-link" href="#archive">Archive</a>
+            <button type="button" class="hero-link" data-open-deck>Deck</button>
+            <a class="hero-cta" href="#contact">
+              <span>Start a project</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-hairline" aria-hidden="true"></div>
+          <div class="hero-grid">
+            <div>
+              <p class="hero-label">
+                <span class="hero-dot" aria-hidden="true"></span>
+                <span id="heroLabelText">Statement</span>
+              </p>
+              <p class="hero-statement" id="heroStatement">
+                We design autonomous software and AI instruments: clear architecture, tactile controls, and systems engineered in code.
+              </p>
+              <form class="hero-prompt" id="askForm">
+                <input id="askInput" class="hero-input" type="text" placeholder="Ask about shader, Veldt, or Helio…" aria-label="Ask the interactive sculpture" />
+                <button type="submit" class="hero-ask">Ask</button>
+                <button type="button" id="stopBtn" class="hero-stop">Sleep</button>
+              </form>
+            </div>
+
+            <div class="hero-orb-col">
+              <div class="hero-orb-copy">
+                <h2 id="orbTitle">Wake the sculpture</h2>
+                <p>Interactive WebGL2 relief rising from the ferrofluid pool.</p>
+                <p class="hint">[ Space ] or tap the orb</p>
+              </div>
+              <button type="button" id="orbBtn" class="orb-btn" aria-label="Wake interactive WebGL2 sculpture">
+                <span class="orb-halo" aria-hidden="true"></span>
+                <span class="orb-core" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work (16:9 + 7/5 subgrid) -->
+    <div class="wrap section" id="work">
+      <div class="work-stack">
+        <a class="case-card" href="#archive">
+          <div class="case-stage case-stage--warm">
+            <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Clinical Triage · Light System</span>
+            <div class="ui-window">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <strong style="font-size:16px;letter-spacing:-.02em;">Helio Care Watchlist</strong>
+                <span style="font:400 11px/1 var(--font-mono);opacity:.6;">Shift B · 14 active</span>
+              </div>
+              <div class="ui-kpis">
+                <div class="ui-kpi"><b>0</b><span>Tier 1 · Active crisis</span></div>
+                <div class="ui-kpi"><b>3</b><span>Tier 2 · 48h review</span></div>
+                <div class="ui-kpi"><b>118</b><span>Active cohort</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-meta">
+            <p class="case-title"><strong>Helio</strong> <span>Three-panel clinical supervision without modal interruption</span></p>
+            <span class="case-role">Lead Systems Design · 2026</span>
+          </div>
+        </a>
+
+        <div class="case-subgrid">
+          <a class="case-card" href="#archive">
+            <div class="case-stage case-stage--slate">
+              <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Energy Dispatch · Policy Engine</span>
+              <div class="ui-window ui-window--dark">
+                <span style="font:400 11px/1 var(--font-mono);color:#34d399;">RULE ACTIVE · 140 SUBSTATIONS</span>
+                <p style="font-size:14px;line-height:1.55;">If reserve dips below <code style="font-family:var(--font-mono);background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px;">18.5%</code> then throttle export and alert Shift Lead.</p>
+              </div>
+            </div>
+            <div class="case-meta">
+              <p class="case-title"><strong>Veldt Grid</strong> <span>Plain-language guardrails for battery dispatch</span></p>
+              <span class="case-role">Product &amp; System · 2025</span>
+            </div>
+          </a>
+
+          <a class="case-card" href="#archive">
+            <div class="case-stage case-stage--cobalt">
+              <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Spatial Audio · DSP</span>
+              <div class="ui-window ui-window--dark">
+                <span style="font:400 11px/1 var(--font-mono);color:#93c5fd;">48 KHZ · 1.4 MS LATENCY</span>
+                <strong style="font:300 26px/1.1 var(--font-mono);font-variant-numeric:tabular-nums;">-14.2 LUFS</strong>
+              </div>
+            </div>
+            <div class="case-meta">
+              <p class="case-title"><strong>Orbis</strong> <span>Tactile spatial mastering instrument</span></p>
+              <span class="case-role">Hardware UI · 2025</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expandable Hairline Archive Ledger (P14) -->
+    <div class="wrap section" id="archive">
+      <div class="sec-head">
+        <h2>Earlier work</h2>
+        <p>Industrial platforms, developer tools, and consumer hardware.</p>
+        <button type="button" id="archiveBtn" class="sec-action" aria-expanded="false">Full archive (10) ↓</button>
+      </div>
+      <ul class="ledger">
+        <li class="ledger-row"><strong>NordicGrid</strong><span>Real-time wind curtailment console across 420 offshore turbines.</span><time>2024</time></li>
+        <li class="ledger-row"><strong>Kova Bio</strong><span>Assay pipeline review workspace and wet-lab protocol diffing.</span><time>2024</time></li>
+        <li class="ledger-row"><strong>Auralis</strong><span>Hardware-caliper stem scrubber and studio licensing ledger.</span><time>2023</time></li>
+        <li class="ledger-row"><strong>Marrow</strong><span>Collaborative CAD inspection with pointer-reactive orthographic cuts.</span><time>2023</time></li>
+        <li class="ledger-row"><strong>Sable Pay</strong><span>Multi-party treasury approvals and plain-language spending rules.</span><time>2022</time></li>
+        <li class="ledger-row is-hidden" data-extra><strong>Looma Rail</strong><span>Freight corridor dispatch map and delay recovery playbooks.</span><time>2022</time></li>
+        <li class="ledger-row is-hidden" data-extra><strong>Vesper OS</strong><span>Embedded cockpit HUD for electric marine craft.</span><time>2021</time></li>
+        <li class="ledger-row is-hidden" data-extra><strong>Cairn Docs</strong><span>Versioned clinical documentation primitives in React.</span><time>2021</time></li>
+        <li class="ledger-row is-hidden" data-extra><strong>Trellis</strong><span>Self-serve studio website builder with cascading brand tokens.</span><time>2020</time></li>
+        <li class="ledger-row is-hidden" data-extra><strong>PulseLab</strong><span>Wearable telemetry companion for endurance athletes.</span><time>2019</time></li>
+      </ul>
+    </div>
+
+    <!-- Dark Labs Band -->
+    <section class="labs-band" id="labs" aria-labelledby="labsTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="labsTitle">Labs</h2>
+          <p>Working shader prototypes and interaction studies shipped in code.</p>
+          <a class="sec-action" href="#hero">Test WebGL2 hero ↑</a>
+        </div>
+        <div class="labs-grid">
+          <a class="lab-card" href="#hero">
+            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8e97;">GLSL 3.00</span><strong style="font:300 22px/1.1 var(--font-mono);">Ferro</strong></div>
+            <h3>Ferro Stage</h3>
+            <p>Damped wave heightfield raymarched with thin-film iridescence and ACES tone mapping.</p>
+          </a>
+          <a class="lab-card" href="#hero">
+            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8e97;">PRISM</span><strong style="font:300 22px/1.1 var(--font-mono);">IOR 1.48</strong></div>
+            <h3>Chromatic Lens</h3>
+            <p>Three-offset RGB dispersion over an SDF smooth-min sculpture at 60 FPS.</p>
+          </a>
+          <a class="lab-card" href="#hero">
+            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8e97;">TOKENS</span><strong style="font:300 22px/1.1 var(--font-mono);">140</strong></div>
+            <h3>Clinical Tokens</h3>
+            <p>Light and dark semantic scales where risk tier carries identical meaning everywhere.</p>
+          </a>
+          <a class="lab-card" href="#hero">
+            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8e97;">DECK</span><strong style="font:300 22px/1.1 var(--font-mono);">01 / 06</strong></div>
+            <h3>Stage Deck</h3>
+            <p>Keyboard-first portfolio presentation mode with segmented progress navigation.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Notes -->
+    <div class="wrap section" id="notes">
+      <div class="sec-head">
+        <h2>Notes</h2>
+        <p>Essays on real-time web graphics, design systems, and human-centered AI.</p>
+      </div>
+      <a class="essay-feat" href="#hero">
+        <span class="essay-date">Nov 2026</span>
+        <h3>Why Real Shaders Outlast CSS Tricks</h3>
+        <p>When light, damping, and refraction come from simple physical math instead of stacked blur filters, the surface feels calm rather than noisy.</p>
+      </a>
+    </div>
+
+    <!-- Closing CTA & Footer -->
+    <footer class="wrap closing" id="contact">
+      <h2><span>Building a complex product that deserves real craft?</span> <a href="#hero" data-open-deck>Open deck ↗</a></h2>
+      <div class="foot-bar">
+        <p class="foot-meta">© 2026 Kestrel Systems · Zurich, CH · Fictional UI Design Skill demo</p>
+        <div class="foot-links">
+          <a href="#work">Work</a>
+          <a href="#labs">Labs</a>
+          <button type="button" data-open-deck>Deck</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Contextual Clone/Stage Trigger -->
+  <div class="float-pill" id="floatPill">
+    <button type="button" class="float-bubble" id="floatBubble">psst. wake the WebGL2 sculpture</button>
+    <button type="button" class="float-orb" id="floatOrb" aria-label="Scroll to WebGL2 sculpture">
+      <span class="orb-halo" aria-hidden="true" style="inset:-12px;"></span>
+      <span class="orb-core" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Fullscreen Presentation Deck -->
+  <div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Presentation Deck">
+    <div class="deck-top">
+      <span id="deckKicker">01 · Overview</span>
+      <button type="button" class="deck-close" id="deckClose" aria-label="Close presentation deck">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="deck-body">
+      <h2 id="deckTitle">Kestrel Systems</h2>
+      <p id="deckCopy"></p>
+    </div>
+    <div class="deck-bar">
+      <div class="deck-segs" id="deckSegs"></div>
+      <div class="deck-ctrls">
+        <span id="deckCount">01 / 06</span>
+        <button type="button" id="deckPrev">‹ Prev</button>
+        <button type="button" id="deckNext">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./editorial-webgl/stage.js"></script>
+</body>
+</html>

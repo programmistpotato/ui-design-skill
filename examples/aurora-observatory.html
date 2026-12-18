@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+  <design-lock>
+  Task and hierarchy — Visitors to Solvang Observatory in Tromsø inspect real-time aurora conditions in a live WebGL2 arctic sky, compare tonight's hourly cloud/Kp viewing windows, and reserve a glass-dome night pass with transparent weather guarantee.
+  Direction and tokens — Sub-Arctic Editorial Darkroom: #060A10 deep fjord slate canvas, #0D1420 raised panel, #EEF2F6 crisp frost ink, single aurora emerald accent #36D399, Instrument Serif display emphasis + Onest UI + JetBrains Mono tabular telemetry.
+  Composition — Floating frosted navigation bar, full-bleed 100svh WebGL2 volumetric aurora & fjord reflection stage with bottom solar-wind control dock, hourly forecast ledger synced to sky Kp, asymmetric 7/5 glass-dome booking workbench, and optical emission reference strip.
+  Behavior and stack — Zero-dependency GLSL ES 3.00 18-step volumetric raymarched aurora + procedural starfield + ridged fjord silhouettes + animated water reflections, drag-to-pan sky camera, 3-step fallback (WebGL2 -> 2D -> CSS), prefers-reduced-motion freeze, live price & sold-out slot recovery.
+  </design-lock>
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvang Observatory — Tromsø 69.65°N · Live WebGL2 Aurora Stage</title>
+  <meta name="description" content="Real-time WebGL2 volumetric aurora borealis observatory in Tromsø with hourly Kp forecast, sky pan camera, and glass-dome night pass booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Onest:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="./aurora-observatory/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to forecast and booking</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#sky-stage">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Solvang Observatory</span>
+        <span class="brand-coord">69.65°N · 18.96°E</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#forecast">Tonight’s sky</a>
+        <a href="#booking">Night pass</a>
+        <a href="#spectrum">Emission lab</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="mode-chip" id="modeChip">[ WebGL2 · 60 FPS ]</span>
+        <a class="btn-primary btn-sm" href="#booking">Reserve pass</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="sky-stage" aria-label="Live WebGL2 Aurora Borealis Stage">
+      <div class="stage-host" id="auroraHost"></div>
+      <div class="hero-scrim-top" aria-hidden="true"></div>
+      <div class="hero-scrim-bot" aria-hidden="true"></div>
+
+      <div class="hero-overlay">
+        <div class="hero-telemetry">
+          <div class="telem-pill">
+            <span class="telem-label">Live Tromsø Oval</span>
+            <strong class="telem-val" id="kpReadout">Kp 5.6 · Substorm</strong>
+          </div>
+          <div class="telem-pill">
+            <span class="telem-label">Sky Camera</span>
+            <strong class="telem-val" id="cameraReadout">AZ 012° NNE · EL +34°</strong>
+          </div>
+          <div class="telem-pill telem-pill--hide-sm">
+            <span class="telem-label">Cloud Cover</span>
+            <strong class="telem-val" id="cloudReadout">14% · Clear Fjord</strong>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="eyebrow">Tromsø · Kvaløya North Ridge</p>
+            <h1>Watch the arctic sky <em>unfold in real time</em>.</h1>
+            <p class="hero-lead">Drag across the sky to pan the fjord horizon, or shift the geomagnetic index below to preview how solar wind reshapes tonight’s curtains.</p>
+          </div>
+
+          <div class="solar-dock" role="region" aria-label="Geomagnetic solar wind controls">
+            <div class="dock-head">
+              <span class="dock-title">Geomagnetic Simulator</span>
+              <span class="dock-hint">Drag sky or scrub Kp</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Solar activity presets">
+              <button type="button" class="preset-btn" data-kp="3.0" data-name="Quiet Arc" aria-pressed="false">Kp 3 · Quiet</button>
+              <button type="button" class="preset-btn" data-kp="5.6" data-name="Substorm" aria-pressed="true">Kp 5.6 · Active</button>
+              <button type="button" class="preset-btn" data-kp="7.4" data-name="Corona" aria-pressed="false">Kp 7.4 · Corona</button>
+              <button type="button" class="preset-btn" data-kp="8.8" data-name="Crimson Surge" aria-pressed="false">Kp 8.8 · Storm</button>
+            </div>
+
+            <div class="slider-row">
+              <label for="kpSlider">Solar Kp</label>
+              <input id="kpSlider" type="range" min="2.0" max="9.0" step="0.1" value="5.6" aria-label="Geomagnetic Kp index from 2.0 to 9.0" />
+              <output id="kpNumeric" for="kpSlider">5.6</output>
+            </div>
+
+            <div class="dock-foot">
+              <span class="emission-note" id="emissionNote">557.7 nm oxygen emerald + 427.8 nm nitrogen curtains</span>
+              <a class="dock-cta" href="#booking">
+                <span>Book tonight’s dome</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="forecast" aria-labelledby="forecast-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Observatory Telemetry</p>
+            <h2 id="forecast-heading">Tonight’s viewing windows.</h2>
+          </div>
+          <p class="section-desc">Each 90-minute slot tracks NOAA solar wind arrival at L1 and coastal marine cloud radar. Pick any window to preview its sky conditions above and sync it to your pass.</p>
+        </div>
+
+        <div class="window-list" role="list" id="windowList">
+          <article class="window-row" role="listitem" data-slot="21:00" data-kp="3.4" data-clouds="32%" data-status="open">
+            <div class="window-time">
+              <strong>21:00 – 22:30</strong>
+              <span>Early dusk arc</span>
+            </div>
+            <div class="window-metrics">
+              <div><dt>Forecast</dt><dd>Kp 3.4</dd></div>
+              <div><dt>Cloud cover</dt><dd>32%</dd></div>
+              <div><dt>Probability</dt><dd>68%</dd></div>
+            </div>
+            <div class="window-action">
+              <span class="status-tag status-open">6 seats open</span>
+              <button type="button" class="btn-ghost" data-select-slot="21:00">Preview &amp; select</button>
+            </div>
+          </article>
+
+          <article class="window-row is-selected" role="listitem" data-slot="22:30" data-kp="5.6" data-clouds="14%" data-status="open">
+            <div class="window-time">
+              <strong>22:30 – 00:00</strong>
+              <span>Peak oval arrival</span>
+            </div>
+            <div class="window-metrics">
+              <div><dt>Forecast</dt><dd>Kp 5.6</dd></div>
+              <div><dt>Cloud cover</dt><dd>14%</dd></div>
+              <div><dt>Probability</dt><dd>94%</dd></div>
+            </div>
+            <div class="window-action">
+              <span class="status-tag status-best">4 seats left · Best</span>
+              <button type="button" class="btn-ghost" data-select-slot="22:30" aria-pressed="true">Selected</button>
+            </div>
+          </article>
+
+          <article class="window-row is-soldout" role="listitem" data-slot="00:00" data-kp="7.4" data-clouds="11%" data-status="soldout">
+            <div class="window-time">
+              <strong>00:00 – 01:30</strong>
+              <span>Midnight substorm</span>
+            </div>
+            <div class="window-metrics">
+              <div><dt>Forecast</dt><dd>Kp 7.4</dd></div>
+              <div><dt>Cloud cover</dt><dd>11%</dd></div>
+              <div><dt>Probability</dt><dd>97%</dd></div>
+            </div>
+            <div class="window-action">
+              <span class="status-tag status-full">Sold out</span>
+              <button type="button" class="btn-ghost" data-select-slot="00:00">Preview sky</button>
+            </div>
+          </article>
+
+          <article class="window-row" role="listitem" data-slot="01:30" data-kp="8.4" data-clouds="18%" data-status="open">
+            <div class="window-time">
+              <strong>01:30 – 03:00</strong>
+              <span>Late crimson corona</span>
+            </div>
+            <div class="window-metrics">
+              <div><dt>Forecast</dt><dd>Kp 8.4</dd></div>
+              <div><dt>Cloud cover</dt><dd>18%</dd></div>
+              <div><dt>Probability</dt><dd>91%</dd></div>
+            </div>
+            <div class="window-action">
+              <span class="status-tag status-open">9 seats open</span>
+              <button type="button" class="btn-ghost" data-select-slot="01:30">Preview &amp; select</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="booking" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Glass-Dome Viewing Deck</p>
+            <h2 id="booking-heading">Reserve a night pass.</h2>
+          </div>
+          <p class="section-desc">Heated acoustic glass domes overlooking Ersfjordbotn, 28 minutes by electric shuttle from Tromsø Prostneset. Maximum 14 guests per window.</p>
+        </div>
+
+        <div class="booking-grid">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="field-group">
+              <span class="field-label">1. Evening</span>
+              <div class="choice-row" role="group" aria-label="Select date">
+                <button type="button" class="choice-pill" data-date="Tonight · Dec 18" aria-pressed="true">Tonight · Dec 18</button>
+                <button type="button" class="choice-pill" data-date="Sat · Dec 19" aria-pressed="false">Sat · Dec 19</button>
+                <button type="button" class="choice-pill" data-date="Sun · Dec 20" aria-pressed="false">Sun · Dec 20</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Viewing window</span>
+              <div class="choice-row" role="group" aria-label="Select viewing window" id="bookingSlots">
+                <button type="button" class="choice-pill" data-book-slot="21:00" aria-pressed="false">21:00 · 6 open</button>
+                <button type="button" class="choice-pill" data-book-slot="22:30" aria-pressed="true">22:30 · 4 left</button>
+                <button type="button" class="choice-pill is-full" data-book-slot="00:00" aria-pressed="false">00:00 · Sold out</button>
+                <button type="button" class="choice-pill" data-book-slot="01:30" aria-pressed="false">01:30 · 9 open</button>
+              </div>
+              <div class="soldout-notice" id="soldoutNotice" hidden>
+                <p>The <strong>00:00 – 01:30</strong> dome is full tonight. Both adjacent windows show under 20% cloud cover.</p>
+                <button type="button" class="link-btn" id="jumpNextOpen">Switch to 01:30 (Kp 8.4 · 9 seats open)</button>
+              </div>
+            </div>
+
+            <div class="field-row-split">
+              <div class="field-group">
+                <label class="field-label" for="guestCount">3. Guests</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="guestDec" aria-label="Decrease guests">−</button>
+                  <output id="guestCount" aria-live="polite">2</output>
+                  <button type="button" class="step-btn" id="guestInc" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">4. Cold-weather optical kit</span>
+                <label class="check-card">
+                  <input type="checkbox" id="thermalKit" checked />
+                  <span>
+                    <strong>−20°C Thermal suit &amp; carbon tripod</strong>
+                    <small>+240 NOK per guest · ready on arrival</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="guestEmail">5. Pass delivery email (fictional preview)</label>
+              <input id="guestEmail" class="text-input" type="email" value="ingrid.solberg@example.no" autocomplete="email" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="reserveBtn">Reserve 2 passes · 2,460 NOK</button>
+              <span class="guarantee-note">Free transfer or full refund if cloud cover exceeds 70%.</span>
+            </div>
+          </form>
+
+          <aside class="pass-summary" aria-label="Pass summary">
+            <div class="pass-head">
+              <span class="eyebrow">Observatory Pass</span>
+              <span class="pass-code" id="passCode">DRAFT · 69.65°N</span>
+            </div>
+
+            <dl class="pass-lines">
+              <div><dt>Evening</dt><dd id="sumDate">Tonight · Dec 18</dd></div>
+              <div><dt>Viewing window</dt><dd id="sumSlot">22:30 – 00:00 (Kp 5.6)</dd></div>
+              <div><dt>Shuttle departure</dt><dd id="sumShuttle">21:55 · Prostneset Pier 4</dd></div>
+              <div><dt>Guests</dt><dd id="sumGuests">2 adults · Dome North</dd></div>
+              <div><dt>Base admission</dt><dd id="sumBase">1,980 NOK</dd></div>
+              <div><dt>Thermal &amp; tripod kit</dt><dd id="sumKit">480 NOK</dd></div>
+            </dl>
+
+            <div class="pass-total">
+              <div>
+                <span>Total due at check-in</span>
+                <small id="sumEur">≈ €210 EUR · zero prepayment</small>
+              </div>
+              <strong id="sumTotal">2,460 NOK</strong>
+            </div>
+
+            <div class="confirm-banner" id="confirmBanner" role="status" aria-live="polite" hidden>
+              <div class="confirm-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <strong>Pass held for <span id="confirmEmail"></span></strong>
+                <p id="confirmMeta"></p>
+              </div>
+              <button type="button" class="link-btn" id="editBookingBtn">Modify</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="spectrum" aria-labelledby="spectrum-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Atmospheric Optics</p>
+            <h2 id="spectrum-heading">Why the curtains shift color.</h2>
+          </div>
+          <p class="section-desc">Each wavelength corresponds to solar electrons colliding with specific atmospheric gases at distinct altitudes. Select a band to isolate its behavior in the live WebGL2 sky.</p>
+        </div>
+
+        <div class="spectrum-grid">
+          <button type="button" class="spec-card" data-band="emerald" data-kp="4.8">
+            <span class="spec-bar spec-bar--emerald" aria-hidden="true"></span>
+            <span class="spec-nm">557.7 nm · Atomic Oxygen</span>
+            <h3>Emerald lower curtain</h3>
+            <p>100–150 km altitude. High atmospheric density yields crisp, fast-moving green lower rims visible even on quiet Kp 3 evenings.</p>
+            <span class="spec-action">Simulate Kp 4.8 ↑</span>
+          </button>
+
+          <button type="button" class="spec-card" data-band="nitrogen" data-kp="6.8">
+            <span class="spec-bar spec-bar--cyan" aria-hidden="true"></span>
+            <span class="spec-nm">427.8 nm · Ionized Nitrogen (N₂⁺)</span>
+            <h3>Electric teal-cobalt edge</h3>
+            <p>90–100 km altitude. Energetic substorm electrons penetrate deeper, igniting luminous blue-teal ripples along the bottom fold.</p>
+            <span class="spec-action">Simulate Kp 6.8 ↑</span>
+          </button>
+
+          <button type="button" class="spec-card" data-band="crimson" data-kp="8.8">
+            <span class="spec-bar spec-bar--crimson" aria-hidden="true"></span>
+            <span class="spec-nm">630.0 nm · High-Altitude Oxygen</span>
+            <h3>Crimson upper crown</h3>
+            <p>200–320 km altitude. During intense geomagnetic storms, rarefied oxygen emits deep ruby-violet rays towering overhead.</p>
+            <span class="spec-action">Simulate Kp 8.8 ↑</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Solvang Observatory · Kvaløya, Tromsø (Fictional WebGL2 showcase for UI Design Skill)</p>
+      <div class="footer-links">
+        <a href="?gl=2d">Test 2D fallback</a>
+        <a href="../index.html#examples">All skill examples</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./aurora-observatory/sky.js"></script>
+</body>
+</html>

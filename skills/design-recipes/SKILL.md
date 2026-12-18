@@ -32,6 +32,7 @@ A recipe pairs a product type with a [visual direction](../visual-directions/SKI
 | **Developer tools, analytics, audio** | Night Console · `#5B8CFF` or mint `#3DDC97` | D1 | One live element (stream, waveform) in the accent | P1 P11 |
 | **Events, delivery, campaigns** | Color Pop · tomato `#FF5A36` or sun `#FFC82E` | H5 Block | One object crossing the colour block’s edge | P8 P10 |
 | **Reading, transcripts, settings** | Quiet Future · cobalt `#2B50FF` | Reading sheet | Current sentence in full ink, the rest grey | P11 P12 |
+| **Editorial monograph, hardware synth, live WebGL2** | Dark Editorial Monograph ([Direction 11](../../references/award-patterns-and-directions.md)) · copper `#E06D3B` or cobalt `#527BFF` | Fixed `272px` rail + `100svh` WebGL2 stage | Real-time GLSL shader reacting to pointer & state + expandable hairline specs + fullscreen deck ([craft-webgl](../craft-webgl/SKILL.md)) | P13 P14 P15 |
 
 ## How to use
 

@@ -25,7 +25,11 @@ const examples = [
   { prompt: '“Build a website for Calder Bay Hospital. Visitors must see straight away how to get emergency care and the current waiting time, find a department, book an outpatient appointment and check visiting hours. Include a high-quality interactive 3D element. Make it professional, beautiful and smooth, and check keyboard use, narrow screens and reduced motion.”',
     before: 'without-skill/hospital.html', after: 'hospital/index.html?embed=1',
     openBefore: 'without-skill/hospital.html', openAfter: 'hospital/index.html', w: 1280, h: 800, mobileHeight: 740,
-    lock: ['Direction: Soft Bento with cool grey surfaces, a cobalt accent, dark pills and red for emergencies', 'Type: Onest with mixed-weight headings and tabular wait times', 'Composition: emergency wait and trend visible alongside an interactive campus, with departments and appointments immediately below', 'Behavior: choose a place to frame its building, see the route from the gate, and read the entrance instructions. All places also work as keyboard-accessible buttons', 'Try it: choose Maternity, then preview a Cardiology appointment for Tue 8 Dec at 09:10'] }
+    lock: ['Direction: Soft Bento with cool grey surfaces, a cobalt accent, dark pills and red for emergencies', 'Type: Onest with mixed-weight headings and tabular wait times', 'Composition: emergency wait and trend visible alongside an interactive campus, with departments and appointments immediately below', 'Behavior: choose a place to frame its building, see the route from the gate, and read the entrance instructions. All places also work as keyboard-accessible buttons', 'Try it: choose Maternity, then preview a Cardiology appointment for Tue 8 Dec at 09:10'] },
+  { prompt: '“Design a product launch monograph for Maren Audio Field-01, a desktop physical-modeling resonance synthesizer built in Berlin. Include an interactive WebGL2 acoustic resonator with four harmonic plates, technical specs, and a keyboard-driven spec deck.”',
+    before: 'without-skill/maren-audio.html', after: 'maren-audio.html',
+    sb: 0, sa: 100, w: 1280, h: 800, mobileHeight: 740,
+    lock: ['Direction: Dark Editorial Monograph + WebGL2 (#0A0B0F obsidian canvas, single copper accent #E06D3B, plus warm paper theme)', 'Type: Geist display/body × Azeret Mono / Geist Mono 250-weight acoustic notes + tabular telemetry', 'Composition: fixed 272px instrument rail beside a 100svh WebGL2 Chladni ferrofluid stage, asymmetric 16:9 + 7/5 hardware showcase, and expandable 10-row specs ledger', 'WebGL2 craft: zero-dependency GLSL ES 3.00 raymarched resonator with thin-film optics, 3-step fallback (?gl=2d, ?gl=off), reduced-motion static frame, and optional Web Audio synth', 'Try it: open the page, switch between 02 · Glass and 03 · Brass, press Space to excite the resonator, expand Full specs (10), and launch the Spec deck'] }
 ];
 
 const stage = document.querySelector('#stage');
@@ -42,7 +46,7 @@ const withoutScore = document.querySelector('#sB');
 const withScore = document.querySelector('#sA');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = parent !== window;
-const defaultExample = 7;
+const defaultExample = 8;
 let activeExample = defaultExample;
 let viewFrame;
 let request = 0;

@@ -1,5 +1,24 @@
 # Examples
 
+## Solvang Observatory (Volumetric Aurora WebGL2)
+
+Try the [live WebGL2 observatory site](./aurora-observatory.html) built with [craft-webgl](../skills/craft-webgl/SKILL.md) and [webgl-shaders.md](../references/webgl-shaders.md).
+
+1. Drag across the night sky to pan the fjord horizon and scrub the **Solar Kp** dial (`Kp 3` to `Kp 8.8`) to reshape the 28-step volumetric aurora curtains and water reflections in real time.
+2. Pick any viewing window in **Tonight’s viewing windows** (including the sold-out `00:00` slot) to sync sky conditions and recover cleanly in the glass-dome night pass booking workbench.
+3. Click any atmospheric emission band (`557.7 nm`, `427.8 nm`, `630.0 nm`) or append `?gl=2d` / `?gl=off` to verify the 3-step fallback chain.
+
+## Maren Audio — Field-01 (Before & After WebGL2 Comparison)
+
+Open [both layouts](./compare.html?ex=8) or inspect the [monograph with the skill](./maren-audio.html) (`100/100`) and the [AI-slop baseline](./without-skill/maren-audio.html) (`0/100`) separately.
+
+1. Switch between **01 · Sub 48 Hz**, **02 · Glass**, **03 · Brass**, and **04 · Tape Drift** to morph the live GLSL ES 3.00 Chladni ferrofluid resonator.
+2. Press **Space** or tap the orb to excite the liquid-metal surface, optionally toggle **[ Sound off ]**, expand **Full specs (10)**, and open **Spec deck** (`←` / `→` / `Esc`).
+
+## Kestrel Systems (Editorial Monograph + WebGL2)
+
+Try the [live WebGL2 editorial monograph](./editorial-webgl.html) built with [craft-webgl](../skills/craft-webgl/SKILL.md), [webgl-shaders.md](../references/webgl-shaders.md), and patterns `P13–P15`.
+
 ## Orb One by Halden
 
 Open [the product page](./orb/index.html). Built from one prompt in the [Product Stage](../references/direction-library.md) direction:
