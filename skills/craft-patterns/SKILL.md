@@ -6,7 +6,7 @@ description: >-
   meters, hatched projections, dissolving hero gradients, mixed-weight headlines,
   dark transport pills, floating pill navigation, round icon buttons, typographic
   state, persistent editorial rail, expandable hairline ledger, and live shader
-  stage with scrims. Use when composing dashboards, mobile screens, editorial
+  stage with responsive controls. Use when composing dashboards, mobile screens, editorial
   monographs or app UI. Skip for pure style tokens (colour, type scale).
 ---
 
@@ -30,9 +30,9 @@ Choose the patterns that address the screen’s actual task. A focused view may 
 | P10 | **Floating pill nav** | Mobile bottom nav | Detached `64px` dark pill; only the active item expands to icon + label in a white pill |
 | P11 | **Round icon button** | Back, menu, search, notify | `44px` circle; black fill for primary, white + hairline for secondary |
 | P12 | **Typographic state** | Transcripts, steps, reading | Active text full ink, past/future `#9AA1AD`–`#B4B9C2`. Weight stays constant; colour carries state |
-| P13 | **Persistent editorial rail** | Studio monographs, hardware launches | Fixed `248–280px` left rail (identity, numbered `01 /` nav, deck trigger, theme switch) collapsing to a top bar `< 1024px` |
+| P13 | **Persistent editorial rail** | Long indexes or manuals where sections need frequent switching | Reserve space for navigation when it saves repeated scrolling. Keep single-product and short project views open. |
 | P14 | **Expandable hairline ledger** | Specs, archives, press logs | Full-width `1px` hairline rows (`strong + summary + mono tag`), top 4–5 visible by default with an `aria-expanded` toggle |
-| P15 | **Live shader stage + scrim** | Real-time WebGL2 heroes | Full-bleed `100svh` canvas paired with top/bottom gradient scrims (`pointer-events: none`) and a single `1px` telemetry hairline |
+| P15 | **Interactive shader** | Products, places, visual studies | Fit the canvas to the subject. Tie its uniforms to a visible choice. Test the same action on the [fallback](../craft-webgl/SKILL.md). |
 
 ## Snippets
 

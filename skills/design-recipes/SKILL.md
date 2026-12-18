@@ -32,7 +32,9 @@ A recipe pairs a product type with a [visual direction](../visual-directions/SKI
 | **Developer tools, analytics, audio** | Night Console · `#5B8CFF` or mint `#3DDC97` | D1 | One live element (stream, waveform) in the accent | P1 P11 |
 | **Events, delivery, campaigns** | Color Pop · tomato `#FF5A36` or sun `#FFC82E` | H5 Block | One object crossing the colour block’s edge | P8 P10 |
 | **Reading, transcripts, settings** | Quiet Future · cobalt `#2B50FF` | Reading sheet | Current sentence in full ink, the rest grey | P11 P12 |
-| **Editorial monograph, hardware synth, live WebGL2** | Dark Editorial Monograph ([Direction 11](../../references/award-patterns-and-directions.md)) · copper `#E06D3B` or cobalt `#527BFF` | Fixed `272px` rail + `100svh` WebGL2 stage | Real-time GLSL shader reacting to pointer & state + expandable hairline specs + fullscreen deck ([craft-webgl](../craft-webgl/SKILL.md)) | P13 P14 P15 |
+| **Playable hardware** | Product Stage · material or control colour | Keep the instrument in reach | Map the [moving surface](../craft-webgl/SKILL.md) to actual controls and sound | P14 P15 |
+| **Portfolio or exhibition** | Editorial · palette from the selected work | Artwork, caption and index | Switch projects and change the construction of the work. Put study notes one action away | P12 P15 |
+| **Scenic visit or event** | Photographic · local light | Panoramic view with an open horizon | Use the selected time for the simulated scene and the booking summary | P15 |
 
 ## How to use
 

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://programmistpotato.github.io/ui-design-skill/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://programmistpotato.github.io/ui-design-skill/docs.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/compare.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/docs.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/compare.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/maren-audio.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/aurora-observatory.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/editorial-webgl.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/directions.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/orb/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://programmistpotato.github.io/ui-design-skill/examples/saturn/</loc><lastmod>2026-12-04</lastmod></url>

@@ -28,8 +28,14 @@ const examples = [
     lock: ['Direction: Soft Bento with cool grey surfaces, a cobalt accent, dark pills and red for emergencies', 'Type: Onest with mixed-weight headings and tabular wait times', 'Composition: emergency wait and trend visible alongside an interactive campus, with departments and appointments immediately below', 'Behavior: choose a place to frame its building, see the route from the gate, and read the entrance instructions. All places also work as keyboard-accessible buttons', 'Try it: choose Maternity, then preview a Cardiology appointment for Tue 8 Dec at 09:10'] },
   { prompt: '“Design a product launch monograph for Maren Audio Field-01, a desktop physical-modeling resonance synthesizer built in Berlin. Include an interactive WebGL2 acoustic resonator with four harmonic plates, technical specs, and a keyboard-driven spec deck.”',
     before: 'without-skill/maren-audio.html', after: 'maren-audio.html',
-    sb: 0, sa: 100, w: 1280, h: 800, mobileHeight: 740,
-    lock: ['Direction: Dark Editorial Monograph + WebGL2 (#0A0B0F obsidian canvas, single copper accent #E06D3B, plus warm paper theme)', 'Type: Geist display/body × Azeret Mono / Geist Mono 250-weight acoustic notes + tabular telemetry', 'Composition: fixed 272px instrument rail beside a 100svh WebGL2 Chladni ferrofluid stage, asymmetric 16:9 + 7/5 hardware showcase, and expandable 10-row specs ledger', 'WebGL2 craft: zero-dependency GLSL ES 3.00 raymarched resonator with thin-film optics, 3-step fallback (?gl=2d, ?gl=off), reduced-motion static frame, and optional Web Audio synth', 'Try it: open the page, switch between 02 · Glass and 03 · Brass, press Space to excite the resonator, expand Full specs (10), and launch the Spec deck'] }
+    w: 1280, h: 800, mobileHeight: 800,
+    lock: [
+      'Direction: The warm paper background and orange controls come from the front panel.',
+      'Composition: The product occupies the first screen. Its four keys map to the four waveforms below.',
+      'Sound: Each plate uses a different set of partials. The mass knob changes the fundamental and its readout.',
+      'WebGL2: A circular height field fits the instrument. Each material also has a still for devices without WebGL2.',
+      'Try it: Play a sound, press 1 through 4, then adjust the knobs. Open the spec deck and use the arrow keys.'
+    ] }
 ];
 
 const stage = document.querySelector('#stage');
@@ -182,8 +188,11 @@ async function loadExample(index) {
     makeFrame(after, 'iAfter', 'With the skill', example.after),
   ]);
   if (generation !== request) return;
-  syncScroll(left, right);
-  syncScroll(right, left);
+  // file:// frames have opaque origins. The divider still works locally.
+  if (location.protocol !== 'file:') {
+    syncScroll(left, right);
+    syncScroll(right, left);
+  }
   stage.setAttribute('aria-busy', 'false');
 }
 

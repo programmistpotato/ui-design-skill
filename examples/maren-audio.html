@@ -1,315 +1,116 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en" data-theme="paper">
 <head>
-  <!--
-  <design-lock>
-  Task and hierarchy — Musicians and sound engineers evaluate the Maren Field-01 desktop resonance instrument, audition four harmonic plates on a live WebGL2 cymatic membrane, inspect technical specs, and open the spec deck or reserve Batch 02.
-  Direction and tokens — Direction 11 (Dark Editorial Monograph + WebGL2): #0A0B0F obsidian canvas, #11131A panels, #F4F3EF ink, single warm copper accent #E06D3B, plus paper theme #F5F3EE. Geist sans + Azeret Mono / Geist Mono 250 weight.
-  Composition — Fixed 272px instrument rail (P13) beside a 100svh real-time WebGL2 Chladni ferrofluid stage (P15), asymmetric 16:9 + 7/5 hardware showcase, expandable hairline specs ledger (P14), dark sound-pack shelf, and fullscreen spec deck.
-  Behavior and stack — Zero-dependency WebGL2 GLSL ES 3.00 cymatic heightfield raymarch + optional Web Audio synthesizer (muted by default), 3-step fallback (WebGL2 -> 2D -> CSS), Spacebar audition, adaptive GPU scaling, reduced-motion static frame.
-  </design-lock>
-  -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maren Audio — Field-01 Resonance Engine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@200..600&family=Geist:wght@300..700&family=Geist+Mono:wght@300;400;500&display=swap" />
-  <link rel="stylesheet" href="./maren-audio/app.css" />
+  <!-- <design-lock>
+  A player auditions the same four plates using the printed key numbers or the front panel.
+  A charcoal enclosure, orange gain knob and circular membrane sit on warm studio paper.
+  The WebGL2 surface fits the instrument. The panel and type stay sharp at any GPU budget.
+  </design-lock> -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field–01 · Maren Audio</title>
+  <link rel="stylesheet" href="maren-audio/app.css">
 </head>
 <body>
-  <aside class="rail" aria-label="Instrument navigation">
-    <div class="rail-head">
-      <p class="rail-eyebrow">Instruments</p>
-      <a class="rail-brand" href="#hero">Maren Audio</a>
-      <p class="rail-bio">Physical-modeling resonance instruments and tactile studio hardware machined in small batches.</p>
-      <div class="rail-loc">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>Berlin, DE</span>
-      </div>
-    </div>
-
-    <div class="rail-partners">
-      <p class="rail-eyebrow">In studios at</p>
-      <div class="marquee-wrap">
-        <div class="marquee-track">
-          <span class="partner-word">Funkhaus</span>
-          <span class="partner-word">Klangwerk</span>
-          <span class="partner-word">Norden</span>
-          <span class="partner-word">Halcyon</span>
-          <span class="partner-word">Takt Studio</span>
-          <span class="partner-word">Monolith</span>
-          <span class="partner-word">Funkhaus</span>
-          <span class="partner-word">Klangwerk</span>
-          <span class="partner-word">Norden</span>
-          <span class="partner-word">Halcyon</span>
-          <span class="partner-word">Takt Studio</span>
-          <span class="partner-word">Monolith</span>
-        </div>
-      </div>
-    </div>
-
-    <nav class="rail-nav" aria-label="Primary">
-      <ul>
-        <li><a href="#hardware" aria-current="page"><span class="n">01</span><span class="slash">/</span><span>FIELD-01</span></a></li>
-        <li><a href="#specs"><span class="n">02</span><span class="slash">/</span><span>SPECS</span></a></li>
-        <li><a href="#patches"><span class="n">03</span><span class="slash">/</span><span>PATCHES</span></a></li>
-        <li><a href="#order"><span class="n">04</span><span class="slash">/</span><span>BATCH 02</span></a></li>
-      </ul>
+  <header>
+    <a class="brand" href="#hero">
+      <svg viewBox="0 0 42 32" width="40" height="32" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <path d="M3 11v10M9 7v18M15 4v24M21 0v32M27 4v24M33 7v18M39 11v10"/>
+      </svg>Maren Audio
+    </a>
+    <nav aria-label="Instrument">
+      <a href="#patches">Plates</a>
+      <a href="#specs">Specifications</a>
+      <button data-open-deck>Spec deck</button>
     </nav>
-
-    <div class="rail-foot">
-      <button type="button" class="deck-btn" data-open-deck>
-        <span>Spec deck</span>
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    <div class="tools">
+      <button id="themeSwitch" aria-label="Dark theme" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg>
       </button>
-      <div class="theme-row">
-        <span>Theme</span>
-        <button type="button" id="themeSwitch" class="switch" role="switch" aria-checked="true" aria-label="Toggle dark and paper theme">
-          <span class="switch-thumb"></span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <header class="mob-bar">
-    <a class="brand" href="#hero">Maren Audio</a>
-    <div class="mob-right">
-      <span>BER</span>
-      <button type="button" id="mobMenuBtn" class="mob-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      <a class="buy" href="#order">Batch 02 <span>↗</span></a>
     </div>
   </header>
-  <nav class="mob-drawer" id="mobDrawer" aria-label="Mobile navigation">
-    <a href="#hardware" aria-current="page">01 / Field-01</a>
-    <a href="#specs">02 / Specs</a>
-    <a href="#patches">03 / Patches</a>
-    <a href="#order">04 / Batch 02</a>
-    <button type="button" class="deck-btn" data-open-deck style="margin-top:10px;">
-      <span>Spec deck</span>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-    </button>
-  </nav>
-
   <main>
-    <section class="hero" id="hero" aria-label="Field-01 WebGL2 Resonator">
-      <div class="hero-canvas-host" id="stageHost"></div>
-      <div class="hero-scrim-top" aria-hidden="true"></div>
-      <div class="hero-scrim-bot" aria-hidden="true"></div>
-
-      <div class="hero-ui">
-        <div class="hero-top">
-          <div class="hero-top-left">
-            <button type="button" class="hero-chip" id="soundBtn" aria-pressed="false">[ Sound off ]</button>
-            <span class="hero-mode" id="modeChip">[ WebGL2 · 60 FPS ]</span>
-          </div>
-          <div class="hero-actions">
-            <a class="hero-link" href="#specs">Specs</a>
-            <button type="button" class="hero-link" data-open-deck>Deck</button>
-            <a class="hero-cta" href="#order">
-              <span>Reserve Batch 02</span>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-          </div>
+    <section id="hero" aria-labelledby="model">
+      <div class="intro">
+        <p class="category">Resonance synthesizer</p>
+        <h1 id="model">Field<span>–</span>01</h1>
+        <p class="summary">Strike the plate, turn the knobs and hear how the material shapes the sound.</p>
+      </div>
+      <div class="hardware" id="hardware">
+        <img src="maren-audio/field.webp" width="2280" height="1700" fetchpriority="high" alt="Field–01 with six rotary controls and four keys beside the resonant plate">
+        <button id="stageHost" aria-label="Strike the plate" title="Strike the plate"></button>
+        <div class="dials" role="group" aria-label="Sound controls">
+          <label style="left: 60.4092%; top: 35.5307%"><input type="range" min="0" max="100" value="64" name="mass" aria-label="Mass"><span></span></label>
+          <label style="left: 70.6636%; top: 39.8084%"><input type="range" min="0" max="100" value="36" name="damping" aria-label="Damping"><span></span></label>
+          <label style="left: 80.918%; top: 44.0862%"><input type="range" min="0" max="100" value="74" name="output" aria-label="Output"><span></span></label>
+          <label style="left: 55.9619%; top: 49.8737%"><input type="range" min="0" max="100" value="31" name="drive" aria-label="Drive"><span></span></label>
+          <label style="left: 66.2163%; top: 54.1514%"><input type="range" min="0" max="100" value="60" name="fold" aria-label="Fold"><span></span></label>
+          <label style="left: 76.4707%; top: 58.4292%"><input type="range" min="0" max="100" value="85" name="mix" aria-label="Mix"><span></span></label>
+          <output id="dialValue"></output>
         </div>
-
-        <div class="hero-bottom">
-          <div class="hero-hairline" aria-hidden="true"></div>
-          <div class="hero-grid">
-            <div>
-              <p class="hero-label">
-                <span class="hero-dot" aria-hidden="true"></span>
-                <span id="heroLabelText">Field-01 · Acoustic monograph</span>
-              </p>
-              <p class="hero-statement" id="heroStatement">
-                Physical resonance, sculpted in dark aluminum and real-time DSP. Audition four harmonic plates before pre-order.
-              </p>
-              <div class="patch-bar" role="group" aria-label="Resonator harmonic plates">
-                <button type="button" class="patch-pill" data-patch="sub" aria-pressed="true">01 · Sub 48 Hz</button>
-                <button type="button" class="patch-pill" data-patch="glass" aria-pressed="false">02 · Glass</button>
-                <button type="button" class="patch-pill" data-patch="brass" aria-pressed="false">03 · Brass</button>
-                <button type="button" class="patch-pill" data-patch="tape" aria-pressed="false">04 · Tape Drift</button>
-              </div>
-            </div>
-
-            <div class="hero-orb-col">
-              <div class="hero-orb-copy">
-                <h2 id="orbTitle">Audition resonance</h2>
-                <p>Live WebGL2 Chladni plate responding to harmonic tension and pointer tilt.</p>
-                <p class="hint">[ Space ] or tap the resonator</p>
-              </div>
-              <button type="button" id="orbBtn" class="orb-btn" aria-label="Audition WebGL2 acoustic resonator">
-                <span class="orb-halo" aria-hidden="true"></span>
-                <span class="orb-core" aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
+        <div class="keys" aria-hidden="true">
+          <button type="button" tabindex="-1" data-patch="sub" aria-label="Iron"></button>
+          <button type="button" tabindex="-1" data-patch="glass" aria-label="Glass"></button>
+          <button type="button" tabindex="-1" data-patch="brass" aria-label="Brass"></button>
+          <button type="button" tabindex="-1" data-patch="tape" aria-label="Tape"></button>
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" id="soundBtn" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M5 2l15 9L5 20Z"/></svg>
+          <span>Play sound</span>
+        </button>
+        <p id="voice" aria-live="polite">Iron · 48 Hz</p>
+      </div>
+      <div id="patches">
+        <div class="caption"><h2>Resonance plates</h2><span>Use keys 1–4 to switch</span></div>
+        <div class="plates" role="group" aria-label="Select a plate">
+          <button data-patch="sub" aria-pressed="true"><small>01</small> Iron <svg aria-hidden="true"></svg></button>
+          <button data-patch="glass" aria-pressed="false"><small>02</small> Glass <svg aria-hidden="true"></svg></button>
+          <button data-patch="brass" aria-pressed="false"><small>03</small> Brass <svg aria-hidden="true"></svg></button>
+          <button data-patch="tape" aria-pressed="false"><small>04</small> Tape <svg aria-hidden="true"></svg></button>
         </div>
       </div>
     </section>
-
-    <div class="wrap section" id="hardware">
-      <div class="work-stack">
-        <a class="case-card" href="#specs">
-          <div class="case-stage case-stage--aluminum">
-            <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Milled 6061 Chassis · Tactile Control</span>
-            <div class="chassis-panel">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;">
-                <strong style="font-size:16px;letter-spacing:-.02em;">Field-01 Front Surface</strong>
-                <span style="font:400 11px/1 var(--font-mono);opacity:.6;">6 optical encoders · 0 menus</span>
-              </div>
-              <div class="meter-row">
-                <div class="meter-box"><b>1.2 ms</b><span>Round-trip latency</span></div>
-                <div class="meter-box"><b>96 kHz</b><span>64-bit internal DSP</span></div>
-                <div class="meter-box"><b>1.84 kg</b><span>CNC aluminum body</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="case-meta">
-            <p class="case-title"><strong>Field-01 Chassis</strong> <span>Six weighted encoders mapped directly to physical plate damping</span></p>
-            <span class="case-role">Batch 02 · €1,480</span>
-          </div>
-        </a>
-
-        <div class="case-subgrid">
-          <a class="case-card" href="#specs">
-            <div class="case-stage case-stage--obsidian">
-              <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Analog × Digital Path</span>
-              <div class="chassis-panel chassis-panel--dark">
-                <span style="font:400 11px/1 var(--font-mono);color:#e06d3b;">EXCITER -> PLATE MODEL -> WAVEFOLDER</span>
-                <p style="font-size:14px;line-height:1.55;">Feed external guitar, vocal mics, or modular CV through the live physical resonator without touching a DAW.</p>
-              </div>
-            </div>
-            <div class="case-meta">
-              <p class="case-title"><strong>Signal Path</strong> <span>Balanced stereo I/O and ±10V Eurorack modulation</span></p>
-              <span class="case-role">AKM 32-bit</span>
-            </div>
-          </a>
-
-          <a class="case-card" href="#patches">
-            <div class="case-stage case-stage--bronze">
-              <span style="font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.55;">Magnetic Memory</span>
-              <div class="chassis-panel chassis-panel--dark">
-                <span style="font:400 11px/1 var(--font-mono);color:#f3a87b;">64 ON-DEVICE SLOTS</span>
-                <strong style="font:300 26px/1.1 var(--font-mono);font-variant-numeric:tabular-nums;">-122 dB</strong>
-              </div>
-            </div>
-            <div class="case-meta">
-              <p class="case-title"><strong>Noise Floor</strong> <span>Studio-grade dynamic range for acoustic recording</span></p>
-              <span class="case-role">Measured</span>
-            </div>
-          </a>
-        </div>
+    <section id="specs">
+      <div>
+        <h2>Specifications</h2>
+        <button class="under" data-open-deck>Open spec deck ↗</button>
       </div>
-    </div>
-
-    <div class="wrap section" id="specs">
-      <div class="sec-head">
-        <h2>Technical specs</h2>
-        <p>Measured in Berlin-Kreuzberg before every unit leaves the bench.</p>
-        <button type="button" id="specBtn" class="sec-action" aria-expanded="false">Full specs (10) ↓</button>
-      </div>
-      <ul class="ledger">
-        <li class="ledger-row"><strong>Resonance engine</strong><span>4 coupled physical plate models (Iron, Borosilicate, Brass, Tape) running at 96 kHz / 64-bit float.</span><time>DSP</time></li>
-        <li class="ledger-row"><strong>Converters</strong><span>Dual AKM 32-bit stereo ADC/DAC, 122 dB dynamic range, 1.2 ms round-trip latency.</span><time>AUDIO</time></li>
-        <li class="ledger-row"><strong>Analog I/O</strong><span>2× balanced 6.35 mm TRS inputs, 2× balanced TRS outputs, dedicated 6.35 mm headphone amp.</span><time>I/O</time></li>
-        <li class="ledger-row"><strong>CV &amp; Sync</strong><span>4× DC-coupled 3.5 mm CV inputs (±10 V), TRS MIDI In/Out, analog clock sync.</span><time>MOD</time></li>
-        <li class="ledger-row"><strong>Enclosure</strong><span>CNC-milled 6061 anodized obsidian aluminum with machined brass damping feet.</span><time>1.84 KG</time></li>
-        <li class="ledger-row is-hidden" data-extra><strong>Controls</strong><span>6 high-resolution optical encoders, 4 tactile harmonic selectors, capacitive touch plate.</span><time>UI</time></li>
-        <li class="ledger-row is-hidden" data-extra><strong>Display</strong><span>2.1-inch monochrome hairline OLED showing real-time harmonic ratios and attenuation.</span><time>OLED</time></li>
-        <li class="ledger-row is-hidden" data-extra><strong>USB interface</strong><span>Class-compliant 4×4 USB-C audio + MIDI with direct companion patch librarian.</span><time>USB-C</time></li>
-        <li class="ledger-row is-hidden" data-extra><strong>Dimensions</strong><span>248 × 142 × 36 mm footprint sized to sit beside a laptop or mixer.</span><time>MM</time></li>
-        <li class="ledger-row is-hidden" data-extra><strong>Power &amp; warranty</strong><span>12 V DC center-positive lockable PSU (included), 3-year bench warranty in Berlin.</span><time>3 YR</time></li>
-      </ul>
-    </div>
-
-    <section class="labs-band" id="patches" aria-labelledby="patchesTitle">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 id="patchesTitle">Included plates</h2>
-          <p>Click any plate to load its harmonic geometry directly into the WebGL2 resonator above.</p>
-          <a class="sec-action" href="#hero">Back to resonator ↑</a>
-        </div>
-        <div class="labs-grid">
-          <button type="button" class="lab-card" data-patch="sub">
-            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8f99;">48.0 HZ</span><strong style="font:300 22px/1.1 var(--font-mono);">Iron</strong></div>
-            <h3>Subharmonic 48 Hz</h3>
-            <p>Dense ferro-plate fundamental with slow viscous overtone decay.</p>
-          </button>
-          <button type="button" class="lab-card" data-patch="glass">
-            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8f99;">216.0 HZ</span><strong style="font:300 22px/1.1 var(--font-mono);">Glass</strong></div>
-            <h3>Glass Harmonics</h3>
-            <p>Sharp fifth interference nodes with shimmering thin-film dispersion.</p>
-          </button>
-          <button type="button" class="lab-card" data-patch="brass">
-            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8f99;">144.0 HZ</span><strong style="font:300 22px/1.1 var(--font-mono);">Brass</strong></div>
-            <h3>Brushed Brass</h3>
-            <p>Asymmetric metallic partials tuned for bowed strings and percussion.</p>
-          </button>
-          <button type="button" class="lab-card" data-patch="tape">
-            <div class="lab-thumb"><span style="font:400 10px/1 var(--font-mono);color:#8b8f99;">72.4 HZ</span><strong style="font:300 22px/1.1 var(--font-mono);">Tape</strong></div>
-            <h3>Tape Drift</h3>
-            <p>Slow dual-oscillator wow and flutter for ambient scoring beds.</p>
-          </button>
-        </div>
+      <div>
+        <dl>
+          <div><dt>Engine</dt><dd>Four plate models, 96 kHz, 64-bit processing</dd></div>
+          <div><dt>Controls</dt><dd>Six optical encoders, four plate keys and a touch surface</dd></div>
+          <div><dt>Inputs</dt><dd>Two balanced 6.35 mm TRS jacks, four CV inputs (±10 V)</dd></div>
+          <div><dt>Outputs</dt><dd>Balanced stereo pair and 6.35 mm headphone jack</dd></div>
+          <div><dt>Body</dt><dd>Machined aluminium, 248 × 142 × 36 mm, 1.84 kg</dd></div>
+          <div data-extra hidden><dt>Conversion</dt><dd>32-bit AKM converters, 1.2 ms round trip</dd></div>
+          <div data-extra hidden><dt>Sync</dt><dd>Analogue clock and TRS MIDI in and out</dd></div>
+          <div data-extra hidden><dt>USB-C</dt><dd>Four audio channels in and out, MIDI, patch storage</dd></div>
+          <div data-extra hidden><dt>Power</dt><dd>12 V DC, locking power supply included</dd></div>
+          <div data-extra hidden><dt>Warranty</dt><dd>Three years, serviced in Berlin</dd></div>
+        </dl>
+        <button class="under" id="specBtn" aria-expanded="false">Full specs (10) ↓</button>
       </div>
     </section>
-
-    <div class="wrap section">
-      <div class="sec-head">
-        <h2>Acoustic notes</h2>
-        <p>Bench logs from designing physical models that behave like real metal and air.</p>
+    <section id="order">
+      <h2>Batch 02</h2>
+      <div>
+        <p>250 numbered instruments<br>Assembled in Berlin · €1,480 each</p>
+        <button class="buy" id="reserve">Reserve a Field–01 <span>↗</span></button>
+        <p id="reservation" role="status">Demo only. No payment or order will be sent.</p>
       </div>
-      <a class="essay-feat" href="#hero">
-        <span class="essay-date">Oct 2026</span>
-        <h3>Why Physical Resonance Beats Static Presets</h3>
-        <p>When a sound responds to damping, mass, and standing-wave geometry instead of a static lookup table, every touch of the encoder produces a living harmonic surface.</p>
-      </a>
-    </div>
-
-    <footer class="wrap closing" id="order">
-      <h2><span>Batch 02 opens for 250 numbered instruments at €1,480.</span> <button type="button" data-open-deck>Open spec deck ↗</button></h2>
-      <div class="foot-bar">
-        <p class="foot-meta">© 2026 Maren Audio · Berlin-Kreuzberg · Ships October · Fictional demo</p>
-        <div class="foot-links">
-          <a href="#hardware">Field-01</a>
-          <a href="#specs">Specs</a>
-          <button type="button" data-open-deck>Deck</button>
-        </div>
-      </div>
-    </footer>
+    </section>
   </main>
-
-  <div class="float-pill" id="floatPill">
-    <button type="button" class="float-bubble" id="floatBubble">psst. audition Field-01 resonator</button>
-    <button type="button" class="float-orb" id="floatOrb" aria-label="Scroll to WebGL2 resonator">
-      <span class="orb-halo" aria-hidden="true" style="inset:-12px;"></span>
-      <span class="orb-core" aria-hidden="true"></span>
-    </button>
-  </div>
-
-  <div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Field-01 Spec Deck">
-    <div class="deck-top">
-      <span id="deckKicker">01 · Field-01</span>
-      <button type="button" class="deck-close" id="deckClose" aria-label="Close spec deck">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="deck-body">
-      <h2 id="deckTitle">Maren Audio</h2>
-      <p id="deckCopy"></p>
-    </div>
-    <div class="deck-bar">
-      <div class="deck-segs" id="deckSegs"></div>
-      <div class="deck-ctrls">
-        <span id="deckCount">01 / 05</span>
-        <button type="button" id="deckPrev">‹ Prev</button>
-        <button type="button" id="deckNext">Next ›</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./maren-audio/stage.js"></script>
+  <footer><span>Maren Audio · Fictional instrument</span><a href="#hero">Back to Field–01 ↑</a></footer>
+  <dialog id="deck" aria-labelledby="slide">
+    <button data-close>Close ×</button>
+    <article aria-live="polite"><small></small><h2 id="slide"></h2><p></p></article>
+    <footer><button data-prev>← Previous</button><output></output><button data-next>Next →</button></footer>
+  </dialog>
+  <script src="shader-stage.js"></script>
+  <script src="presentation.js"></script>
+  <script src="maren-audio/stage.js"></script>
 </body>
 </html>

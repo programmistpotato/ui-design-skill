@@ -1,525 +1,245 @@
-// Kestrel Studio — Zero-dependency WebGL2 Ferrofluid + Emergent 3D Sculpture Stage
-// Fallback chain: WebGL2 (GLSL ES 3.00) -> 2D Canvas -> CSS atmospheric backdrop.
-// Supports ?gl=2d and ?gl=off for QA, pauses off-screen/hidden tabs, and freezes on prefers-reduced-motion.
 (() => {
-  const host = document.getElementById('stageHost');
-  const hero = document.getElementById('hero');
-  if (!host || !hero) return;
-
-  const forced = new URLSearchParams(location.search).get('gl');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;';
-  host.appendChild(canvas);
-
-  // ---------- CPU damped ferrofluid heightfield (144x96, ~0.3ms/frame, RGBA8 universal) ----------
-  const GW = 144, GH = 96, N = GW * GH;
-  const h = new Float32Array(N), v = new Float32Array(N), hNext = new Float32Array(N);
-  const simBytes = new Uint8Array(N * 4);
-
-  function lift(nx, ny, radius, strength) {
-    const cx = nx * GW, cy = ny * GH;
-    const r = radius * GH, r2 = r * r;
-    const x0 = Math.max(1, Math.floor(cx - r * 2.2)), x1 = Math.min(GW - 2, Math.ceil(cx + r * 2.2));
-    const y0 = Math.max(1, Math.floor(cy - r * 2.2)), y1 = Math.min(GH - 2, Math.ceil(cy + r * 2.2));
-    for (let y = y0; y <= y1; y++) {
-      const dy = y - cy;
-      for (let x = x0; x <= x1; x++) {
-        const dx = x - cx;
-        v[y * GW + x] += strength * Math.exp(-(dx * dx + dy * dy) / r2);
-      }
-    }
-  }
-
-  function stepFluid(dt, time, pointer, vel) {
-    const c2 = 22.0;
-    const damp = Math.exp(-2.6 * dt);
-    lift(0.28 + Math.sin(time * 0.34) * 0.18, 0.34 + Math.cos(time * 0.27) * 0.14, 0.18, 0.24 * dt);
-    lift(0.72 + Math.cos(time * 0.29) * 0.16, 0.64 + Math.sin(time * 0.39) * 0.12, 0.15, -0.18 * dt);
-    const speed = Math.hypot(vel[0], vel[1]);
-    if (speed > 0.0005) {
-      lift(pointer[0], 1.0 - pointer[1], 0.11, Math.min(0.9, speed * 22.0));
-    }
-    for (let y = 1; y < GH - 1; y++) {
-      const row = y * GW;
-      for (let x = 1; x < GW - 1; x++) {
-        const i = row + x;
-        const lap = h[i - 1] + h[i + 1] + h[i - GW] + h[i + GW] - 4.0 * h[i];
-        v[i] = (v[i] + lap * c2 * dt) * damp;
-        hNext[i] = Math.max(-1.0, Math.min(1.0, h[i] + v[i] * dt));
-      }
-    }
-    h.set(hNext);
-    for (let i = 0; i < N; i++) {
-      simBytes[i * 4]     = Math.max(0, Math.min(255, Math.round((h[i] * 0.5 + 0.5) * 255)));
-      simBytes[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((Math.tanh(v[i]) * 0.5 + 0.5) * 255)));
-      simBytes[i * 4 + 2] = 128;
-      simBytes[i * 4 + 3] = 255;
-    }
-  }
-
-  // ---------- GLSL ES 3.00 Shaders ----------
-  const VERT = `#version 300 es
-out vec2 vUv;
-void main() {
-  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-  vUv = p;
-  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
-}`;
-
-  const FRAG = `#version 300 es
-precision highp float;
-in vec2 vUv;
-out vec4 fragColor;
-
-uniform sampler2D uSim;
-uniform vec2  uRes, uPointer;
-uniform float uTime, uPresence, uEnergy;
-
-float hash21(vec2 p) {
-  p = fract(p * vec2(234.34, 435.345));
-  p += dot(p, p + 34.23);
-  return fract(p.x * p.y);
-}
-float vnoise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
-             mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  float s = 0.0, a = 0.5;
-  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-  for (int i = 0; i < 4; i++) {
-    s += a * vnoise(p);
-    p = rot * p * 2.03 + vec2(13.7, 29.1);
-    a *= 0.5;
-  }
-  return s;
-}
-vec3 thinFilm(float ndv, float opd) {
-  float phase = 6.28318 * (opd * sqrt(max(0.08, 1.0 - (1.0 - ndv * ndv) * 0.58)));
-  vec3 irid = 0.5 + 0.5 * cos(phase + vec3(0.0, 2.094, 4.188));
-  return pow(irid, vec3(1.6)) * 1.45;
-}
-vec3 studioEnv(vec3 R) {
-  // Deep obsidian darkroom with razor-sharp overhead studio softbox strips
-  vec3 base = vec3(0.003, 0.0035, 0.005);
-  float topStrip = exp(-pow((R.y - 0.34) * 14.0, 2.0)) * 1.55;
-  float midRibbon = exp(-pow((R.y + 0.22) * 16.0, 2.0)) * 1.25;
-  float edgeHair = exp(-pow((abs(R.y) - 0.11) * 24.0, 2.0)) * 0.38;
-  float keySpec = pow(max(0.0, dot(R, normalize(vec3(-0.26, 0.68, 0.68)))), 32.0) * 2.5;
-  float rimSpec = pow(max(0.0, dot(R, normalize(vec3(0.48, -0.42, 0.76)))), 22.0) * 1.25;
-  return base
-    + vec3(0.92, 0.94, 1.00) * topStrip
-    + vec3(0.80, 0.84, 0.94) * midRibbon
-    + vec3(0.68, 0.72, 0.80) * edgeHair
-    + vec3(1.00, 0.99, 0.98) * keySpec
-    + vec3(0.76, 0.84, 1.00) * rimSpec;
-}
-float microFlecks(vec2 uv, vec3 N, vec3 V) {
-  vec2 cell = floor(uv * 165.0);
-  float rnd = hash21(cell);
-  if (rnd < 0.982) return 0.0;
-  vec2 f = fract(uv * 165.0) - 0.5;
-  float mask = smoothstep(0.24, 0.03, length(f));
-  float twinkle = 0.45 + 0.55 * sin(uTime * 1.1 + rnd * 92.0);
-  return mask * twinkle * 0.72;
-}
-float fluidHeight(vec2 p) {
-  float aspect = uRes.x / max(uRes.y, 1.0);
-  vec2 simUv = clamp(p * vec2(0.5 / aspect, 0.5) + 0.5, 0.01, 0.99);
-  float sim = (texture(uSim, simUv).r - 0.5) * 2.0;
-
-  // Smooth silk-like obsidian waves with clean ribbon folds (never noisy mud)
-  vec2 w = vec2(
-    fbm(p * 0.72 + vec2(uTime * 0.05, -uTime * 0.035)),
-    fbm(p * 0.82 + vec2(-uTime * 0.04, uTime * 0.055) + 3.7)
-  );
-  float ribbonA = sin(p.y * 2.55 + w.x * 3.3 + p.x * 0.58) * 0.24;
-  float ribbonB = sin(p.y * 4.1 - w.y * 2.7 - p.x * 0.82) * 0.085;
-  float baseWaves = sim * 0.28 + ribbonA + ribbonB;
-
-  // Emergent sculpted obsidian-chrome monolith rising cleanly when awakened
-  float sculpt = 0.0;
-  if (uPresence > 0.001) {
-    float pEase = smoothstep(0.0, 1.0, uPresence);
-    vec2 c = p - vec2(0.0, 0.06) - (uPointer - 0.5) * vec2(0.14, -0.10);
-    float r = length(c * vec2(1.24, 0.88));
-    float angle = atan(c.y, c.x);
-    // Crisp sculpted silhouette: smooth obsidian dome + beveled halo ridge + acoustic facets
-    float dome = smoothstep(0.56, 0.06, r) * 0.62;
-    float bevelRing = exp(-pow((r - 0.44) * 22.0, 2.0)) * (0.16 + 0.04 * cos(angle * 2.0));
-    float innerLens = exp(-pow((r - 0.22) * 18.0, 2.0)) * (0.11 + 0.06 * sin(angle * 3.0 + uTime * 1.2));
-    float pulse = 1.0 + uEnergy * 0.14 * sin(uTime * 8.5 + r * 14.0);
-    sculpt = (dome + bevelRing + innerLens) * pulse * pEase;
-    baseWaves *= mix(1.0, 0.55, pEase * smoothstep(0.75, 0.18, r));
-  }
-  return baseWaves + sculpt;
-}
-vec3 calcNormal(vec2 p) {
-  vec2 e = vec2(0.004, 0.0);
-  float dx = fluidHeight(p + e.xy) - fluidHeight(p - e.xy);
-  float dy = fluidHeight(p + e.yx) - fluidHeight(p - e.yx);
-  return normalize(vec3(-dx * 4.6, -dy * 4.6, 1.0));
-}
-vec3 filmicFinish(vec3 col, vec2 fc) {
-  const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
-  col = clamp((col * (a * col + b)) / (col * (c * col + d) + e), 0.0, 1.0);
-  col = pow(col, vec3(1.0 / 2.2));
-  return clamp(col + (hash21(fc) - 0.5) / 255.0, 0.0, 1.0);
-}
-void main() {
-  float aspect = uRes.x / max(uRes.y, 1.0);
-  vec2 p = (vUv - 0.5) * vec2(aspect, 1.0) * 2.0;
-  vec3 ro = vec3(p * 0.90, 1.32);
-  vec3 rd = normalize(vec3(p * 0.14, -1.0));
-  float t = 0.0, prevT = 0.0;
-  vec3 hitPos = ro;
-  for (int i = 0; i < 18; i++) {
-    vec3 q = ro + rd * t;
-    if (q.z < fluidHeight(q.xy)) {
-      float lo = prevT, hi = t;
-      for (int j = 0; j < 4; j++) {
-        float mid = 0.5 * (lo + hi);
-        vec3 m = ro + rd * mid;
-        if (m.z < fluidHeight(m.xy)) hi = mid; else lo = mid;
-      }
-      hitPos = ro + rd * (0.5 * (lo + hi));
-      break;
-    }
-    prevT = t; t += 0.105; hitPos = q;
-  }
-  vec3 N = calcNormal(hitPos.xy);
-  vec3 V = normalize(-rd);
-  vec3 R = reflect(-V, N);
-  float ndv = clamp(dot(N, V), 0.0, 1.0);
-  float fresnel = 0.03 + 0.97 * pow(1.0 - ndv, 3.2);
-  float slope = length(N.xy);
-
-  // Pitch-obsidian mercury base + razor-sharp silver studio contours on wave crests
-  vec3 env = studioEnv(R);
-  vec3 col = mix(vec3(0.0025, 0.003, 0.0045), env, 0.10 + 0.90 * fresnel);
-
-  // Vivid thin-film oil-slick iridescence concentrated along steep rims & awakened sculpture edges
-  float hVal = fluidHeight(hitPos.xy);
-  float steepRim = smoothstep(0.14, 0.64, slope);
-  vec3 irid = thinFilm(ndv, 1.25 + hVal * 2.1 + uPresence * 1.1);
-  float iridAmt = mix(0.22, 1.05, uPresence) * steepRim * smoothstep(-0.08, 0.34, hVal);
-  col += irid * iridAmt;
-
-  // Crisp metallic micro-flecks floating in the dark fluid
-  col += vec3(0.86, 0.89, 0.96) * microFlecks(vUv * vec2(aspect, 1.0), N, V) * 0.34;
-
-  float vig = smoothstep(1.62, 0.28, length((vUv - 0.5) * vec2(1.05, 1.22)));
-  col *= mix(0.35, 1.0, vig);
-  fragColor = vec4(filmicFinish(col, gl_FragCoord.xy), 1.0);
-}`;
-
-  // ---------- WebGL2 Lifecycle + 3-Step Fallback ----------
-  let gl = null, prog = null, vao = null, simTex = null, u = {};
-  let mode = 'css', running = false, visible = true, rafId = 0;
-  let quality = 1.0, W = 2, H = 2, last = 0, sampled = 0, slowFrames = 0;
-  const pointer = [0.5, 0.5], target = [0.5, 0.5], vel = [0, 0];
-  let presence = 0, presenceTarget = 0, energy = 0, energyTarget = 0;
-  const t0 = performance.now();
-
-  function compile(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
-  }
-
-  function initGL() {
-    gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-    if (!gl) throw new Error('WebGL2 unavailable');
-    prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    simTex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, simTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, GW, GH, 0, gl.RGBA, gl.UNSIGNED_BYTE, simBytes);
-    ['uSim', 'uRes', 'uPointer', 'uTime', 'uPresence', 'uEnergy'].forEach(k => {
-      u[k] = gl.getUniformLocation(prog, k);
-    });
-    mode = 'gl';
-  }
-
-  function draw2D(c) {
-    const ctx = c.getContext('2d');
-    if (!ctx) { c.hidden = true; mode = 'css'; return; }
-    ctx.fillStyle = '#07080c';
-    ctx.fillRect(0, 0, W, H);
-    const g1 = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.04, W * 0.5, H * 0.5, W * 0.45);
-    g1.addColorStop(0, 'rgba(130, 150, 195, 0.24)');
-    g1.addColorStop(0.55, 'rgba(26, 30, 42, 0.35)');
-    g1.addColorStop(1, 'rgba(6, 7, 10, 0)');
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(244, 243, 240, 0.22)';
-    ctx.lineWidth = Math.max(1.5, H * 0.0022);
-    ctx.beginPath();
-    for (let x = 0; x <= W; x += 8) {
-      const y = H * 0.56 + Math.sin(x * 0.0055) * H * 0.045 + Math.cos(x * 0.011) * H * 0.02;
-      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-
-  function fallback2D() {
-    running = false; cancelAnimationFrame(rafId);
-    const next = canvas.cloneNode(false);
-    canvas.replaceWith(next);
-    next.width = W; next.height = H;
-    mode = '2d';
-    draw2D(next);
-  }
-
-  function renderFrame(now, dt, isStatic) {
-    const elapsed = isStatic ? 6.4 : (now - t0) / 1000;
-    const prevX = pointer[0], prevY = pointer[1];
-    pointer[0] += (target[0] - pointer[0]) * 0.08;
-    pointer[1] += (target[1] - pointer[1]) * 0.08;
-    vel[0] = pointer[0] - prevX; vel[1] = pointer[1] - prevY;
-    presence += (presenceTarget - presence) * (isStatic ? 1.0 : Math.min(1, dt * 3.8));
-    energy += (energyTarget - energy) * (isStatic ? 1.0 : Math.min(1, dt * 6.0));
-    stepFluid(dt, elapsed, pointer, vel);
-    gl.viewport(0, 0, W, H);
-    gl.useProgram(prog);
-    gl.bindVertexArray(vao);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, simTex);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RGBA, gl.UNSIGNED_BYTE, simBytes);
-    gl.uniform1i(u.uSim, 0);
-    gl.uniform2f(u.uRes, W, H);
-    gl.uniform2f(u.uPointer, pointer[0], pointer[1]);
-    gl.uniform1f(u.uTime, elapsed);
-    gl.uniform1f(u.uPresence, presence);
-    gl.uniform1f(u.uEnergy, energy);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
-    W = Math.max(2, Math.round(host.clientWidth * dpr));
-    H = Math.max(2, Math.round(host.clientHeight * dpr));
-    canvas.width = W; canvas.height = H;
-    if (mode === 'gl' && gl && !gl.isContextLost()) renderFrame(performance.now(), 0.016, reduce);
-    else if (mode === '2d') draw2D(canvas);
-  }
-
-  function tick(now) {
-    if (!running || mode !== 'gl') return;
-    const dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016;
-    try { renderFrame(now, dt, false); } catch { fallback2D(); return; }
-    if (last && now - last < 1000) {
-      sampled++;
-      if (now - last > 50) slowFrames++;
-      if (sampled >= 24) {
-        if (slowFrames > 12) {
-          if (quality > 0.55) { quality = 0.5; resize(); } else { fallback2D(); return; }
-        }
-        sampled = 0; slowFrames = 0;
-      }
-    }
-    last = now;
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function syncRun() {
-    const next = mode === 'gl' && !reduce && visible && !document.hidden;
-    if (next === running) return;
-    running = next;
-    if (running) { last = 0; rafId = requestAnimationFrame(tick); }
-    else cancelAnimationFrame(rafId);
-  }
-
-  const modeChip = document.getElementById('modeChip');
-  function updateModeChip() {
-    if (!modeChip) return;
-    if (mode === 'gl') modeChip.textContent = reduce ? '[ WebGL2 · Reduced motion ]' : '[ WebGL2 · 60 FPS ]';
-    else if (mode === '2d') modeChip.textContent = '[ 2D Canvas fallback ]';
-    else modeChip.textContent = '[ Static CSS stage ]';
-  }
-
-  // Boot
-  if (forced === 'off') {
-    canvas.hidden = true; mode = 'css';
-  } else if (forced === '2d') {
-    resize(); fallback2D();
-  } else {
-    try {
-      initGL();
-      for (let i = 0; i < 8; i++) stepFluid(0.016, i * 0.1, pointer, [0, 0]);
-      resize();
-      syncRun();
-    } catch {
-      resize(); fallback2D();
-    }
-  }
-  updateModeChip();
-
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    target[0] = (e.clientX - r.left) / Math.max(1, r.width);
-    target[1] = (e.clientY - r.top) / Math.max(1, r.height);
-  });
-  hero.addEventListener('pointerleave', () => { target[0] = 0.5; target[1] = 0.5; });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fallback2D(); });
-  new ResizeObserver(resize).observe(host);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; syncRun(); }).observe(hero);
-  document.addEventListener('visibilitychange', syncRun);
-
-  // ---------- Interactive UI Wiring ----------
-  const STATEMENT = 'We design autonomous software and AI instruments: clear architecture, tactile controls, and systems engineered in code.';
-  const ANSWERS = [
-    { k: ['shader', 'webgl', 'fluid', '3d'], a: 'This hero runs a zero-dependency WebGL2 GLSL ES 3.00 heightfield raymarcher over a damped 144×96 fluid grid, lit with studio contour bands, thin-film interference, and ACES filmic tone mapping.' },
-    { k: ['veldt', 'grid', 'energy'], a: 'Veldt is a grid dispatch workspace we designed for European battery operators: live substation telemetry, automated bidding guardrails, and sub-second manual override.' },
-    { k: ['helio', 'medical', 'clinical'], a: 'Helio pairs clinicians with triage summaries inside a fixed three-column workspace — zero floating modals over patient vitals, backed by a 140-token light/dark system.' },
-    { k: ['contact', 'hire', 'zurich', 'studio'], a: 'Kestrel Systems is a fictional reference studio in Zurich built to demonstrate Direction 11 + craft-webgl in the UI Design Skill.' },
+  const projects = [
+    { id: 'veldt', title: 'Veldt', caption: 'Energy systems / 2026',
+      description: 'A control room for 140 battery stations across Europe.',
+      story: 'A dispatcher used to leave the network view to change a reserve limit. We put the rule, the affected stations and the original value on one line. An operator can try a new threshold before handing it to the next shift.',
+      color: [26,59,234], count: 40 },
+    { id: 'helio', title: 'Helio', caption: 'Clinical tools / 2025',
+      description: 'A shared watchlist for the next hospital shift.',
+      story: 'The ward list stays on the left. Selecting a name updates a time series and a running note side by side. When the nurse signs a handover, the next chart opens in place.',
+      color: [237,70,42], count: 54 },
+    { id: 'orbis', title: 'Orbis', caption: 'Spatial audio / 2025',
+      description: 'A mastering desk for placing sound in three dimensions.',
+      story: 'One encoder moves a sound around the room. Press it to change elevation, then release to return to the same horizontal position. A ring of lights keeps the angle visible during playback.',
+      color: [23,21,28], count: 72 }
   ];
+  const host = document.querySelector('#stageHost');
+  const cover = document.querySelector('#hero');
+  const deck = document.querySelector('#deck');
+  const motion = document.querySelector('#motion');
+  const buttons = [...document.querySelectorAll('[data-project]')];
+  let selected = 0, target = 0, rotation = 0, lift = 0;
 
-  const statementEl = document.getElementById('heroStatement');
-  const labelEl = document.getElementById('heroLabelText');
-  const orbTitleEl = document.getElementById('orbTitle');
-  const orbBtn = document.getElementById('orbBtn');
-  const askForm = document.getElementById('askForm');
-  const askInput = document.getElementById('askInput');
-  const stopBtn = document.getElementById('stopBtn');
-  let awake = false, energyTimer = 0;
-
-  function setAwake(on, customQuery) {
-    awake = on;
-    hero.classList.toggle('is-awake', on);
-    presenceTarget = on ? 1.0 : 0.0;
-    if (on) {
-      labelEl.textContent = 'Sculpture awake · Interactive stage';
-      orbTitleEl.textContent = 'Sculpture active';
-      replyTo(customQuery || 'Ask about the WebGL2 shader, Veldt, Helio, or how this studio monograph is structured.');
-      if (reduce && mode === 'gl') renderFrame(performance.now(), 0.016, true);
-      askInput.focus();
-    } else {
-      energyTarget = 0;
-      labelEl.textContent = 'Statement';
-      orbTitleEl.textContent = 'Wake the sculpture';
-      statementEl.textContent = STATEMENT;
-      if (reduce && mode === 'gl') renderFrame(performance.now(), 0.016, true);
+  // Sweep a closed, bevelled section around a rounded rectangle. The vertex
+  // shader instances this one mesh along a twisted stack, a fan or a circle.
+  function frameMesh() {
+    const corners = 12, rings = 12, points = [], indices = [];
+    const section = [
+      [0, -.006, 1, 0], [0, .006, 1, 0], [.002, .010, .72, .72],
+      [.006, .012, 0, 1], [.149, .012, 0, 1], [.153, .010, -.72, .72],
+      [.155, .006, -1, 0], [.155, -.006, -1, 0], [.153, -.010, -.72, -.72],
+      [.149, -.012, 0, -1], [.006, -.012, 0, -1], [.002, -.010, .72, -.72]
+    ];
+    for (let i = 0; i < 4 * corners; i++) {
+      const quadrant = Math.floor(i / corners);
+      const a = (quadrant + (i % corners) / (corners - 1)) * Math.PI / 2;
+      const x = Math.cos(a), y = Math.sin(a);
+      for (let j = 0; j < rings; j++) {
+        const [inset, depth, radial, normal] = section[j];
+        const radius = .201 - inset;
+        points.push((quadrant === 0 || quadrant === 3 ? 1 : -1) * .429 + radius * x,
+          (quadrant < 2 ? 1 : -1) * .213 + radius * y, depth, radial * x, radial * y, normal);
+        const here = i * rings, next = (i + 1) % (4 * corners) * rings;
+        const k = (j + 1) % rings;
+        indices.push(here+j, next+j, next+k, next+k, here+k, here+j);
+      }
     }
+    return { points: new Float32Array(points), indices: new Uint16Array(indices) };
   }
 
-  function replyTo(text) {
-    const q = text.toLowerCase();
-    const hit = ANSWERS.find(x => x.k.some(w => q.includes(w)));
-    statementEl.textContent = hit ? hit.a : text;
-    energyTarget = 0.85;
-    clearTimeout(energyTimer);
-    energyTimer = setTimeout(() => { energyTarget = 0.15; }, 1800);
-  }
+  const vertex = `#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 position;
+    layout(location=1) in vec3 normal;
+    uniform float t, angle, count, lift;
+    uniform highp int work;
+    out vec3 pos, norm;
+    out float layer, edge;
+    mat2 rot(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+    void main() {
+      float id = float(gl_InstanceID);
+      float s = id / (count-1.) - .5;
+      float phase = id / count * 6.2831853;
+      vec3 p = position, n = normal;
+      edge = abs(normal.z);
+      layer = s;
+      float turn = angle + .26 * sin(t*.34);
+      if (work == 0) {
+        float a = s * (3.45 + .62 * sin(t*.44)) + .66 + turn;
+        p.xy = rot(a) * p.xy;
+        n.xy = rot(a) * n.xy;
+        p.z += s * (1.29 + .15 * lift);
+        p.x += .065 * sin(s*6.28 + t*.48);
+        mat2 side = rot(1.11 + .16 * cos(t*.33) + .09*sin(turn));
+        p.xz = side * p.xz;
+        n.xz = side * n.xz;
+        p.xy = rot(.63) * p.xy;
+        n.xy = rot(.63) * n.xy;
+        p *= .975;
+      } else if (work == 1) {
+        float a = phase + t*.11 + angle;
+        p.xy *= vec2(.64,.82);
+        n.xy /= vec2(.64,.82);
+        float tilt = .72 * sin(a * 3. + .43*t) + .26;
+        p.xy = rot(tilt) * p.xy;
+        n.xy = rot(tilt) * n.xy;
+        p.x += .49 + .045 * lift;
+        p.xz = rot(a) * p.xz;
+        n.xz = rot(a) * n.xz;
+        p.yz = rot(-.71+turn*.35) * p.yz;
+        n.yz = rot(-.71+turn*.35) * n.yz;
+        p.xy = rot(-.56) * p.xy;
+        n.xy = rot(-.56) * n.xy;
+      } else {
+        float a = phase + angle;
+        p.xy *= vec2(.41,.90);
+        n.xy /= vec2(.41,.90);
+        p.xy = rot(a*.5 + .55 + t*.32) * p.xy;
+        n.xy = rot(a*.5 + .55 + t*.32) * n.xy;
+        p.x += .536 + .032 * lift;
+        p.xz = rot(a) * p.xz;
+        n.xz = rot(a) * n.xz;
+        p.yz = rot(1.12 + .25*sin(turn)) * p.yz;
+        n.yz = rot(1.12 + .25*sin(turn)) * n.yz;
+        p.xy = rot(.98) * p.xy;
+        n.xy = rot(.98) * n.xy;
+      }
+      pos = p;
+      norm = n;
+      gl_Position = vec4(p.xy,-p.z*.5,1. - p.z*.105);
+    }`;
+  const fragment = `#version 300 es
+    precision highp float;
+    in vec3 pos, norm;
+    in float layer, edge;
+    uniform highp int work;
+    out vec4 fragColor;
+    float band(float a,float b,float w) { return exp(-pow(abs(a-b)*w,2.)); }
+    void main() {
+      vec3 N = normalize(norm);
+      vec3 eye = normalize(vec3(-pos.xy*.38,1.));
+      vec3 R = reflect(-eye,N);
+      float slope = 1.-abs(dot(N,eye));
+      float u = R.y + R.x*.61 + pos.x*.34;
+      float v = R.x - .73*R.z - pos.y*.41;
+      float brushed = fract(sin(dot(gl_FragCoord.xy,vec2(.073,89.71)))*327.49);
+      float light = .12 + .7*smoothstep(-.86,.75,u)
+                  + .45*band(v,-.1,3.) - .54*band(u,.22,6.);
+      float stripe = band(u,.79,11.)+.36*band(v,-.55,15.)+.38*band(u,-.76,8.);
+      float rim = pow(slope,3.);
+      float face = smoothstep(.7,.99,edge);
+      float underside = .52 + .42*cos(pos.x*3.1-pos.y*1.6+layer*.8-1.);
+      float ambient = mix(1.,.09+.62*underside,face);
+      if (work==0 && abs(layer)>.499) ambient = .95;
+      vec3 metal = vec3(.82,.89,1.) * max(.04,light) + vec3(.055,.078,.152);
+      if (work==1) metal *= vec3(1.,.81,.65);
+      if (work==2) metal *= .7 + .28*cos(layer*5.2 + pos.y*2.7 + vec3(.0,1.8,3.8));
+      vec3 c = metal * ambient + vec3(.93,.99,1.) * (stripe * ambient + .38 * rim);
+      c += (brushed-.5)*.043;
+      fragColor = vec4(c,1.);
+    }`;
 
-  orbBtn.addEventListener('click', () => setAwake(!awake));
-  stopBtn.addEventListener('click', () => setAwake(false));
-  askForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const q = askInput.value.trim();
-    if (!q) return;
-    askInput.value = '';
-    const hit = ANSWERS.find(x => x.k.some(w => q.toLowerCase().includes(w)));
-    replyTo(hit ? hit.a : 'We pair real-time WebGL2 craft with restrained Swiss editorial structure — try asking about "shader", "Veldt", or "Helio".');
+  const stage = createShaderStage(host, {
+    vertex, fragment,
+    still: () => 'editorial-webgl/' + projects[selected].id + '.webp',
+    setup(gl, program, u) {
+      const { points, indices } = frameMesh();
+      gl.enable(gl.DEPTH_TEST);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+      for (let i = 0; i < 2; i++) {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12);
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+      return ({ time, dt, staticFrame }) => {
+        rotation += (target - rotation) * (staticFrame ? 1 : 1 - Math.exp(-dt * 10));
+        lift = staticFrame ? 0 : lift * Math.exp(-dt * 4);
+        const { color, count } = projects[selected];
+        gl.clearColor(color[0] / 255, color[1] / 255, color[2] / 255, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1i(u.work, selected);
+        gl.uniform1f(u.t, time);
+        gl.uniform1f(u.angle, rotation);
+        gl.uniform1f(u.count, count);
+        gl.uniform1f(u.lift, lift);
+        gl.drawElementsInstanced(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0, count);
+      };
+    }
   });
 
+  function select(index) {
+    selected = (index + projects.length) % projects.length;
+    const project = projects[selected];
+    cover.dataset.work = project.id;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)));
+    document.querySelector('#project').textContent = project.title;
+    document.querySelector('#edition').textContent = project.caption;
+    document.querySelector('#description').textContent = project.description;
+    document.querySelector('#viewProject').dataset.openDeck = selected + 1;
+    target = rotation = 0;
+    lift = 1;
+    stage.invalidate();
+  }
+  buttons.forEach((button, i) => button.onclick = () => select(i));
+  motion.onclick = () => {
+    const pause = motion.getAttribute('aria-pressed') !== 'true';
+    motion.setAttribute('aria-pressed', String(pause));
+    motion.setAttribute('aria-label', pause ? 'Resume motion' : 'Pause motion');
+    motion.querySelector('path').setAttribute('d', pause ? 'M3 2l13 7-13 7Z' : 'M3 2h4v14H3zm8 0h4v14h-4z');
+    stage.pause(pause);
+  };
+  document.querySelector('#rotate').onclick = () => { target += Math.PI / 6; stage.invalidate(); };
+
+  let drag;
+  host.onpointerdown = e => {
+    host.setPointerCapture(e.pointerId);
+    drag = { start: e.clientX, angle: target };
+  };
+  host.onlostpointercapture = () => drag = null;
+  host.onpointermove = e => {
+    if (!drag) return;
+    target = drag.angle + 6 * (e.clientX - drag.start) / host.clientWidth;
+    stage.invalidate();
+  };
   document.addEventListener('keydown', e => {
-    if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON', 'A'].includes(document.activeElement?.tagName) && window.scrollY < window.innerHeight * 0.6 && !deckEl.classList.contains('open')) {
+    if (deck.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select') ||
+        cover.getBoundingClientRect().bottom < innerHeight * .5) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      setAwake(!awake);
+      select(selected + (e.key === 'ArrowLeft' ? -1 : 1));
+      if (buttons.includes(e.target)) buttons[selected].focus();
+    }
+    if (e.code === 'Space' && !e.repeat && !e.target.closest('button,a') && motion.offsetWidth) {
+      e.preventDefault();
+      motion.click();
     }
   });
-
-  // Expandable archive ledger (P14)
-  const archiveBtn = document.getElementById('archiveBtn');
-  const extraRows = document.querySelectorAll('.ledger-row[data-extra]');
-  let archiveOpen = false;
-  archiveBtn.addEventListener('click', () => {
-    archiveOpen = !archiveOpen;
-    extraRows.forEach(r => r.classList.toggle('is-hidden', !archiveOpen));
-    archiveBtn.setAttribute('aria-expanded', String(archiveOpen));
-    archiveBtn.textContent = archiveOpen ? 'Show fewer ↑' : 'Full archive (10) ↓';
-  });
-
-  // Theme switch (Dark / Paper)
-  const themeBtn = document.getElementById('themeSwitch');
-  themeBtn.addEventListener('click', () => {
-    const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
-    document.documentElement.setAttribute('data-theme', isPaper ? 'dark' : 'paper');
-    themeBtn.setAttribute('aria-checked', String(isPaper));
-  });
-
-  // Mobile drawer
-  const mobBtn = document.getElementById('mobMenuBtn');
-  const mobDrawer = document.getElementById('mobDrawer');
-  mobBtn.addEventListener('click', () => {
-    const open = mobDrawer.classList.toggle('open');
-    mobBtn.setAttribute('aria-expanded', String(open));
-  });
-
-  // Floating contextual pill on scroll
-  const floatPill = document.getElementById('floatPill');
-  const floatBubble = document.getElementById('floatBubble');
-  const floatOrb = document.getElementById('floatOrb');
-  window.addEventListener('scroll', () => {
-    floatPill.classList.toggle('show', window.scrollY > window.innerHeight * 0.7);
-  }, { passive: true });
-  [floatBubble, floatOrb].forEach(el => el.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    setAwake(true, 'shader');
-  }));
-
-  // Fullscreen Presentation Deck
-  const SLIDES = [
-    { k: '01 · Overview', t: 'Kestrel Systems', p: 'Zurich product design and creative-engineering practice building calm control surfaces for complex autonomous systems.' },
-    { k: '02 · WebGL2 Craft', t: 'Real physics, never fake glass', p: 'Every immersive hero compiles zero-dependency GLSL ES 3.00 with adaptive GPU throttling, off-screen pausing, and a 3-step fallback chain.' },
-    { k: '03 · Veldt Grid', t: 'Sub-second battery dispatch', p: 'Unified 140 substations into one high-contrast operator cockpit with plain-language safety rules.' },
-    { k: '04 · Helio Triage', t: 'Zero modals over patient vitals', p: 'Three-panel clinical supervision layout backed by 140 semantic light/dark color tokens.' },
-    { k: '05 · Orbis Audio', t: 'Hardware-caliper mastering', p: 'Optical refractive visualizer paired with tactile rotary dials and keyboard-first stem controls.' },
-    { k: '06 · Close', t: 'Let’s build something durable.', p: 'hello@kestrel-studio.example · Zurich, CH' },
-  ];
-  const deckEl = document.getElementById('deck');
-  const deckKicker = document.getElementById('deckKicker');
-  const deckTitle = document.getElementById('deckTitle');
-  const deckCopy = document.getElementById('deckCopy');
-  const deckCount = document.getElementById('deckCount');
-  const deckSegs = document.getElementById('deckSegs');
-  let slideIdx = 0;
-
-  function renderSlide() {
-    const s = SLIDES[slideIdx];
-    deckKicker.textContent = s.k;
-    deckTitle.textContent = s.t;
-    deckCopy.textContent = s.p;
-    deckCount.textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
-    deckSegs.innerHTML = SLIDES.map((_, i) => `<span class="deck-seg ${i <= slideIdx ? 'on' : ''}"></span>`).join('');
-  }
-  function openDeck() { slideIdx = 0; renderSlide(); deckEl.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeDeck() { deckEl.classList.remove('open'); document.body.style.overflow = ''; }
-
-  document.querySelectorAll('[data-open-deck]').forEach(b => b.addEventListener('click', openDeck));
-  document.getElementById('deckClose').addEventListener('click', closeDeck);
-  document.getElementById('deckPrev').addEventListener('click', () => { slideIdx = Math.max(0, slideIdx - 1); renderSlide(); });
-  document.getElementById('deckNext').addEventListener('click', () => { slideIdx = Math.min(SLIDES.length - 1, slideIdx + 1); renderSlide(); });
-  document.addEventListener('keydown', e => {
-    if (!deckEl.classList.contains('open')) return;
-    if (e.key === 'Escape') closeDeck();
-    if (e.key === 'ArrowRight') { slideIdx = Math.min(SLIDES.length - 1, slideIdx + 1); renderSlide(); }
-    if (e.key === 'ArrowLeft') { slideIdx = Math.max(0, slideIdx - 1); renderSlide(); }
-  });
+  document.querySelector('#archiveBtn').onclick = function () {
+    const open = this.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('[data-extra]').forEach(row => row.hidden = !open);
+    this.setAttribute('aria-expanded', String(open));
+    this.textContent = open ? 'Show fewer ↑' : 'Full archive (10) ↓';
+  };
+  document.querySelector('#themeSwitch').onclick = function () {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'paper';
+    this.setAttribute('aria-pressed', String(dark));
+    this.textContent = dark ? 'Light paper' : 'Dark paper';
+  };
+  const study = 'Each study repeats one bevelled frame. The vertex shader stacks it for Veldt, fans it out for Helio and twists it into a loop for Orbis.';
+  document.querySelector('#askForm').onsubmit = e => {
+    e.preventDefault();
+    const q = document.querySelector('#askInput').value.toLowerCase();
+    const match = projects.find(p => q.includes(p.id));
+    document.querySelector('#response').textContent = match?.story
+      ?? (/shader|motion|webgl|sculpture/.test(q) ? study : 'Try a project name or ask how the sculptures are made.');
+  };
+  bindPresentation(deck, stage, [
+    ['Studio', 'Kestrel Systems', 'An independent design and engineering practice in Zürich. Our clients run power networks, hospital wards and recording studios.'],
+    ...projects.map(p => [p.caption, p.title, p.story]),
+    ['Process', 'One frame, three forms', study],
+    ['Contact', 'Zürich, Switzerland', 'hello@kestrel-studio.example · Fictional portfolio']
+  ]);
 })();

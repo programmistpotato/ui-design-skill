@@ -2,7 +2,7 @@
 
 *Tier-3 On-Demand Reference — `0` tokens loaded at startup; read when implementing a real-time WebGL2 hero, ferrofluid simulation, thin-film iridescent material, refractive glass SDF, or interactive 3D relief stage.*
 
-> **Rule:** Every shader below is built from first principles (physically inspired optics, damped wave physics, ACES filmic color). Adapt palette, lighting angles, viscosity, and emergent geometry to the product's own identity — never copy a reference asset or face scan.
+Choose a technique from the subject and the interaction. The examples below are independent building blocks. The [working scenes](#worked-implementations) show three different ways to use them.
 
 ---
 
@@ -26,7 +26,7 @@ Draw with `gl.drawArrays(gl.TRIANGLES, 0, 3)` (bind an empty VAO in WebGL2).
 
 ## 2. Physically-Inspired Optical & Lighting Kit (GLSL ES 3.00)
 
-Copy these modular functions into any fragment shader to eliminate flat "plastic WebGL" looks:
+Use the functions that fit the material and colour space. Tone-map linear light before display encoding. Skip a second gamma conversion if the colours are already display encoded.
 
 ```glsl
 // Smooth value noise + 4-octave FBM
@@ -74,11 +74,12 @@ vec3 thinFilm(float ndv, float opd) {
 // Studio darkroom environment: pitch-black void + narrow overhead softbox strips.
 // Keeping 85% of the sphere near-black makes flat liquid read as glossy obsidian
 // while sharp white contour bands fire strictly on wave crests and beveled edges.
+float square(float x) { return x * x; }
 vec3 studioEnv(vec3 R) {
   vec3 base = vec3(0.003, 0.0035, 0.005);
-  float topStrip = exp(-pow((R.y - 0.34) * 14.0, 2.0)) * 1.55;
-  float midRibbon = exp(-pow((R.y + 0.22) * 16.0, 2.0)) * 1.25;
-  float edgeHair = exp(-pow((abs(R.y) - 0.11) * 24.0, 2.0)) * 0.38;
+  float topStrip = exp(-square((R.y - 0.34) * 14.0)) * 1.55;
+  float midRibbon = exp(-square((R.y + 0.22) * 16.0)) * 1.25;
+  float edgeHair = exp(-square((abs(R.y) - 0.11) * 24.0)) * 0.38;
   float keySpec = pow(max(0.0, dot(R, normalize(vec3(-0.26, 0.68, 0.68)))), 32.0) * 2.5;
   float rimSpec = pow(max(0.0, dot(R, normalize(vec3(0.48, -0.42, 0.76)))), 22.0) * 1.25;
   return base
@@ -95,7 +96,7 @@ float microFlecks(vec2 uv, vec3 N, vec3 V, float time) {
   float rnd = hash21(cell);
   if (rnd < 0.978) return 0.0;
   vec2 f = fract(uv * 170.0) - 0.5;
-  float dotMask = smoothstep(0.26, 0.04, length(f));
+  float dotMask = 1.0 - smoothstep(0.04, 0.26, length(f));
   float twinkle = 0.55 + 0.45 * sin(time * 1.3 + rnd * 90.0);
   float spec = pow(max(0.0, dot(reflect(-V, N), normalize(vec3(0.1, 0.7, 0.7)))), 4.0);
   return dotMask * twinkle * (0.25 + 0.75 * spec);
@@ -115,9 +116,9 @@ vec3 filmicFinish(vec3 col, vec2 fragCoord) {
 
 ## 3. Archetype A: Interactive Ferrofluid + Emergent 3D Sculpture
 
-### CPU Heightfield Solver (`Float32Array` -> `gl.RGBA16F` or `gl.R32F`)
+### CPU heightfield solver (`Float32Array` to packed `RGBA8`)
 
-A 140×96 grid (~13,000 cells) runs in `< 0.4 ms` on CPU, supports viscous damping, pointer magnetic lift, and ambient organic swells without requiring `EXT_color_buffer_float` FBO support:
+A 144×96 grid supports viscous damping, pointer magnetic lift, and ambient organic swells without requiring `EXT_color_buffer_float` FBO support:
 
 ```js
 function createFluidGrid(gw = 144, gh = 96) {
@@ -184,9 +185,9 @@ out vec4 fragColor;
 
 uniform sampler2D uSim;
 uniform vec2  uRes, uPointer;
-uniform float uTime, uPresence, uEnergy, uScroll;
+uniform float uTime, uPresence, uEnergy;
 
-// Include hash21, vnoise, fbm, smin, thinFilm, studioEnv, microFlecks, filmicFinish from §2
+// Include hash21, vnoise, fbm, smin, thinFilm, square, studioEnv, microFlecks, filmicFinish from §2
 
 float fluidHeight(vec2 p) {
   vec2 simUv = clamp(p * vec2(0.5 / (uRes.x / max(uRes.y, 1.0)), 0.5) + 0.5, 0.01, 0.99);
@@ -204,27 +205,29 @@ float fluidHeight(vec2 p) {
     vec2 c = p - vec2(0.0, 0.06) - (uPointer - 0.5) * 0.08;
     float r = length(c * vec2(1.22, 0.92));
     float dome = exp(-r * r * 6.5) * 0.72;
-    float crown = exp(-pow(length(c - vec2(0.0, 0.12)) * 4.2, 2.0)) * 0.24;
-    float ring = exp(-pow((r - 0.26) * 14.0, 2.0)) * (0.12 + 0.08 * sin(atan(c.y, c.x) * 6.0 + uTime * 1.4));
+    float crown = exp(-square(length(c - vec2(0.0, 0.12)) * 4.2)) * 0.24;
+    float ring = exp(-square((r - 0.26) * 14.0)) * (0.12 + 0.08 * sin(atan(c.y, c.x) * 6.0 + uTime * 1.4));
     float pulse = 1.0 + uEnergy * 0.18 * sin(uTime * 9.0 + r * 12.0);
     form = (dome + crown + ring) * pulse * smoothstep(0.0, 1.0, uPresence);
   }
 
-  return sim * 0.28 + ridge + swell + form;
+  return sim * 0.28 + ridge + swell + form * (1.0 + uEnergy * 0.06);
 }
 
 vec3 calcNormal(vec2 p) {
   vec2 e = vec2(0.0045, 0.0);
   float dx = fluidHeight(p + e.xy) - fluidHeight(p - e.xy);
   float dy = fluidHeight(p + e.yx) - fluidHeight(p - e.yx);
-  return normalize(vec3(-dx * 3.2, -dy * 3.2, 1.0));
+  // Account for the sample spacing before scaling the relief.
+  vec2 slope = 0.22 * vec2(dx, dy) / (2.0 * e.x);
+  return normalize(vec3(-slope, 1.0));
 }
 
 void main() {
   float aspect = uRes.x / max(uRes.y, 1.0);
   vec2 p = (vUv - 0.5) * vec2(aspect, 1.0) * 2.0;
 
-  // 16-step heightfield parallax raymarch + 4-step refinement
+  // 18-step heightfield parallax raymarch + 4-step refinement
   vec3 ro = vec3(p * 0.88, 1.35);
   vec3 rd = normalize(vec3(p * 0.16, -1.0));
   float t = 0.0, prevT = 0.0;
@@ -268,7 +271,7 @@ void main() {
   col += vec3(0.85, 0.88, 0.96) * microFlecks(vUv * vec2(aspect, 1.0), N, V, uTime) * 0.38;
 
   // Soft vignette toward edges so sidebars & typography feel anchored
-  float vig = smoothstep(1.65, 0.32, length((vUv - 0.5) * vec2(1.1, 1.25)));
+  float vig = 1.0 - smoothstep(0.32, 1.65, length((vUv - 0.5) * vec2(1.1, 1.25)));
   col *= mix(0.45, 1.0, vig);
 
   fragColor = vec4(filmicFinish(col, gl_FragCoord.xy), 1.0);
@@ -292,120 +295,51 @@ vec3 refractChromatic(vec3 V, vec3 N, float iorBase, float dispersion) {
 
 ---
 
-## 5. Production WebGL2 Lifecycle Harness (`createShaderStage`)
+## 5. Integrating a scene
 
-Every real-time hero must manage DPR, adaptive frame-rate scaling, visibility pause, context loss, reduced motion, and 2D fallback cleanly:
+Use the [shared WebGL2 lifecycle](../examples/shader-stage.js) as the reference implementation. The examples load it as a classic script so they work from disk. Give the host a positioning context, a stable size and a matching fallback background. Provide a poster that fits those bounds. A rotated face needs the same transform for its poster, canvas and hit area.
 
 ```js
-export function createShaderStage({ host, fragSrc, onInit, onFrame, onFallback2D }) {
-  const forced = new URLSearchParams(location.search).get('gl');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;';
-  host.appendChild(canvas);
-
-  let gl = null, mode = 'css', running = false, visible = true;
-  let quality = 1.0, W = 2, H = 2, last = 0, sampled = 0, slowFrames = 0;
-  let rafId = 0;
-
-  function fallback2D() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    if (!onFallback2D) { canvas.hidden = true; mode = 'css'; return; }
-    const fresh = canvas.cloneNode(false);
-    canvas.replaceWith(fresh);
-    mode = '2d';
-    try { onFallback2D(fresh, W, H); } catch { fresh.hidden = true; mode = 'css'; }
+// Load examples/shader-stage.js first. The host and the input live in the page.
+// fragment declares in vec2 vUv, uniform float uTime and uniform float uValue.
+const slider = document.querySelector('#strength');
+const stage = createShaderStage(document.querySelector('#surface'), {
+  fragment,
+  still: () => Number(slider.value) > 0.5 ? 'bright.webp' : 'quiet.webp',
+  setup(gl, program, u) {
+    // Allocate textures and buffers here. This runs again after context restoration.
+    return ({ time, w, h, staticFrame }) => {
+      gl.uniform1f(u.uTime, time);
+      gl.uniform1f(u.uValue, Number(slider.value));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
   }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
-    W = Math.max(2, Math.round(host.clientWidth * dpr));
-    H = Math.max(2, Math.round(host.clientHeight * dpr));
-    canvas.width = W; canvas.height = H;
-    if (mode === 'gl' && gl && !gl.isContextLost()) {
-      gl.viewport(0, 0, W, H);
-      onFrame(gl, performance.now(), 0.016, W, H, reduce);
-    } else if (mode === '2d' && onFallback2D) {
-      onFallback2D(canvas, W, H);
-    }
-  }
-
-  function tick(now) {
-    if (!running || mode !== 'gl') return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-    try {
-      onFrame(gl, now, dt, W, H, false);
-    } catch { fallback2D(); return; }
-
-    // Adaptive GPU protection: downscale resolution before dropping to 2D
-    if (last && now - last < 1000) {
-      sampled++;
-      if (now - last > 50) slowFrames++;
-      if (sampled >= 24) {
-        if (slowFrames > 12) {
-          if (quality > 0.55) { quality = 0.5; resize(); }
-          else { fallback2D(); return; }
-        }
-        sampled = 0; slowFrames = 0;
-      }
-    }
-    last = now;
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function syncRun() {
-    const shouldRun = mode === 'gl' && !reduce && visible && !document.hidden;
-    if (shouldRun === running) return;
-    running = shouldRun;
-    if (running) { last = 0; rafId = requestAnimationFrame(tick); }
-    else cancelAnimationFrame(rafId);
-  }
-
-  // Boot chain: WebGL2 -> 2D fallback -> CSS backdrop
-  if (forced === 'off') {
-    canvas.hidden = true; mode = 'css';
-  } else if (forced === '2d') {
-    resize(); fallback2D();
-  } else {
-    try {
-      gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-      if (!gl) throw new Error('WebGL2 unavailable');
-      onInit(gl, fragSrc);
-      mode = 'gl';
-      resize();
-      // Always paint 1 composed frame even when prefers-reduced-motion is active
-      onFrame(gl, performance.now(), 0.016, W, H, reduce);
-      syncRun();
-    } catch {
-      resize(); fallback2D();
-    }
-  }
-
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fallback2D(); });
-  const ro = new ResizeObserver(resize); ro.observe(host);
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; syncRun(); }); io.observe(host);
-  const onVis = () => syncRun();
-  document.addEventListener('visibilitychange', onVis);
-
-  return {
-    destroy() {
-      running = false; cancelAnimationFrame(rafId);
-      ro.disconnect(); io.disconnect();
-      document.removeEventListener('visibilitychange', onVis);
-      canvas.remove();
-    },
-    get mode() { return mode; },
-  };
-}
+});
+slider.addEventListener('input', stage.invalidate);
+// On component teardown, remove the input listener and call stage.destroy().
 ```
 
----
+The helper supplies the vertex shader from §1 by default. Pass a custom `vertex` for instancing and depth. The returned renderer receives `{ time, dt, w, h, staticFrame }`. Use seconds for time and the drawing buffer size for pixel units. When `staticFrame` is true, apply the selected state immediately. A reduced-motion user can change the scene while the clock stays still.
 
-## 6. QA & Verification Checklist for WebGL Stages
+- `stage.pause(true)` holds the scene. `stage.cover(true)` suspends drawing behind a modal. Pass `false` on resume or close.
+- `stage.invalidate()` requests one draw when visible. Use it after an explicit change even if the scene normally animates.
+- `still()` returns a local image URL for the current selection. The host also uses this image when canvas contexts are unavailable. An optional `paint(ctx, image, w, h)` can pan or crop the 2D still.
+- The example budget caps DPR at 1.75 and the backing store at roughly 2.3 million pixels. After repeated slow frames, the helper reduces resolution in steps, then uses a still. Tune this using frame times on the target hardware.
+- Check `data-renderer` on the host in DevTools. The active renderer can change after context loss or recovery. A canvas that has acquired WebGL cannot be repurposed as a 2D canvas.
 
-- Test normal mode, `?gl=2d`, and `?gl=off` — the hero typography, primary CTA, and layout must stay intact in all three modes.
-- Toggle `prefers-reduced-motion: reduce` in DevTools — confirm the canvas renders **one** rich static frame (never blank black) and stops consuming CPU/GPU.
-- Scroll below the hero and confirm `requestAnimationFrame` pauses (`IntersectionObserver`).
-- Verify `0` shader compile warnings/errors and `0` horizontal overflow at `1440×900` and `390×844`.
+### Worked implementations
+
+| Source | Technique to study | Try changing |
+| --- | --- | --- |
+| [Field–01](../examples/maren-audio/stage.js) | A two-axis projection registers the membrane with the chassis. Central differences give continuous highlights across pixel quads. | Change the mass while audio is playing. Follow the pitch readout and the membrane. |
+| [Solvang](../examples/aurora-observatory/sky.js) and [terrain](../examples/aurora-observatory/fjord.js) | Bake the terrain once. Integrate several layers of light across a folded curtain. Sample the same landscape at distorted reflection coordinates. | Pan and change Kp. Check the village lights against their reflection. |
+| [Kestrel](../examples/editorial-webgl/stage.js) | Reuse the vertex and index buffers. Transform positions and normals per instance and use depth testing for occlusion. | Switch projects, pause and rotate. Check the bevels and gaps on each form. |
+
+## 6. Verification
+
+Run `python3 scripts/test_webgl.py` with Playwright and Chrome for interactive checks. Add `--chromium` to use Playwright's browser. Inspect screenshots at phone and desktop sizes alongside the results.
+
+- Compare a held frame, a state change, `?gl=2d` and `?gl=off`. Confirm that resizing does not clear the visible canvas and the action remains available.
+- Change the operating system motion setting without reloading. Check for one redraw on interaction and no idle draws while reduced, behind a dialog or offscreen.
+- Simulate loss and restoration with `WEBGL_lose_context`. Inspect link errors as well as shader compilation errors. Declare matching precision for uniforms shared across both stages.
+- Check the darkest and brightest frames for contrast and clipping. Record measured frame intervals separately from visual review.

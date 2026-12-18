@@ -82,6 +82,8 @@ Water, glass, 3D, big motion and bold colour are not the problem. Sites like fes
 | Status dots, cursor spotlights, gradient borders | Plain labelled state |
 | Selection that fills with liquid or bounces | A clear selected state |
 
+**Compare two renders.** Cover the wordmarks and blur the small text. Look for an identical outline, such as a sidebar, a central floating object and a bottom status strip on unrelated sites. Change where the main task happens. For an instrument, put sound controls on the instrument. For a landscape, leave the horizon clear and let the visitor choose a time. Compare the second interaction as well as the first frame.
+
 **Swap test.** If an effect would fit a dentist, a bank and a surf school unchanged, it is decoration. A crafted effect only makes sense for this product: the surf school's own headline reflected in its own sea.
 
 **Immersive checklist.** Real rendering (WebGL, canvas or video, not CSS overlays); one idea that ties the effect to the content; a static fallback without WebGL; `prefers-reduced-motion` freezes the scene; text stays real HTML for accessibility; the booking or main task is still one scroll away and works without the effect.

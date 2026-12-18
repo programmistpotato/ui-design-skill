@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" />
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/home.css?v=21">
+  <link rel="stylesheet" href="assets/home.css?v=22">
   <script src="assets/home.js?v=20" defer></script>
 </head>
 <body>
@@ -140,12 +140,12 @@
       </div>
 
       <div class="bento">
-        <article class="card feature dark" data-reveal>
+        <article class="card feature dark fjord" data-reveal>
           <a class="card-link" href="examples/aurora-observatory.html">
             <div class="feature-copy">
-              <p class="kind"><i style="background:#36D399"></i>Website · WebGL2 · Volumetric Aurora</p>
-              <h3>Solvang Observatory, <span>a live arctic sky &amp; fjord</span></h3>
-              <p>A zero-dependency GLSL ES 3.00 volumetric aurora over Tromsø with animated fjord reflections. Drag the sky, scrub solar Kp, and reserve a glass-dome night pass.</p>
+              <p class="kind"><i style="background:#36D399"></i>Landscape · WebGL2</p>
+              <h3>Solvang Observatory, <span>a night on the fjord</span></h3>
+              <p>Pan across snowy ridges, change the northern lights and watch their reflection on the water. Pick a viewing time for a glass dome.</p>
               <span class="go">Open the site<span class="ic" aria-hidden="true">↗</span></span>
             </div>
             <div class="feature-shot"><img src="assets/examples/aurora-observatory.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
@@ -182,9 +182,9 @@
         <article class="card" data-reveal>
           <a class="card-link" href="examples/maren-audio.html">
             <div class="shot"><img src="assets/examples/maren-audio.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#E06D3B"></i>Product monograph · WebGL2</p>
+            <p class="kind"><i style="background:#ff501c"></i>Instrument · WebGL2</p>
             <h3>Maren Audio — Field-01</h3>
-            <p>Live GLSL Chladni ferrofluid resonator, expandable hardware specs, and spec deck.</p>
+            <p>Strike a plate and turn six knobs to shape the sound on a desktop synthesizer.</p>
           </a>
           <div class="card-links"><a href="#prompt-maren-audio">Prompt</a><a href="examples/compare.html?ex=8">Compare</a></div>
         </article>
@@ -192,9 +192,9 @@
         <article class="card" data-reveal>
           <a class="card-link" href="examples/editorial-webgl.html">
             <div class="shot"><img src="assets/examples/editorial-webgl.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#527BFF"></i>Editorial · WebGL2</p>
+            <p class="kind"><i style="background:#1a3bea"></i>Editorial · WebGL2</p>
             <h3>Kestrel Systems</h3>
-            <p>Fixed studio rail beside an iridescent ferrofluid heightfield and press deck.</p>
+            <p>One metal frame, three kinetic sculptures. Rotate each piece and open the project behind it.</p>
           </a>
           <div class="card-links"><a href="#prompt-editorial-webgl">Prompt</a></div>
         </article>
@@ -295,15 +295,16 @@
       <div class="cmp-copy" data-reveal>
         <p class="eyebrow">Before and after · WebGL2</p>
         <h2 id="cmp-title">Same brief. <span>Drag to see the difference.</span></h2>
-        <p>Without the skill, an agent reaches for a purple gradient, buzzword badges and a flat CSS circle (audit 0/100). With it, the same Berlin synthesizer brief becomes an obsidian editorial monograph with a live GLSL ES 3.00 cymatic ferrofluid resonator (audit 100/100).</p>
+        <p>Both pages introduce the same synthesizer. Drag the divider to compare their first screens, then open Field–01 to play its four plates and change the sound.</p>
         <div class="row-links">
           <a class="pill black" href="examples/compare.html?ex=8">Compare all nine pairs<span class="ic" aria-hidden="true">↗</span></a>
           <a class="text-link" href="examples/without-skill/maren-audio.html">Open the version without the skill</a>
+          <a class="text-link" href="examples/maren-audio.html">Play Field–01</a>
         </div>
       </div>
       <figure class="mini" id="comparison" data-reveal>
         <div class="mini-stage">
-          <img src="assets/examples/maren-audio.webp" width="1280" height="800" loading="lazy" alt="Maren Audio Field-01 with the skill: a dark obsidian editorial rail beside a live WebGL2 Chladni ferrofluid acoustic resonator and four harmonic plate selectors.">
+          <img src="assets/examples/maren-audio.webp" width="1280" height="800" loading="lazy" alt="Maren Audio Field-01 with the skill: a graphite instrument with a circular resonator, six controls and four plate selectors.">
           <img class="mini-before" src="assets/examples/maren-audio-before.webp" width="1280" height="800" loading="lazy" alt="Maren Audio Field-01 without the skill: a centered buzzword headline over a purple gradient with emoji badges and a static CSS sphere.">
           <span class="mline" aria-hidden="true"><i></i></span>
           <span class="mtag l">Without skill</span><span class="mtag r">With skill</span>
@@ -381,23 +382,23 @@
         </div>
         <div class="prompt-list">
           <details class="prompt" id="prompt-aurora-observatory" data-kind="build" open>
-            <summary><span>Volumetric aurora observatory (WebGL2)</span><span class="prompt-kind">Build</span></summary>
+            <summary><span>Aurora observatory with WebGL2</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
-              <p id="copy-aurora-observatory">Build an interactive sub-arctic aurora observatory website for Solvang Observatory in Tromsø. Lead with a full-viewport WebGL2 GLSL ES 3.00 volumetric aurora borealis shader over a starfield, fjord mountains, and animated water reflections controlled by a live Kp solar-wind simulator and sky drag pan. Connect tonight’s hourly cloud and Kp windows directly to a working glass-dome pass reservation form with sold-out slot recovery, weather guarantee, and reduced-motion freeze.</p>
+              <p id="copy-aurora-observatory">Build a website for Solvang Observatory in Tromsø. Show a night on the fjord with WebGL2 northern lights, mountain ridges and rippling reflections. Let visitors pan and adjust simulated aurora strength. Connect four sample forecasts to time selection, seat limits and a glass-dome reservation preview. Include sold-out recovery and a reduced-motion mode.</p>
               <button type="button" class="copy" data-copy="copy-aurora-observatory" aria-label="Copy prompt for Solvang Observatory" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-maren-audio" data-kind="build">
-            <summary><span>Hardware synth WebGL2 monograph</span><span class="prompt-kind">Build</span></summary>
+            <summary><span>Playable hardware synthesizer</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
-              <p id="copy-maren-audio">Design a dark editorial launch monograph for Maren Audio Field-01, a desktop physical-modeling resonance synthesizer built in Berlin. Pair a fixed 272px instrument rail with a full-viewport zero-dependency WebGL2 Chladni ferrofluid shader and four selectable harmonic plates, plus an expandable 10-row specs ledger, keyboard-driven spec deck, and Obsidian/Paper theme toggle. Verify WebGL2 fallback (?gl=2d), reduced motion, and 100/100 static craft audit.</p>
+              <p id="copy-maren-audio">Design a product page for Maren Audio Field-01, a desktop resonance synthesizer made in Berlin. Let visitors play four plates on a WebGL2 instrument, adjust the sound, inspect technical specifications and open a keyboard-controlled presentation.</p>
               <button type="button" class="copy" data-copy="copy-maren-audio" aria-label="Copy prompt for Maren Audio" hidden>Copy prompt</button>
             </div>
           </details>
           <details class="prompt" id="prompt-editorial-webgl" data-kind="build">
-            <summary><span>Studio monograph with ferrofluid WebGL2</span><span class="prompt-kind">Build</span></summary>
+            <summary><span>Kinetic portfolio with WebGL2</span><span class="prompt-kind">Build</span></summary>
             <div class="prompt-body">
-              <p id="copy-editorial-webgl">Build an editorial studio monograph for an independent systems studio using Direction 11 (dark obsidian canvas, single accent, fixed rail, full-bleed WebGL2 ferrofluid heightfield hero with thin-film iridescence). Include an expandable project ledger, dark portfolio shelf, fullscreen keyboard deck, and 3-step WebGL2 to 2D to CSS fallback.</p>
+              <p id="copy-editorial-webgl">Build a portfolio for Kestrel Systems, a design and engineering studio in Zürich. Give three featured projects distinct kinetic sculptures using instanced WebGL2 geometry. Let visitors switch projects with the arrow keys, rotate or pause the artwork and open the matching case study. Include an archive and studio notes. Test reduced motion, narrow screens and static fallbacks.</p>
               <button type="button" class="copy" data-copy="copy-editorial-webgl" aria-label="Copy prompt for Kestrel Systems" hidden>Copy prompt</button>
             </div>
           </details>

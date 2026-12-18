@@ -1,23 +1,31 @@
 # Examples
 
-## Solvang Observatory (Volumetric Aurora WebGL2)
+## Interactive WebGL2 pages
 
-Try the [live WebGL2 observatory site](./aurora-observatory.html) built with [craft-webgl](../skills/craft-webgl/SKILL.md) and [webgl-shaders.md](../references/webgl-shaders.md).
+All three examples open directly from disk. Each uses the same [rendering lifecycle](./shader-stage.js) and its own composition, graphics and controls. The [WebGL skill](../skills/craft-webgl/SKILL.md) explains how to pick an approach.
 
-1. Drag across the night sky to pan the fjord horizon and scrub the **Solar Kp** dial (`Kp 3` to `Kp 8.8`) to reshape the 28-step volumetric aurora curtains and water reflections in real time.
-2. Pick any viewing window in **Tonight’s viewing windows** (including the sold-out `00:00` slot) to sync sky conditions and recover cleanly in the glass-dome night pass booking workbench.
-3. Click any atmospheric emission band (`557.7 nm`, `427.8 nm`, `630.0 nm`) or append `?gl=2d` / `?gl=off` to verify the 3-step fallback chain.
+### [Solvang Observatory](./aurora-observatory.html)
 
-## Maren Audio — Field-01 (Before & After WebGL2 Comparison)
+Drag the panorama or use the arrow buttons. Adjust Kp to see the light fold above the mountains and reflect in the water. Choose a viewing window, preview the sold-out midnight slot and switch to 01:30 to finish a simulated booking. The sample forecast and seat counts are local.
 
-Open [both layouts](./compare.html?ex=8) or inspect the [monograph with the skill](./maren-audio.html) (`100/100`) and the [AI-slop baseline](./without-skill/maren-audio.html) (`0/100`) separately.
+### [Maren Audio Field–01](./maren-audio.html)
 
-1. Switch between **01 · Sub 48 Hz**, **02 · Glass**, **03 · Brass**, and **04 · Tape Drift** to morph the live GLSL ES 3.00 Chladni ferrofluid resonator.
-2. Press **Space** or tap the orb to excite the liquid-metal surface, optionally toggle **[ Sound off ]**, expand **Full specs (10)**, and open **Spec deck** (`←` / `→` / `Esc`).
+Press **Play sound** or strike the circular plate. Keys 1–4 change the plate. Drag a rotary control horizontally or focus it and use the arrow keys. Double-click to reset a knob. Space toggles playback when the page itself has focus. Compare the [two versions](./compare.html?ex=8).
 
-## Kestrel Systems (Editorial Monograph + WebGL2)
+The enclosure is an original Blender render. The [Blender source](./maren-audio-src/instrument.py) generates `field.webp` and prints the screen coordinates used to align the live controls. The circular WebGL surface is aligned with its top face. The four modes share a parameter table with the Web Audio synthesizer. Playback starts only on request.
 
-Try the [live WebGL2 editorial monograph](./editorial-webgl.html) built with [craft-webgl](../skills/craft-webgl/SKILL.md), [webgl-shaders.md](../references/webgl-shaders.md), and patterns `P13–P15`.
+### [Kestrel Systems](./editorial-webgl.html)
+
+Use the left and right arrows to switch projects. Drag the sculpture or press the rotation button. Space pauses motion. Open a project to read its study, use the arrow keys to navigate slides and press Escape to return. The index and studio notes follow the three featured works.
+
+### Checks
+
+Append `?gl=2d` or `?gl=off` to any of these pages to test the canvas and CSS stills. The stills are captures of the same scenes. The pages need no build step. The optional smoke test needs Python Playwright and Chrome. Run these commands from the repository root.
+
+```sh
+python3 scripts/test_webgl.py
+node scripts/audit_page.mjs examples/maren-audio.html shots/maren --strict
+```
 
 ## Orb One by Halden
 
@@ -80,7 +88,7 @@ Open the [film review comparison](./compare.html?ex=5), or try the [review works
 | Coffee ordering app | [without-skill/coffee-order-mobile.html](./without-skill/coffee-order-mobile.html) · 28/100 | [coffee-order-mobile.html](./coffee-order-mobile.html) · 100/100 |
 | Landing page for a clinic product | [without-skill/landing-page.html](./without-skill/landing-page.html) · 8/100 | [landing-page.html](./landing-page.html) · 100/100 |
 
-The comparison iframes need a web server (GitHub Pages, or `python3 -m http.server` in the repo root); browsers block them on `file://`.
+For synchronized iframe scrolling, open the comparison on GitHub Pages or serve the repository with `python3 -m http.server`. The Field–01 divider also works from disk.
 
 ## Additional interactive demo
 

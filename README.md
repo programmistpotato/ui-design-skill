@@ -23,7 +23,7 @@ npx skills add programmistpotato/ui-design-skill
 
 Same prompt, same agent. The left side is what the agent built on its own; the right side is the same brief with this skill installed. Open any pair live in the [comparison](https://programmistpotato.github.io/ui-design-skill/examples/compare.html) and drag the divider.
 
-**Hardware synth monograph with WebGL2**: a dark obsidian editorial rail beside a live GLSL ES 3.00 Chladni ferrofluid resonator (`audit 100/100`), instead of a purple buzzword template and a flat CSS orb (`audit 0/100`).
+**Maren Audio Field–01.** The player can strike a plate, adjust six controls and hear the result. A WebGL2 membrane sits on a rendered instrument, with a matching still for each plate.
 
 ![Maren Audio Field-01 without and with the skill](./assets/readme/compare-maren-audio.webp)
 
@@ -59,7 +59,7 @@ Most design prompts give an agent one safe look, so every result comes out the s
 - **A UI kit for all ten directions.** Finished buttons, cards, bento grids, charts, chips and inputs on CSS tokens; one attribute switches the whole look. [Kit](./templates/ui-kit/README.md) · [live demo](https://programmistpotato.github.io/ui-design-skill/templates/ui-kit/) · [compositions](./references/compositions.md)
 - **Polish rules, a screenshot test and a critique pass.** Two-weight headlines, one job per card, one accent per view; then the agent scores its own page on ten points and fixes the two weakest before showing it. [Polish](./skills/craft-polish/SKILL.md)
 - **Dribbble references, done properly.** Share shots or let the agent find them; it writes a spec sheet from each and combines the strongest traits without copying. [Reference research](./skills/reference-research/SKILL.md)
-- **Real 3D & raw WebGL2 shaders when they earn their place.** three.js with React Three Fiber ([3D on the web](./skills/craft-3d-web/SKILL.md) · [starter](./templates/react-three-starter/)) and zero-dependency GLSL ES 3.00 shaders for ferrofluid, volumetric aurora and thin-film optics ([WebGL2 craft](./skills/craft-webgl/SKILL.md) · [shader recipes](./references/webgl-shaders.md)).
+- **Real 3D & raw WebGL2 shaders when they earn their place.** three.js with React Three Fiber ([3D on the web](./skills/craft-3d-web/SKILL.md) · [starter](./templates/react-three-starter/)) and zero-dependency GLSL ES 3.00 shaders for a resonating plate, layered aurora and instanced sculptures ([WebGL2 craft](./skills/craft-webgl/SKILL.md) · [shader recipes](./references/webgl-shaders.md)).
 - **Modern platform first.** View transitions, scroll-driven animation, container queries, `@starting-style`, anchor positioning and OKLCH colour, with fallbacks. [Modern web](./references/modern-web.md)
 - **Works with your stack.** Tokens for [Tailwind v4](./tokens/tailwind.css), [shadcn/ui](./tokens/shadcn.css) and [W3C design tokens](./tokens/directions.json).
 - **Working states, not mockups.** Empty, loading, error and recovery states, keyboard and touch, narrow screens and reduced motion are checked on the real page.
@@ -70,9 +70,9 @@ Most design prompts give an agent one safe look, so every result comes out the s
 
 | Demo | Direction | Try it |
 | :--- | :--- | :--- |
-| [Solvang Observatory](https://programmistpotato.github.io/ui-design-skill/examples/aurora-observatory.html) | Sub-Arctic · WebGL2 | Drag the sky, scrub solar Kp to reshape volumetric aurora & fjord reflections, book a glass dome |
-| [Maren Audio — Field-01](https://programmistpotato.github.io/ui-design-skill/examples/maren-audio.html) | Editorial · WebGL2 | Switch harmonic plates on the live GLSL Chladni resonator, expand specs, open the deck ([compare](https://programmistpotato.github.io/ui-design-skill/examples/compare.html?ex=8)) |
-| [Kestrel Systems](https://programmistpotato.github.io/ui-design-skill/examples/editorial-webgl.html) | Editorial · WebGL2 | Disturb the ferrofluid heightfield, press `Space`, expand the archive, launch the press deck |
+| [Solvang Observatory](https://programmistpotato.github.io/ui-design-skill/examples/aurora-observatory.html) | Landscape · WebGL2 | Pan over the fjord, change the simulated aurora and pick a time for a night pass |
+| [Maren Audio — Field-01](https://programmistpotato.github.io/ui-design-skill/examples/maren-audio.html) | Instrument · WebGL2 | Play a plate, drag a knob, compare four sounds and open the spec deck ([compare](https://programmistpotato.github.io/ui-design-skill/examples/compare.html?ex=8)) |
+| [Kestrel Systems](https://programmistpotato.github.io/ui-design-skill/examples/editorial-webgl.html) | Portfolio · WebGL2 | Change projects with the arrow keys, rotate the sculptures and read each project study |
 | [Orb One by Halden](https://programmistpotato.github.io/ui-design-skill/examples/orb/) | Product Stage · 3D | Switch colours, watch the speaker come apart, add it to the bag |
 | [Ringside, a guide to Saturn](https://programmistpotato.github.io/ui-design-skill/examples/saturn/) | Dark Pop · 3D | Turn Saturn, light up each ring, find your age in Saturn years |
 | [Calder Bay Hospital](https://programmistpotato.github.io/ui-design-skill/examples/hospital/) | Soft Bento · 3D | See the emergency wait, find an entrance, book a clinic |
