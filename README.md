@@ -2,7 +2,7 @@
 
 # UI Design Skill
 
-**The agent skill that makes AI-built interfaces look designed, not generated.**
+**Design taste for AI agents.**
 For Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
 
 [Live site](https://programmistpotato.github.io/ui-design-skill/) ·
@@ -15,7 +15,7 @@ For Claude Code, Cursor, Codex and any agent that reads `SKILL.md`.
 npx skills add programmistpotato/ui-design-skill
 ```
 
-<img src="./assets/readme/homepage.webp" alt="The UI Design Skill homepage: a headline reading Interfaces that look designed, not generated, above a MacBook and three iPhones showing examples built with the skill." width="900">
+<img src="./assets/readme/homepage.webp" alt="UI Design Skill with an interactive fan of ten visual directions, a copyable installation command and a gallery of working examples." width="900">
 
 </div>
 

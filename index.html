@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UI Design Skill for Claude Code, Cursor and Codex · Interfaces that look designed, not generated</title>
-  <meta name="description" content="An agent skill (SKILL.md) that makes AI-built interfaces look designed, not generated: ten visual directions, a house taste, polish rules, real 3D with three.js, and before-and-after examples. Works in Claude Code, Cursor and Codex." />
+  <title>UI Design Skill for Claude Code, Cursor and Codex</title>
+  <meta name="description" content="Explore 14 working examples, compare designs and copy prompts. Give Claude Code, Cursor or Codex a design process for layout, typography, motion and 3D." />
   <meta name="keywords" content="UI design skill, Claude Code skill, agent skill, SKILL.md, Cursor, Codex, AI UI design, frontend design, Dribbble, design system, React, three.js, landing page, dashboard" />
   <link rel="canonical" href="https://programmistpotato.github.io/ui-design-skill/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="UI Design Skill" />
-  <meta property="og:title" content="UI Design Skill · Interfaces that look designed, not generated" />
-  <meta property="og:description" content="An agent skill for Claude Code, Cursor and Codex: ten visual directions, polish rules, real 3D and side-by-side before-and-after examples." />
+  <meta property="og:title" content="UI Design Skill" />
+  <meta property="og:description" content="Explore ten visual directions, working 3D examples and paired designs built with and without the skill." />
   <meta property="og:url" content="https://programmistpotato.github.io/ui-design-skill/" />
   <meta property="og:image" content="https://programmistpotato.github.io/ui-design-skill/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Interfaces that look designed, not generated: examples built with the skill on a MacBook and iPhones." />
+  <meta property="og:image:alt" content="A fan of ten graphic swatches from UI Design Skill." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="UI Design Skill · Interfaces that look designed, not generated" />
+  <meta name="twitter:title" content="UI Design Skill" />
   <meta name="twitter:description" content="An agent skill for Claude Code, Cursor and Codex with ten visual directions and before-and-after examples." />
   <meta name="twitter:image" content="https://programmistpotato.github.io/ui-design-skill/assets/og.png" />
   <script type="application/ld+json">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "UI Design Skill",
-    "description": "An agent skill that makes AI-built interfaces look designed, not generated: ten visual directions, polish rules, real 3D and before-and-after examples.",
+    "description": "An agent skill that helps coding agents design interfaces with ten visual directions, polish rules, real 3D and before-and-after examples.",
     "codeRepository": "https://github.com/programmistpotato/ui-design-skill",
     "url": "https://programmistpotato.github.io/ui-design-skill/",
     "programmingLanguage": ["Markdown", "HTML", "CSS", "TypeScript"],
@@ -33,276 +33,249 @@
     "image": "https://programmistpotato.github.io/ui-design-skill/assets/og.png"
   }
   </script>
-  <meta name="theme-color" content="#EEF0F3" />
-  <!--
-    <design-lock>
-    Direction: Soft Bento (light grey canvas, white 32px cards, cobalt #1F4FFF as the one accent, black pills)
-    with one Dark Pop band for the featured 3D example and the install card. Onest, two-weight headlines.
-    Hero: H4 Stage with device mockups (laptop + two tilted phones) showing real examples in three directions.
-    Signature: a pinned horizontal rail where each card is built in its own direction.
-    Motion: smooth wheel, blur-in reveals, devices spread as you scroll, nav pill slides, numbers count up.
-    Reduced motion: no smoothing, no pin, final states.
-    </design-lock>
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" />
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="assets/home.css?v=22">
-  <script src="assets/home.js?v=20" defer></script>
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/home.css?v=30">
+  <script defer src="assets/home.js?v=30"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav" id="bar">
-    <a class="brand" href="#main" aria-label="UI Design Skill, top of page"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>ui design skill</a>
-    <nav aria-label="Sections">
-      <span class="nav-ind" aria-hidden="true"></span>
-      <a href="#examples">Examples</a>
-      <a href="#directions">Directions</a>
-      <a href="#prompts">Prompts</a>
-      <a href="#use">Install</a>
-      <a href="docs.html">Docs</a>
-    </nav>
-    <a class="pill black" href="https://github.com/programmistpotato/ui-design-skill">GitHub</a>
+  <header id="bar">
+    <div class="wrap top">
+      <a class="brand" href="#main"><img width="40" height="36" src="assets/mark.svg" alt="">UI Design Skill</a>
+      <nav id="menu" aria-label="Sections">
+        <a href="#examples">Examples</a>
+        <a href="#directions">Directions</a>
+        <a href="#prompts">Prompts</a>
+        <a href="docs.html">Docs</a>
+      </nav>
+      <div class="tools">
+        <a class="github" href="https://github.com/programmistpotato/ui-design-skill">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+        <a class="solid" href="#use">Install skill <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V21M5 14 12 21 19 14"/></svg></a>
+        <button id="toggle" hidden aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8H22M2 16H22"/></svg></button>
+      </div>
+    </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="h1">
-      <p class="chip" data-reveal><span class="live" aria-hidden="true"></span>Agent skill for Claude Code, Cursor and Codex</p>
-      <h1 id="h1" data-reveal>Interfaces that look designed, <span>not generated.</span></h1>
-      <p class="lead" data-reveal>Ten visual directions, a house taste and the small details of a finished shot. Your coding agent picks a look for each product, builds it properly, and never ships the same page twice.</p>
-      <div class="actions" data-reveal>
-        <a class="pill cobalt big" href="#examples">See the examples<span class="ic" aria-hidden="true">↗</span></a>
-        <div class="inst"><span aria-hidden="true">$</span><code id="install-code">npx skills add programmistpotato/ui-design-skill</code><button class="copy" type="button" data-copy="install-code" aria-label="Copy install command" hidden>Copy</button></div>
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Design taste<br>for AI agents<span>.</span></h1>
+        <p>Give Claude Code, Cursor and Codex a design process for choosing layouts, typography, color and motion.</p>
+        <div class="command"><code id="install-command">npx skills add programmistpotato/ui-design-skill</code><button type="button" class="clip" data-copy="install-command" aria-label="Copy install command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9H21V21H9ZM15 5V3H3V15H5"/></svg></button></div>
+        <a href="#examples" class="jump">Explore the examples <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V21M5 14 12 21 19 14"/></svg></a>
       </div>
-
-
-      <div class="devices" id="devices" role="img" aria-label="Examples built with the skill, shown on a MacBook and three iPhones: a product page for a speaker in Product Stage, a Saturn guide in Dark Pop, a hospital site in Soft Bento and a surf school with a photographic hero.">
-        <div class="macbook">
-          <div class="mb-lid"><span class="mb-notch"></span><img src="assets/examples/orb.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
-          <div class="mb-base"></div>
+      <div class="sampler" role="group" aria-label="Ten visual directions">
+        <div class="fan" id="fan">
+          <button type="button" class="leaf" aria-pressed="true" tabindex="0" style="--paper:#ff521d;--ink:#181816;--slot:0;z-index:10">
+            <span class="print"><span aria-hidden="true" class="serial">UI—01<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-0"/></svg>
+              <strong>Color Pop</strong><span aria-hidden="true" class="hex">#FF521D</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#cdbbff;--ink:#2c2150;--slot:1;z-index:9">
+            <span class="print"><span aria-hidden="true" class="serial">UI—02<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-1"/></svg>
+              <strong>Pastel Tiles</strong><span aria-hidden="true" class="hex">#CDBBFF</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#d3f855;--ink:#161b16;--slot:2;z-index:8">
+            <span class="print"><span aria-hidden="true" class="serial">UI—03<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-2"/></svg>
+              <strong>Ink and Lime</strong><span aria-hidden="true" class="hex">#D3F855</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#232427;--ink:#f2f1e7;--slot:3;z-index:7">
+            <span class="print"><span aria-hidden="true" class="serial">UI—04<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-3"/></svg>
+              <strong>Night Console</strong><span aria-hidden="true" class="hex">#232427</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#a5d6fa;--ink:#112635;--slot:4;z-index:6">
+            <span class="print"><span aria-hidden="true" class="serial">UI—05<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-4"/></svg>
+              <strong>Airy Glass</strong><span aria-hidden="true" class="hex">#A5D6FA</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#f5b27c;--ink:#4f1d0f;--slot:5;z-index:5">
+            <span class="print"><span aria-hidden="true" class="serial">UI—06<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-5"/></svg>
+              <strong>Warm Studio</strong><span aria-hidden="true" class="hex">#F5B27C</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#322832;--ink:#ffa273;--slot:-4;z-index:6">
+            <span class="print"><span aria-hidden="true" class="serial">UI—07<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-6"/></svg>
+              <strong>Dark Pop</strong><span aria-hidden="true" class="hex">#322832</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#e9e6d9;--ink:#262720;--slot:-3;z-index:7">
+            <span class="print"><span aria-hidden="true" class="serial">UI—08<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-7"/></svg>
+              <strong>Quiet Future</strong><span aria-hidden="true" class="hex">#E9E6D9</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#2c59ed;--ink:#fff;--slot:-2;z-index:8">
+            <span class="print"><span aria-hidden="true" class="serial">UI—09<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-8"/></svg>
+              <strong>Soft Bento</strong><span aria-hidden="true" class="hex">#2C59ED</span>
+            </span>
+          </button>
+          <button type="button" class="leaf" aria-pressed="false" tabindex="-1" style="--paper:#ffb9cf;--ink:#531f36;--slot:-1;z-index:9">
+            <span class="print"><span aria-hidden="true" class="serial">UI—10<i></i></span>
+              <svg aria-hidden="true" viewBox="-80 -80 160 160" fill="currentColor"><use href="#print-9"/></svg>
+              <strong>Product Stage</strong><span aria-hidden="true" class="hex">#FFB9CF</span>
+            </span>
+          </button>
+          <span class="pin" aria-hidden="true"></span>
         </div>
-        <div class="iphone p-back">
-          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
-          <div class="iphone-screen" style="--bar:#0E1626">
-            <div class="status dark"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
-            <img src="assets/examples/surf-mobile.webp" width="780" height="1688" alt="">
-          </div>
+        <div class="dial">
+          <button aria-label="Previous direction" class="prev" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H21M14 5 21 12 14 19"/></svg></button>
+          <a id="sample" href="#directions" aria-live="polite"><small>01 / 10</small><span>Color Pop</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+          <button aria-label="Next direction" class="next" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H21M14 5 21 12 14 19"/></svg></button>
         </div>
-        <div class="iphone p-left">
-          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
-          <div class="iphone-screen" style="--bar:#06070A">
-            <div class="status dark"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
-            <img src="assets/examples/saturn-mobile.webp" width="780" height="1688" alt="">
-          </div>
-        </div>
-        <div class="iphone p-right">
-          <span class="key k-action"></span><span class="key k-up"></span><span class="key k-down"></span><span class="key k-power"></span>
-          <div class="iphone-screen" style="--bar:#E9EBEF">
-            <div class="status light"><span class="time">9:41</span><span class="island"></span><span class="icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
-            <img src="assets/examples/hospital-mobile.webp" width="780" height="1688" alt="">
-          </div>
-        </div>
-        <span class="tag t1"><i style="background:#D8C4A6"></i>Product Stage</span>
-        <span class="tag t2"><i style="background:#E9B86A"></i>Dark Pop</span>
-        <span class="tag t3"><i style="background:#1F4FFF"></i>Soft Bento</span>
       </div>
     </section>
-
-    <section class="numbers" aria-label="At a glance">
-      <dl>
-        <div data-reveal><dt>Visual directions</dt><dd><span data-count="10">10</span></dd></div>
-        <div data-reveal><dt>Working demos</dt><dd><span data-count="14">14</span></dd></div>
-        <div data-reveal><dt>Before and after pairs</dt><dd><span data-count="9">9</span></dd></div>
-        <div data-reveal><dt>Copyable prompts</dt><dd><span data-count="19">19</span></dd></div>
-      </dl>
-    </section>
-
-    <section class="claude-wrap" aria-labelledby="cp-title">
-      <div class="claude-pop" id="claude-pop" data-reveal>
-        <div class="cp-bar"><span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Claude Code</span></div>
-        <div class="cp-body">
-          <h2 id="cp-title">Recommended with Claude</h2>
-          <p>This skill is built and tested in Claude Code. It also works in Cursor and Codex.</p>
-          <div class="cp-actions">
-            <a class="cp-btn" href="#use">Install the skill</a>
-            <a class="cp-btn light" href="#examples">See the examples</a>
-          </div>
+    <section id="examples" class="wrap chapter" aria-labelledby="ex-title">
+      <div class="toolbar">
+        <h2 id="ex-title">Examples<sup id="total" aria-live="polite">14</sup></h2>
+        <div class="filters" id="types" role="group" aria-label="Filter examples" hidden>
+          <button data-type="all" aria-pressed="true">All</button>
+          <button data-type="3d">WebGL &amp; 3D</button>
+          <button data-type="sites">Websites</button>
+          <button data-type="apps">Apps</button>
+        </div>
+        <div class="views" role="group" aria-label="Gallery layout" hidden>
+          <button aria-label="Grid view" aria-pressed="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg></button>
+          <button aria-label="List view" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button>
         </div>
       </div>
-    </section>
-
-    <section id="examples" aria-labelledby="ex-title">
-      <div class="head" data-reveal>
-        <h2 id="ex-title">Fourteen projects. <span>None of them alike.</span></h2>
-        <p>Each one started from a plain brief. Open any project to try it, compare it with the version made without the skill, or copy its prompt.</p>
-      </div>
-
-      <div class="bento">
-        <article class="card feature dark fjord" data-reveal>
-          <a class="card-link" href="examples/aurora-observatory.html">
-            <div class="feature-copy">
-              <p class="kind"><i style="background:#36D399"></i>Landscape · WebGL2</p>
-              <h3>Solvang Observatory, <span>a night on the fjord</span></h3>
-              <p>Pan across snowy ridges, change the northern lights and watch their reflection on the water. Pick a viewing time for a glass dome.</p>
-              <span class="go">Open the site<span class="ic" aria-hidden="true">↗</span></span>
-            </div>
-            <div class="feature-shot"><img src="assets/examples/aurora-observatory.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+      <div id="gallery">
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/maren-audio.html">
+            <figure><img src="assets/examples/maren-audio.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Maren Audio <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Instrument · WebGL</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-aurora-observatory">View prompt</a></div>
+          <p class="about">Strike a plate and turn six knobs to shape the sound on a desktop synthesizer.</p>
+          <div class="options"><a href="#prompt-maren-audio" aria-label="Prompt for Maren Audio">Prompt</a><a href="examples/compare.html?ex=8" aria-label="Compare for Maren Audio">Compare</a></div>
         </article>
-
-        <article class="card feature dark" data-reveal>
-          <a class="card-link" href="examples/saturn/index.html">
-            <div class="feature-copy">
-              <p class="kind"><i style="background:#E9B86A"></i>Website · 3D · Dark Pop</p>
-              <h3>Ringside, <span>a guide to Saturn</span></h3>
-              <p>A procedural Saturn with real ring radii and shadows. Light up each ring, meet seven moons to scale, find your age in Saturn years.</p>
-              <span class="go">Open the site<span class="ic" aria-hidden="true">↗</span></span>
-            </div>
-            <div class="feature-shot"><img src="assets/examples/saturn.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/aurora-observatory.html">
+            <figure><img src="assets/examples/aurora-observatory.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Solvang Observatory <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Travel · WebGL</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-saturn">View prompt</a></div>
+          <p class="about">Pan across snowy ridges, change the northern lights and watch their reflection on the water. Pick a viewing time for a glass dome.</p>
+          <div class="options"><a href="#prompt-aurora-observatory" aria-label="Prompt for Solvang Observatory">Prompt</a></div>
         </article>
-
-        <article class="card feature light" data-reveal>
-          <a class="card-link" href="examples/orb/index.html">
-            <div class="feature-shot"><img src="assets/examples/orb.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <div class="feature-copy">
-              <p class="kind"><i style="background:#D8C4A6"></i>Product page · 3D · Product Stage</p>
-              <h3>Orb One, <span>a speaker you can take apart</span></h3>
-              <p>A real-time 3D speaker in knitted fabric. Pick a colour and the stage follows, scroll to watch it come apart, set the light ring, add it to your bag.</p>
-              <span class="go">Open the product page<span class="ic" aria-hidden="true">↗</span></span>
-            </div>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/editorial-webgl.html">
+            <figure><img src="assets/examples/editorial-webgl.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Kestrel Systems <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Portfolio · WebGL</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-orb">View prompt</a></div>
+          <p class="about">One metal frame, three kinetic sculptures. Rotate each piece and open the project behind it.</p>
+          <div class="options"><a href="#prompt-editorial-webgl" aria-label="Prompt for Kestrel Systems">Prompt</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/maren-audio.html">
-            <div class="shot"><img src="assets/examples/maren-audio.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#ff501c"></i>Instrument · WebGL2</p>
-            <h3>Maren Audio — Field-01</h3>
-            <p>Strike a plate and turn six knobs to shape the sound on a desktop synthesizer.</p>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/surf-school.html">
+            <figure><img src="assets/examples/surf-school.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Southline Surf School <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Booking · WebGL</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-maren-audio">Prompt</a><a href="examples/compare.html?ex=8">Compare</a></div>
+          <p class="about">A sea that reflects the headline, then a lesson finder and a booking preview.</p>
+          <div class="options"><a href="#prompt-surf-school" aria-label="Prompt for Southline Surf School">Prompt</a><a href="examples/compare.html?ex=6" aria-label="Compare for Southline Surf School">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/editorial-webgl.html">
-            <div class="shot"><img src="assets/examples/editorial-webgl.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#1a3bea"></i>Editorial · WebGL2</p>
-            <h3>Kestrel Systems</h3>
-            <p>One metal frame, three kinetic sculptures. Rotate each piece and open the project behind it.</p>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/orb/index.html">
+            <figure><img src="assets/examples/orb.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Orb One <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Product · 3D</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-editorial-webgl">Prompt</a></div>
+          <p class="about">A real-time 3D speaker in knitted fabric. Pick a colour and the stage follows, scroll to watch it come apart, set the light ring, add it to your bag.</p>
+          <div class="options"><a href="#prompt-orb" aria-label="Prompt for Orb One">Prompt</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/hospital/index.html">
-            <div class="shot"><img src="assets/examples/hospital.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#1F4FFF"></i>Website · 3D · Soft Bento</p>
-            <h3>Calder Bay Hospital</h3>
-            <p>Emergency wait first, a 3D campus that shows the right door, appointments.</p>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/saturn/index.html">
+            <figure><img src="assets/examples/saturn.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Ringside <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Education · 3D</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-hospital">Prompt</a><a href="examples/compare.html?ex=7">Compare</a></div>
+          <p class="about">A procedural Saturn with real ring radii and shadows. Light up each ring, meet seven moons to scale, find your age in Saturn years.</p>
+          <div class="options"><a href="#prompt-saturn" aria-label="Prompt for Ringside">Prompt</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/surf-school.html">
-            <div class="shot"><img src="assets/examples/surf-school.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#FF6A3D"></i>Landing page · WebGL</p>
-            <h3>Southline Surf School</h3>
-            <p>A sea that reflects the headline, then a lesson finder and a booking preview.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/review-desk.html">
+            <figure><img src="assets/examples/review-desk.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Cut Desk <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Video review</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-surf-school">Prompt</a><a href="examples/compare.html?ex=6">Compare</a></div>
+          <p class="about">Play a cut, jump to time-coded notes, approve when nothing blocks it.</p>
+          <div class="options"><a href="#prompt-review-desk" aria-label="Prompt for Cut Desk">Prompt</a><a href="examples/compare.html?ex=5" aria-label="Compare for Cut Desk">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/review-desk.html">
-            <div class="shot"><img src="assets/examples/review-desk.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#F2B544"></i>Creative tool · dark</p>
-            <h3>Cut Desk</h3>
-            <p>Play a cut, jump to time-coded notes, approve when nothing blocks it.</p>
+        <article class="project" data-group="3d sites">
+          <a class="work" href="examples/hospital/index.html">
+            <figure><img src="assets/examples/hospital.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Calder Bay Hospital <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Healthcare · 3D</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-review-desk">Prompt</a><a href="examples/compare.html?ex=5">Compare</a></div>
+          <p class="about">Emergency wait first, a 3D campus that shows the right door, appointments.</p>
+          <div class="options"><a href="#prompt-hospital" aria-label="Prompt for Calder Bay Hospital">Prompt</a><a href="examples/compare.html?ex=7" aria-label="Compare for Calder Bay Hospital">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/finance-dashboard.html">
-            <div class="shot"><img src="assets/examples/finance-dashboard.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#2B50FF"></i>Dashboard</p>
-            <h3>Personal finance</h3>
-            <p>How much is safe to spend before payday, at a glance.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/finance-dashboard.html">
+            <figure><img src="assets/examples/finance-dashboard.webp" width="1280" height="720" alt="" loading="lazy"></figure>
+            <div><h3>Personal finance <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Dashboard</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-finance-dashboard">Prompt</a><a href="examples/compare.html?ex=0">Compare</a></div>
+          <p class="about">How much is safe to spend before payday, at a glance.</p>
+          <div class="options"><a href="#prompt-finance-dashboard" aria-label="Prompt for Personal finance">Prompt</a><a href="examples/compare.html?ex=0" aria-label="Compare for Personal finance">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/studio-booking.html">
-            <div class="shot"><img src="assets/examples/studio-booking.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#C4532F"></i>Booking</p>
-            <h3>Studio booking</h3>
-            <p>A day and time picker that offers another day when one is full.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/coffee-order-mobile.html">
+            <figure><img src="assets/examples/coffee-order-mobile.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Coffee ordering <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Mobile app</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-studio-booking">Prompt</a></div>
+          <p class="about">Customise a drink while the pickup price updates.</p>
+          <div class="options"><a href="#prompt-coffee-order-mobile" aria-label="Prompt for Coffee ordering">Prompt</a><a href="examples/compare.html?ex=3" aria-label="Compare for Coffee ordering">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/coffee-order-mobile.html">
-            <div class="shot"><img src="assets/examples/coffee-order-mobile.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#2B50FF"></i>Mobile app</p>
-            <h3>Coffee ordering</h3>
-            <p>Customise a drink while the pickup price updates.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/studio-booking.html">
+            <figure><img src="assets/examples/studio-booking.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Studio booking <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Scheduling</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-coffee-order-mobile">Prompt</a><a href="examples/compare.html?ex=3">Compare</a></div>
+          <p class="about">A day and time picker that offers another day when one is full.</p>
+          <div class="options"><a href="#prompt-studio-booking" aria-label="Prompt for Studio booking">Prompt</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/interview-transcript.html">
-            <div class="shot"><img src="assets/examples/interview-transcript.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#0E1014"></i>Media tool</p>
-            <h3>Interview transcript</h3>
-            <p>A reading view where the current sentence sharpens as it plays.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/interview-transcript.html">
+            <figure><img src="assets/examples/interview-transcript.webp" width="1280" height="800" alt="" loading="lazy"></figure>
+            <div><h3>Interview transcript <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Media tool</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-interview-transcript">Prompt</a><a href="examples/compare.html?ex=2">Compare</a></div>
+          <p class="about">A reading view where the current sentence sharpens as it plays.</p>
+          <div class="options"><a href="#prompt-interview-transcript" aria-label="Prompt for Interview transcript">Prompt</a><a href="examples/compare.html?ex=2" aria-label="Compare for Interview transcript">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/plant-care-mobile.html">
-            <div class="shot"><img src="assets/examples/plant-care-mobile.webp" width="768" height="444" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#3FAE6B"></i>Mobile app</p>
-            <h3>Plant care</h3>
-            <p>Today’s tasks, this month’s care, and the schedule.</p>
+        <article class="project" data-group="apps">
+          <a class="work" href="examples/plant-care-mobile.html">
+            <figure><img src="assets/examples/plant-care-mobile.webp" width="768" height="444" alt="" loading="lazy"></figure>
+            <div><h3>Plant care <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Mobile app</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-plant-care-mobile">Prompt</a><a href="examples/compare.html?ex=1">Compare</a></div>
+          <p class="about">Today’s tasks, this month’s care, and the schedule.</p>
+          <div class="options"><a href="#prompt-plant-care-mobile" aria-label="Prompt for Plant care">Prompt</a><a href="examples/compare.html?ex=1" aria-label="Compare for Plant care">Compare</a></div>
         </article>
-
-        <article class="card" data-reveal>
-          <a class="card-link" href="examples/landing-page.html">
-            <div class="shot"><img src="assets/examples/landing-page.webp" width="768" height="432" loading="lazy" decoding="async" alt=""></div>
-            <p class="kind"><i style="background:#2B50FF"></i>Landing page</p>
-            <h3>Clinic scheduling</h3>
-            <p>A live demo of a cancelled slot filling from the waitlist.</p>
+        <article class="project" data-group="sites">
+          <a class="work" href="examples/landing-page.html">
+            <figure><img src="assets/examples/landing-page.webp" width="768" height="432" alt="" loading="lazy"></figure>
+            <div><h3>Clinic scheduling <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></h3><p>Landing page</p></div>
           </a>
-          <div class="card-links"><a href="#prompt-landing-page">Prompt</a><a href="examples/compare.html?ex=4">Compare</a></div>
+          <p class="about">A live demo of a cancelled slot filling from the waitlist.</p>
+          <div class="options"><a href="#prompt-landing-page" aria-label="Prompt for Clinic scheduling">Prompt</a><a href="examples/compare.html?ex=4" aria-label="Compare for Clinic scheduling">Compare</a></div>
         </article>
       </div>
     </section>
-
-    <section class="compare-band" aria-labelledby="cmp-title">
-      <div class="cmp-copy" data-reveal>
-        <p class="eyebrow">Before and after · WebGL2</p>
-        <h2 id="cmp-title">Same brief. <span>Drag to see the difference.</span></h2>
-        <p>Both pages introduce the same synthesizer. Drag the divider to compare their first screens, then open Field–01 to play its four plates and change the sound.</p>
+    <section class="wrap compare-band chapter" aria-labelledby="cmp-title">
+      <div class="cmp-copy">
+        <p class="eyebrow">Before and after</p>
+        <h2 id="cmp-title">One brief, two builds.</h2>
+        <p>Drag the divider to see how the same agent handled a synthesizer launch with and without the skill. Try the instrument to hear the four plates.</p>
         <div class="row-links">
-          <a class="pill black" href="examples/compare.html?ex=8">Compare all nine pairs<span class="ic" aria-hidden="true">↗</span></a>
-          <a class="text-link" href="examples/without-skill/maren-audio.html">Open the version without the skill</a>
-          <a class="text-link" href="examples/maren-audio.html">Play Field–01</a>
+          <a class="solid" href="examples/compare.html?ex=8">Compare all nine pairs<span class="ic" aria-hidden="true">↗</span></a>
+          <a class="under" href="examples/without-skill/maren-audio.html">Original page</a>
+          <a class="under" href="examples/maren-audio.html">Play Field–01</a>
         </div>
       </div>
-      <figure class="mini" id="comparison" data-reveal>
+      <figure class="mini" id="comparison">
         <div class="mini-stage">
           <img src="assets/examples/maren-audio.webp" width="1280" height="800" loading="lazy" alt="Maren Audio Field-01 with the skill: a graphite instrument with a circular resonator, six controls and four plate selectors.">
           <img class="mini-before" src="assets/examples/maren-audio-before.webp" width="1280" height="800" loading="lazy" alt="Maren Audio Field-01 without the skill: a centered buzzword headline over a purple gradient with emoji badges and a static CSS sphere.">
@@ -315,46 +288,107 @@
       </figure>
     </section>
 
-    <section id="directions" class="rail-section" aria-labelledby="dir-title">
-      <div class="rail-pin">
-        <div class="head rail-head">
-          <h2 id="dir-title">Ten directions. <span>Picked per product.</span></h2>
-          <p>A clinic gets Soft Bento, a bank Dark Pop, a night market Color Pop. The skill rotates accents, compositions and fonts, so the next project looks like itself. <a href="examples/directions.html">Open the gallery</a>.</p>
+    <section class="wrap chapter" id="directions" aria-labelledby="dir-title">
+      <div class="heading">
+        <h2 id="dir-title">Visual directions<sup>10</sup></h2>
+        <a class="under" href="examples/directions.html">View all layouts <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+      </div>
+      <div class="library">
+        <div class="selector" role="group" aria-label="Choose a direction">
+          <button aria-pressed="true" style="--paper:#ff521d"><small>01</small> Color Pop</button>
+          <button aria-pressed="false" style="--paper:#cdbbff"><small>02</small> Pastel Tiles</button>
+          <button aria-pressed="false" style="--paper:#d3f855"><small>03</small> Ink and Lime</button>
+          <button aria-pressed="false" style="--paper:#232427"><small>04</small> Night Console</button>
+          <button aria-pressed="false" style="--paper:#a5d6fa"><small>05</small> Airy Glass</button>
+          <button aria-pressed="false" style="--paper:#f5b27c"><small>06</small> Warm Studio</button>
+          <button aria-pressed="false" style="--paper:#322832"><small>07</small> Dark Pop</button>
+          <button aria-pressed="false" style="--paper:#e9e6d9"><small>08</small> Quiet Future</button>
+          <button aria-pressed="false" style="--paper:#2c59ed"><small>09</small> Soft Bento</button>
+          <button aria-pressed="false" style="--paper:#ffb9cf"><small>10</small> Product Stage</button>
         </div>
-        <div class="rail" id="rail">
-          <article class="dcard d-bento"><div class="art"><div class="b-frame"><div class="b-card"><small>Resting heart rate</small><b>68<em>bpm</em></b><span class="bars"><i></i><i></i><i></i><i></i><i class="on"></i></span></div><div class="b-dark">Tue 8 Dec, 09:10</div></div></div><h3>Soft Bento</h3><p>Healthcare, SaaS, B2B</p></article>
-          <article class="dcard d-pop"><div class="art"><div class="p-card"><small>Total balance</small><b>$1,842<em>.56</em></b><span class="p-chip">↗ 2.46% this month</span></div><div class="p-dock"><i></i><i class="on"></i><i></i></div></div><h3>Dark Pop</h3><p>Banking, analytics, fitness</p></article>
-          <article class="dcard d-tiles"><div class="art"><div class="t-lav"><small>Today</small><b>7<em>/12</em></b></div><div class="t-lime"><small>Focus</small><b>2h 40m</b></div><div class="t-peach"><small>Review · 14:00</small></div></div><h3>Pastel Tiles</h3><p>Tasks, habits, education</p></article>
-          <article class="dcard d-color"><div class="art"><b>Night market is back.</b><span class="c-ticket"><em>DEC</em>12</span></div><h3>Color Pop</h3><p>Events, delivery, kids</p></article>
-          <article class="dcard d-lime"><div class="art"><small>Total balance</small><b>€12,480<em>.36</em></b><span class="l-bars"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span><span class="l-pill">Move money ↗</span></div><h3>Ink and Lime</h3><p>Budgeting, sport, energy</p></article>
-          <article class="dcard d-glass"><div class="art"><small>Lisbon, Alfama</small><b>19°</b><div class="g-card"><span>Now<br><em>19°</em></span><span>11<br><em>20°</em></span><span>12<br><em>21°</em></span><span>13<br><em>21°</em></span></div></div><h3>Airy Glass</h3><p>Weather, travel, wellness</p></article>
-          <article class="dcard d-stage"><div class="art"><b>Sound that fills <span>the whole room.</span></b><i class="orb"></i></div><h3>Product Stage</h3><p>Launches, devices</p></article>
-          <article class="dcard d-warm"><div class="art"><img src="examples/surf-school/shore-lesson.webp" alt="" loading="lazy"><span class="w-chip">€142 / night</span><b>Rooms by the water.</b></div><h3>Warm Studio</h3><p>Food, hotels, interiors</p></article>
-          <article class="dcard d-night"><div class="art"><small>Requests per second</small><b>18,204</b><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M0 60 C20 55 30 44 50 48 S80 30 100 36 S130 50 150 30 S180 12 200 10" fill="none" stroke="#5B8CFF" stroke-width="2.5"/></svg></div><h3>Night Console</h3><p>Developer tools, audio</p></article>
-          <article class="dcard d-quiet"><div class="art"><p>We rebuilt the night shift around one rule. <b>Nobody should have to remember where a patient is.</b> The board should tell them.</p></div><h3>Quiet Future</h3><p>Reading, transcripts</p></article>
-          <a class="dcard d-more" href="examples/directions.html"><span>See all ten as product shots</span><span class="ic" aria-hidden="true">↗</span></a>
+        <div class="prints" aria-live="polite">
+          <figure>
+            <img src="assets/directions/color-pop.webp" width="1064" height="709" loading="lazy" alt="Color Pop interface example">
+            <figcaption><h3>Color Pop</h3><p id="guide-color-pop">Use one vivid field and oversized type. Put the date and booking action together on a contrasting ticket.</p>
+              <button data-copy="guide-color-pop" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/pastel-tiles.webp" width="1064" height="709" loading="lazy" alt="Pastel Tiles interface example">
+            <figcaption><h3>Pastel Tiles</h3><p id="guide-pastel-tiles">Group related tasks by color. Give progress the largest tile and keep the next action within reach.</p>
+              <button data-copy="guide-pastel-tiles" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/ink-and-lime.webp" width="1064" height="709" loading="lazy" alt="Ink and Lime interface example">
+            <figcaption><h3>Ink and Lime</h3><p id="guide-ink-and-lime">Build the screen around a dark balance panel. Reserve lime for the current value or next action.</p>
+              <button data-copy="guide-ink-and-lime" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/night-console.webp" width="1064" height="709" loading="lazy" alt="Night Console interface example">
+            <figcaption><h3>Night Console</h3><p id="guide-night-console">Use dark steps for depth, align numeric columns and highlight the active series in one bright color.</p>
+              <button data-copy="guide-night-console" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/airy-glass.webp" width="1064" height="709" loading="lazy" alt="Airy Glass interface example">
+            <figcaption><h3>Airy Glass</h3><p id="guide-airy-glass">Place translucent surfaces over a light sky. Keep essential readings opaque and check contrast over every backdrop.</p>
+              <button data-copy="guide-airy-glass" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/warm-studio.webp" width="1064" height="709" loading="lazy" alt="Warm Studio interface example">
+            <figcaption><h3>Warm Studio</h3><p id="guide-warm-studio">Lead with photography. Use warm neutrals, a bookish headline and a clear price beside the booking action.</p>
+              <button data-copy="guide-warm-studio" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/dark-pop.webp" width="1064" height="709" loading="lazy" alt="Dark Pop interface example">
+            <figcaption><h3>Dark Pop</h3><p id="guide-dark-pop">Let the key number dominate a dark canvas. Place one tonal gradient behind the main control.</p>
+              <button data-copy="guide-dark-pop" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/quiet-future.webp" width="1064" height="709" loading="lazy" alt="Quiet Future interface example">
+            <figcaption><h3>Quiet Future</h3><p id="guide-quiet-future">Keep line lengths comfortable and controls close to the selection. Let the active sentence carry the contrast.</p>
+              <button data-copy="guide-quiet-future" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/soft-bento.webp" width="1064" height="709" loading="lazy" alt="Soft Bento interface example">
+            <figcaption><h3>Soft Bento</h3><p id="guide-soft-bento">Group tasks into soft white panels. Emphasize one primary reading and place its action directly beside it.</p>
+              <button data-copy="guide-soft-bento" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
+          <figure hidden>
+            <img src="assets/directions/product-stage.webp" width="1064" height="709" loading="lazy" alt="Product Stage interface example">
+            <figcaption><h3>Product Stage</h3><p id="guide-product-stage">Frame the product against a calm background. Bring its controls into the same view so a change is immediately visible.</p>
+              <button data-copy="guide-product-stage" class="under" hidden>Copy guidance</button>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="how" aria-labelledby="how-title">
-      <div class="head" data-reveal>
-        <h2 id="how-title">A feeling in. <span>Decisions out.</span></h2>
-        <p>Vague words turn into choices you can see and test. Try another brief to watch the direction change.</p>
+    <section class="wrap chapter" id="how" aria-labelledby="how-title">
+      <div class="head">
+        <h2 id="how-title">Reading a brief</h2>
+        <p>See how a request changes the design decisions.</p>
       </div>
-      <div class="how" data-reveal>
+      <div class="how">
         <div class="ask">
           <span class="you">You</span>
-          <p class="typed" id="typed" aria-live="polite">Make it beautiful, like Dribbble.</p>
+          <p class="typed" id="typed" aria-live="polite">Help patients find their next visit.</p>
           <button class="pill white" id="next-brief" type="button" hidden>Next brief<span class="ic" aria-hidden="true">→</span></button>
         </div>
         <div class="brief">
-          <article class="bcard on" data-brief="Make it beautiful, like Dribbble.">
-            <p class="say">Soft Bento or Dark Pop, <span>picked by the domain</span></p>
-            <ul><li>Two-weight headline and big numbers with small units</li><li>Rounded cards with one job each</li><li>A real photo or 3D subject with one overlapping chip</li></ul>
+          <article class="bcard on" data-brief="Help patients find their next visit.">
+            <p class="say">Put the appointment first</p>
+            <ul><li>Give the date, time and location the most space</li><li>Keep directions and rescheduling beside the visit</li><li>Show the entrance on a campus map</li></ul>
           </article>
           <article class="bcard" data-brief="It looks the same as last time.">
-            <p class="say">Switch the direction, <span>not just the colour</span></p>
+            <p class="say">Start with a different composition</p>
             <ul><li>Choose the second candidate for this domain</li><li>Change the hero composition and the font</li><li>Run the screenshot test before showing it</li></ul>
           </article>
           <article class="bcard" data-brief="Keep the design I already have.">
@@ -365,12 +399,12 @@
       </div>
     </section>
 
-    <section id="prompts" aria-labelledby="pr-title">
+    <section class="wrap chapter" id="prompts" aria-labelledby="pr-title">
       <div class="prompts-layout">
-        <div class="prompt-intro" data-reveal>
+        <div class="prompt-intro">
           <div class="head">
-            <h2 id="pr-title">Start with <span>a better brief.</span></h2>
-            <p>Pick a task and copy a prompt into your agent. To work from visual examples, read the <a href="docs.html#reference-research">Dribbble research guide</a>.</p>
+            <h2 id="pr-title">Prompt library<sup>19</sup></h2>
+            <p>Copy a starting brief for your agent or use the <a href="docs.html#reference-research">Dribbble research guide</a>.</p>
           </div>
           <div class="prompt-filters" role="group" aria-label="Filter prompts" hidden>
             <button type="button" aria-pressed="true" data-filter="all">All</button>
@@ -518,26 +552,26 @@
       </div>
     </section>
 
-    <section id="use" aria-labelledby="use-title">
-      <div class="use-card" data-reveal>
-        <div class="use-head">
-          <h2 id="use-title">Install once. <span>Then just ask.</span></h2>
-          <div class="inst dark"><span aria-hidden="true">$</span><code>npx skills add programmistpotato/ui-design-skill</code><button class="copy" type="button" data-copy="install-code" aria-label="Copy install command" hidden>Copy</button></div>
-        </div>
-        <ol class="steps">
-          <li><span class="n">01</span><h3>Add the skill</h3><p>Run the command in your project, or in Claude Code add the plugin: <code>/plugin marketplace add programmistpotato/ui-design-skill</code></p></li>
-          <li><span class="n">02</span><h3>Describe the job</h3><p>Name the user, what they came to do, and one constraint. Links to Dribbble shots help.</p></li>
-          <li><span class="n">03</span><h3>Get a designed result</h3><p>A named direction, polished details, working states, checked on a real screen.</p></li>
-        </ol>
+    <section class="wrap chapter" id="use" aria-labelledby="use-title">
+      <div>
+        <h2 id="use-title">Install the skill</h2>
+        <p>Run the command in your project and select your agent. In a new session, describe what someone needs to do on the screen.</p>
+        <a class="under" href="#prompts">Choose a prompt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H21M14 5 21 12 14 19"/></svg></a>
+      </div>
+      <div class="install">
+        <h3>Claude Code, Cursor and Codex</h3>
+        <div class="command"><code id="setup-command">npx skills add programmistpotato/ui-design-skill</code><button type="button" class="clip" data-copy="setup-command" aria-label="Copy setup command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9H21V21H9ZM15 5V3H3V15H5"/></svg></button></div>
+        <details><summary>Claude Code plugin</summary>
+          <p>To use the design commands and critic agent, add the marketplace and install the plugin in Claude Code.</p>
+          <div class="command"><code id="marketplace-command">/plugin marketplace add programmistpotato/ui-design-skill</code><button type="button" class="clip" data-copy="marketplace-command" aria-label="Copy marketplace command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9H21V21H9ZM15 5V3H3V15H5"/></svg></button></div>
+          <div class="command"><code id="plugin-command">/plugin install ui-design@ui-design-skill</code><button type="button" class="clip" data-copy="plugin-command" aria-label="Copy plugin command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9H21V21H9ZM15 5V3H3V15H5"/></svg></button></div>
+        </details>
       </div>
     </section>
 
-    <section id="skills" aria-labelledby="sk-title">
-      <div class="head" data-reveal>
-        <h2 id="sk-title">Every guide, <span>readable in one place.</span></h2>
-        <p>The principles, directions, craft rules and review procedures the agent follows. <a href="docs.html">Open the docs</a>.</p>
-      </div>
-      <nav class="skills" aria-label="Skills" data-reveal>
+    <details class="wrap chapter" id="skills">
+      <summary>Design guides</summary>
+      <nav class="skills" aria-label="Skills">
         <a href="docs.html#visual-directions"><b>visual-directions</b><span>ten looks and a house taste</span></a>
         <a href="docs.html#craft-polish"><b>craft-polish</b><span>shot-quality details</span></a>
         <a href="templates/ui-kit/"><b>ui-kit</b><span>ten directions, one kit</span></a>
@@ -553,14 +587,27 @@
         <a href="docs.html#design-review"><b>design-review</b><span>audit a screen</span></a>
         <a href="docs.html#stress-test"><b>stress-test</b><span>edge cases</span></a>
       </nav>
-    </section>
+    </details>
   </main>
 
-  <footer class="foot">
-    <span>ui-design-skill · Designed by an agent. Looks like it wasn’t. Example content is fictional.</span>
-    <a href="https://github.com/programmistpotato/ui-design-skill">Source on GitHub</a>
+  <footer class="wrap">
+    <a class="brand" href="#main"><img width="40" height="36" src="assets/mark.svg" alt="">UI Design Skill</a>
+    <span>Examples use fictional brands and sample data.</span>
+    <a href="https://github.com/programmistpotato/ui-design-skill">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+    <a href="#main">Back to top ↑</a>
   </footer>
-
-  <div id="copy-status" class="visually-hidden" role="status"></div>
+  <div id="copy-status" role="status" class="visually-hidden"></div>
+  <svg width="0" height="0" class="plates" aria-hidden="true"><defs>
+    <g id="print-0"><path id="ray" d="M-5 -74 Q18 -56 9 -34 Q0 -11 0 0 Q16 -24 20 -41 Q21 -60 8 -74Z"/><use href="#ray" transform="rotate(15)"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(75)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(105)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(135)"/><use href="#ray" transform="rotate(150)"/><use href="#ray" transform="rotate(165)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(195)"/><use href="#ray" transform="rotate(210)"/><use href="#ray" transform="rotate(225)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(255)"/><use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(285)"/><use href="#ray" transform="rotate(300)"/><use href="#ray" transform="rotate(315)"/><use href="#ray" transform="rotate(330)"/><use href="#ray" transform="rotate(345)"/></g>
+    <g id="print-1"><rect x="-69" y="-69" width="43" height="43" rx="0"/><rect x="-69" y="-22" width="43" height="43" rx="1"/><rect x="-69" y="25" width="43" height="43" rx="2"/><rect x="-22" y="-69" width="43" height="43" rx="1"/><rect x="-22" y="-22" width="43" height="43" rx="2"/><rect x="-22" y="25" width="43" height="43" rx="3"/><rect x="25" y="-69" width="43" height="43" rx="2"/><rect x="25" y="-22" width="43" height="43" rx="3"/><rect x="25" y="25" width="43" height="43" rx="4"/></g>
+    <g id="print-2"><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(0) scale(1.00)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(6) scale(0.95)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(12) scale(0.90)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(18) scale(0.85)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(24) scale(0.80)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(30) scale(0.75)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(36) scale(0.70)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(42) scale(0.65)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(48) scale(0.60)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(54) scale(0.55)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(60) scale(0.50)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(66) scale(0.45)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(72) scale(0.40)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(78) scale(0.35)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(84) scale(0.30)"/><rect x="-58" y="-58" width="116" height="116" rx="18" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(90) scale(0.25)"/></g>
+    <g id="print-3"><path d="M-70 -15v30" stroke-width="6" stroke="currentColor"/><path d="M-60 -24v48" stroke-width="6" stroke="currentColor"/><path d="M-50 -17v34" stroke-width="6" stroke="currentColor"/><path d="M-40 -28v56" stroke-width="6" stroke="currentColor"/><path d="M-30 -40v80" stroke-width="6" stroke="currentColor"/><path d="M-20 -67v134" stroke-width="6" stroke="currentColor"/><path d="M-10 -44v88" stroke-width="6" stroke="currentColor"/><path d="M0 -74v148" stroke-width="6" stroke="currentColor"/><path d="M10 -55v110" stroke-width="6" stroke="currentColor"/><path d="M20 -31v62" stroke-width="6" stroke="currentColor"/><path d="M30 -56v112" stroke-width="6" stroke="currentColor"/><path d="M40 -47v94" stroke-width="6" stroke="currentColor"/><path d="M50 -18v36" stroke-width="6" stroke="currentColor"/><path d="M60 -30v60" stroke-width="6" stroke="currentColor"/><path d="M70 -12v24" stroke-width="6" stroke="currentColor"/></g>
+    <g id="print-4"><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(0)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(10)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(20)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(30)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(40)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(50)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(60)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(70)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(80)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(90)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(100)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(110)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(120)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(130)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(140)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(150)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(160)"/><ellipse rx="68" ry="24" fill="none" stroke-width="2" stroke="currentColor" transform="rotate(170)"/></g>
+    <g id="print-5"><circle r="26" cx="47" transform="rotate(0)"/><circle r="26" cx="47" transform="rotate(45)"/><circle r="26" cx="47" transform="rotate(90)"/><circle r="26" cx="47" transform="rotate(135)"/><circle r="26" cx="47" transform="rotate(180)"/><circle r="26" cx="47" transform="rotate(225)"/><circle r="26" cx="47" transform="rotate(270)"/><circle r="26" cx="47" transform="rotate(315)"/></g>
+    <g id="print-6"><path d="M-70 -39Q-30 -99 0 -39 T70 -39v7Q30 28 0 -32 T-70 -32Z"/><path d="M-70 -26Q-30 -86 0 -26 T70 -26v7Q30 41 0 -19 T-70 -19Z"/><path d="M-70 -13Q-30 -73 0 -13 T70 -13v7Q30 54 0 -6 T-70 -6Z"/><path d="M-70 0Q-30 -60 0 0 T70 0v7Q30 67 0 7 T-70 7Z"/><path d="M-70 13Q-30 -47 0 13 T70 13v7Q30 80 0 20 T-70 20Z"/><path d="M-70 26Q-30 -34 0 26 T70 26v7Q30 93 0 33 T-70 33Z"/><path d="M-70 39Q-30 -21 0 39 T70 39v7Q30 106 0 46 T-70 46Z"/></g>
+    <g id="print-7"><text font-family="Times New Roman, serif" x="0" text-anchor="middle" y="48" font-size="152" font-style="italic">Q</text></g>
+    <g id="print-8"><rect x="-65" y="-65" width="74" height="82" rx="13"/><rect x="16" y="-65" width="49" height="82" rx="13"/><rect x="-65" y="24" width="130" height="43" rx="13"/></g>
+    <g id="print-9"><ellipse rx="6" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="14" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="22" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="30" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="38" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="46" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="54" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="62" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/><ellipse rx="70" ry="71" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(32)"/></g>
+  </defs></svg>
 </body>
 </html>
