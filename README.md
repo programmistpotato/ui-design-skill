@@ -57,7 +57,8 @@ Most design prompts give an agent one safe look, so every result comes out the s
 - **Ten visual directions, picked per product.** Soft Bento for a clinic, Dark Pop for a bank, Product Stage for a launch, Color Pop for a night market, and six more. The agent rotates accents, compositions and fonts so the next project looks like itself. [How it chooses](./skills/visual-directions/SKILL.md)
 - **A house taste.** Light bento cards, dark screens with one tonal gradient, big numbers with small units, real photos or 3D with anchored chips, smooth motion. [Direction library](./references/direction-library.md)
 - **A UI kit for all ten directions.** Finished buttons, cards, bento grids, charts, chips and inputs on CSS tokens; one attribute switches the whole look. [Kit](./templates/ui-kit/README.md) · [live demo](https://programmistpotato.github.io/ui-design-skill/templates/ui-kit/) · [compositions](./references/compositions.md)
-- **Polish rules, a screenshot test and a critique pass.** Two-weight headlines, one job per card, one accent per view; then the agent scores its own page on ten points and fixes the two weakest before showing it. [Polish](./skills/craft-polish/SKILL.md)
+- **It checks its own work.** Before the agent says "done" it opens the page, reads every line, clicks through the buttons and resizes it from 320 to 1920px, then fixes what it finds: unreadable text, overflow, crooked cards, dead buttons, menus that will not close. [Self-check](#self-check)
+- **Polish rules and a critique pass.** Two-weight headlines, one job per card, one accent per view; then the agent scores its page on ten points and raises the two weakest. [Polish](./skills/craft-polish/SKILL.md)
 - **Dribbble references, done properly.** Share shots or let the agent find them; it writes a spec sheet from each and combines the strongest traits without copying. [Reference research](./skills/reference-research/SKILL.md)
 - **Real 3D & raw WebGL2 shaders when they earn their place.** three.js with React Three Fiber ([3D on the web](./skills/craft-3d-web/SKILL.md) · [starter](./templates/react-three-starter/)) and zero-dependency GLSL ES 3.00 shaders for a resonating plate, layered aurora and instanced sculptures ([WebGL2 craft](./skills/craft-webgl/SKILL.md) · [shader recipes](./references/webgl-shaders.md)).
 - **Modern platform first.** View transitions, scroll-driven animation, container queries, `@starting-style`, anchor positioning and OKLCH colour, with fallbacks. [Modern web](./references/modern-web.md)
@@ -89,7 +90,7 @@ Every prompt is on the [site](https://programmistpotato.github.io/ui-design-skil
 
 ## Install
 
-**Claude Code plugin** (skills, slash commands and a design critic agent):
+**Claude Code plugin** (skills, slash commands, a design critic agent and a reminder to check changed screens):
 
 ```text
 /plugin marketplace add programmistpotato/ui-design-skill
@@ -110,7 +111,7 @@ Or clone it into your project's skills folder:
 git clone https://github.com/programmistpotato/ui-design-skill.git .agents/skills/ui-design
 ```
 
-Built and tested in Claude Code. Works in Cursor, Codex and other agents that load Agent Skills.
+Built and tested in Claude Code. Works in Cursor, Codex and other agents that load Agent Skills. The self-check needs Node 18+ and Chrome, Chromium or Edge.
 
 ## Use
 
@@ -136,24 +137,30 @@ Review this dashboard at 390 px and 200% zoom. Check keyboard order, focus,
 empty and error states, and suggest the smallest fixes.
 ```
 
+```text
+Check this page for UI mistakes and fix them: http://localhost:5173/pricing
+```
+
 It understands briefs in other languages too: «сделай красиво, как на Dribbble» maps to the same decisions.
 
 ## Commands and tools
 
 | In Claude Code | What it does |
 | :--- | :--- |
-| `/ui-design:build <brief>` | Picks a direction, starts from the UI kit, builds, screenshots, critiques and fixes |
+| `/ui-design:build <brief>` | Picks a direction, starts from the UI kit, builds, checks its own work, fixes and scores it |
+| `/ui-design:check <url>` | Finds the UI mistakes on a page and fixes them until none are left |
 | `/ui-design:critique <url>` | Measures the rendered page, scores it on ten anchored points, fixes every FAIL and the two weakest points, then measures again |
 | `/ui-design:directions <product>` | Proposes three directions and can render each one |
 | `design-critic` agent | An outside, read-only review that measures the page before scoring it |
+| Reminder hook | When a screen was changed with the skill and not checked, asks for the self-check before the turn ends. `UI_DESIGN_SELF_CHECK=off` turns it off |
 
 | Script | What it does |
 | :--- | :--- |
 | `scripts/new_page.py` | A finished starting page or React `App.tsx` in any direction and layout |
-| `scripts/audit_page.mjs` | Rendered audit: contrast, focus, targets, overflow, type scale, template tells; a scored report and annotated screenshots |
+| `scripts/audit_page.mjs` | The self-check: opens the page, looks at it, uses it, and names every mistake with a fix |
 | `scripts/screenshot.sh` | Desktop and phone screenshots with the Chrome you already have |
 | `scripts/export_tokens.py` | Directions as design tokens, Tailwind v4 theme and shadcn/ui variables |
-| `scripts/audit_design_craft.py` | Static check for template patterns |
+| `scripts/audit_design_craft.py` | Static check of source files, for SwiftUI and machines without Chrome |
 
 ## How it works
 
@@ -163,29 +170,31 @@ It understands briefs in other languages too: «сделай красиво, к�
 | Choose the look | A named direction from the domain and mood, varied from the last project |
 | Set the hierarchy | What leads, what supports it, how it reflows on a phone |
 | Build | React + TypeScript + Vite by default, the project's own stack when there is one |
-| Polish and verify | Screenshot test, working states, keyboard, touch, narrow screens, reduced motion |
+| Polish and check | Screenshot test, then the self-check until no mistake is left |
 
 Start with [SKILL.md](./SKILL.md). Every guide is also readable on the [docs site](https://programmistpotato.github.io/ui-design-skill/docs.html).
 
-## Measured critique
+## Self-check
 
 ```bash
-node scripts/audit_page.mjs http://localhost:5173/ shots
-node scripts/audit_page.mjs http://localhost:5173/ shots --baseline shots/audit.json   # after fixing
+node scripts/audit_page.mjs http://localhost:5173/ shots --strict                          # exit code 1 while a FAIL is left
+node scripts/audit_page.mjs http://localhost:5173/ shots --baseline shots/audit.json       # after fixing: what got better, what got worse
 ```
 
-The audit opens the page in the Chrome you already have, at 1440 and at a 390px phone width, and scrolls through it so reveals fire. Then it measures:
+The agent runs this after every build or visual change, looks at the pictures, fixes the causes and runs it again. You can run it yourself on any page or HTML file. It uses the Chrome you already have:
 
-- **Contrast** of every line of text against what is really painted behind it: stacked layers, overlays, and gradients sampled under the text.
-- **Interaction:** keyboard focus on every Tab stop, tap target sizes and accessible names.
-- **Layout:** sideways scroll, and text that runs out of its card, is clipped or overlaps other text.
-- **Type and colour:** the type scale, lead-to-body ratio and line length, plus how many accent colours compete.
-- **Template tells:** purple gradients, gradient text, emoji icons, rows of identical cards and hype words.
-- **Motion and errors:** endless loops, motion without `prefers-reduced-motion`, console errors, failed requests and layout shift.
+- **Reads it.** Contrast of every line against what is really behind it: layers, gradients, and photos, video or WebGL pixel by pixel. Clipped, covered, overlapping and tiny text, broken words, missing glyphs, placeholders, "undefined", English leftovers in a translated page.
+- **Measures it.** Sections that almost line up, uneven gaps, cards of different heights, buttons that sit crooked, labels off the middle of their button, text against the edge, too many corner radii or accents.
+- **Resizes it.** Ten widths from 320 to 1920px and a phone held sideways: sideways scroll, cut content, wrapped labels, navigation that disappears, bars that cover the last line.
+- **Uses it.** Hover, Tab and click on every kind of control: dead buttons, script errors, labels that vanish on hover, menus that are cut off or ignore Escape, focus nobody can see, forms that say nothing.
+- **Changes its preferences.** Dark theme and reduced motion.
+- **Spots the template.** Purple gradients, gradient text, emoji icons, rows of identical cards, hype words.
 
-It writes a scored report and screenshots with every finding numbered on the page. The [critique guide](./references/critique.md) turns the measurements into caps on a ten-point design score, so a page cannot be called finished while it fails AA contrast or hides keyboard focus. The UI kit passes the audit in all ten directions. Node 22+ and Chrome, Chromium or Edge; nothing is downloaded.
+Every finding comes with its place, its cause in the [error guide](./references/ui-errors.md) and a fix, such as the nearest shade that passes. The pictures show the whole page with the findings boxed and numbered. Clicking happens on local addresses only, and requests that could change data are blocked meanwhile.
 
-`python3 scripts/audit_design_craft.py src/ --strict` adds a static check of the source for template patterns in HTML, CSS, JSX, TSX, Vue, Svelte and Swift.
+The checker has its own test: more than a hundred pages with one planted mistake each, next to the same page done right (`node --test tests/audit.test.mjs`). The UI kit passes the check without a FAIL in all ten directions, and so does every example with the skill. `node --test tests/palettes.test.mjs` makes sure that no palette in the guides teaches unreadable text.
+
+The [critique guide](./references/critique.md) turns the measurements into caps on a ten-point design score, so a page cannot be called finished while its text is unreadable or its buttons do nothing. `python3 scripts/audit_design_craft.py src/ --strict` adds a static look at HTML, CSS, JSX, TSX, Vue, Svelte and Swift files.
 
 ## Credits
 

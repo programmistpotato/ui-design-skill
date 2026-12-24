@@ -25,7 +25,8 @@ In React, copy both files into `src/styles/` and import them once. Override any 
 | :--- | :--- |
 | `k-display`, `k-title` + `.soft` span | Two-weight headlines |
 | `k-lead`, `k-label`, `k-num` + `small` | Body, labels, big numbers with small units |
-| `k-frame`, `k-card` (`.dark`, `.accent`, `.t1`–`.t4`), `k-card-head`, `k-bento` (`.span-2`, `.tall`) | Surfaces and the bento grid |
+| `k-frame`, `k-card` (`.dark`, `.accent`, `.t1`–`.t4`), `k-card-head`, `k-bento` (`.split`, `.thirds`; children `.span-2`, `.tall`) | Surfaces and the bento grid. All of them become one column on phones |
+| `k-stage`, `k-rail` | Centred hero stage; icon rail with content, the rail turns into a top row on phones |
 | `k-btn` (`.primary`, `.accent`, `.soft`, `.ghost`) + `k-ic` | Pill buttons with a rotating arrow circle |
 | `k-circle` (`.dark`) | Round icon buttons |
 | `k-chip`, `k-delta` (`.down`), `k-tabs` | Status chips, delta pills, segmented tabs |
@@ -34,5 +35,7 @@ In React, copy both files into `src/styles/` and import them once. Override any 
 | `k-field`, `k-input` | Labelled pill inputs |
 | `k-between`, `k-cluster` | Layout helpers: ends apart, wrapping row |
 | `k-rise` (`--d`) | Arrival motion, off with reduced motion |
+
+Set columns with these classes, not with an inline `grid-template-columns`, which would beat the phone rule. Every direction passes `scripts/audit_page.mjs` without a FAIL; keep it that way when you add a component.
 
 Ready compositions built from these classes are in [compositions](../../references/compositions.md).

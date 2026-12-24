@@ -6,7 +6,7 @@
     {
       "name": "ui-design",
       "source": "./",
-      "description": "Ten visual directions, a UI kit on tokens, polish rules with a critique pass, real 3D, screenshot tooling and a design critic agent.",
+      "description": "Ten visual directions, a UI kit on tokens, polish rules, real 3D, a design critic agent and a self-check that finds and fixes UI mistakes on the rendered page.",
       "category": "design",
       "tags": ["ui", "design", "frontend", "react", "threejs", "tailwind"]
     }

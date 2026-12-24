@@ -1,0 +1,16 @@
+{
+  "description": "Reminds Claude to run the UI self-check when a screen was changed with the UI Design Skill and not checked afterwards. Set UI_DESIGN_SELF_CHECK=off to turn it off.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/self_check_hook.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

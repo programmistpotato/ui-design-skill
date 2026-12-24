@@ -42,6 +42,9 @@
   --tint-1: #FFF1EC; --tint-2: #FFE07A; --tint-3: #F6F3F1; --tint-4: #FFD3C5;
   --head-weight: 700; --head-track: -0.035em; --num-fit: 13cqi; --display-fit: 14.5cqi; --r-card: 32px; --shadow: 0 20px 40px rgba(80, 20, 0, .18);
 }
+/* on the saturated canvas only full ink can be read; the greys are for text inside cards */
+[data-direction="color-pop"] :is(.soft, .k-lead, .k-label):not(.k-card *) { color: var(--ink); }
+[data-direction="color-pop"] .k-input { background: var(--tint-3); }
 
 [data-direction="ink-lime"] {
   --font: "Inter Tight", system-ui, sans-serif;

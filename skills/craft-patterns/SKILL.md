@@ -29,7 +29,7 @@ Choose the patterns that address the screen’s actual task. A focused view may 
 | P9 | **Dark pill / chip** | Tooltips, transport, tags | Near-black `#14161B`, white text, `12px` radius (tooltip) or full pill (transport). One per view |
 | P10 | **Floating pill nav** | Mobile bottom nav | Detached `64px` dark pill; only the active item expands to icon + label in a white pill |
 | P11 | **Round icon button** | Back, menu, search, notify | `44px` circle; black fill for primary, white + hairline for secondary |
-| P12 | **Typographic state** | Transcripts, steps, reading | Active text full ink, past/future `#9AA1AD`–`#B4B9C2`. Weight stays constant; colour carries state |
+| P12 | **Typographic state** | Transcripts, steps, reading | Active text full ink, past and future in the third grey, which still has to reach `4.5:1` (`#646B78` on white). Weight stays constant; colour carries state |
 | P13 | **Persistent editorial rail** | Long indexes or manuals where sections need frequent switching | Reserve space for navigation when it saves repeated scrolling. Keep single-product and short project views open. |
 | P14 | **Expandable hairline ledger** | Specs, archives, press logs | Full-width `1px` hairline rows (`strong + summary + mono tag`), top 4–5 visible by default with an `aria-expanded` toggle |
 | P15 | **Interactive shader** | Products, places, visual studies | Fit the canvas to the subject. Tie its uniforms to a visible choice. Test the same action on the [fallback](../craft-webgl/SKILL.md). |
@@ -42,9 +42,9 @@ Choose the patterns that address the screen’s actual task. A focused view may 
 .canvas { background:#F3F5F9; border-radius:26px; }          /* 36 − 10 */
 
 /* P3 dimmed decimals + P4 delta pill */
-.dim { color:#A2A8B4; }
+.dim { color:#646B78; }                                   /* the third grey: lighter than this fails 4.5:1 */
 .pill { height:22px; padding:0 8px; border-radius:999px; font:600 12px system-ui; font-variant-numeric:tabular-nums; }
-.pill.up { background:#DDF3EA; color:#0F8A5F; }
+.pill.up { background:#DDF3EA; color:#0B6B49; }            /* 5.6:1; the brighter #0F8A5F is only 3.75:1 */
 
 /* P5 segmented meter */
 .seg   { display:grid; grid-template-columns:repeat(14,1fr); gap:4px; }
@@ -63,8 +63,8 @@ Choose the patterns that address the screen’s actual task. A focused view may 
 .dock button:not([aria-current]) .lbl { display:none; }
 
 /* P12 typographic state */
-.line p { color:#A2A8B4; transition:color 260ms cubic-bezier(.2,.8,.2,1); }
-.line.past p { color:#8A919E; } .line.active p { color:#0E1014; }
+.line p { color:#646B78; transition:color 260ms cubic-bezier(.2,.8,.2,1); }   /* past and future */
+.line.active p { color:#0E1014; }
 ```
 
 ## Misuse

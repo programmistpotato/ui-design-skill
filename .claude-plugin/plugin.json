@@ -1,8 +1,8 @@
 {
   "name": "ui-design",
   "displayName": "UI Design Skill",
-  "version": "2.1.0",
-  "description": "Make AI-built interfaces look designed, not generated: ten visual directions, a UI kit on tokens, polish rules with a measured critique (rendered contrast, focus, overflow and template-tell audit), real 3D, screenshots and a design critic agent.",
+  "version": "2.2.0",
+  "description": "Make AI-built interfaces look designed, not generated: ten visual directions, a UI kit on tokens, polish rules, real 3D, and a self-check that opens the finished page, clicks through it at ten widths and fixes the UI mistakes it finds.",
   "author": {
     "name": "programmistpotato",
     "url": "https://github.com/programmistpotato"
@@ -21,6 +21,8 @@
     "tailwind",
     "shadcn",
     "landing-page",
+    "ui-testing",
+    "accessibility",
     "dashboard"
   ],
   "skills": [

@@ -4,30 +4,27 @@ A design review that ends with numbers you can trust. Machines measure what can 
 
 ## 1. Measure the rendered page
 
+Run the [self-check](../SKILL.md#self-check) and fix what it finds first. A score for a page with broken parts is a waste of time.
+
 ```bash
-node scripts/audit_page.mjs http://localhost:5173/ shots          # or a file path
+node "<skill>/scripts/audit_page.mjs" http://localhost:5173/ shots --strict          # or a file path
 ```
 
-It loads the page in headless Chrome at desktop 1440×900 and phone 390×844@2x. It scrolls the whole page so reveals fire, then writes `shots/audit.md`, `audit.json`, `desktop.png`, `mobile.png` and `*-annotated.png`. In the annotated images every finding is boxed and numbered on the page.
+It opens the page in headless Chrome and writes `shots/audit.md`, `audit.json` and pictures: the first view (`desktop.png`, `mobile.png`), the whole page with every finding boxed and numbered (`*-annotated.png`), a tablet view, the dark theme, and each menu or dialog it managed to open.
 
-| Area | What is measured |
-| :--- | :--- |
-| Accessibility | Contrast of every text run against what is really painted behind it: stacked layers, pseudo-element overlays, and linear gradients sampled at the text. Also tap targets (24px minimum, 44px recommended), accessible names, alt text, one `h1`, heading order, `lang` and `<main>`. |
-| States | Tab through the page and check that every stop shows a visible focus change. |
-| Type | Number of families, sizes and weights. Lead-to-body ratio. Body size on phones. Characters per line and line height in running text. Fonts that were declared but never loaded. |
-| Colour | Saturated hue families competing for attention. |
-| Space | Share of spacing values on a 4px grid. |
-| Imagery | Share of the first view that is photo, 3D or video. Broken or soft (upscaled) images. |
-| Detail | Lorem ipsum, placeholder names, generic CTAs repeated, links to `#`. |
-| Motion | Endless loops, motion without a `prefers-reduced-motion` check, slow press feedback. |
-| Distinct | Template tells: a blue-to-purple hero gradient, gradient text, emoji as icons, rows of identical icon-heading-text cards, many uppercase labels, hype words. |
-| Robustness | Sideways scroll on phones, text that runs out of its card, text that is clipped or overlaps other text, console errors, failed requests, layout shift. |
+| Pass | What happens | What it finds |
+| :--- | :--- | :--- |
+| Two full views | Desktop 1440×900 and phone 390×844@2x, scrolled to the end, panels included | Contrast of every line against what is painted behind it: layers, overlays, gradients, and photos, video or canvas pixel by pixel. Type scale, measure, wrapping, spacing, alignment, corners, covered and hidden content, names, copy, imagery, template tells |
+| Hands | The pointer rests on every kind of button; Tab walks through the page | Missing hover, labels that vanish on hover, invisible or hidden focus, disabled buttons that look alive |
+| Eight more widths | 320, 480, 640 (1280 at 200% zoom), 768, 900, 1024, 1200, 1920, and a phone held sideways | Sideways scroll, cut and overlapping content, broken labels, a menu that disappears |
+| Clicks | Buttons, tabs and menus are pressed, forms are sent empty | Dead buttons, script errors, menus that are cut off or ignore Escape, lost focus, silent forms |
+| Preferences | The page is loaded again with reduced motion, and in dark if it has a dark theme | Loops that keep running, content that never appears, dark contrast |
 
-Text over photos, video or WebGL is counted but not scored. Check it by eye in the screenshots.
+Clicking happens on local addresses only, and requests that could change data are blocked meanwhile. Use `--no-click` to switch it off and `--click` to allow it on a staging address.
 
 ## 2. Look before you read the report
 
-Open `desktop.png` and `mobile.png` before reading `audit.md`, and write three lines:
+Open `desktop.png` and `mobile.png` before you read `audit.md`, and write three lines:
 
 1. **First thing seen.** Is it what the product most needs people to see?
 2. **What it is.** Could a stranger tell the product and the audience in five seconds?
@@ -54,35 +51,39 @@ Score each line from 1 to 5. Use the anchors, not the mood of the moment.
 
 ### Caps from measurements
 
-A measured problem caps the matching score, whatever the eye says:
+A measured problem caps the matching score, whatever the eye says. The report prints the caps for this page ("Caps for the critique: Colour ≤ 3 (contrast)"); apply them as they are. In short:
 
-| Finding in `audit.md` | Caps |
+| Finding | Caps |
 | :--- | :--- |
-| Any contrast FAIL | Colour ≤ 3 |
-| `focus-visible` FAIL, or no accessible name | States ≤ 2 |
-| `overflow`, `text-spill`, `text-collision` or `clipped-text` | Space ≤ 3 |
-| `hierarchy` WARN | Hierarchy ≤ 3 |
-| `families`, `scale`, `measure` or `leading` WARN | Type ≤ 4 (≤ 3 with two or more) |
-| `accents` WARN | Colour ≤ 3 |
-| Any `tell-*` | Distinct ≤ 3 (≤ 2 with two or more) |
-| `loop` or `reduced-motion` | Motion ≤ 3 |
-| `lorem`, `fake-content` or `tell-cta` | Detail ≤ 2 |
-| `img-broken`, `console-error` or `request-failed` | Detail ≤ 2 |
+| Any contrast failure: text, placeholder, icon, hover, dark | Colour ≤ 3 |
+| `focus-visible`, `no-name`, `click-only`, `click-error`, `covered-control` | States ≤ 2 |
+| `dead-control`, `empty-tab`, `popup-cut`, `popup-escape`, `form-silent`, `nav-lost`, `hover-only` | States ≤ 3 |
+| `overflow`, `cut-off`, `covered-text`, `fixed-covers` | Space ≤ 2 |
+| `text-spill`, `text-collision`, `clipped-text`, `empty-band` | Space ≤ 3 |
+| Alignment: `edge-drift`, `uneven-gaps`, `ragged-actions`, `off-center` and the like | Space ≤ 4, or ≤ 3 with two or more |
+| `hierarchy` | Hierarchy ≤ 3 |
+| Type: `scale`, `measure`, `wrapped-label`, `tiny-text` and the like | Type ≤ 4, or ≤ 3 with two or more |
+| `competing-actions` | Focus ≤ 3 |
+| `accents` | Colour ≤ 3 |
+| Any `tell-*` | Distinct ≤ 3, or ≤ 2 with two or more |
+| `loop`, `reduced-motion` | Motion ≤ 3 |
+| `broken-value`, `placeholder-text`, `lorem`, `fake-content`, `tell-cta`, `console-error` | Detail ≤ 2 |
+| `img-broken`, `placeholder-image` | Imagery ≤ 2 |
 | `no-imagery`, on a page that is not deliberately typographic | Imagery ≤ 3 |
 
 A 5 also needs evidence: name the element that earns it.
 
 ## 4. Fix, then measure again
 
-1. Fix every FAIL first. A page with a FAIL is not finished, however good it looks.
+1. Fix every FAIL first, at its cause ([UI mistakes](./ui-errors.md)). A page with a FAIL is not finished, however good it looks.
 2. Then fix the two lowest scores. Make specific changes: selector, value and reason.
 3. Run again against the previous report:
 
 ```bash
-node scripts/audit_page.mjs http://localhost:5173/ shots --baseline shots/audit.json
+node "<skill>/scripts/audit_page.mjs" http://localhost:5173/ shots --strict --baseline shots/audit.json
 ```
 
-The report shows each score before and after, plus findings resolved and findings new. Stop after the second pass unless a FAIL remains.
+The report shows each score before and after, plus findings resolved and findings new. Stop when no FAIL is left and nothing new has appeared.
 
 **Done means:** no FAIL, no score below 4, and at least 40 of 50.
 
@@ -94,7 +95,7 @@ First look: focus / what it is / next step.
 Scores: Focus 4 · Hierarchy 4 · Type 5 · Colour 4 · Space 4 · Imagery 3 · Detail 5 · States 4 · Motion 4 · Distinct 3 = 40/50
 Caps applied: Distinct ≤ 3 (tell-uppercase-labels).
 Fixed: ... (before → after scores)
-Left: what could not be verified (text over WebGL, real data, slow network).
+Left: warnings that stay and why; what could not be verified (real data, a slow network, screens behind a login).
 ```
 
 ## Notes
@@ -102,4 +103,6 @@ Left: what could not be verified (text over WebGL, real data, slow network).
 - **Measurements are floors, not taste.** A page can pass every check and still look generic; that is what Focus and Distinct are for.
 - **Contrast follows WCAG 2.2 AA:** 4.5:1 for text, 3:1 for text from 24px, or from 18.66px bold. Large display lines in a light weight still need 3:1.
 - **Gradients.** A linear gradient is sampled exactly under the text. Radial and conic gradients report the worst stop as a WARN, so check those by eye.
-- **Interactive state.** Open menus, dialogs and errors before you run the audit if you want them measured, for example through a URL parameter or a story page.
+- **States the audit cannot reach.** Errors from a server, a full basket, the third step of a form: open them through a URL parameter, a story page or seeded data, and run the audit on that state.
+- **Web components and iframes** are closed to it. The report says so when a page has them.
+- **The checker is checked.** `node --test tests/audit.test.mjs` plants more than a hundred mistakes, one per page, and makes sure each is found and its repaired twin is not reported.

@@ -25,7 +25,7 @@ Polish is a set of small, repeatable decisions. Apply all of them; a screen that
 | Meta and labels | `12–13px` | `500`, `--ink-3`, sentence case | `0` |
 
 - **Mixed-weight headlines:** the key phrase in `600` ink, the rest in `400` grey, on two lines. This one move makes a hero look designed.
-- **Three greys only:** `--ink`, `--ink-2`, `--ink-3`. Labels are sentence case; uppercase mono micro-labels are a generated tell.
+- **Three greys only:** `--ink`, `--ink-2`, `--ink-3`, and all three reach `4.5:1` on the canvas, on cards and on tints. A paler grey is for lines and empty bars, never for text. Labels are sentence case; uppercase mono micro-labels are a generated tell.
 - **Display voices** (pick one per product): clean grotesque in two weights (default); huge condensed bold uppercase (Oswald, Big Shoulders) for posters, sport, events and giant numbers; rounded (Rubik, Manrope 800) for friendly and kids products. Decimals and cents always in `--ink-3`.
 
 ## 2. Card anatomy
@@ -103,9 +103,9 @@ Show finished screens the way designers do: inside devices on a scene. Two or th
 6. **Rhythm.** Gaps inside cards < between cards < between sections.
 7. **Side by side.** Compare with the user's reference or the [direction gallery](../../examples/directions.html). If ours looks flatter, add the missing piece: bigger type contrast, an overlap, real imagery, a tinted tile.
 
-## 8. Critique, then a second pass
+## 8. Check your own work, then a second pass
 
-Measure first: `node scripts/audit_page.mjs <url> shots` renders the page at desktop and phone sizes and checks contrast against what is really behind each line of text, focus visibility, tap targets, overflow, text that spills out of cards, the type scale, accent count, template tells, motion hygiene and console errors. It writes screenshots with every finding numbered.
+Run the [self-check](../../SKILL.md#self-check) first. It opens the page, uses it at every width and lists the mistakes with a fix for each: contrast, overflow, crooked or clipped elements, dead buttons, keyboard, dark theme, reduced motion. Fix every FAIL before you judge the look.
 
 Then look at the screenshots and score the page from 1 to 5 on each line, as a picky senior designer would:
 
@@ -113,4 +113,4 @@ Then look at the screenshots and score the page from 1 to 5 on each line, as a p
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | One thing leads | Reading order is obvious | Two weights, big contrast in size | One accent, calm rest | Rhythm, alignment | Real image or 3D, one overlap | Deltas, units, icons, avatars | Empty, error, disabled look designed | Smooth, purposeful | Would not be mistaken for the last project |
 
-Use the anchors and caps in [critique](../../references/critique.md): a contrast FAIL caps Colour at 3, a template tell caps Distinct at 3, and so on. Fix every FAIL, then the two lowest scores, and run the audit again with `--baseline shots/audit.json` to see before and after. The work is done when there is no FAIL, no score is below 4, and the total is at least 40 of 50. Start from the [UI kit](../../templates/ui-kit/README.md) and the [compositions](../../references/compositions.md) so the first pass already starts high; the kit passes the audit in all ten directions.
+Use the anchors in [critique](../../references/critique.md) and the caps the audit prints. Raise the two lowest scores and run the check again. The work is done when there is no FAIL, no score is below 4, and the total is at least 40 of 50. Start from the [UI kit](../../templates/ui-kit/README.md) and the [compositions](../../references/compositions.md) so the first pass already starts high; the kit passes the audit without a FAIL in all ten directions.

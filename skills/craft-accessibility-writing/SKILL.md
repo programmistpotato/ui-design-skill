@@ -18,6 +18,8 @@ Accessibility is a **hard blocking floor**; calm, concrete microcopy makes inter
 
 ## 1. Accessibility Checks
 
+The [self-check](../../SKILL.md#self-check) tests most of this on the rendered page. Build it in from the start so that the check has nothing to find.
+
 1. **Keyboard Navigation:** Full `Tab` / `Shift+Tab`, `Enter`/`Space` activation, `Escape` dismissal, Arrow keys inside menus/tabs.
 2. **Visible Focus Rings:** Never use `outline: none` without a `>= 2px`, `>= 3:1` contrast `:focus-visible` ring (`2px` offset).
 3. **Semantic Elements & ARIA:** Native `<button>`, `<a>`, `<nav>`, `<main>` first; explicit `aria-label` on icon-only buttons; `aria-checked`/`aria-expanded` on controls.

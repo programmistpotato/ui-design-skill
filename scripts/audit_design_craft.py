@@ -5,8 +5,12 @@ Design Craft Auditor — Brand-Agnostic Principles Checker (Zero Dependencies)
 Audits .html, .css, .jsx, .tsx, .vue, .svelte, and .swift files against
 universal design-engineering craft floors (focus rings, ink softness,
 motion scale/easing floors, backdrop-filter hygiene, touch targets,
-emoji-as-icon misuse, and accessibility media queries) without enforcing
+emoji-as-icon misuse, controls that do nothing or cannot be reached,
+leftovers of a template, and accessibility media queries) without enforcing
 Apple's visual brand, fonts, or colors.
+
+It reads source files only. Contrast, layout and behaviour need the rendered
+audit: node scripts/audit_page.mjs <url-or-file> shots --strict
 """
 
 from __future__ import annotations
@@ -53,6 +57,38 @@ def find_line(lines: list[str], pattern: re.Pattern[str]) -> int | None:
         if pattern.search(line):
             return idx
     return None
+
+
+MARKUP = {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}
+
+# (level, rule, pattern, message): slips that are visible in the markup itself
+MARKUP_RULES: list[tuple[str, str, re.Pattern[str], str]] = [
+    ("FAIL", "img-alt-missing", re.compile(r"<img\b(?![^>]*\balt\b)(?![^>]*\{\.\.\.)[^>]*>", re.I | re.S),
+     "`<img>` without `alt`; describe the picture, or use alt=\"\" for decoration."),
+    ("FAIL", "click-only", re.compile(r"<(?:div|span|li|img|p|section|article|td)\b(?![^>]*\brole=)(?=[^>]*\s(?:onclick|@click|v-on:click|on:click)\s*=)[^>]*>", re.I | re.S),
+     "Click handler on an element the keyboard cannot reach; use `<button>` or `<a href>`."),
+    ("FAIL", "zoom-disabled", re.compile(r"user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b", re.I),
+     "The viewport tag stops people from zooming in; remove maximum-scale and user-scalable."),
+    ("WARN", "handler-empty", re.compile(r"\bon(?:Click|Submit)=\{\s*\(?\w*\)?\s*=>\s*(?:\{\s*\}|console\.log\([^)]*\)|undefined|null)\s*\}|\b(?:onclick|@click)=\"(?:\s*|return false;?|alert\([^\"]*\))\"", re.I),
+     "The control has a handler that does nothing useful; wire it up, or disable it and say why."),
+    ("WARN", "title-default", re.compile(r"<title>\s*(?:Document|Vite \+ .*?|Vite App|React App|Create Next App|Untitled.*?|Title|)\s*</title>", re.I),
+     "Default page title; name the page and the product."),
+    ("WARN", "template-leftover", re.compile(r"lorem ipsum|\bJohn Doe\b|\bJane Doe\b|>\s*(?:Card|Section|Feature|Page) (?:title|heading)\s*<|via\.placeholder\.com|placehold\.co|picsum\.photos", re.I),
+     "Template text or a placeholder picture left in; use the product's own content."),
+]
+
+
+def audit_markup(text: str) -> list[Finding]:
+    findings: list[Finding] = []
+    for level, rule, pattern, message in MARKUP_RULES:
+        hits = [text.count("\n", 0, m.start()) + 1 for m in pattern.finditer(text)]
+        if hits:
+            where = f" ({len(hits)} places, lines {', '.join(map(str, hits[:5]))})" if len(hits) > 1 else ""
+            findings.append(Finding(level, rule, message + where, hits[0]))
+    dead = len(re.findall(r"""href=["']#["']""", text))
+    if dead >= 3:
+        findings.append(Finding("WARN", "dead-links", f"{dead} links go nowhere (href=\"#\"); point them at real sections or remove them."))
+    return findings
 
 
 def audit_web_file(path: Path, text: str) -> list[Finding]:
@@ -209,8 +245,30 @@ def audit_web_file(path: Path, text: str) -> list[Finding]:
                 )
                 break
 
+    # 8b. Sideways scroll hidden instead of fixed, and full-height screens cut by the phone's browser bar
+    hidden = re.compile(r"(?:^|[},\s])(?:html|body)[^{}]*\{[^}]*overflow-x\s*:\s*hidden", re.IGNORECASE)
+    if hidden.search(text):
+        findings.append(
+            Finding(
+                "WARN",
+                "overflow-hidden-page",
+                "`overflow-x: hidden` on the page hides content that does not fit; let the wide child wrap or shrink.",
+                text.count("\n", 0, hidden.search(text).start()) + 1,
+            )
+        )
+    if re.search(r"(?<![\w-])height\s*:\s*100vh|\bh-screen\b", text) and not re.search(r"100[ds]vh|\bh-[ds]vh\b", text):
+        findings.append(
+            Finding(
+                "WARN",
+                "viewport-height",
+                "`height: 100vh` is taller than the visible screen on phones; add `height: 100dvh` after it.",
+                find_line(lines, re.compile(r"(?<![\w-])height\s*:\s*100vh|\bh-screen\b")),
+            )
+        )
+
     # 9. Emoji used as UI chrome inside <button> or <nav>
-    if path.suffix.lower() in {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}:
+    if path.suffix.lower() in MARKUP:
+        findings.extend(audit_markup(text))
         ui_chrome = re.findall(r"<(?:button|nav)\b[^>]*>.*?</(?:button|nav)>", text, re.DOTALL | re.IGNORECASE)
         for snippet in ui_chrome:
             if EMOJI_RE.search(snippet):
