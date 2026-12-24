@@ -26,7 +26,7 @@
       --rim-2: #D4C5B3;
       --ink: #1E1915;
       --ink-2: #5D5349;
-      --ink-3: #85786B;
+      --ink-3: #6F6459;
       --accent: #A3422B;
       --accent-hover: #883420;
       --accent-tint: #F9EAE5;
@@ -63,9 +63,9 @@
     /* Top Bar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 20px 0; border-bottom: 1px solid var(--rim);
+      padding: 14px 0; border-bottom: 1px solid var(--rim);
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; min-height: 44px; }
     .brand-clay {
       width: 24px; height: 24px; border-radius: 8px 12px 10px 10px;
       background: var(--accent); display: inline-block; position: relative;
@@ -75,7 +75,7 @@
       border: 1.8px solid rgba(255, 253, 249, 0.85);
     }
     .top-meta { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--ink-2); }
-    .top-meta a { min-height: 36px; display: inline-flex; align-items: center; font-weight: 500; }
+    .top-meta a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; white-space: nowrap; }
 
     /* Main */
     main { padding: clamp(28px, 4.5vw, 52px) 0 64px; }
@@ -83,7 +83,7 @@
     .eyebrow { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px; }
     h1 { font: 400 clamp(44px, 6vw, 68px)/0.96 var(--serif); letter-spacing: -0.02em; }
     h1 em { font-style: italic; color: var(--accent); }
-    .intro-sub { color: var(--ink-2); margin-top: 10px; max-width: 48ch; font-size: 15.5px; }
+    .intro-sub { color: var(--ink-2); margin-top: 10px; max-width: 48ch; font-size: 16px; }
     .studio-tag {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 14px; border-radius: 999px; background: var(--surface);
@@ -161,26 +161,28 @@
       display: flex; flex-direction: column; gap: 12px;
     }
     .waitlist h3 { font-size: 14.5px; font-weight: 600; }
-    .waitlist p { font-size: 13.5px; color: var(--ink-2); }
+    .waitlist p { font-size: 15px; color: var(--ink-2); }
     .waitlist-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .waitlist-form { display: flex; gap: 8px; flex-wrap: wrap; }
     .waitlist-form input {
       flex: 1 1 200px; min-height: 40px; padding: 0 12px;
-      border-radius: 10px; border: 1px solid var(--rim-2); background: var(--surface);
+      border-radius: 10px; border: 1px solid var(--ink-3); background: var(--surface); font-size: 16px;
     }
 
     /* Seats & Clay Row */
-    .extras { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; padding-top: 6px; border-top: 1px solid var(--rim); }
+    .extras { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; padding-top: 22px; border-top: 1px solid var(--rim); }
     .stepper {
       display: inline-flex; align-items: center; gap: 12px;
       padding: 4px; border-radius: 12px; border: 1px solid var(--rim); background: var(--canvas);
     }
     .step-btn {
-      width: 36px; height: 36px; border-radius: 9px; border: 0;
+      position: relative; width: 36px; height: 36px; border-radius: 9px; border: 0;
       background: var(--surface); font-size: 17px; font-weight: 600;
       box-shadow: 0 1px 2px rgba(30, 25, 21, 0.08);
-      transition: transform 140ms var(--ease);
+      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
     }
+    .step-btn::after { content: ""; position: absolute; inset: -5px; } /* 46px for the thumb */
+    .step-btn:hover:not(:disabled) { box-shadow: 0 0 0 1.5px var(--ink); }
     .step-btn:active:not(:disabled) { transform: scale(0.95); }
     .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .step-val { min-width: 68px; text-align: center; font-weight: 600; font-size: 14px; }
@@ -192,6 +194,7 @@
       font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;
       transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
     }
+    .clay-btn:hover:not([aria-pressed="true"]) { border-color: var(--rim-2); background: #FBF8F3; }
     .clay-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #FFFDF9; }
     .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.16); }
 
@@ -210,7 +213,7 @@
       border-bottom: 1px dashed var(--rim-2);
     }
     .ticket-top h2 { font: 400 32px/1.02 var(--serif); margin-top: 6px; }
-    .ticket-top p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+    .ticket-top p:not(.eyebrow) { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
     .includes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .inc-chip {
       font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
@@ -218,7 +221,7 @@
     }
 
     .ticket-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
-    .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
+    .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
     .line span { color: var(--ink-2); }
     .line strong { font-weight: 600; text-align: right; }
     .line.total { padding-top: 14px; border-top: 1px solid var(--rim); font-size: 16px; }
@@ -271,6 +274,7 @@
     }
     @media (max-width: 560px) {
       .day-grid, .slot-grid { grid-template-columns: 1fr; }
+      .topbar { flex-wrap: wrap; gap: 0 16px; } .top-meta { display: contents; } .top-meta span { order: 1; flex-basis: 100%; font-size: 14px; color: var(--ink-2); } .top-meta a { font-size: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -315,7 +319,7 @@
 
           <div>
             <div class="step-head">
-              <h2><span class="step-num">2</span>Available start times</h2>
+              <h2><span class="step-num">2</span>Choose a time</h2>
               <span class="step-note" id="slot-note">90 minutes · €42 per seat</span>
             </div>
             <div class="slot-grid" id="slot-grid" role="group" aria-label="Start time"></div>
@@ -386,7 +390,7 @@
             <p class="fine">Pay at the studio or cancel up to 24 hours ahead.</p>
           </div>
 
-          <div class="confirmed" id="confirmed-view" hidden>
+          <div class="confirmed" id="confirmed-view" tabindex="-1" style="outline:none" hidden>
             <span class="pass-badge">Reservation held</span>
             <p style="font-size:14.5px;color:var(--ink-2);" id="conf-copy"></p>
             <div class="pass-code">
@@ -453,8 +457,6 @@
           day = d;
           slot = d.slots[0] || null;
           if (slot && seats > slot.left) seats = slot.left;
-          confirmedView.hidden = true;
-          summaryView.hidden = false;
           render();
         });
         dayGrid.appendChild(btn);
@@ -481,15 +483,16 @@
         btn.addEventListener('click', () => {
           slot = s;
           if (seats > s.left) seats = s.left;
-          confirmedView.hidden = true;
-          summaryView.hidden = false;
           render();
         });
         slotGrid.appendChild(btn);
       });
     }
 
+    // Any change after booking goes back to the summary, so the pass never shows old seats
     function renderSummary() {
+      confirmedView.hidden = true;
+      summaryView.hidden = false;
       const maxSeats = slot ? Math.min(3, slot.left) : 1;
       document.getElementById('max-note').textContent = slot ? 'Up to ' + maxSeats : 'Unavailable';
       document.getElementById('seat-val').textContent = seats + (seats === 1 ? ' seat' : ' seats');
@@ -511,9 +514,12 @@
     }
 
     function render() {
+      // the buttons are rebuilt, so keyboard focus is put back on the same one
+      const from = document.activeElement, box = from.closest('#day-grid, #slot-grid'), at = box ? [...box.children].indexOf(from) : -1;
       renderDays();
       renderSlots();
       renderSummary();
+      if (at > -1) box.children[at]?.focus();
     }
 
     document.getElementById('dec-seat').addEventListener('click', () => { if (seats > 1) { seats--; renderSummary(); } });
@@ -552,11 +558,13 @@
         'KR-' + day.date.slice(0, 2) + slot.start.replace(':', '').slice(0, 2);
       summaryView.hidden = true;
       confirmedView.hidden = false;
+      confirmedView.focus({ preventScroll: true });
     });
 
     document.getElementById('edit-btn').addEventListener('click', () => {
       confirmedView.hidden = true;
       summaryView.hidden = false;
+      document.getElementById('reserve-btn').focus({ preventScroll: true });
     });
 
     render();

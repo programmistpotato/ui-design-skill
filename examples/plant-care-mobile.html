@@ -9,66 +9,82 @@
     1. Direction: Quiet Future with tonal cards (skills/quiet-future)
     2. Type pair: system grotesque, display 500 at -0.045em, one bold phrase per headline x mono labels
     3. Palette: Stage #E6EAF1 / Screen #F3F5F9 / Ink #0E1014 / Accent #2B50FF / tints Mint #DDF3EA, Sky #E9EEFF, Lilac #EEE9FF
-    4. Rhythm: headline + chips -> tonal cards -> floating pill nav; each screen differs in density
+    4. Rhythm: headline + chips -> tonal cards that scroll under a floating pill nav; each screen differs in density
     5. Signature beat: the dock expands its active tab; one hand-drawn sprout beside the first headline
+    6. Behaviour: three phones run the same app on different tabs; every dock, filter, day and the add sheet works
     </design-lock>
     Patterns used (skills/craft-patterns): P2 tonal cards, P5 segmented meter, P6 hatched bars, P8 mixed-weight
     headline, P10 floating pill nav, P11 round icon buttons, P9 black tooltip chip.
   -->
   <style>
     :root {
-      --stage: #E6EAF1; --screen: #F3F5F9; --card: #FFFFFF; --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --rim: #E3E7EE;
+      --stage: #E6EAF1; --screen: #F3F5F9; --card: #FFFFFF; --ink: #0E1014; --ink-2: #4B515C; --ink-3: #656B75; --ink-4: #7F8591; --rim: #E3E7EE; /* ink-4: 34px headlines only */
       --sage: #DDF3EA; --lilac: #E9EEFF; --blush: #EEE9FF; --accent: #2B50FF;
       --ease: cubic-bezier(0.32, 0.72, 0, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--stage); color: var(--ink); min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; -webkit-font-smoothing: antialiased; line-height: 1.4;
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--stage); color: var(--ink); min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 40px 20px; -webkit-font-smoothing: antialiased; line-height: 1.4;
       background-image: radial-gradient(rgba(14,16,20,.07) 1.2px, transparent 1.2px); background-size: 22px 22px; }
     h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
     button { font: inherit; color: inherit; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
-    .mono { font: 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
-    .row { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+    .mono { font: 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+    .row { width: 100%; display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
 
     /* Device: outer radius 46, bezel 8 -> inner 38 (concentric) */
-    .phone { width: 340px; background: var(--ink); border-radius: 50px; padding: 8px; box-shadow: 0 1px 2px rgba(14,16,20,.16), 0 30px 60px rgba(14,16,20,.16); }
-    .phone:nth-child(2) { margin-top: 36px; }
-    .screen { position: relative; height: 720px; background: var(--screen); border-radius: 42px; overflow: hidden; padding: 56px 18px 100px; }
+    .phone { width: 340px; max-width: 100%; background: var(--ink); border-radius: 50px; padding: 8px; box-shadow: 0 1px 2px rgba(14,16,20,.16), 0 30px 60px rgba(14,16,20,.16); }
+    @media (min-width: 750px) { .phone:nth-of-type(2) { margin-top: 36px; } }
+    .screen { position: relative; height: 720px; background: var(--screen); border-radius: 42px; overflow: hidden; padding: 56px 18px 0; }
     .status { position: absolute; top: 16px; left: 28px; right: 28px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .island { position: absolute; top: 10px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: var(--ink); }
-    .scroll { height: 100%; overflow: hidden; }
+    .scroll { height: 100%; margin: 0 -18px; padding: 0 18px 100px; overflow-y: auto; scroll-padding-bottom: 100px; scrollbar-width: none; /* the cards run on under the dock and fade out */
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 92px), transparent calc(100% - 36px)); mask-image: linear-gradient(#000 calc(100% - 92px), transparent calc(100% - 36px)); }
 
-    .bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .bar-top input, .sheet input { flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 16px; border: 1px solid var(--ink-4); border-radius: 22px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; }
+    .bar-top input::placeholder, .sheet input::placeholder { color: var(--ink-3); opacity: 1; }
     /* P11 round icon button, 44px */
-    .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; transition: transform 160ms var(--ease); }
+    .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
     .rbtn.ghost { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--rim); }
+    .rbtn.ghost:hover, .rbtn[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--ink); }
     .rbtn:active { transform: scale(0.95); }
     svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* P8 mixed-weight headline */
-    h1 { font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; margin-bottom: 16px; position: relative; }
-    h1 b { font-weight: 500; color: var(--accent); }
-    h1 .nw { white-space: nowrap; }
-    h1 .sprout { display: inline-block; width: 28px; height: 28px; margin: -6px 0 0 2px; vertical-align: top; transform: rotate(10deg); }
-    h1 .sprout path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    h1 span { color: var(--ink-3); }
+    .title { font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; margin-bottom: 16px; position: relative; }
+    .title b { font-weight: 500; color: var(--accent); }
+    .title em { font-style: normal; }
+    .title .nw { white-space: nowrap; }
+    .title .sprout { display: inline-block; width: 28px; height: 28px; margin: -6px 0 0 2px; vertical-align: top; transform: rotate(10deg); }
+    .title .sprout path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .title span { color: var(--ink-4); }
 
     .chips { display: flex; gap: 6px; margin-bottom: 14px; }
-    .chip { min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--rim); background: transparent; font-size: 13px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+    .chip { position: relative; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--rim); background: transparent; font-size: 14px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease); }
     .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .chip small { opacity: .6; margin-left: 4px; }
+    .chip::after, .check::after { content: ""; position: absolute; inset: -4px 0; } /* 44px for the thumb */
+    .chip:hover { border-color: var(--ink); }
+    .chip small { font-size: 12px; color: var(--ink-3); margin-left: 4px; }
+    .chip[aria-pressed="true"] small { color: rgba(255,255,255,.76); }
 
     /* P2 tonal cards: outer 24, inner icon 12 */
-    .tcard { border-radius: 28px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; transition: opacity 200ms var(--ease); }
+    .tcard { border-radius: 28px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; transition: background-color 200ms var(--ease); }
     .tcard.sage { background: var(--sage); } .tcard.lilac { background: var(--lilac); } .tcard.blush { background: var(--blush); }
     .tcard .tag { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.8); display: grid; place-items: center; }
     .tcard h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 2px; }
-    .tcard p { font-size: 12.5px; color: var(--ink-2); }
+    .tcard p { font-size: 15px; letter-spacing: -0.01em; color: var(--ink-2); }
     .tcard .foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .check { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease); }
+    .check { position: relative; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease); }
+    .check:hover { background: #2B2F38; }
     .check:active { transform: scale(0.97); }
-    .tcard.done { opacity: .62; }
-    .tcard.done .check { background: rgba(255,255,255,.8); color: var(--ink); }
+    .tcard.done { background: var(--card); }
+    .tcard.done h3 { color: var(--ink-3); text-decoration: line-through; }
+    .tcard.done .seg { opacity: .4; }
+    .tcard.done .check { background: var(--screen); color: var(--ink); }
+    .tcard.done .check:hover { background: var(--rim); }
+    .empty { padding: 20px 4px; font-size: 15px; color: var(--ink-2); }
 
     /* P5 segmented meter */
     .seg { display: flex; gap: 3px; flex: 1; }
@@ -76,38 +92,42 @@
     .seg i.on { background: var(--ink); }
     .tcard.lilac .seg i.on { background: var(--accent); } .tcard.blush .seg i.on { background: #6B4FE0; } .tcard.sage .seg i.on { background: #0F8A5F; }
     .check.primary { background: var(--accent); }
+    .check.primary:hover { background: #1F3FD6; }
 
     /* Screen 2 */
     .stat { border-radius: 28px; padding: 16px; margin-bottom: 10px; }
     .stat.lilac { background: var(--lilac); } .stat.sage { background: var(--sage); }
     .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .badge { height: 24px; padding: 0 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+    .badge { height: 24px; padding: 0 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
     .big { font-size: 56px; font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 12px; }
     .big small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
     .stat .seg i { height: 26px; border-radius: 9px; }
-    .week { background: var(--card); border-radius: 28px; padding: 14px 14px 12px; box-shadow: 0 0 0 1px var(--rim); }
-    .week-bars { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 130px; margin: 14px 0 8px; }
-    .wb { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; border: 0; background: transparent; padding: 0; }
-    .wb b { width: 100%; border-radius: 10px; background: var(--sage); display: block; transition: background-color 160ms var(--ease), height 600ms var(--ease); height: 0; }
+    .week { background: var(--card); border-radius: 28px; padding: 14px 4px 12px; box-shadow: 0 0 0 1px var(--rim); }
+    .week .stat-top, .cal-head { padding: 0 10px; }
+    .week-bars { position: relative; display: flex; align-items: flex-end; height: 130px; margin: 14px 0 8px; }
+    .wb { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; border: 0; background: transparent; padding: 0 4px; }
+    .wb b { width: 100%; height: var(--h); border-radius: 10px; background: var(--sage); display: block; transition: background-color 160ms var(--ease); animation: grow 600ms var(--ease) calc(60ms + var(--i) * 50ms) backwards; }
+    @keyframes grow { from { height: 0; } }
+    .wb:hover b { box-shadow: inset 0 0 0 1.5px var(--ink-4); }
     .wb.proj b { background: repeating-linear-gradient(45deg, #CFD8D0 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #CFD8D0; }
     .wb[aria-pressed="true"] b { background: var(--accent); }
-    .wb .chipv { position: absolute; left: 50%; transform: translate(-50%, -6px); top: auto; background: var(--ink); color: #fff; border-radius: 9px; padding: 3px 7px; font-size: 11px; font-weight: 600; opacity: 0; transition: opacity 140ms var(--ease); font-variant-numeric: tabular-nums; pointer-events: none; }
+    .wb .chipv { position: absolute; left: 50%; transform: translate(-50%, -6px); bottom: var(--h); background: var(--ink); color: #fff; border-radius: 9px; padding: 3px 7px; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity 140ms var(--ease); font-variant-numeric: tabular-nums; pointer-events: none; }
     .wb[aria-pressed="true"] .chipv { opacity: 1; }
-    .days { display: flex; gap: 8px; } .days span { flex: 1; text-align: center; font-size: 11px; color: var(--ink-3); }
+    .days { display: flex; } .days span { flex: 1; text-align: center; font-size: 12px; color: var(--ink-3); }
 
     /* Screen 3 */
-    .cal { background: var(--card); border-radius: 28px; padding: 14px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 12px; }
+    .cal { background: var(--card); border-radius: 28px; padding: 14px 4px 8px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 12px; }
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
-    .cal-grid .dow { font-size: 11px; color: var(--ink-3); padding-bottom: 4px; }
-    .cal-grid button { aspect-ratio: 1; border: 0; border-radius: 50%; background: transparent; font-size: 13px; position: relative; transition: background-color 150ms var(--ease); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .cal-grid .dow { font-size: 12px; color: var(--ink-3); padding-bottom: 4px; }
+    .cal-grid button { aspect-ratio: 1; border: 0; border-radius: 50%; background: transparent; font-size: 15px; position: relative; transition: background-color 150ms var(--ease); }
     .cal-grid button:hover { background: var(--screen); }
     .cal-grid button[aria-pressed="true"] { background: var(--accent); color: #fff; }
     .cal-grid button.dot::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 2px); padding: 2px; border-radius: 50%; background: var(--accent); }
     .cal-grid button[aria-pressed="true"].dot::after { background: #fff; }
     .sched { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: 20px; padding: 10px 10px 10px 14px; box-shadow: 0 0 0 1px var(--rim); margin-bottom: 8px; }
-    .sched h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; } .sched p { font-size: 12px; color: var(--ink-2); }
-    .time { height: 34px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+    .sched h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.025em; } .sched p { font-size: 15px; letter-spacing: -0.01em; color: var(--ink-2); }
+    .time { height: 34px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
 
     /* P10 floating pill nav: active item expands to icon + label */
     .dock { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: var(--ink); padding: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 24px rgba(14,16,20,.24); }
@@ -115,15 +135,27 @@
     .dock button .lbl { display: none; }
     .dock button[aria-current="page"] { background: #fff; color: var(--ink); padding: 0 18px; }
     .dock button[aria-current="page"] .lbl { display: inline; }
+    .dock button:hover:not([aria-current]) { color: #fff; background: rgba(255,255,255,.14); }
     .dock button:focus-visible { outline-color: #fff; }
 
-    .view { display: none; } .view.on { display: block; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Add a plant: a sheet inside the phone, 42 - 8 = 34 */
+    .veil { position: absolute; inset: 0; z-index: 2; background: rgba(14,16,20,.44); }
+    .sheet { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; padding: 20px; border-radius: 34px; background: var(--card); animation: rise 260ms var(--ease); }
+    .sheet h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.04em; margin-bottom: 14px; }
+    .sheet label { display: block; margin-bottom: 14px; font-size: 14px; color: var(--ink-2); }
+    .sheet input { display: block; margin-top: 6px; }
+    .sheet .foot { display: flex; gap: 8px; margin-top: 4px; }
+    .sheet .check { min-height: 44px; padding: 0 20px; font-size: 15px; }
+    .check.plain { background: var(--screen); color: var(--ink); }
+    .check.plain:hover { background: var(--rim); }
+    @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+
+    @media (max-width: 400px) { body { padding: 24px 12px; } .screen { padding-left: 14px; padding-right: 14px; } .scroll { margin: 0 -14px; padding: 0 14px 100px; } .chip { padding: 0 11px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.5 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.8 5.5-10z"/></symbol>
@@ -133,61 +165,60 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   </svg>
 
-  <div class="row">
-    <!-- SCREEN 1: HOME -->
-    <div class="phone" data-phone>
+  <main class="row">
+    <h1 class="sr-only">Fernwell, a plant care app</h1>
+
+    <!-- HOME -->
+    <div class="phone" role="group" aria-label="First phone">
       <div class="screen">
         <div class="island"></div><div class="status"><span>9:41</span><span>88%</span></div>
-        <div class="scroll">
-          <div class="bar-top">
-            <button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
-            <button class="rbtn ghost" type="button" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
-          </div>
-          <h1>Three small jobs <span>for your</span> <b>plants</b> <span class="nw">today<svg class="sprout" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31c0-7 0-12 1-17M18 15c-1-6-6-9-12-8 1 6 6 9 12 8zM18 13c2-5 6-8 11-7-1 5-5 8-11 7z"/></svg></h1>
+        <div class="scroll" data-view="home">
+          <div class="bar-top"><span class="rbtn" aria-hidden="true"><svg class="i"><use href="#i-leaf"/></svg></span><input type="search" aria-label="Search today’s jobs" placeholder="Search jobs" autocomplete="off" hidden><button class="rbtn ghost" type="button" data-act="search" aria-label="Search" aria-expanded="false"><svg class="i"><use href="#i-search"/></svg></button></div>
+          <h2 class="title"><em data-count>Three small jobs</em> <span>for your</span> <b>plants</b> <span class="nw">today<svg class="sprout" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31c0-7 0-12 1-17M18 15c-1-6-6-9-12-8 1 6 6 9 12 8zM18 13c2-5 6-8 11-7-1 5-5 8-11 7z"/></svg></span></h2>
           <div class="chips" role="group" aria-label="Filter">
-            <button class="chip" type="button" aria-pressed="true">All<small>14</small></button>
-            <button class="chip" type="button" aria-pressed="false">Indoor<small>9</small></button>
-            <button class="chip" type="button" aria-pressed="false">Balcony<small>5</small></button>
+            <button class="chip" type="button" data-place="all" aria-pressed="true">All<small>14</small></button>
+            <button class="chip" type="button" data-place="indoor" aria-pressed="false">Indoor<small>9</small></button>
+            <button class="chip" type="button" data-place="balcony" aria-pressed="false">Balcony<small>5</small></button>
           </div>
 
-          <article class="tcard sage" data-task>
+          <article class="tcard sage" data-task data-place="indoor">
             <div class="tag"><svg class="i"><use href="#i-drop"/></svg></div>
             <div><h3>Water the monstera</h3><p>Living room · every 7 days</p></div>
-            <div class="foot"><div class="seg" aria-label="Soil moisture 3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="foot"><div class="seg" role="img" aria-label="Soil moisture 3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
               <button class="check primary" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg><span>Water now</span></button></div>
           </article>
-          <article class="tcard lilac" data-task>
+          <article class="tcard lilac" data-task data-place="indoor">
             <div class="tag"><svg class="i"><use href="#i-sun"/></svg></div>
             <div><h3>Rotate the fiddle-leaf fig</h3><p>Window seat · quarter turn</p></div>
-            <div class="foot"><div class="seg" aria-label="Light 5 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="foot"><div class="seg" role="img" aria-label="Light 5 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
               <button class="check" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg><span>Done</span></button></div>
           </article>
-          <article class="tcard blush" data-task>
+          <article class="tcard blush" data-task data-place="balcony">
             <div class="tag"><svg class="i"><use href="#i-leaf"/></svg></div>
             <div><h3>Feed the orchids</h3><p>Balcony · half-strength</p></div>
-            <div class="foot"><div class="seg" aria-label="Nutrients 2 of 8"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="foot"><div class="seg" role="img" aria-label="Nutrients 2 of 8"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <button class="check" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg><span>Done</span></button></div>
           </article>
+          <p class="empty" role="status" hidden></p>
         </div>
         <nav class="dock" aria-label="Sections">
-          <button type="button" aria-current="page"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
-          <button type="button" aria-label="Stats"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
-          <button type="button" aria-label="Schedule"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
-          <button type="button" aria-label="Add plant"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Add</span></button>
+          <button type="button" data-go="home" aria-label="Home" aria-current="page"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
+          <button type="button" data-go="stats" aria-label="Stats"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
+          <button type="button" data-go="plan" aria-label="Schedule"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
+          <button type="button" data-act="add" aria-label="Add a plant" aria-haspopup="dialog"><svg class="i"><use href="#i-plus"/></svg></button>
         </nav>
       </div>
     </div>
 
-    <!-- SCREEN 2: STATS -->
-    <div class="phone" data-phone>
+    <!-- STATS -->
+    <div class="phone" role="group" aria-label="Second phone">
       <div class="screen">
         <div class="island"></div><div class="status"><span>9:41</span><span>88%</span></div>
-        <div class="scroll">
-          <div class="bar-top"><button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><button class="rbtn ghost" type="button" aria-label="Add"><svg class="i"><use href="#i-plus"/></svg></button></div>
-          <h1>December, <span>so far</span></h1>
+        <div class="scroll" data-view="stats">
+          <div class="bar-top"><span class="rbtn" aria-hidden="true"><svg class="i"><use href="#i-leaf"/></svg></span><button class="rbtn ghost" type="button" data-act="add" aria-label="Add a plant" aria-haspopup="dialog"><svg class="i"><use href="#i-plus"/></svg></button></div>
+          <h2 class="title">December, <span>so far</span></h2>
 
           <div class="stat lilac">
             <div class="stat-top"><span class="mono">Waterings</span><span class="badge">72% done</span></div>
@@ -196,110 +227,159 @@
           </div>
 
           <div class="week">
-            <div class="stat-top"><span class="mono">Tasks per day</span><span class="mono" id="wkLabel">Select a bar</span></div>
-            <div class="week-bars" id="wkBars" role="group" aria-label="Tasks completed per day"></div>
-            <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="stat-top"><span class="mono">Tasks per day</span><span class="mono" data-day role="status">Thu · 7 tasks</span></div>
+            <div class="week-bars" role="group" aria-label="Tasks completed per day"></div>
+            <div class="days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
           </div>
         </div>
         <nav class="dock" aria-label="Sections">
-          <button type="button" aria-label="Home"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
-          <button type="button" aria-current="page"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
-          <button type="button" aria-label="Schedule"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
-          <button type="button" aria-label="Add plant"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Add</span></button>
+          <button type="button" data-go="home" aria-label="Home"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
+          <button type="button" data-go="stats" aria-label="Stats" aria-current="page"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
+          <button type="button" data-go="plan" aria-label="Schedule"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
+          <button type="button" data-act="add" aria-label="Add a plant" aria-haspopup="dialog"><svg class="i"><use href="#i-plus"/></svg></button>
         </nav>
       </div>
     </div>
 
-    <!-- SCREEN 3: SCHEDULE -->
-    <div class="phone" data-phone>
+    <!-- SCHEDULE -->
+    <div class="phone" role="group" aria-label="Third phone">
       <div class="screen">
         <div class="island"></div><div class="status"><span>9:41</span><span>88%</span></div>
-        <div class="scroll">
-          <div class="bar-top"><button class="rbtn" type="button" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><button class="rbtn ghost" type="button" aria-label="Add"><svg class="i"><use href="#i-plus"/></svg></button></div>
-          <h1>What’s <span>coming</span> up</h1>
+        <div class="scroll" data-view="plan">
+          <div class="bar-top"><span class="rbtn" aria-hidden="true"><svg class="i"><use href="#i-leaf"/></svg></span><button class="rbtn ghost" type="button" data-act="add" aria-label="Add a plant" aria-haspopup="dialog"><svg class="i"><use href="#i-plus"/></svg></button></div>
+          <h2 class="title">What’s <span>coming</span> up</h2>
           <div class="cal">
-            <div class="cal-head"><strong style="font-size:15px;letter-spacing:-0.02em">December 2026</strong><span class="mono">7 tasks</span></div>
-            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-head"><strong style="font-size:15px;letter-spacing:-0.02em">December 2026</strong><span class="mono" data-total></span></div>
+            <div class="cal-grid"></div>
           </div>
-          <div class="sched"><div><h3>Water the monstera</h3><p>Living room</p></div><span class="time">8:30</span></div>
-          <div class="sched"><div><h3>Mist the ferns</h3><p>Bathroom shelf</p></div><span class="time">18:00</span></div>
+          <div data-list role="status"></div>
         </div>
         <nav class="dock" aria-label="Sections">
-          <button type="button" aria-label="Home"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
-          <button type="button" aria-label="Stats"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
-          <button type="button" aria-current="page"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
-          <button type="button" aria-label="Add plant"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Add</span></button>
+          <button type="button" data-go="home" aria-label="Home"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></button>
+          <button type="button" data-go="stats" aria-label="Stats"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Stats</span></button>
+          <button type="button" data-go="plan" aria-label="Schedule" aria-current="page"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Schedule</span></button>
+          <button type="button" data-act="add" aria-label="Add a plant" aria-haspopup="dialog"><svg class="i"><use href="#i-plus"/></svg></button>
         </nav>
       </div>
     </div>
-  </div>
+  </main>
+
+  <template id="sheet">
+    <div class="veil" data-act="close"></div>
+    <form class="sheet" role="dialog" aria-label="Add a plant">
+      <h2>Add a plant</h2>
+      <label>Name<input name="plant" required maxlength="24" placeholder="Peace lily" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Place">
+        <button class="chip" type="button" data-place="indoor" aria-pressed="true">Indoor</button>
+        <button class="chip" type="button" data-place="balcony" aria-pressed="false">Balcony</button>
+      </div>
+      <div class="foot"><button class="check primary">Add plant</button><button class="check plain" type="button" data-act="close">Cancel</button></div>
+    </form>
+  </template>
 
   <script>
     (function () {
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+      var WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      var PLAN = {
+        3: [['Water the monstera', 'Living room', '8:30'], ['Mist the ferns', 'Bathroom shelf', '18:00']],
+        5: [['Feed the orchids', 'Balcony', '9:00']], 8: [['Turn the snake plant', 'Hallway', '8:30']],
+        11: [['Water the pothos', 'Kitchen', '19:00']], 15: [['Repot the basil', 'Balcony', '10:00']],
+        19: [['Wipe the fig leaves', 'Window seat', '11:00']], 24: [['Water everything', 'Before the trip', '9:00']]
+      };
+      function make(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+      function press(b, group) { group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
 
-      // Chips: single select
-      document.querySelectorAll('.chips').forEach(function (g) {
-        g.addEventListener('click', function (e) {
-          var b = e.target.closest('.chip'); if (!b) return;
-          g.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-        });
+      // Weekly bars: the last two are planned, so they are hatched
+      [4, 6, 3, 7, 5, 2, 4].forEach(function (v, i) {
+        var b = make('button', 'wb' + (i > 4 ? ' proj' : '')), chip = make('span', 'chipv');
+        b.type = 'button'; b.style.setProperty('--h', v / 8 * 100 + '%'); b.style.setProperty('--i', i);
+        b.dataset.day = WEEK[i].slice(0, 3) + ' · ' + v + ' tasks'; chip.textContent = v;
+        b.setAttribute('aria-pressed', String(i === 3)); b.setAttribute('aria-label', WEEK[i] + ': ' + v + ' tasks' + (i > 4 ? ' (planned)' : ''));
+        b.append(make('b'), chip); document.querySelector('.week-bars').append(b);
       });
 
-      // Tasks: check off in place, headline count updates
-      document.querySelectorAll('[data-task] .check').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var card = btn.closest('[data-task]'), done = !card.classList.contains('done');
-          card.classList.toggle('done', done);
-          btn.setAttribute('aria-pressed', String(done));
-          btn.dataset.label = btn.dataset.label || btn.querySelector('span').textContent;
-          btn.querySelector('span').textContent = done ? 'Undo' : btn.dataset.label;
-        });
-      });
-
-      // Dock: active tab expands (visual state per phone)
-      document.querySelectorAll('.dock').forEach(function (dock) {
-        dock.addEventListener('click', function (e) {
-          var b = e.target.closest('button'); if (!b) return;
-          dock.querySelectorAll('button').forEach(function (x) { x.removeAttribute('aria-current'); x.setAttribute('aria-label', x.querySelector('.lbl').textContent); });
-          b.setAttribute('aria-current', 'page'); b.removeAttribute('aria-label');
-        });
-      });
-
-      // Weekly bars with hatched projection and selection chip
-      var data = [4, 6, 3, 7, 5, 2, 4], proj = 5, max = 8, bars = document.getElementById('wkBars'), lbl = document.getElementById('wkLabel');
-      var names = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-      data.forEach(function (v, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'wb' + (i >= proj ? ' proj' : '');
-        b.setAttribute('aria-pressed', 'false');
-        b.setAttribute('aria-label', names[i] + ': ' + v + ' tasks' + (i >= proj ? ' (planned)' : ''));
-        b.innerHTML = '<b></b><span class="chipv">' + v + '</span>';
-        bars.appendChild(b);
-        var h = (v / max * 100) + '%', el = b.firstChild;
-        if (reduce) el.style.height = h; else setTimeout(function () { el.style.height = h; }, 60 + i * 50);
-        b.addEventListener('click', function () {
-          bars.querySelectorAll('.wb').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          var chip = b.querySelector('.chipv'); chip.style.bottom = h; chip.style.top = 'auto';
-          lbl.textContent = names[i].slice(0, 3) + ' · ' + v + ' tasks';
-        });
-      });
-      bars.children[3].click();
-
-      // Calendar: Dec 2026 starts on Tuesday (Mon-first grid)
-      var grid = document.getElementById('calGrid'), dows = ['M','T','W','T','F','S','S'], dots = { 3: 1, 5: 1, 8: 1, 11: 1, 15: 1, 19: 1, 24: 1 };
-      dows.forEach(function (d) { var s = document.createElement('div'); s.className = 'dow'; s.textContent = d; grid.appendChild(s); });
-      for (var p = 0; p < 1; p++) grid.appendChild(document.createElement('span'));
+      // Calendar: December 2026 starts on a Tuesday
+      var grid = document.querySelector('.cal-grid'), total = 0;
+      WEEK.forEach(function (d) { var s = make('div', 'dow'); s.textContent = d[0]; grid.append(s); });
+      grid.append(make('span'));
       for (var d = 1; d <= 31; d++) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = d;
-        b.setAttribute('aria-pressed', d === 3 ? 'true' : 'false');
-        if (dots[d]) b.className = 'dot';
-        b.setAttribute('aria-label', 'December ' + d);
-        grid.appendChild(b);
+        var b = make('button', PLAN[d] ? 'dot' : ''); b.type = 'button'; b.textContent = d;
+        b.setAttribute('aria-pressed', String(d === 3)); b.setAttribute('aria-label', d + ' December' + (PLAN[d] ? ', ' + PLAN[d].length + (PLAN[d].length > 1 ? ' tasks' : ' task') : ''));
+        total += PLAN[d] ? PLAN[d].length : 0; grid.append(b);
       }
-      grid.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return;
-        grid.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelector('[data-total]').textContent = total + ' tasks';
+      function list(view, day) {
+        var box = view.querySelector('[data-list]'); box.textContent = '';
+        (PLAN[day] || []).forEach(function (t) {
+          var row = make('div', 'sched'), text = make('div'), h = make('h3'), p = make('p'), time = make('span', 'time');
+          h.textContent = t[0]; p.textContent = t[1]; time.textContent = t[2]; text.append(h, p); row.append(text, time); box.append(row);
+        });
+        if (!PLAN[day]) { var none = make('p', 'empty'); none.textContent = 'Nothing planned for ' + day + ' December.'; box.append(none); }
+      }
+      list(document.querySelector('[data-view="plan"]'), 3);
+
+      // Three phones, one app: any dock can open any view, and each phone keeps its own state
+      var MASTER = {};
+      document.querySelectorAll('[data-view]').forEach(function (v) { MASTER[v.dataset.view] = v.cloneNode(true); });
+      document.querySelectorAll('.phone').forEach(function (phone) {
+        var now = phone.querySelector('[data-view]'), dock = phone.querySelector('.dock'), views = {}, sheet = null, opener = null;
+        views[now.dataset.view] = now;
+        function view(name) { return views[name] || (views[name] = MASTER[name].cloneNode(true)); }
+        function show(name) {
+          if (now !== view(name)) { now.replaceWith(view(name)); now = view(name); }
+          dock.querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+        }
+        function filter() {
+          var home = view('home'), place = home.querySelector('.chip[aria-pressed="true"]').dataset.place, word = home.querySelector('[type="search"]').value.trim(), left = 0, shown = 0;
+          home.querySelectorAll('[data-task]').forEach(function (c) {
+            c.hidden = !((place === 'all' || c.dataset.place === place) && c.textContent.toLowerCase().indexOf(word.toLowerCase()) > -1);
+            if (!c.hidden) shown++; if (!c.classList.contains('done')) left++;
+          });
+          var none = home.querySelector('.empty'); none.hidden = shown > 0; none.textContent = 'No job matches “' + word + '” here.';
+          home.querySelector('[data-count]').textContent = left ? (WORDS[left] || left) + ' small job' + (left > 1 ? 's' : '') : 'All done';
+        }
+        function close() {
+          if (!sheet) return;
+          phone.querySelectorAll('.veil, .sheet').forEach(function (e) { e.remove(); });
+          sheet = null; now.inert = dock.inert = false; opener.focus();
+        }
+        function add(from) {
+          opener = from; phone.querySelector('.screen').append(document.getElementById('sheet').content.cloneNode(true));
+          sheet = phone.querySelector('.sheet'); now.inert = dock.inert = true; sheet.plant.focus();
+          sheet.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = sheet.plant.value.trim(), place = sheet.querySelector('.chip[aria-pressed="true"]').dataset.place;
+            if (!name) return;
+            close(); show('home');
+            var home = view('home'), card = MASTER.home.querySelector('[data-task]').cloneNode(true), search = home.querySelector('[type="search"]');
+            card.dataset.place = place; card.querySelector('h3').textContent = 'Water the ' + name[0].toLowerCase() + name.slice(1);
+            card.querySelector('p').textContent = (place === 'indoor' ? 'Indoor' : 'Balcony') + ' · new today';
+            home.querySelector('[data-task]').before(card);
+            home.querySelectorAll('.chip').forEach(function (c) { if (c.dataset.place === 'all' || c.dataset.place === place) c.lastChild.textContent = +c.lastChild.textContent + 1; });
+            search.value = ''; press(home.querySelector('.chip'), home.querySelector('.chips')); filter();
+            home.scrollTop = 0; card.querySelector('.check').focus({ preventScroll: true });
+          });
+        }
+        phone.addEventListener('input', function (e) { if (e.target.type === 'search') filter(); });
+        phone.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (sheet) close(); else if (e.target.type === 'search') { e.preventDefault(); phone.querySelector('[data-act="search"]').click(); } } });
+        phone.addEventListener('click', function (e) {
+          var b = e.target.closest('button, [data-act]'); if (!b) return;
+          if (b.dataset.go) show(b.dataset.go);
+          else if (b.dataset.act === 'add') add(b);
+          else if (b.dataset.act === 'close') close();
+          else if (b.dataset.act === 'search') {
+            var field = now.querySelector('[type="search"]'); field.hidden = !field.hidden; b.setAttribute('aria-expanded', String(!field.hidden));
+            if (field.hidden) { field.value = ''; filter(); b.focus(); } else field.focus();
+          } else if (b.matches('.chip')) { press(b, b.parentElement); if (!sheet) filter(); }
+          else if (b.matches('.week-bars button')) { press(b, b.parentElement); now.querySelector('[data-day][role]').textContent = b.dataset.day; }
+          else if (b.matches('.cal-grid button')) { press(b, b.parentElement); list(now, +b.textContent); }
+          else if (b.matches('[data-task] .check')) {
+            var card = b.closest('[data-task]'), done = card.classList.toggle('done'), text = b.querySelector('span');
+            b.dataset.label = b.dataset.label || text.textContent; text.textContent = done ? 'Undo' : b.dataset.label;
+            b.setAttribute('aria-pressed', String(done)); filter();
+          }
+        });
       });
     })();
   </script>

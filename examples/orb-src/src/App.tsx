@@ -140,7 +140,7 @@ export function App() {
           <a href="#light" aria-current={scene === 'light' ? 'true' : undefined}>Light</a>
           <a href="#specs" aria-current={scene === 'specs' ? 'true' : undefined}>Specs</a>
         </nav>
-        <a className="buy-pill" href="#buy">Buy · {eur(PRICE)}</a>
+        <a className="buy-pill" href="#buy">Buy<span> · {eur(PRICE)}</span></a>
       </header>
 
       <main id="main" tabIndex={-1}>

@@ -11,7 +11,7 @@
   <style>
     :root {
       --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
-      --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --accent: #2B50FF; --code: #F0F2F6;
+      --ink: #0E1014; --ink-2: #4B515C; --ink-3: #656B75; --accent: #2B50FF; --code: #F0F2F6;
       --ease: cubic-bezier(0.32, 0.72, 0, 1); --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,27 +20,29 @@
     a { color: inherit; }
     button { font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
-    .label { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+    .label { font-size: 13px; font-weight: 500; color: var(--ink-3); }
 
     /* top bar: the one blurred surface */
     header.top { position: sticky; top: 12px; z-index: 20; max-width: 1360px; margin: 12px auto 0; padding: 0 20px; }
     .bar { display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 8px 0 22px; border-radius: 999px; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 0 0 1px rgba(14,16,20,.05), 0 8px 24px rgba(14,16,20,.05); }
-    .bar strong { font-weight: 600; letter-spacing: -0.04em; font-size: 17px; margin-right: auto; }
-    .bar strong a { text-decoration: none; }
+    .bar strong { font-weight: 600; letter-spacing: -0.04em; font-size: 17px; margin-right: auto; white-space: nowrap; }
+    .bar strong a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
     .bar strong span { color: var(--ink-3); font-weight: 500; }
     .bar a.nav { text-decoration: none; font-size: 14px; color: var(--ink-2); padding: 10px 14px; border-radius: 999px; transition: background-color 240ms var(--ease), color 240ms var(--ease); }
     .bar a.nav:hover { background: var(--canvas); color: var(--ink); }
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 500; }
+    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 500; transition: background-color 240ms var(--ease); }
+    .pill:hover { background: #2B2F38; }
     @media (prefers-reduced-transparency: reduce) { .bar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
     .layout { max-width: 1360px; margin: 0 auto; padding: 28px 20px 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr) 200px; gap: 28px; align-items: start; }
 
     /* sidebar with a sliding active pill */
     .side { position: sticky; top: 96px; max-height: calc(100vh - 116px); overflow-y: auto; padding-bottom: 20px; }
-    .side h4 { font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; margin: 22px 12px 8px; }
+    .side h4 { font-size: 13px; font-weight: 500; color: var(--ink-3); margin: 22px 12px 6px; }
     .side h4:first-child { margin-top: 4px; }
     .side nav { position: relative; }
-    .side a { position: relative; z-index: 1; display: block; padding: 8px 12px; border-radius: 12px; text-decoration: none; font-size: 14.5px; color: var(--ink-2); transition: color 240ms var(--ease); }
+    .side .extra { display: none; }
+    .side a { position: relative; z-index: 1; display: block; padding: 9px 12px; border-radius: 12px; text-decoration: none; font-size: 14.5px; color: var(--ink-2); transition: color 240ms var(--ease); }
     .side a:hover { color: var(--ink); }
     .side a[aria-current="page"] { color: var(--ink); font-weight: 500; }
     .indicator { position: absolute; left: 0; right: 0; z-index: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px rgba(14,16,20,.06); transition: transform 420ms var(--ease), height 420ms var(--ease), opacity 200ms var(--ease); opacity: 0; }
@@ -53,21 +55,21 @@
     .doc-head h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; margin: 12px 0 16px; }
     .doc-head p.desc { font-size: 18px; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
     .doc-head .meta { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
-    .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--canvas); font-size: 13px; font-weight: 500; text-decoration: none; border: 0; color: var(--ink-2); transition: background-color 240ms var(--ease), color 240ms var(--ease); }
+    .chip { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--canvas); font-size: 13px; font-weight: 500; text-decoration: none; border: 0; color: var(--ink-2); transition: background-color 240ms var(--ease), color 240ms var(--ease); }
     .chip:hover { background: var(--tint); color: var(--accent); }
+    .chip::after { content: ""; position: absolute; inset: -4px 0; } /* 44px for the thumb */
 
     .md { font-size: 16px; color: #2A2E36; }
     .md > * + * { margin-top: 16px; }
-    .md h1 { display: none; }
     .md h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); margin-top: 48px; text-wrap: balance; }
     .md h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-top: 32px; }
     .md h4 { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 24px; }
-    .md p { max-width: 72ch; text-wrap: pretty; }
+    .md p { max-width: 62ch; text-wrap: pretty; }
     .md a { color: var(--accent); text-decoration: none; }
     .md a:hover { text-decoration: underline; }
     .md strong { font-weight: 600; color: var(--ink); }
     .md code { font: 13.5px var(--mono); background: var(--code); padding: 1px 6px; border-radius: 6px; }
-    .md ul, .md ol { padding-left: 22px; max-width: 72ch; }
+    .md ul, .md ol { padding-left: 22px; max-width: 62ch; }
     .md li + li { margin-top: 6px; }
     .md li::marker { color: var(--ink-3); }
     .md ul.check { list-style: none; padding-left: 0; }
@@ -76,21 +78,26 @@
     .md hr { border: 0; height: 1px; background: var(--rim); margin: 36px 0; }
     .md blockquote { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; color: var(--ink-2); }
     .md .table { overflow-x: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--rim); }
-    .md table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    .md th { text-align: left; font: 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); font-weight: 400; background: var(--canvas); padding: 12px 16px; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 14.5px; overflow-wrap: normal; }
+    .md :is(th, td) { min-width: 8.5rem; }
+    .md td a { position: relative; }
+    .md td a:only-child::after { content: ""; position: absolute; inset: -11px -4px; }
+    .md th { text-align: left; font-size: 13px; color: var(--ink-3); font-weight: 500; background: var(--canvas); padding: 12px 16px; }
     .md td { padding: 12px 16px; border-top: 1px solid var(--rim); vertical-align: top; }
     .md td code { white-space: nowrap; }
     .md .pre { position: relative; }
     .md pre { background: #0E1014; color: #E6E9EF; border-radius: 20px; padding: 20px 22px; overflow-x: auto; font: 13px/1.65 var(--mono); }
     .md pre code { background: none; padding: 0; font: inherit; color: inherit; }
-    .md .copy { position: absolute; top: 10px; right: 10px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 500; opacity: 0; transition: opacity 200ms var(--ease), background-color 200ms var(--ease); }
+    .md .copy { position: absolute; top: 10px; right: 10px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: #343842; color: #fff; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 200ms var(--ease), background-color 200ms var(--ease); }
     .md .pre:hover .copy, .md .copy:focus-visible { opacity: 1; }
-    .md .copy:hover { background: rgba(255,255,255,.2); }
+    .md .copy:hover { background: #4A4F5C; }
+    .md .copy::after { content: ""; position: absolute; inset: -6px; }
+    @media (hover: none) { .md .copy { opacity: 1; } .md pre { padding-top: 56px; } } /* a finger cannot hover, so the button has its own row */
 
     .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; }
     .pager a { display: block; padding: 18px 20px; border-radius: 22px; background: var(--canvas); text-decoration: none; transition: background-color 240ms var(--ease); }
     .pager a:hover { background: var(--tint); }
-    .pager a span { display: block; font: 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+    .pager a span { display: block; font-size: 13px; font-weight: 500; color: var(--ink-3); }
     .pager a b { font-weight: 500; font-size: 17px; letter-spacing: -0.02em; }
     .pager a.next { text-align: right; }
 
@@ -106,9 +113,11 @@
       .layout { grid-template-columns: minmax(0, 1fr); }
       .side { position: static; max-height: none; display: none; background: var(--surface); border-radius: 24px; padding: 8px; }
       .side.open { display: block; }
-      .menu-btn { display: inline-flex; }
+      .menu-btn { display: inline-flex; min-height: 44px; }
       .bar a.nav { display: none; }
+      .side .extra { display: block; }
     }
+    @media (max-width: 480px) { .bar .pill { display: none; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
   </style>
 </head>
@@ -138,7 +147,7 @@
         ['Start here', [['overview', 'SKILL.md', 'Overview'], ['read-the-brief'], ['reference-research', null, 'Dribbble references'], ['visual-directions', null, 'Visual directions'], ['craft-polish', null, 'Polish'], ['design-recipes'], ['craft-patterns'], ['anti-ai-slop']]],
         ['Principles and craft', [['apple-principles'], ['craft-surfaces'], ['craft-typography'], ['craft-color'], ['craft-motion'], ['craft-layout'], ['craft-spatial-3d'], ['craft-3d-web', null, '3D on the web'], ['craft-webgl', null, 'WebGL2 & GLSL shaders'], ['soft-bento', null, 'Soft Bento'], ['quiet-future'], ['craft-accessibility-writing']]],
         ['Procedures', [['design-review'], ['stress-test'], ['design-variants'], ['explain-craft']]],
-        ['Reference', [['implementation', 'references/implementation.md', 'Implementation and stacks'], ['threejs-react', 'references/threejs-react.md', 'three.js in React'], ['webgl-shaders', 'references/webgl-shaders.md', 'WebGL2 shader recipes'], ['examples', 'examples/README.md', 'Examples'], ['reference-analysis', 'references/reference-analysis.md', 'Reference study'], ['direction-library', 'references/direction-library.md', 'Direction library'], ['ui-kit', 'templates/ui-kit/README.md', 'UI kit'], ['modern-web', 'references/modern-web.md', 'Modern web'], ['critique', 'references/critique.md', 'Critique'], ['compositions', 'references/compositions.md', 'Compositions'], ['device-mockups', 'references/device-mockups.md', 'Device mockups'], ['award-patterns', 'references/award-patterns-and-directions.md', 'Expressive directions']]]
+        ['Reference', [['implementation', 'references/implementation.md', 'Implementation and stacks'], ['threejs-react', 'references/threejs-react.md', 'three.js in React'], ['webgl-shaders', 'references/webgl-shaders.md', 'WebGL2 shader recipes'], ['examples', 'examples/README.md', 'Examples'], ['reference-analysis', 'references/reference-analysis.md', 'Reference study'], ['direction-library', 'references/direction-library.md', 'Direction library'], ['ui-kit', 'templates/ui-kit/README.md', 'UI kit'], ['modern-web', 'references/modern-web.md', 'Modern web'], ['ui-errors', 'references/ui-errors.md', 'UI mistakes and fixes'], ['critique', 'references/critique.md', 'Critique'], ['compositions', 'references/compositions.md', 'Compositions'], ['device-mockups', 'references/device-mockups.md', 'Device mockups'], ['award-patterns', 'references/award-patterns-and-directions.md', 'Expressive directions']]]
       ];
       var DOCS = [];
       function pretty(slug) { var t = slug.replace(/-/g, ' '); t = t.replace(/\bai\b/, 'AI').replace(/\b3d\b/, '3D'); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -146,7 +155,7 @@
       var byPath = {}; DOCS.forEach(function (d) { byPath[d.path] = d; });
 
       // Sidebar
-      var side = document.getElementById('side'), html = '';
+      var side = document.getElementById('side'), html = '<nav class="extra" aria-label="Site"><a href="./">Home</a><a href="examples/compare.html">Before / after</a><a href="https://github.com/programmistpotato/ui-design-skill">GitHub</a></nav>'; // the header has no room for these on a phone
       GROUPS.forEach(function (g) {
         html += '<h4>' + g[0] + '</h4><nav>';
         g[1].forEach(function (d) { var doc = DOCS.filter(function (x) { return x.slug === d[0]; })[0]; html += '<a href="#' + doc.slug + '" data-slug="' + doc.slug + '">' + doc.title + '</a>'; });
@@ -192,7 +201,7 @@
           var l = L[i];
           if (/^```/.test(l)) { var buf = []; i++; while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]); i++; out.push('<div class="pre"><pre><code>' + esc(buf.join('\n')) + '</code></pre><button class="copy" type="button">Copy</button></div>'); continue; }
           var h = l.match(/^(#{1,4})\s+(.*)$/);
-          if (h) { var txt = inline(h[2], base), id = slugify(h[2]); if (h[1].length === 2) toc.push([id, txt.replace(/<[^>]+>/g, '')]); out.push('<h' + h[1].length + ' id="' + id + '">' + txt + '</h' + h[1].length + '>'); i++; continue; }
+          if (h) { var txt = inline(h[2], base), id = slugify(h[2]); if (h[1].length === 1) { i++; continue; } /* the page already has its title */ if (h[1].length === 2) toc.push([id, txt.replace(/<[^>]+>/g, '')]); out.push('<h' + h[1].length + ' id="' + id + '">' + txt + '</h' + h[1].length + '>'); i++; continue; }
           if (/^(---|\*\*\*)\s*$/.test(l)) { out.push('<hr />'); i++; continue; }
           if (/^\|/.test(l)) {
             var rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);

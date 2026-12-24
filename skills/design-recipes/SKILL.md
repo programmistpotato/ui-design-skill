@@ -15,7 +15,7 @@ A recipe pairs a product type with a [visual direction](../visual-directions/SKI
 | Product type | Direction · accent | Hero | Signature | Patterns |
 | :--- | :--- | :--- | :--- | :--- |
 | **Healthcare, clinics, patient portals** | Soft Bento · cobalt `#1F4FFF` or teal `#0E7C66` | H2 Bento | 3D subject or photo with anchored chips; black alert card | P1 P2 P4 P11 |
-| **B2B dashboards, admin, CRM** | Soft Bento · coral `#FF5B2E` or cobalt | D1 rail + KPI row | One cobalt bar in a muted chart; KPI cards with delta pills | P1 P3 P4 P5 |
+| **B2B dashboards, admin, CRM** | Soft Bento · coral `#FF5B2E` (dark text on it) or cobalt | D1 rail + KPI row | One cobalt bar in a muted chart; KPI cards with delta pills | P1 P3 P4 P5 |
 | **Banking, budgeting (mobile)** | Dark Pop · ember gradient `#7A1E06 → #E0965F` | M1 tonal hero + M3 onboarding | Balance with grey cents on the gradient card; 3D card render on onboarding; tooltip pill on the chart | P1 P3 P4 P5 P6 |
 | **Banking, budgeting (web)** | Ink and Lime · lime `#D4FF3F` | D2 dark hero card | Balance at `64–88px` with grey cents; lime only for now | P1 P3 P4 P5 P6 |
 | **Team analytics, HR, performance** | Dark Pop · violet `#2A0E7A → #8A5BFF` | M2 score | Huge score, tick-bar meter, people in coloured rings | P4 P5 P11 |
@@ -23,10 +23,10 @@ A recipe pairs a product type with a [visual direction](../visual-directions/SKI
 | **Fitness, sport, energy** | Ink and Lime · amber `#FFB443` or mint | D2 | Ring or capsules for today’s goal | P4 P5 P6 |
 | **Tasks, habits, team apps** | Pastel Tiles · black actions | H3 Mosaic | Oversized `7/12` tile with capsule progress | P2 P5 P8 P10 P11 |
 | **Education, kids learning** | Pastel Tiles or Color Pop `#2D5BFF` | H3 / H5 | Lesson tiles in tints, one big progress ring | P2 P5 P11 |
-| **Weather, travel, wellness, smart home** | Airy Glass · azure `#2F7BFF` or sunset `#FF7A45` | H6 Sky | Huge condition or place word; hourly strip in glass | P10 P11 |
+| **Weather, travel, wellness, smart home** | Airy Glass · azure `#1F6AF0` or sunset `#FF7A45` (dark text on it) | H6 Sky | Huge condition or place word; hourly strip in glass | P10 P11 |
 | **AI assistant, notes** | Airy Glass or Quiet Future | H6 / reading sheet | Text that sharpens as it becomes current | P11 P12 |
 | **Product or app launch, devices** | Product Stage · product colour | H4 Stage | Product on a stage, spec trio, colour swatches | P1 P10 |
-| **Food and drink, cafés** | Warm Studio · terracotta `#E2572B` | H1 Split | Photography first; price chip on the photo | P10 P11 |
+| **Food and drink, cafés** | Warm Studio · terracotta `#C8461C` | H1 Split | Photography first; price chip on the photo | P10 P11 |
 | **Hotels, real estate, interiors** | Warm Studio · olive `#5B6B2F` or pine `#2F5D50` | H1 Split | Large photo with a rating card overlapping its edge | P1 P10 |
 | **Mobility, rentals, logistics** | Soft Bento or Warm Studio · orange `#F2762E` | D3 map + panel | Map or vehicle beside a light panel; one coloured action in a dark dock | P1 P2 P10 |
 | **Developer tools, analytics, audio** | Night Console · `#5B8CFF` or mint `#3DDC97` | D1 | One live element (stream, waveform) in the accent | P1 P11 |

@@ -195,7 +195,7 @@ export function App() {
             <h2 id="moons-title">274 moons. <span>Seven to meet first.</span></h2>
             <div className="moon-rail" role="radiogroup" aria-label="Major moons, drawn to scale">
               {moons.map((m) => {
-                const size = Math.max(8, (m.diameter / maxMoon) * 112)
+                const size = Math.max(6, (m.diameter / maxMoon) * 80)
                 return (
                   <button key={m.id} type="button" role="radio" aria-checked={moonId === m.id} onClick={() => setMoonId(m.id)}>
                     <span className="orb" style={{ width: size, height: size, ['--a' as string]: m.tone[0], ['--b' as string]: m.tone[1] }} />

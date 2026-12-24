@@ -18,7 +18,7 @@
   <style>
     :root {
       --canvas: #F3F5F9; --surface: #FFFFFF; --tint: #E9EEFF; --rim: #E3E7EE;
-      --ink: #0E1014; --ink-2: #5D6472; --ink-3: #A2A8B4; --ink-4: #C6CBD4;
+      --ink: #0E1014; --ink-2: #4B515C; --ink-3: #656B75; --ink-4: #868D9A; /* 4 is 3.3:1, for the 24px+ lines still to come */
       --accent: #2B50FF;
       --ease: cubic-bezier(0.32, 0.72, 0, 1);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -44,6 +44,9 @@
     .head .sp { flex: 1; }
     .rbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--canvas); display: grid; place-items: center; color: var(--ink); flex: none; transition: background-color 240ms var(--ease); }
     .rbtn:hover { background: #E7EBF2; }
+    .share { position: relative; flex: none; }
+    .say { position: absolute; right: 0; top: calc(100% + 8px); padding: 7px 11px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .say:empty { display: none; }
     svg.i { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* P12 typographic state: colour changes, weight never does */
@@ -51,17 +54,17 @@
     .line { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 12px 0; cursor: pointer; border-radius: 14px; }
     .line .who { padding-top: 7px; }
     .line .who b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-3); transition: color 320ms var(--ease); }
-    .line .who span { font: 11px var(--mono); color: var(--ink-4); font-variant-numeric: tabular-nums; }
+    .line .who span { font: 12px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
     .line p { font-size: 28px; line-height: 1.28; letter-spacing: -0.03em; font-weight: 500; color: var(--ink-4); text-wrap: pretty; transition: color 320ms var(--ease); }
-    .line.past p { color: #8A919E; }
+    .line.past p { color: var(--ink-3); }
     .line.active p { color: var(--ink); }
     .line.active .who b { color: var(--accent); }
-    .line:hover:not(.active) p { color: #6B7280; }
+    .line:hover:not(.active) p { color: var(--ink-2); }
     .mark { border-radius: 6px; padding: 0 4px; margin: 0 -4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color 320ms var(--ease); }
     .line.active .mark { background: var(--tint); }
 
     /* Player, docked */
-    .player { margin: 0 24px 24px; padding: 8px 10px 8px 8px; border-radius: 999px; background: var(--canvas); display: flex; align-items: center; gap: 14px; }
+    .player { margin: 0 40px 24px; padding: 8px 10px 8px 8px; border-radius: 999px; background: var(--canvas); display: flex; align-items: center; gap: 14px; }
     .tc { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 40px; }
     .track { position: relative; flex: 1; height: 44px; display: flex; align-items: center; cursor: pointer; }
     .track:focus-visible { outline-offset: 0; }
@@ -69,10 +72,12 @@
     .track .fill { position: absolute; left: 0; height: 6px; border-radius: 3px; background: var(--ink); width: 0; }
     .track .knob { position: absolute; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--rim), 0 2px 6px rgba(14,16,20,.18); }
     .track .tick { position: absolute; top: 9px; width: 2px; height: 7px; border-radius: 1px; background: var(--accent); margin-left: -1px; }
-    .play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; transition: transform 240ms var(--ease); }
+    .play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; transition: transform 240ms var(--ease), background-color 240ms var(--ease); }
+    .play:hover { background: #1F3FD6; }
     .play:active { transform: scale(0.95); }
     .play svg { width: 20px; height: 20px; }
-    .speed { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .speed { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; transition: box-shadow 240ms var(--ease); }
+    .speed:hover { box-shadow: 0 0 0 1.5px var(--ink); }
 
     /* Highlights rail */
     .side { border-left: 1px solid var(--rim); padding: 28px 18px 22px; display: flex; flex-direction: column; gap: 4px; }
@@ -82,12 +87,12 @@
     .hl { text-align: left; border: 0; background: transparent; border-radius: 18px; padding: 12px; width: 100%; transition: background-color 240ms var(--ease); }
     .hl:hover { background: var(--canvas); }
     .hl[aria-current="true"] { background: var(--tint); }
-    .hl span { font: 11px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .hl span { font: 12px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
     .hl p { font-size: 14px; line-height: 1.4; margin-top: 4px; color: var(--ink); }
     .people { margin-top: auto; padding: 18px 8px 0; border-top: 1px solid var(--rim); font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
     .people b { color: var(--ink); font-weight: 500; }
 
-    @media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--rim); } .line p { font-size: 22px; } .line { grid-template-columns: 1fr; gap: 4px; } .head, .read { padding-left: 22px; padding-right: 22px; } .speed { display: none; } }
+    @media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--rim); } .line p { font-size: 24px; } .line { grid-template-columns: 1fr; gap: 4px; } .head, .read { padding-left: 22px; padding-right: 22px; } .player { margin: 0 22px 22px; } .side { padding-left: 14px; padding-right: 14px; } .speed { display: none; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .read { scroll-behavior: auto; } }
   </style>
 </head>
@@ -96,12 +101,11 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></symbol>
   </svg>
 
   <div class="shell">
     <div class="sheet">
-      <section class="main">
+      <main class="main">
         <header class="head">
           <div>
             <span class="label">Interview · 21 Nov · 1 min excerpt</span>
@@ -109,8 +113,7 @@
             <p>Ceramics studio, Porto. Recorded for the spring issue.</p>
           </div>
           <span class="sp"></span>
-          <button class="rbtn" type="button" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>
-          <button class="rbtn" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+          <div class="share"><button class="rbtn" type="button" id="share" aria-label="Copy a link to this moment"><svg class="i"><use href="#i-share"/></svg></button><span class="say" id="say" role="status"></span></div>
         </header>
 
         <div class="read" id="read" role="log" aria-label="Transcript"></div>
@@ -124,7 +127,7 @@
           <span class="tc">01:10</span>
           <button class="speed" type="button" id="speed" aria-label="Playback speed">1×</button>
         </div>
-      </section>
+      </main>
 
       <aside class="side" aria-label="Highlights">
         <span class="label">Highlights</span>
@@ -154,7 +157,7 @@
         var d = document.createElement('div'); d.className = 'line'; d.tabIndex = 0; d.setAttribute('role', 'button');
         d.innerHTML = '<div class="who"><b>' + l.who + '</b><span>' + mmss(l.t) + '</span></div><p>' + l.html + '</p>';
         d.addEventListener('click', function () { seek(l.t); });
-        d.addEventListener('keydown', function (e) { if (e.key === 'Enter') seek(l.t); });
+        d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seek(l.t); } });
         read.appendChild(d);
         if (l.hl) {
           var tk = document.createElement('span'); tk.className = 'tick'; tk.style.left = (l.t / TOTAL * 100) + '%'; track.appendChild(tk);
@@ -191,7 +194,16 @@
       track.addEventListener('click', function (e) { var r = track.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); });
       track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') seek(now + 5); if (e.key === 'ArrowLeft') seek(now - 5); });
       document.addEventListener('keydown', function (e) { if (e.code === 'Space' && !e.target.closest('button,[role=slider],[role=button]')) { e.preventDefault(); setPlaying(!playing); } });
-      seek(10);
+      // Share: a link that opens the transcript at the current sentence
+      var say = document.getElementById('say'), hush;
+      document.getElementById('share').addEventListener('click', function () {
+        var at = LINES[active].t, link = location.href.split('#')[0] + '#t=' + at;
+        function tell(text) { say.textContent = text; clearTimeout(hush); hush = setTimeout(function () { say.textContent = ''; }, 2600); }
+        history.replaceState(null, '', '#t=' + at);
+        (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { tell('Link to ' + mmss(at) + ' copied'); }, function () { tell('Link to ' + mmss(at) + ' is in the address bar'); });
+      });
+      var from = /^#t=(\d+)$/.exec(location.hash);
+      seek(from ? +from[1] : 10);
     })();
   </script>
 </body>

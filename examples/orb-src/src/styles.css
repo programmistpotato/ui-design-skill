@@ -5,8 +5,9 @@
   --glow: #FFB86B;
   --surface: rgba(255, 255, 255, 0.78);
   --ink: #111113;
-  --ink-2: #6E6E73;
-  --ink-3: #A1A1A6;
+  --ink-2: #505054;
+  --ink-3: #6A6A6E;
+  --ink-soft: #7C7C81; /* the light half of a headline: 3.5:1 on every stage, from 24px up only */
   --rim: rgba(17, 17, 19, 0.08);
   --ease: cubic-bezier(.22, .8, .2, 1);
   color-scheme: light;
@@ -16,7 +17,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--stage); transition: background 900ms var(--ease); color: var(--ink); font: 400 1rem/1.55 "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
-h1 span, h2 span { display: block; font-weight: 300; color: var(--ink-3); }
+h1 span, h2 span { display: block; font-weight: 300; color: var(--ink-soft); }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -38,12 +39,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Header */
 .top { position: fixed; top: 14px; left: 50%; z-index: 20; transform: translateX(-50%); display: flex; align-items: center; gap: .3rem; padding: .35rem; border-radius: 999px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px var(--rim); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); white-space: nowrap; }
 .back { padding: .5rem .8rem; font-size: .8rem; color: var(--ink-2); text-decoration: none; }
+.back, .brand, .top nav a, .buy-pill { display: inline-flex; align-items: center; min-height: 2.6rem; }
 .brand { padding: .45rem .9rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
 .top nav { display: flex; }
 .top nav a { padding: .5rem .9rem; border-radius: 999px; font-size: .88rem; color: var(--ink-2); text-decoration: none; transition: background 400ms var(--ease), color 400ms var(--ease); }
-.top nav a:hover { color: var(--ink); }
+.top nav a:hover, .back:hover { color: var(--ink); }
 .top nav a[aria-current] { background: rgba(17, 17, 19, .07); color: var(--ink); }
-.buy-pill { padding: .55rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.buy-pill { padding: .55rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; transition: background 400ms var(--ease); }
+.buy-pill span { white-space: pre; }
+.buy-pill:hover { background: #35353A; }
 
 main { position: relative; z-index: 2; pointer-events: none; }
 main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-events: auto; }
@@ -57,6 +61,7 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 .btn.black .ic { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: var(--ink); transition: transform 600ms var(--ease); }
 .btn.black:hover .ic { transform: rotate(45deg); }
 .btn.ghost { background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px var(--rim); }
+.btn.ghost:hover { background: #fff; box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* Hero: centred type, product below */
 .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; gap: 1.1rem; padding: 8.5rem 1.25rem 2rem; position: relative; }
@@ -68,9 +73,10 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 .from { font-size: .95rem; color: var(--ink-2); }
 .from b { color: var(--ink); font-size: 1.5rem; letter-spacing: -0.03em; margin-left: .2rem; }
 .hero-foot .hint { position: absolute; left: 50%; bottom: .2rem; transform: translateX(-50%); }
-.hint { font-size: .8rem; color: var(--ink-3); }
+.hint { padding: .3rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .86); font-size: .8rem; color: var(--ink-2); }
 .swatches { display: flex; gap: .35rem; padding: .35rem; border-radius: 999px; background: rgba(255, 255, 255, .78); box-shadow: 0 0 0 1px var(--rim); }
 .swatches button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .3rem .9rem .3rem .35rem; border: 0; border-radius: 999px; background: transparent; font-size: .88rem; color: var(--ink-2); transition: background 400ms var(--ease), color 400ms var(--ease); }
+.swatches button:hover { color: var(--ink); }
 .swatches button[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
 .sw { width: 1.9rem; height: 1.9rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), inset -3px -4px 8px rgba(0, 0, 0, .18); }
 
@@ -80,17 +86,18 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 .panel { width: min(100%, 27rem); display: grid; gap: 1.1rem; padding: 1.9rem; border-radius: 30px; background: var(--surface); box-shadow: 0 0 0 1px var(--rim), 0 30px 60px rgba(0, 0, 0, .06); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .panel h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); }
 .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
-.parts li { display: flex; gap: .9rem; padding: .7rem .8rem; border-radius: 18px; transition: background 500ms var(--ease), opacity 500ms var(--ease); opacity: .55; }
-.parts li.on { background: #fff; opacity: 1; box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
+.parts li { display: flex; gap: .9rem; padding: .7rem .8rem; border-radius: 18px; color: var(--ink-3); transition: background 500ms var(--ease), color 500ms var(--ease); }
+.parts li.on { background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
 .pn { font-size: .78rem; color: var(--ink-3); padding-top: .15rem; font-variant-numeric: tabular-nums; }
 .parts b { font-weight: 600; letter-spacing: -0.015em; }
 .parts p { font-size: .88rem; color: var(--ink-2); max-height: 0; overflow: hidden; transition: max-height 600ms var(--ease); }
-.parts li.on p { max-height: 4rem; }
+.parts li.on p { max-height: 6rem; }
 
 /* Light */
 .light { min-height: 130vh; display: flex; align-items: center; padding: 10vh 5vw; }
 .seg { display: inline-flex; justify-self: start; gap: .2rem; padding: .3rem; border-radius: 999px; background: rgba(17, 17, 19, .06); }
 .seg button { min-height: 2.5rem; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font-weight: 500; transition: background 400ms var(--ease), color 400ms var(--ease); }
+.seg button:hover { color: var(--ink); }
 .seg button[aria-checked="true"] { background: var(--ink); color: #fff; }
 
 /* Specs */
@@ -113,7 +120,8 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 .buy-card .swatches { background: var(--stage); box-shadow: none; flex-wrap: wrap; border-radius: 26px; }
 .qty { display: flex; justify-content: space-between; align-items: center; }
 .stepper { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem; border-radius: 999px; background: var(--stage); }
-.stepper button { width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #fff; font-size: 1.1rem; }
+.stepper button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; font-size: 1.1rem; transition: box-shadow 300ms var(--ease); }
+.stepper button:hover:not(:disabled) { box-shadow: 0 0 0 1.5px var(--ink); }
 .stepper button:disabled { opacity: .35; cursor: not-allowed; }
 .stepper output { min-width: 1.6rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ship { font-size: .92rem; color: var(--ink-2); }
@@ -126,7 +134,8 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 .buybar.on { transform: translate(-50%, 0); }
 .buybar .dot { width: 1.1rem; height: 1.1rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
 .bar-price { color: rgba(255, 255, 255, .6); }
-.buybar a { padding: .55rem 1.1rem; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; }
+.buybar a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1.1rem; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; transition: background 300ms var(--ease); }
+.buybar a:hover { background: var(--stage); }
 
 .foot { position: relative; z-index: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; padding: 2rem 5vw 6rem; font-size: .82rem; color: var(--ink-3); border-top: 1px solid var(--rim); background: var(--stage); transition: background 900ms var(--ease); }
 
@@ -148,7 +157,10 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
 }
 @media (max-width: 760px) {
   .top { left: 8px; right: 8px; transform: none; justify-content: space-between; }
-  .back, .top nav { display: none; }
+  .back { display: none; }
+  .top { gap: 0; }
+  .brand, .top nav a, .buy-pill { min-height: 2.75rem; }
+  .top nav a { padding: .5rem .65rem; }
   .hero { padding-top: 6.5rem; }
   .hero-foot { left: .75rem; right: .75rem; bottom: 1rem; flex-direction: column; align-items: center; text-align: center; }
   .hero-foot .hint { display: none; }
@@ -157,9 +169,16 @@ main a, main button, main input, .panel, .buy-card, .spec, .hero > * { pointer-e
   .sw-name { font-size: .8rem; }
   .labels { display: none; }
   .inside-pin, .light, .buy { align-items: flex-end; padding: 0 .75rem 1.2rem; }
+  .inside-pin { padding-bottom: 5rem; } /* clear of the buy bar */
+  .parts li { padding: .5rem .8rem; }
+  .parts p, .spec > p:last-child, .ship { font-size: 1rem; line-height: 1.45; }
   .light, .buy { min-height: 120vh; padding-bottom: 6vh; }
   .panel, .buy-card { padding: 1.3rem; border-radius: 24px; }
   .parts li:not(.on) p { display: none; }
   .specs { padding: 0 .75rem 6vh; }
   .buybar { bottom: 10px; }
+}
+@media (max-width: 480px) {
+  .buy-pill span { display: none; }
+  .brand { padding: .45rem .7rem; }
 }

@@ -82,11 +82,11 @@ Open the [film review comparison](./compare.html?ex=5), or try the [review works
 
 | Prompt | Without skill | With skill |
 | :--- | :--- | :--- |
-| Personal finance dashboard | [without-skill/finance-dashboard.html](./without-skill/finance-dashboard.html) · audit 0/100 | [finance-dashboard.html](./finance-dashboard.html) · 100/100 |
+| Personal finance dashboard | [without-skill/finance-dashboard.html](./without-skill/finance-dashboard.html) · static check 0/100 | [finance-dashboard.html](./finance-dashboard.html) · 100/100 |
 | Plant care app, three screens | [without-skill/plant-care-mobile.html](./without-skill/plant-care-mobile.html) · 36/100 | [plant-care-mobile.html](./plant-care-mobile.html) · 100/100 |
 | Interview transcript player | [without-skill/interview-transcript.html](./without-skill/interview-transcript.html) · 0/100 | [interview-transcript.html](./interview-transcript.html) · 100/100 |
 | Coffee ordering app | [without-skill/coffee-order-mobile.html](./without-skill/coffee-order-mobile.html) · 28/100 | [coffee-order-mobile.html](./coffee-order-mobile.html) · 100/100 |
-| Landing page for a clinic product | [without-skill/landing-page.html](./without-skill/landing-page.html) · 8/100 | [landing-page.html](./landing-page.html) · 100/100 |
+| Landing page for a clinic product | [without-skill/landing-page.html](./without-skill/landing-page.html) · 0/100 | [landing-page.html](./landing-page.html) · 100/100 |
 
 For synchronized iframe scrolling, open the comparison on GitHub Pages or serve the repository with `python3 -m http.server`. The Field–01 divider also works from disk.
 
@@ -100,21 +100,22 @@ Studio booking has a brief in the [homepage prompt library](../index.html#prompt
 
 ## The "with skill" pages
 
-The five paired examples use the original [Quiet Future](../skills/quiet-future/SKILL.md) visual direction. Their pages use plain HTML and run without a build step. Each file opens with its `<design-lock>`.
+The five paired examples use the original [Quiet Future](../skills/quiet-future/SKILL.md) visual direction. Their pages use plain HTML and run without a build step. Each file opens with its `<design-lock>`. Every page with the skill, built or plain, passes the browser check with no FAIL.
 
 ```bash
 open examples/finance-dashboard.html
-python3 scripts/audit_design_craft.py examples/*.html --strict             # 100/100
-python3 scripts/audit_design_craft.py examples/without-skill              # 14/100 average
+python3 scripts/audit_design_craft.py examples/*.html --strict             # 100/100 average
+node scripts/audit_page.mjs examples/finance-dashboard.html shots --strict # opens the page and uses it: no FAIL
+python3 scripts/audit_design_craft.py examples/without-skill              # 10/100 average
 ```
 
 | Example | Patterns | Try |
 | :--- | :--- | :--- |
-| [finance-dashboard.html](./finance-dashboard.html) | P3 P4 P5 P6 P9 P11 | Switch 6/12 months; hover or tab onto a bar |
-| [plant-care-mobile.html](./plant-care-mobile.html) | P2 P5 P6 P8 P10 P11 | Mark tasks done; change dock tabs; pick a day; select a bar |
-| [interview-transcript.html](./interview-transcript.html) | P1 P11 P12 | Press Play or Space; click a line, a highlight or the track; change speed |
-| [coffee-order-mobile.html](./coffee-order-mobile.html) | P3 P5 P8 P10 P11 | Change size and watch the price; adjust sweetness; switch milk |
-| [landing-page.html](./landing-page.html) | P1 P4 P8 P11 | Wait a second: the cancelled 09:40 slot fills from the waitlist |
+| [finance-dashboard.html](./finance-dashboard.html) | P3 P4 P5 P6 P9 P11 | Pay a bill and find it under Recent activity; search the activity; switch 6/12 months |
+| [plant-care-mobile.html](./plant-care-mobile.html) | P2 P5 P6 P8 P10 P11 | Mark a job done and watch the headline; add a plant; open any tab in any phone; pick a day |
+| [interview-transcript.html](./interview-transcript.html) | P1 P11 P12 | Press Play or Space; click a line, a highlight or the track; copy a link to the current line |
+| [coffee-order-mobile.html](./coffee-order-mobile.html) | P3 P5 P8 P10 P11 | Change size and watch the price; fill the bag from the menu; order and get a pickup code |
+| [landing-page.html](./landing-page.html) | P1 P4 P8 P11 | Wait a second: the cancelled 09:40 slot fills from the waitlist. **See a clinic’s day** plays it again |
 
 ## What to notice
 
@@ -126,7 +127,7 @@ python3 scripts/audit_design_craft.py examples/without-skill              # 14/1
 
 **Coffee app.** The featured drink is the only blue surface on the menu; everything else is quiet list rows with dimmed cents. The customise screen asks one thing per row, and the order button carries the live price. The steam curl is drawn by hand.
 
-**Landing page.** A `7/5` hero with a working product card instead of a centred headline over a gradient. Features sit in an unequal bento, not three identical cards. Two pricing tiers, not three with a glowing "Most popular". The product card shows the product doing its job once.
+**Landing page.** A `7/5` hero with a working product card instead of a centred headline over a gradient. Features sit in an unequal bento, not three identical cards. Two pricing tiers, not three with a glowing "Most popular". The product card shows the product doing its job once, and again when you ask.
 
 ## Using them
 

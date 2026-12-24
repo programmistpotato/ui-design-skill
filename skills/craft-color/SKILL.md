@@ -32,7 +32,8 @@ Base Canvas (#09090B - #0C0E12) -> Card (#14171F - #18181B) -> Elevated Popover 
 
 ## 3. Hard Contrast & Status Floors (Blocking)
 
-* Normal text: **`>= 4.5:1`** · Large text (`>= 18px` / `14px bold`), icons, borders, focus rings: **`>= 3.0:1`**.
+* Normal text: **`>= 4.5:1`** · Large text (`>= 24px`, or `>= 18.66px` bold), icons, field borders, focus rings: **`>= 3.0:1`**.
+* **Check the pairs people forget:** the third grey on tinted cards, white on the accent, text on both ends of a gradient, placeholders, hover fills, the dark theme.
 * **Never Color Alone:** Pair status colors with an icon (`check`, `alert`) or text label (`Failed`, `Healthy`).
 
 | Ban | Replace With |
@@ -43,15 +44,15 @@ Base Canvas (#09090B - #0C0E12) -> Card (#14171F - #18181B) -> Elevated Popover 
 
 ## 4. Build a Palette in Five Steps
 
-1. **Pick one accent** from the product's meaning (money → ultramarine or green, food → warm, health → calm green). Check it on white at `>= 4.5:1` for text, `>= 3:1` for fills with white text.
+1. **Pick one accent** from the product's meaning (money → ultramarine or green, food → warm, health → calm green). Check it at `>= 4.5:1` both as text on white and as a fill under white labels (`3:1` is enough only for large text and icons).
 2. **Tint the canvas toward it.** A blue accent gets a cool canvas (`#F3F5F9`), an orange accent a warm one (`#F7F4EF`). This is what makes a palette feel designed.
-3. **Tint the ink the same way.** `#0E1014` (cool) or `#17120F` (warm), never `#000`.
+3. **Tint the ink the same way.** `#0E1014` (cool) or `#17120F` (warm), never `#000`. Two greys follow it, and the paler one still reaches `4.5:1` on the canvas and on every tint; anything paler is for lines and empty bars.
 4. **Derive three tints** of the accent for chips, selected rows and meters (`8%`, `14%`, `22%` over the canvas).
 5. **Add status colours last**, muted, and only where they mean something.
 
 ```css
 /* Quiet Future, cool */
---canvas:#F3F5F9; --surface:#FFFFFF; --rim:#E3E7EE; --ink:#0E1014; --ink-2:#5D6472; --accent:#2B50FF; --tint:#E9EEFF;
+--canvas:#F3F5F9; --surface:#FFFFFF; --rim:#E3E7EE; --ink:#0E1014; --ink-2:#4B515C; --ink-3:#656B75; --accent:#2B50FF; --tint:#E9EEFF;
 /* Same structure, warm */
---canvas:#F7F4EF; --surface:#FFFFFF; --rim:#ECE6DD; --ink:#17120F; --ink-2:#6F675E; --accent:#E8582F; --tint:#FBE4DA;
+--canvas:#F7F4EF; --surface:#FFFFFF; --rim:#ECE6DD; --ink:#17120F; --ink-2:#524B43; --ink-3:#6B645C; --accent:#C8461C; --tint:#FBE4DA;
 ```

@@ -2,6 +2,8 @@
 
 Ten visual directions modelled on the clearest, most polished product work on Dribbble today. Each one is a complete starting kit: tokens, type, components, composition and the details that make it look finished. Pick with [visual-directions](../skills/visual-directions/SKILL.md); see them side by side in the [direction gallery](../examples/directions.html).
 
+The three text tones in every palette are measured: `--ink`, `--ink-2` and `--ink-3` all reach 4.5:1 on that direction’s canvas, surface, tints and tiles (`tests/palettes.test.mjs` checks it). `--ink-3` is the lightest grey text may have; paler greys are for lines, empty bars and shadows.
+
 All palettes and names here are original. They share the qualities people mean by "modern Dribbble": light and calm, one clear focal point, big confident numbers, rounded cards, real photography or 3D, and nothing you have to decode.
 
 Every direction uses the shared polish rules in [craft-polish](../skills/craft-polish/SKILL.md). Accent options are listed so two projects in the same direction still look different.
@@ -16,8 +18,8 @@ Every direction uses the shared polish rules in [craft-polish](../skills/craft-p
 ```css
 :root {
   --canvas:#F3F4F6; --frame:#E9EBEF; --surface:#FFFFFF; --rim:rgba(10,12,16,.06);
-  --ink:#0B0C0F; --ink-2:#5E6370; --ink-3:#9AA0AB;
-  --accent:#1F4FFF; --accent-soft:#E6ECFF;          /* or #0E7C66 teal, #FF5B2E coral */
+  --ink:#0B0C0F; --ink-2:#4C505B; --ink-3:#656971;
+  --accent:#1F4FFF; --accent-soft:#E6ECFF; --on-accent:#FFFFFF;   /* or #0E7C66 teal; #FF5B2E coral with --ink on it */
   --tint-1:#ECEBFB; --tint-2:#E4F2EC; --tint-3:#F2F4DA; --tint-4:#E4EEF6;
   --r-frame:36px; --r-card:28px; --r-inner:18px;
   --font:"Onest", system-ui, sans-serif;            /* or Manrope */
@@ -36,7 +38,7 @@ Every direction uses the shared polish rules in [craft-polish](../skills/craft-p
 
 ```css
 :root {
-  --canvas:#F6F5F2; --surface:#FFFFFF; --ink:#141414; --ink-2:#5F5E5A; --ink-3:#9B9A95;
+  --canvas:#F6F5F2; --surface:#FFFFFF; --ink:#141414; --ink-2:#464643; --ink-3:#5E5E5B;
   --tile-1:#DCD6FF;  /* lavender */  --tile-2:#D8F26B;  /* lime */
   --tile-3:#FFD8C2;  /* peach    */  --tile-4:#CDEBE0;  /* mint */
   --accent:#141414;                                  /* actions are black */
@@ -59,7 +61,7 @@ Every direction uses the shared polish rules in [craft-polish](../skills/craft-p
 ```css
 :root {
   --canvas:#F1F1EC; --surface:#FFFFFF; --dark:#111312; --dark-2:#1C1F1D;
-  --ink:#111312; --ink-2:#5C615E; --ink-3:#9EA39F; --on-dark:#F4F5F1; --on-dark-2:#9CA39E;
+  --ink:#111312; --ink-2:#484D4A; --ink-3:#616562; --on-dark:#F4F5F1; --on-dark-2:#9CA39E;
   --accent:#D4FF3F;                                  /* or #B8F2E6 mint, #FFB443 amber */
   --accent-ink:#111312;                              /* lime always carries black text */
   --r-card:28px; --r-inner:18px;
@@ -81,8 +83,8 @@ Every direction uses the shared polish rules in [craft-polish](../skills/craft-p
 :root {
   --sky-1:#DCEBFF; --sky-2:#F3F7FF; --sky-3:#FFEFE3;  /* one soft field, never purple to pink */
   --glass:rgba(255,255,255,.62); --glass-rim:rgba(255,255,255,.85);
-  --ink:#0F1B2D; --ink-2:#4A5A72; --ink-3:#8796AD;
-  --accent:#2F7BFF;                                  /* or #12A08A teal, #FF7A45 sunset */
+  --ink:#0F1B2D; --ink-2:#3E4C63; --ink-3:#525F75;
+  --accent:#1F6AF0; --on-accent:#FFFFFF;             /* or #0B7A69 teal; #FF7A45 sunset with --ink on it */
   --r-card:32px; --r-inner:20px;
   --font:"Onest", system-ui, sans-serif;
 }
@@ -103,8 +105,8 @@ body { background: radial-gradient(120% 80% at 20% 0%, var(--sky-1), transparent
 
 ```css
 :root {
-  --canvas:#FFFFFF; --stage:#F5F5F7; --ink:#111113; --ink-2:#6E6E73; --ink-3:#A1A1A6;
-  --accent:#0071E3;                                  /* or the product's own colour */
+  --canvas:#FFFFFF; --stage:#F5F5F7; --ink:#111113; --ink-2:#505054; --ink-3:#6A6A6E;
+  --accent:#0071E3; --on-accent:#FFFFFF;             /* or the product's own colour */
   --r-stage:40px; --r-card:28px;
   --font:"Inter Tight", system-ui, sans-serif;       /* or Manrope 600 */
 }
@@ -123,8 +125,8 @@ body { background: radial-gradient(120% 80% at 20% 0%, var(--sky-1), transparent
 ```css
 :root {
   --canvas:#F3EEE6; --surface:#FBF8F3; --rim:rgba(40,30,20,.08);
-  --ink:#1E1A16; --ink-2:#6A6157; --ink-3:#A39A8E;
-  --accent:#E2572B;                                  /* or #5B6B2F olive, #2F5D50 pine */
+  --ink:#1E1A16; --ink-2:#524B43; --ink-3:#6B645C;
+  --accent:#C8461C; --on-accent:#FFFFFF;             /* or #5B6B2F olive, #2F5D50 pine */
   --r-card:28px; --r-inner:18px;
   --font:"Golos Text", system-ui, sans-serif;        /* or Onest; no serif accent words */
 }
@@ -143,8 +145,8 @@ body { background: radial-gradient(120% 80% at 20% 0%, var(--sky-1), transparent
 ```css
 :root {
   --canvas:#0B0C0F; --surface:#15171C; --raised:#1D2026; --rim:rgba(255,255,255,.07);
-  --ink:#F2F3F5; --ink-2:#A3A8B3; --ink-3:#6B717D;
-  --accent:#5B8CFF;                                  /* or #3DDC97 mint, #FF8A3D orange */
+  --ink:#F2F3F5; --ink-2:#A3A8B3; --ink-3:#858A94;
+  --accent:#5B8CFF; --on-accent:#0B0C0F;             /* or #3DDC97 mint, #FF8A3D orange; all three carry dark text */
   --r-card:20px; --r-inner:12px;
   --font:"Inter Tight", system-ui, sans-serif;  --mono:"JetBrains Mono", monospace;
 }
@@ -163,7 +165,8 @@ body { background: radial-gradient(120% 80% at 20% 0%, var(--sky-1), transparent
 ```css
 :root {
   --pop:#FF5A36;                                     /* or #2D5BFF cobalt, #FFC82E sun, #19C37D green */
-  --surface:#FFFFFF; --ink:#141210; --ink-2:#5A5550; --on-pop:#FFFFFF;
+  --surface:#FFFFFF; --ink:#141210; --ink-2:#4B4642; --ink-3:#635F5B;   /* both greys only on white cards */
+  --on-pop:#141210;                                  /* white works on cobalt; on tomato from 24px up; never on sun or green */
   --r-card:32px; --r-inner:20px;
   --display:"Unbounded", system-ui, sans-serif;      /* Cyrillic; or Oswald 600 uppercase (condensed), or Rubik 800 (rounded) */
   --font:"Onest", system-ui, sans-serif;
@@ -192,13 +195,13 @@ body { background: radial-gradient(120% 80% at 20% 0%, var(--sky-1), transparent
 ```css
 :root {
   --canvas:#0E0F12; --surface:#17181C; --raised:#212328; --light:#F6F6F4;   /* light sheet for lists */
-  --ink:#F6F6F4; --ink-2:#A6A9B1; --ink-3:#6C7079; --ink-on-light:#121316;
+  --ink:#F6F6F4; --ink-2:#B4B6BC; --ink-3:#93969B; --ink-on-light:#121316;
   --grad-from:#7A1E06; --grad-to:#E0965F;           /* ember; or violet #2A0E7A → #8A5BFF, or ocean #062A6B → #4FA3FF */
   --block-1:#FF5B22; --block-2:#FFD43B; --block-3:#F2F2F2;                    /* colour-block variant */
   --r-card:28px; --r-inner:18px; --r-phone:44px;
   --font:"Inter Tight", system-ui, sans-serif;      /* or Onest; numbers can use a wide or condensed display */
 }
-.hero-card { background: linear-gradient(180deg, var(--grad-from), var(--grad-to)); }  /* one hue, dark to light */
+.hero-card { background: linear-gradient(180deg, var(--grad-from), var(--grad-to)); }  /* one hue, dark to light; white text stays on the dark end, --ink-on-light on the light end */
 ```
 
 - **Composition:** the top half of a screen is one tonal-gradient card (balance, score) with the big number; the bottom half is a light or dark sheet with a 2×2 category grid or a list. Dashboards use solid colour blocks (orange, yellow, white) inside dark cards.

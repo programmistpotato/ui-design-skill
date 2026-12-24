@@ -22,7 +22,8 @@ This is one of ten directions in the [direction library](../../references/direct
   --tint: #E9EEFF;
   --rim: #E3E7EE;
   --ink: #0E1014;
-  --ink-2: #5D6472;
+  --ink-2: #4B515C;
+  --ink-3: #656B75; /* metadata, timestamps, dimmed decimals; the lightest grey text may have */
   --accent: #2B50FF;
   --accent-ink: #FFFFFF;
   --focus: #2B50FF;

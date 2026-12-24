@@ -111,12 +111,13 @@ dialog p { max-width: 36em; font-size: clamp(18px, 2vw, 30px) }
 }
 @media (max-width: 760px) {
   :root { --margin: 5vw }
-  header { height: 68px }
-  nav { display: none }
+  header { height: auto; flex-wrap: wrap; padding-top: 12px }
+  nav { order: 3; width: 100%; justify-content: flex-start; gap: 24px; font-size: 16px }
+  nav a, nav button { display: inline-flex; align-items: center; min-height: 44px }
   .brand { font-size: 20px; gap: 6px }
   .brand svg { width: 29px }
   .buy { font-size: 14px; padding: 0 12px; gap: 8px }
-  #hero { grid-template: auto 1fr auto auto / 100%; min-height: calc(100svh - 68px) }
+  #hero { grid-template: auto 1fr auto auto / 100%; min-height: calc(100svh - 100px) }
   .intro, .hardware, .transport, #patches { grid-area: auto }
   .intro { padding-top: 32px }
   h1 { font-size: min(21vw, 110px); margin: .12em 0 .16em -.045em }
